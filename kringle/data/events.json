@@ -60,6 +60,28 @@
             }
           },
           {
+            "id": "announcement_126624",
+            "title": "第25回定時株主総会招集ご通知",
+            "category": "決算・IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/announcement/126624/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-11-30T00:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "announcement_126625",
+            "title": "第25回定時株主総会資料（交付書面省略事項）個別注記表",
+            "category": "決算・IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/announcement/126625/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-11-30T00:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "calendar_49244",
             "title": "2025年9月期（第24期）第1四半期決算発表",
             "category": "決算・IR",
@@ -2216,6 +2238,28 @@
             }
           },
           {
+            "id": "press_2923466",
+            "title": "第25回定時株主総会招集ご通知",
+            "category": "決算・IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2923466/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-11-30T08:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "press_2923467",
+            "title": "第25回定時株主総会資料（交付書面省略事項）個別注記表",
+            "category": "決算・IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2923467/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-11-30T08:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2560283",
             "title": "2025年９月期第１四半期決算短信〔日本基準〕（非連結）",
             "category": "決算・IR",
@@ -2338,20 +2382,56 @@
           }
         ]
       },
-      "hash": "97e457cf3eb3ca521baffd723027eb66d54a6c9103fce42fa3d7ef24844f2d9b",
-      "observedAt": "2026-11-27T14:23:23.613Z",
+      "hash": "56c871d12c58652dc8dcd5d5fc1c9189a6453f4160d61a825ec22641bc66ef05",
+      "observedAt": "2026-11-30T16:14:42.780Z",
       "latestChanges": [
         {
-          "id": "0e79b9418c16270731fcef97",
+          "id": "30887c666c797d5a7efd23e6",
           "source": "ir",
-          "entityId": "pr_2922881",
-          "title": "頸髄損傷後の運動機能回復をより詳細に捉える新たな解析指標 「Myotome Conversion from Zero（MC-0）」に関する論文発表のお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2922881/00.pdf",
+          "entityId": "announcement_126624",
+          "title": "第25回定時株主総会招集ご通知",
+          "url": "https://ssl4.eir-parts.net/doc/4884/announcement/126624/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-11-27T14:23:23.613Z"
+          "confirmedAt": "2026-11-30T16:14:42.780Z"
+        },
+        {
+          "id": "575bb8e8e3a38421986c368a",
+          "source": "ir",
+          "entityId": "announcement_126625",
+          "title": "第25回定時株主総会資料（交付書面省略事項）個別注記表",
+          "url": "https://ssl4.eir-parts.net/doc/4884/announcement/126625/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-11-30T16:14:42.780Z"
+        },
+        {
+          "id": "96ce37511a91d159ff670961",
+          "source": "ir",
+          "entityId": "press_2923466",
+          "title": "第25回定時株主総会招集ご通知",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2923466/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-11-30T16:14:42.780Z"
+        },
+        {
+          "id": "757fe9ecffe2cbf0813c87bd",
+          "source": "ir",
+          "entityId": "press_2923467",
+          "title": "第25回定時株主総会資料（交付書面省略事項）個別注記表",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2923467/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-11-30T16:14:42.780Z"
         }
       ]
     },
@@ -3211,6 +3291,54 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-11-27T14:23:23.613Z"
+    },
+    {
+      "id": "30887c666c797d5a7efd23e6",
+      "source": "ir",
+      "entityId": "announcement_126624",
+      "title": "第25回定時株主総会招集ご通知",
+      "url": "https://ssl4.eir-parts.net/doc/4884/announcement/126624/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-11-30T16:14:42.780Z"
+    },
+    {
+      "id": "575bb8e8e3a38421986c368a",
+      "source": "ir",
+      "entityId": "announcement_126625",
+      "title": "第25回定時株主総会資料（交付書面省略事項）個別注記表",
+      "url": "https://ssl4.eir-parts.net/doc/4884/announcement/126625/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-11-30T16:14:42.780Z"
+    },
+    {
+      "id": "96ce37511a91d159ff670961",
+      "source": "ir",
+      "entityId": "press_2923466",
+      "title": "第25回定時株主総会招集ご通知",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2923466/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-11-30T16:14:42.780Z"
+    },
+    {
+      "id": "757fe9ecffe2cbf0813c87bd",
+      "source": "ir",
+      "entityId": "press_2923467",
+      "title": "第25回定時株主総会資料（交付書面省略事項）個別注記表",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2923467/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-11-30T16:14:42.780Z"
     }
   ],
   "automation": {
