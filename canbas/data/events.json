@@ -236,6 +236,17 @@
             }
           },
           {
+            "id": "pr_2923569",
+            "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
+            "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf",
+            "category": "治験",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-11-30T12:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "press_2545416",
             "title": "第三者割当による行使価額修正条項付新株予約権の月間行使状況に関するお知らせ",
             "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2545416/00.pdf",
@@ -786,6 +797,17 @@
             }
           },
           {
+            "id": "press_2923552",
+            "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
+            "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf",
+            "category": "資金調達",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-11-30T11:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2565494",
             "title": "2025年6月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）",
             "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2565494/00.pdf",
@@ -919,20 +941,32 @@
           }
         ]
       },
-      "hash": "2ac1d011028533915b88e94740136b4429fbbe9d307a83c3e5824989351c072a",
-      "observedAt": "2026-11-26T13:51:48.931Z",
+      "hash": "e99a43ed10dd363589492b1f67a232195b0f5bf7544593b73668c64a87288605",
+      "observedAt": "2026-11-30T15:19:06.568Z",
       "latestChanges": [
         {
-          "id": "60828e0feb1d7e01280641bb",
+          "id": "21a10111855d2e66a5465d1b",
           "source": "ir",
-          "entityId": "press_2922746",
-          "title": "（訂正）適時開示書類「第22回新株予約権（行使価額修正条項付）の大量行使に関するお知らせ」 一部訂正について",
-          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf",
+          "entityId": "pr_2923569",
+          "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
+          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-11-26T13:51:48.931Z"
+          "confirmedAt": "2026-11-30T15:19:06.568Z"
+        },
+        {
+          "id": "fb573aac53817e6903cc9400",
+          "source": "ir",
+          "entityId": "press_2923552",
+          "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-11-30T15:19:06.568Z"
         }
       ]
     },
@@ -1026,23 +1060,34 @@
               "開示日時": "2026-11-26T19:05:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "140120261130588422",
+            "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
+            "url": "https://www.release.tdnet.info/inbs/140120261130588422.pdf",
+            "category": "資金調達",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-11-30T11:30:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "f5d35665d943a2138e5aeaf4e7c1c876fbb3292116cea78fdce681555428f24d",
-      "observedAt": "2026-11-26T13:51:48.931Z",
+      "hash": "04bcffb9b1c426fd5324afaf1d846bc273c0ed7034a8bbade9cfc9c0c413a06f",
+      "observedAt": "2026-11-30T15:19:06.568Z",
       "latestChanges": [
         {
-          "id": "5f931c41dd08df36f3593175",
+          "id": "51965810794f5618a102e087",
           "source": "tdnet",
-          "entityId": "140120261126587209",
-          "title": "（訂正）適時開示書類「第22回新株予約権（行使価額修正条項付）の大量行使に関するお知らせ」 一部訂正について",
-          "url": "https://www.release.tdnet.info/inbs/140120261126587209.pdf",
+          "entityId": "140120261130588422",
+          "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261130588422.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-11-26T13:51:48.931Z"
+          "confirmedAt": "2026-11-30T15:19:06.568Z"
         }
       ]
     },
@@ -2939,6 +2984,42 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-11-26T13:51:48.931Z"
+    },
+    {
+      "id": "21a10111855d2e66a5465d1b",
+      "source": "ir",
+      "entityId": "pr_2923569",
+      "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
+      "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-11-30T15:19:06.568Z"
+    },
+    {
+      "id": "fb573aac53817e6903cc9400",
+      "source": "ir",
+      "entityId": "press_2923552",
+      "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-11-30T15:19:06.568Z"
+    },
+    {
+      "id": "51965810794f5618a102e087",
+      "source": "tdnet",
+      "entityId": "140120261130588422",
+      "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261130588422.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-11-30T15:19:06.568Z"
     }
   ],
   "automation": {
@@ -3045,6 +3126,45 @@
         "lastModified": "Thu, 26 Nov 2026 10:04:00 GMT",
         "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261126587209.pdf",
         "observedAt": "2026-11-26T13:51:48.931Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf",
+        "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
+        "publishedAt": "2026-11-30",
+        "source": "ir",
+        "hash": "038fff5ce49ef98d3b287e768671fe932456222acef3ae573bad5583fc1825e5",
+        "etag": null,
+        "lastModified": "Mon, 30 Nov 2026 02:32:52 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf",
+        "observedAt": "2026-11-30T15:19:06.568Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf",
+        "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
+        "publishedAt": "2026-11-30",
+        "source": "ir",
+        "hash": "d8b4a6b0c0560ece8a55663b75ed274c3b5d981a1a18c12542a76323fafaa073",
+        "etag": null,
+        "lastModified": "Mon, 30 Nov 2026 03:03:04 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf",
+        "observedAt": "2026-11-30T15:19:06.568Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://www.release.tdnet.info/inbs/140120261130588422.pdf": {
+        "url": "https://www.release.tdnet.info/inbs/140120261130588422.pdf",
+        "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
+        "publishedAt": "2026-11-30",
+        "source": "tdnet",
+        "hash": "038fff5ce49ef98d3b287e768671fe932456222acef3ae573bad5583fc1825e5",
+        "etag": "\"600ae-134a8-661752c25b300\"",
+        "lastModified": "Mon, 30 Nov 2026 02:29:00 GMT",
+        "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261130588422.pdf",
+        "observedAt": "2026-11-30T15:19:06.568Z",
         "result": "pending",
         "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
       }
