@@ -808,6 +808,17 @@
             }
           },
           {
+            "id": "press_2924692",
+            "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+            "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf",
+            "category": "資金調達",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-01T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2565494",
             "title": "2025年6月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）",
             "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2565494/00.pdf",
@@ -941,32 +952,20 @@
           }
         ]
       },
-      "hash": "e99a43ed10dd363589492b1f67a232195b0f5bf7544593b73668c64a87288605",
-      "observedAt": "2026-11-30T15:19:06.568Z",
+      "hash": "cb4a52663a130d0753729aa4a6c814858ae9de6d8d3a7a25f465ea93f8267f85",
+      "observedAt": "2026-12-01T22:34:17.487Z",
       "latestChanges": [
         {
-          "id": "21a10111855d2e66a5465d1b",
+          "id": "dc063648e417da811aa07455",
           "source": "ir",
-          "entityId": "pr_2923569",
-          "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
-          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf",
+          "entityId": "press_2924692",
+          "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-11-30T15:19:06.568Z"
-        },
-        {
-          "id": "fb573aac53817e6903cc9400",
-          "source": "ir",
-          "entityId": "press_2923552",
-          "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-11-30T15:19:06.568Z"
+          "confirmedAt": "2026-12-01T22:34:17.487Z"
         }
       ]
     },
@@ -1071,23 +1070,34 @@
               "開示日時": "2026-11-30T11:30:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "140120261201589480",
+            "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+            "url": "https://www.release.tdnet.info/inbs/140120261201589480.pdf",
+            "category": "資金調達",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-01T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "04bcffb9b1c426fd5324afaf1d846bc273c0ed7034a8bbade9cfc9c0c413a06f",
-      "observedAt": "2026-11-30T15:19:06.568Z",
+      "hash": "ba13f94f978bd1f9efa825e155affb209e45cf76e037bf65e16a5f9142c03bf8",
+      "observedAt": "2026-12-01T22:34:17.487Z",
       "latestChanges": [
         {
-          "id": "51965810794f5618a102e087",
+          "id": "1a0cd60424686646281d2648",
           "source": "tdnet",
-          "entityId": "140120261130588422",
-          "title": "第22回新株予約権（行使価額修正条項付）に係る行使停止指定期間延長の通知に関するお知らせ",
-          "url": "https://www.release.tdnet.info/inbs/140120261130588422.pdf",
+          "entityId": "140120261201589480",
+          "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261201589480.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-11-30T15:19:06.568Z"
+          "confirmedAt": "2026-12-01T22:34:17.487Z"
         }
       ]
     },
@@ -3020,6 +3030,30 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-11-30T15:19:06.568Z"
+    },
+    {
+      "id": "dc063648e417da811aa07455",
+      "source": "ir",
+      "entityId": "press_2924692",
+      "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-01T22:34:17.487Z"
+    },
+    {
+      "id": "1a0cd60424686646281d2648",
+      "source": "tdnet",
+      "entityId": "140120261201589480",
+      "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261201589480.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-01T22:34:17.487Z"
     }
   ],
   "automation": {
@@ -3165,6 +3199,32 @@
         "lastModified": "Mon, 30 Nov 2026 02:29:00 GMT",
         "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261130588422.pdf",
         "observedAt": "2026-11-30T15:19:06.568Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf",
+        "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+        "publishedAt": "2026-12-01",
+        "source": "ir",
+        "hash": "d140f3215c5ee0ef1d1f5903ecfecd0865f7adb6c06a310b5176de6347feb5d6",
+        "etag": null,
+        "lastModified": "Tue, 01 Dec 2026 06:33:05 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf",
+        "observedAt": "2026-12-01T22:34:17.487Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://www.release.tdnet.info/inbs/140120261201589480.pdf": {
+        "url": "https://www.release.tdnet.info/inbs/140120261201589480.pdf",
+        "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+        "publishedAt": "2026-12-01",
+        "source": "tdnet",
+        "hash": "d140f3215c5ee0ef1d1f5903ecfecd0865f7adb6c06a310b5176de6347feb5d6",
+        "etag": "\"60681-7192f-6618ca45ae540\"",
+        "lastModified": "Tue, 01 Dec 2026 06:29:01 GMT",
+        "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261201589480.pdf",
+        "observedAt": "2026-12-01T22:34:17.487Z",
         "result": "pending",
         "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
       }

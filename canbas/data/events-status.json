@@ -4,26 +4,26 @@
     "ir": {
       "result": "success",
       "dataResult": "changed",
-      "lastAttemptAt": "2026-11-30T15:19:06.568Z",
-      "lastSuccessAt": "2026-11-30T15:19:06.568Z",
-      "snapshotHash": "e99a43ed10dd363589492b1f67a232195b0f5bf7544593b73668c64a87288605",
+      "lastAttemptAt": "2026-12-01T22:34:17.487Z",
+      "lastSuccessAt": "2026-12-01T22:34:17.487Z",
+      "snapshotHash": "cb4a52663a130d0753729aa4a6c814858ae9de6d8d3a7a25f465ea93f8267f85",
       "error": null,
       "coverage": "2025年以降の公開IR一覧。過去取得分も保持"
     },
     "tdnet": {
       "result": "success",
       "dataResult": "changed",
-      "lastAttemptAt": "2026-11-30T15:19:06.568Z",
-      "lastSuccessAt": "2026-11-30T15:19:06.568Z",
-      "snapshotHash": "04bcffb9b1c426fd5324afaf1d846bc273c0ed7034a8bbade9cfc9c0c413a06f",
+      "lastAttemptAt": "2026-12-01T22:34:17.487Z",
+      "lastSuccessAt": "2026-12-01T22:34:17.487Z",
+      "snapshotHash": "ba13f94f978bd1f9efa825e155affb209e45cf76e037bf65e16a5f9142c03bf8",
       "error": null,
-      "coverage": "20261128〜20261201（全ページ・過去取得分保持）"
+      "coverage": "20261129〜20261202（全ページ・過去取得分保持）"
     },
     "ctis": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-11-30T15:19:06.568Z",
-      "lastSuccessAt": "2026-11-30T15:19:05.396Z",
+      "lastAttemptAt": "2026-12-01T22:34:17.487Z",
+      "lastSuccessAt": "2026-12-01T22:34:16.088Z",
       "snapshotHash": "707bd76dc68b646c498a725b77dd4ac31d02b3403b241a0ee3ca114e63a12d30",
       "error": null,
       "coverage": "既存のCTIS取得結果と照合。国・施設情報（同じ取得で通信を重複しない）"
@@ -31,8 +31,8 @@
     "ctgov": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-11-30T15:19:06.568Z",
-      "lastSuccessAt": "2026-11-30T15:19:06.568Z",
+      "lastAttemptAt": "2026-12-01T22:34:17.487Z",
+      "lastSuccessAt": "2026-12-01T22:34:17.487Z",
       "snapshotHash": "8277944d9b8fdf525121f01d341e3d7daefc753412293152d425f66b52c07802",
       "error": null,
       "coverage": "スポンサー名CanBasの公開試験。FUJI-PanC01との対応は未確認"
@@ -40,19 +40,21 @@
   },
   "automation": {
     "result": "success",
-    "lastAttemptAt": "2026-11-30T15:19:06.568Z",
+    "lastAttemptAt": "2026-12-01T22:34:17.487Z",
     "checks": {
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-11-30T15:19:06.568Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2921320/00.pdf": "2026-11-30T15:19:06.568Z",
-      "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-11-29T13:18:06.120Z",
+      "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-01T22:34:17.487Z",
       "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-11-29T13:18:06.120Z",
-      "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-11-29T13:18:06.120Z",
-      "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-11-29T13:18:06.120Z",
+      "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-01T22:34:17.487Z",
+      "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-12-01T22:34:17.487Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-11-30T15:19:06.568Z",
-      "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-11-29T13:18:06.120Z",
+      "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-01T22:34:17.487Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-11-30T15:19:06.568Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-11-30T15:19:06.568Z",
-      "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-11-30T15:19:06.568Z"
+      "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-11-30T15:19:06.568Z",
+      "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-01T22:34:17.487Z",
+      "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-01T22:34:17.487Z"
     },
     "error": null
   }
