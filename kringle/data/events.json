@@ -3358,6 +3358,12 @@
         "title": "脊髄損傷・国内追加試験",
         "result": "pending",
         "reason": "登録簿間の募集状態・段階が不一致、または対になる登録簿の最新取得を確認できません。"
+      },
+      {
+        "url": "https://clinicaltrials.gov/study/NCT05627648",
+        "title": "声帯瘢痕・国内試験",
+        "result": "pending",
+        "reason": "登録簿間の募集状態・段階が不一致、または対になる登録簿の最新取得を確認できません。"
       }
     ]
   }
