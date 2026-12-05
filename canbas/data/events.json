@@ -247,6 +247,17 @@
             }
           },
           {
+            "id": "pr_2926388",
+            "title": "会社プレゼンテーション資料2026年12月版",
+            "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2926388/00.pdf",
+            "category": "IR",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-04T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "press_2545416",
             "title": "第三者割当による行使価額修正条項付新株予約権の月間行使状況に関するお知らせ",
             "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2545416/00.pdf",
@@ -952,20 +963,20 @@
           }
         ]
       },
-      "hash": "cb4a52663a130d0753729aa4a6c814858ae9de6d8d3a7a25f465ea93f8267f85",
-      "observedAt": "2026-12-01T22:34:17.487Z",
+      "hash": "f5016d362d34ed72d44bd80ad2adff7b2e39b5e46e1c290fe15206483d945c4e",
+      "observedAt": "2026-12-05T13:16:18.629Z",
       "latestChanges": [
         {
-          "id": "dc063648e417da811aa07455",
+          "id": "5415c090b40b3c2f3d2ce260",
           "source": "ir",
-          "entityId": "press_2924692",
-          "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf",
+          "entityId": "pr_2926388",
+          "title": "会社プレゼンテーション資料2026年12月版",
+          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2926388/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-01T22:34:17.487Z"
+          "confirmedAt": "2026-12-05T13:16:18.629Z"
         }
       ]
     },
@@ -3054,6 +3065,18 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-01T22:34:17.487Z"
+    },
+    {
+      "id": "5415c090b40b3c2f3d2ce260",
+      "source": "ir",
+      "entityId": "pr_2926388",
+      "title": "会社プレゼンテーション資料2026年12月版",
+      "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2926388/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-05T13:16:18.629Z"
     }
   ],
   "automation": {
