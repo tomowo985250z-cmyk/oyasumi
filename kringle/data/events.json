@@ -2271,6 +2271,17 @@
             }
           },
           {
+            "id": "press_2926643",
+            "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
+            "category": "資金調達",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-07T12:50:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2560283",
             "title": "2025年９月期第１四半期決算短信〔日本基準〕（非連結）",
             "category": "決算・IR",
@@ -2393,20 +2404,20 @@
           }
         ]
       },
-      "hash": "2ec7a09ecd50d17e77b8bb47c566c5f5f08c22fb056c03ee66e38029f6fa48b9",
-      "observedAt": "2026-12-03T04:21:50.005Z",
+      "hash": "8341646a9a0528ad8dc86b82ba488b527433dc617a421593ff89cf68623ac895",
+      "observedAt": "2026-12-07T16:21:24.094Z",
       "latestChanges": [
         {
-          "id": "bfd6ab4e4f0aeb908125f88c",
+          "id": "8f5e4f98ae456901e993885a",
           "source": "ir",
-          "entityId": "press_2925705",
-          "title": "[Delayed] Publication of a Proof-of-Concept Analysis Supporting MC-0 as a Sensitive Assessment of Motor Recovery After Cervical Spinal Cord Injury",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2925705/00.pdf",
+          "entityId": "press_2926643",
+          "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-03T04:21:50.005Z"
+          "confirmedAt": "2026-12-07T16:21:24.094Z"
         }
       ]
     },
@@ -2445,12 +2456,36 @@
               "開示日時": "2026-11-18T16:50:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "140120261207592553",
+            "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
+            "category": "資金調達",
+            "url": "https://www.release.tdnet.info/inbs/140120261207592553.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-07T12:50:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "6d6a7cce4542b61e4ff929d2e3b594893d9ecf9e9cbb9b8215a4e9ab4cd30d3b",
-      "observedAt": "2026-11-21T10:19:14.021Z",
-      "latestChanges": []
+      "hash": "be10b7e947052b5a8e22ad504a1e139d2d653662d75d10a315eef0e38f3aa3d8",
+      "observedAt": "2026-12-07T16:21:24.094Z",
+      "latestChanges": [
+        {
+          "id": "8a6a4a2013e5da5e0ebc00a6",
+          "source": "tdnet",
+          "entityId": "140120261207592553",
+          "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261207592553.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-07T16:21:24.094Z"
+        }
+      ]
     },
     "jrct": {
       "record": {
@@ -3326,11 +3361,62 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-03T04:21:50.005Z"
+    },
+    {
+      "id": "8f5e4f98ae456901e993885a",
+      "source": "ir",
+      "entityId": "press_2926643",
+      "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-07T16:21:24.094Z"
+    },
+    {
+      "id": "8a6a4a2013e5da5e0ebc00a6",
+      "source": "tdnet",
+      "entityId": "140120261207592553",
+      "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261207592553.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-07T16:21:24.094Z"
     }
   ],
   "automation": {
     "version": 1,
-    "documents": {},
+    "documents": {
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf",
+        "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
+        "publishedAt": "2026-12-07",
+        "source": "ir",
+        "hash": "8f9da0dfce440763adec5ed94476b324e2de5ee2dcb48142d1fc9c38a6d84f68",
+        "etag": null,
+        "lastModified": "Mon, 07 Dec 2026 03:52:59 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf",
+        "observedAt": "2026-12-07T16:21:24.094Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://www.release.tdnet.info/inbs/140120261207592553.pdf": {
+        "url": "https://www.release.tdnet.info/inbs/140120261207592553.pdf",
+        "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
+        "publishedAt": "2026-12-07",
+        "source": "tdnet",
+        "hash": "8f9da0dfce440763adec5ed94476b324e2de5ee2dcb48142d1fc9c38a6d84f68",
+        "etag": "\"100098-2b5c2-662031b32c540\"",
+        "lastModified": "Mon, 07 Dec 2026 03:49:01 GMT",
+        "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261207592553.pdf",
+        "observedAt": "2026-12-07T16:21:24.094Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      }
+    },
     "facts": {
       "pipeline:vfs-jp": {
         "key": "pipeline:vfs-jp",
