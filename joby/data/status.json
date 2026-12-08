@@ -4,11 +4,11 @@
     "ir": {
       "result": "success",
       "mode": "direct",
-      "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-07T16:58:11.625Z",
-      "lastSuccessAt": "2026-12-07T16:58:11.625Z",
-      "lastDirectSuccessAt": "2026-12-07T16:58:11.625Z",
-      "snapshotHash": "8f00c229dde6e750aa2250f6b1f3f7d5dac25b45c2201c9a307020b3e26342f6",
+      "dataResult": "changed",
+      "lastAttemptAt": "2026-12-08T16:40:34.724Z",
+      "lastSuccessAt": "2026-12-08T16:40:34.724Z",
+      "lastDirectSuccessAt": "2026-12-08T16:40:34.724Z",
+      "snapshotHash": "1a7e3b63cc5678e7c2393b3c686b36c094ad27ea0e849d86c91ced9f140a0708",
       "error": null,
       "primaryError": null,
       "coverage": "公式RSSの最新一覧（過去取得分を保持）"
@@ -16,24 +16,24 @@
     "shareholders": {
       "result": "success",
       "mode": "direct",
-      "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-07T16:58:11.625Z",
-      "lastSuccessAt": "2026-12-07T16:58:11.625Z",
-      "lastDirectSuccessAt": "2026-12-07T16:58:11.625Z",
-      "snapshotHash": "584409241432966063c5e81e44e7ac026297fbeddfd28393a4beebfee11819a3",
+      "dataResult": "changed",
+      "lastAttemptAt": "2026-12-08T16:40:34.724Z",
+      "lastSuccessAt": "2026-12-08T16:40:34.724Z",
+      "lastDirectSuccessAt": "2026-12-08T16:40:34.724Z",
+      "snapshotHash": "187cbce34dbde5ec062519ed101ae8cabc75e0443b318b19afa89b8774a1d7d9",
       "error": null,
       "primaryError": null,
       "coverage": "公式決算ページ掲載の株主資料リンク。本文・進捗率は確認後反映"
     },
     "sec": {
-      "result": "fallback",
+      "result": "failed",
       "mode": "issuer_mirror",
-      "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-07T16:58:11.625Z",
+      "dataResult": null,
+      "lastAttemptAt": "2026-12-08T16:40:34.724Z",
       "lastSuccessAt": "2026-12-07T16:58:11.625Z",
       "lastDirectSuccessAt": null,
       "snapshotHash": "5df65916b50895cc37dcf82715a9fb550f61b95323363bbd619fdd0e24b4935a",
-      "error": null,
+      "error": "公式情報の必須項目・形式を確認できません（提出行）。",
       "primaryError": "SEC直接取得：HTTP 403",
       "coverage": "Joby公式IRのSEC提出一覧の先頭ページで代替検出。SEC直接取得の成功ではありません"
     },
@@ -41,9 +41,9 @@
       "result": "success",
       "mode": "direct",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-07T16:58:11.625Z",
-      "lastSuccessAt": "2026-12-07T16:58:11.625Z",
-      "lastDirectSuccessAt": "2026-12-07T16:58:11.625Z",
+      "lastAttemptAt": "2026-12-08T16:40:34.724Z",
+      "lastSuccessAt": "2026-12-08T16:40:34.724Z",
+      "lastDirectSuccessAt": "2026-12-08T16:40:34.724Z",
       "snapshotHash": "163711affacc1b0082c614fc651e0b3eccd16323fef70a930e6954eac9f6fc0c",
       "error": null,
       "primaryError": null,
@@ -52,9 +52,10 @@
   },
   "automation": {
     "result": "success",
-    "lastAttemptAt": "2026-12-07T16:58:11.625Z",
+    "lastAttemptAt": "2026-12-08T16:40:34.724Z",
     "checks": {
-      "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z"
+      "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z",
+      "https://d1io3yog0oux5.cloudfront.net/_da64a6e9ee2702ceb539f731067e17d1/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-08T16:40:34.724Z"
     },
     "error": null
   }
