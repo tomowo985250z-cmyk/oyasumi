@@ -3,26 +3,26 @@
   "sources": {
     "ir": {
       "result": "success",
-      "dataResult": "changed",
-      "lastAttemptAt": "2026-12-07T16:21:24.094Z",
-      "lastSuccessAt": "2026-12-07T16:21:24.094Z",
+      "dataResult": "unchanged",
+      "lastAttemptAt": "2026-12-08T15:58:31.313Z",
+      "lastSuccessAt": "2026-12-08T15:58:31.313Z",
       "snapshotHash": "8341646a9a0528ad8dc86b82ba488b527433dc617a421593ff89cf68623ac895",
       "error": null,
       "coverage": "2025年以降の公式IR公開一覧"
     },
     "tdnet": {
       "result": "success",
-      "dataResult": "changed",
-      "lastAttemptAt": "2026-12-07T16:21:24.094Z",
-      "lastSuccessAt": "2026-12-07T16:21:24.094Z",
+      "dataResult": "unchanged",
+      "lastAttemptAt": "2026-12-08T15:58:31.313Z",
+      "lastSuccessAt": "2026-12-08T15:58:31.313Z",
       "snapshotHash": "be10b7e947052b5a8e22ad504a1e139d2d653662d75d10a315eef0e38f3aa3d8",
       "error": null,
-      "coverage": "20261205〜20261208（全ページ確認・過去取得分を保持）"
+      "coverage": "20261206〜20261209（全ページ確認・過去取得分を保持）"
     },
     "jrct": {
       "result": "failed",
       "dataResult": null,
-      "lastAttemptAt": "2026-12-07T16:21:24.094Z",
+      "lastAttemptAt": "2026-12-08T15:58:31.313Z",
       "lastSuccessAt": "2026-12-04T05:35:50.166Z",
       "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
       "error": "公式情報源がHTTP 503を返しました。",
@@ -31,8 +31,8 @@
     "ctgov": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-07T16:21:24.094Z",
-      "lastSuccessAt": "2026-12-07T16:21:24.094Z",
+      "lastAttemptAt": "2026-12-08T15:58:31.313Z",
+      "lastSuccessAt": "2026-12-08T15:58:31.313Z",
       "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
       "error": null,
       "coverage": "対象2試験の公開JSON"
@@ -40,10 +40,10 @@
   },
   "automation": {
     "result": "success",
-    "lastAttemptAt": "2026-12-07T16:21:24.094Z",
+    "lastAttemptAt": "2026-12-08T15:58:31.313Z",
     "checks": {
-      "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-07T16:21:24.094Z",
-      "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-07T16:21:24.094Z"
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-08T15:58:31.313Z",
+      "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-08T15:58:31.313Z"
     },
     "error": null
   }
