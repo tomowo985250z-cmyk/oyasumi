@@ -5,10 +5,10 @@
   "subtotal": 24,
   "assessed": 2,
   "delta": null,
-  "deltaDay": null,
+  "deltaDay": "2026-12-09",
   "updatedAt": "2026-12-09T14:44:07.479Z",
-  "lastCheckedAt": "2026-12-09T14:44:07.479Z",
-  "status": "updated",
+  "lastCheckedAt": "2026-12-09T15:17:42.580Z",
+  "status": "unchanged",
   "metrics": {
     "overseas": {
       "score": null,
@@ -165,6 +165,13 @@
       "total": null,
       "subtotal": 24,
       "assessed": 2
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-09T15:17:42.580Z",
+      "total": null,
+      "subtotal": 24,
+      "assessed": 2
     }
   ],
   "company": "medrx",
@@ -173,17 +180,17 @@
     "sources": {
       "ir": {
         "result": "success",
-        "lastAttemptAt": "2026-12-09T14:44:04.872Z",
-        "lastSuccessAt": "2026-12-09T14:44:04.872Z",
-        "dataResult": "initial",
+        "lastAttemptAt": "2026-12-09T15:17:41.297Z",
+        "lastSuccessAt": "2026-12-09T15:17:41.297Z",
+        "dataResult": "unchanged",
         "url": "https://www.xj-storage.jp/public-list/GetList2.aspx?company=AS98942&len=100&output=json",
         "coverage": "メドレックス公式サイト指定のXJ-Storage・最新100開示。過去の保存分は保持。"
       },
       "documents": {
         "result": "success",
-        "lastAttemptAt": "2026-12-09T14:44:04.872Z",
-        "lastSuccessAt": "2026-12-09T14:44:04.872Z",
-        "coverage": "対象公式PDFのみ。既読PDFは再取得せず、未確認の表現は採点しない。"
+        "lastAttemptAt": "2026-12-09T15:17:41.297Z",
+        "lastSuccessAt": "2026-12-09T15:17:41.297Z",
+        "coverage": "対象公式PDFのみ。23時間キャッシュと条件付き取得を使用し、未確認の表現は採点しない。"
       }
     }
   },
