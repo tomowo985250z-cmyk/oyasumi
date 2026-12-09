@@ -1,0 +1,62 @@
+name: メドレックス 公式情報・温度感更新
+on:
+  schedule:
+    - cron: '47 5 * * *' # 日本時間14:47ごろ（Actionsの遅延あり）
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  actions: read
+concurrency:
+  group: canbas-monitor
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: ソースを取得
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Node.jsを準備
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: PDF本文・位置情報の抽出ツール
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils)
+      - name: 項目欠落・差分・履歴・失敗時保持を検証
+        run: node --test stocks/tests/temperature.test.mjs
+      - name: 公式情報を取得
+        id: sources
+        continue-on-error: true
+        run: node medrx/scripts/update.mjs
+      - name: 共通の温度感を採点・前回値を保持
+        if: always() && steps.sources.outcome != 'skipped'
+        run: node stocks/scripts/temperature.mjs --company medrx
+      - name: 取得結果だけを保存
+        id: persist
+        if: always() && steps.sources.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- medrx/data/events.json medrx/data/status.json stocks/data/medrx.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(medrx): record official source retrieval'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: 既存Pages設定で公開・確認
+        if: always() && steps.persist.outputs.commit != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JOBY_COMMIT: ${{ steps.persist.outputs.commit }}
+        run: node joby/scripts/pages-build.mjs
+      - name: 取得失敗を記録
+        if: always() && steps.sources.outcome == 'failure'
+        run: |
+          echo '::error::一部取得に失敗。以前の正常データを保持し、情報源別に失敗を表示しました。'
+          exit 1

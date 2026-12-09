@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="googlebot" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#121820">
-  <title>3社統合モニター</title>
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script type="module" src="./app.mjs?v=4"></script>
+  <title>4社統合モニター</title>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="module" src="./app.mjs?v=5"></script>
 </head>
 <body>
   <div id="app">
@@ -16,13 +16,15 @@
       <button id="tab-canbas" role="tab" aria-controls="screen-canbas" aria-selected="true" data-screen="canbas">キャンバス</button>
       <button id="tab-kringle" role="tab" aria-controls="screen-kringle" aria-selected="false" tabindex="-1" data-screen="kringle">クリングル</button>
       <button id="tab-joby" role="tab" aria-controls="screen-joby" aria-selected="false" tabindex="-1" data-screen="joby">Joby</button>
+      <button id="tab-medrx" role="tab" aria-controls="screen-medrx" aria-selected="false" tabindex="-1" data-screen="medrx">メドレックス</button>
     </nav>
     <main id="screens">
       <section id="screen-canbas" class="screen" role="tabpanel" aria-labelledby="tab-canbas"><iframe title="CanBas 治験・イベントモニター" data-company="canbas"></iframe></section>
       <section id="screen-kringle" class="screen" role="tabpanel" aria-labelledby="tab-kringle" hidden><iframe title="クリングルファーマ 開発・イベントモニター" data-company="kringle"></iframe></section>
       <section id="screen-joby" class="screen" role="tabpanel" aria-labelledby="tab-joby" hidden><iframe title="Joby 認証・イベントモニター" data-company="joby"></iframe></section>
+      <section id="screen-medrx" class="screen" role="tabpanel" aria-labelledby="tab-medrx" hidden><iframe title="メドレックス 開発・公式情報モニター" data-company="medrx"></iframe></section>
     </main>
   </div>
-  <noscript>表示にはJavaScriptが必要です。<a href="../canbas/">キャンバス</a>・<a href="../kringle/">クリングル</a>・<a href="../joby/">Joby</a></noscript>
+  <noscript>表示にはJavaScriptが必要です。<a href="../canbas/">キャンバス</a>・<a href="../kringle/">クリングル</a>・<a href="../joby/">Joby</a>・<a href="../medrx/">メドレックス</a></noscript>
 </body>
 </html>

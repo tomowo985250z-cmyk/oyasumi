@@ -38,13 +38,16 @@ jobs:
         if: always() && (steps.ctis.outcome == 'success' || steps.ctis.outcome == 'failure')
         continue-on-error: true
         run: node canbas/events/update.mjs
+      - name: 共通の温度感を採点・前回値を保持
+        if: always() && steps.events.outcome != 'skipped'
+        run: node --test stocks/tests/temperature.test.mjs && node stocks/scripts/temperature.mjs --company canbas
       - name: 取得結果のみを保存
         id: persist
         if: always() && steps.ctis.outcome != 'skipped'
         shell: bash
         run: |
           set -euo pipefail
-          git add -- canbas/data/trial.json canbas/data/status.json canbas/data/events.json canbas/data/events-status.json
+          git add -- canbas/data/trial.json canbas/data/status.json canbas/data/events.json canbas/data/events-status.json stocks/data/canbas.json
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0

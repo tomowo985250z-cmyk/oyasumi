@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "rubricVersion": 1,
+  "total": null,
+  "subtotal": 24,
+  "assessed": 2,
+  "delta": null,
+  "deltaDay": null,
+  "updatedAt": "2026-12-09T14:44:07.479Z",
+  "lastCheckedAt": "2026-12-09T14:44:07.479Z",
+  "status": "updated",
+  "metrics": {
+    "overseas": {
+      "score": null,
+      "evidence": [],
+      "reason": "採点に必要な公式根拠を確認できていません。"
+    },
+    "industry": {
+      "score": null,
+      "evidence": [],
+      "reason": "採点に必要な公式根拠を確認できていません。"
+    },
+    "development": {
+      "score": 20,
+      "evidence": [
+        {
+          "url": "https://contents.xj-storage.jp/xcontents/AS98942/6948e755/d8d5/4a33/8d0c/b34fabffe341/140120250925561941.pdf",
+          "title": "MRX-5LBT“Bondlido”米国における販売承認取得のお知らせ",
+          "page": "1",
+          "original": "ug Administration, FDA）より、成人の帯状疱疹後の神経疼痛を適応として販売承認を取得しましたのでお知 らせします。今後は、販売提携先の選定等の上市準備を進めて、2026年前半に米国での販売を開始 する計画です。 Bondlidoは、イ",
+          "publishedAt": "2025-09-25T08:50:00+09:00",
+          "asOf": "2025-09-25T08:50:00+09:00",
+          "confirmedAt": "2026-12-09T14:44:04.872Z",
+          "documentHash": "c6a19b3cfc2dd50ecd52c269a80286e398d81f3bbb27616cede11dc6e20cd6a8"
+        }
+      ],
+      "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+    },
+    "partnership": {
+      "score": 4,
+      "evidence": [
+        {
+          "url": "https://contents.xj-storage.jp/xcontents/AS98942/920fc8bd/32e8/4888/99a1/f1f32d6e7612/140120261030560641.pdf",
+          "title": "Terrainとの米国における“Bondlido”販売提携と上市時期について",
+          "page": "1",
+          "original": "ダ州リノ、以下「Terrain」）と米国 での販売提携について法的拘束力のある契約条件書を締結して、販売ライセンス契約に関する条件 詳細を詰めています（2026年５月15日付「Terrainとの米国における“Bondlido”販売提携について」ご ",
+          "publishedAt": "2026-10-30T15:30:00+09:00",
+          "asOf": "2026-10-30T15:30:00+09:00",
+          "confirmedAt": "2026-12-09T14:44:04.872Z",
+          "documentHash": "a8858826aeb1ee7ef54a1de4818e888f4d2eda4ac9d6c06e2be374fd3a5d9d56"
+        }
+      ],
+      "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+    },
+    "novelty": {
+      "score": null,
+      "evidence": [],
+      "reason": "採点に必要な公式根拠を確認できていません。"
+    }
+  },
+  "observed": [
+    "054b6df24612d64543b901e85609a1d4251c6df508c1658e872403c42130e40f",
+    "0aeab5f24c8cf615fba3e0b6c74eb7f1e16e28d0cf444c36ca3dc724f14d8841",
+    "188b79da682ecbe3c34912ac52763e7c8a5d3be1710436869b0277dd332a6a8f",
+    "1c62bc952cf357c9ac7d4479c4d0b3922cd2e53bf6acdf05b59ed94321f0a307",
+    "1ced03c9ee1cac2ae4e8fa60c8af7d0d3ab71facbf98c6ea02bfda142ce59815",
+    "211092defc6c9280a842669652b1794161e35343e2d0fe2db49c93164e94cc34",
+    "2173bda9c8aef4f03d670cdcb63b1a082448769479d700a6dfb00cbdbb1e6c74",
+    "26faeb04e2e5a24ce90cb6e64223a7f0447f305ad6becf1a91177ec83bd28949",
+    "2758aba489be48833cf2b34fd0bd0aeb8115b9e770f3a40b1183ebe3478a7e7b",
+    "29f8e4b81c20d735a0c04074bfeb9d32f8335e4be183ad5357a14cce3446643f",
+    "2bdd36ad4666511e4eebf9dcfcf78eef772a32d12b28893707d6a553fe47ff23",
+    "2c234820e22bfc0a29119a7ff16286cf1e99dbc0ab9bbfe5b734848e87625c28",
+    "2c2ed2af8fa8529ddc0f2998d3388a7f2ca5894d9eae86762710b2f2767186cd",
+    "2c32ab372ecb5763bb878e7c4ec309bc5ed88a1bd654d2ae14e12c9c402b7a45",
+    "3163debb2ddb280171ddb5763d8941ac0e676102dba6826ef37623ab5af19f4a",
+    "326a6f2dfe0cad6a97d1ec4c0826cf569fbce2ecb42967d5d4c63de75ef3a8ca",
+    "35d7a153484ba270a4087cdb566ed81222e5a1ccb894532bfe3bf789b38dc74f",
+    "3623e78729fef6f60da045d93b98b60a38ba4631be73b4b9ff4289039da77a24",
+    "365201c3238ef8353115eee3f8a17ab8b2ad6ef44a5a4986595797a73866b02d",
+    "3bc1c119bd470a3aa2d772d288ccddac94644f2d65fd17c059948ea3ac37e8e3",
+    "3e5274f52844d42fa2a9b6729946b5171a4e5ffb064279b2b2e07c54e7f42cee",
+    "3e5f86a702861a469886c1362dba2a059136c5b7ad581ea6bef1346be59a3062",
+    "419294e7a64692f3e2d0c0b0e80b087444346609640739e2a7242f72f3227de7",
+    "4224778d07ebe67a971eb2a42d5f1c4cb8a61c19b904d5b82b752bbac25330cd",
+    "423d89d02b58cfe28edb5bff00bdcaf9011db29ba016025b262eea4df92e2362",
+    "473dd3bea4dbdeee0513c449fe718297850a27c18c90cf164bd9892f9198f271",
+    "47c58e54ad22500495f48cfe3953f557241dac58a2d961c8894d2d28e77b477f",
+    "50e5a3b8e09c705a4ff730cc302c401412434b7de3617ff54f5a5448f196c623",
+    "53df9dd1e8186a75e8412fb675551b65ff97ad110c5f2e7fde9287b6ac027015",
+    "5ad1726a1546e4b0a3ddfafc48ba8035fe41e574a6eb054e0502b15c8cb4f3cd",
+    "61113ec09cb990b3c282d061342519e064d7b6b3189f9506c3c61e3fb7885cdb",
+    "63489f18f6be9f2e1d0d2aaa44867ae746ae1ba9f186e78a64a0f8289cca9eb3",
+    "6409a05299c81dd5ad7527bcfb15d38dfe4277509ee1aa430eeb27bd75af0ecc",
+    "67e88cf73982b7d911fcd406a8bd4b25c7fb5b4e15912706ee43140370354634",
+    "69b55db2aaa54ece29bf836b56952e8adbfdebcacffd61e61d3f08de8598ca89",
+    "6dda7460925165b2896bd13947d11290bc5152a25601fa84ca1c4ebfe1bc4b3f",
+    "727ddc96d2704b840e83dba9e4bc9d27a6c27b8556d538d9f7c2036b3bf24818",
+    "78edc29aabadf19d23942de191cf4677cc4bf29574906a5176c34db3c2cb8ba9",
+    "7a61bc84bd61202f7f5495f3cf23930f56a34b37904555303285aac61e5d12ce",
+    "7ac44b8e1494b7e35d575c9f4979590dd24fba301d3a73711a27aa06b624318a",
+    "7ad10f322a9cce407dcd75cc89b65d61c723967442949217c101fbf619fb346d",
+    "7c0a8d5ec7b47e7e20e5b74e0b827bb7427a54560dcce0f9fcb8420abf79c5f6",
+    "7dacb36b9aa7f039e3c3cd4c78c7ffd31be675a0dc48cdf9bc17645e84d842f9",
+    "80d27406c65f292cb6e3707a936a647888fdbc0020eb5dff756dd6489d54171a",
+    "81435c09c04eb1842bab386bbb5e624695ab9ca04dd3ae0c7cda7f54dcc5272f",
+    "82a6491c5822a67b827df413620b97aeafed665f9330faeca5a9518c6fd49f54",
+    "839ee2d96b561d0b525832d8fffb9c9d4cf34e1a0d86ab310b46cf911ff2be35",
+    "8593ff9fa3156d292f13c53a9d7d64dae355dcaa0a66b169b4bb85d0854eabbc",
+    "86d7d6102e96c34d3937348468232a018a8444c787031d6f67caf138bdc9e39e",
+    "86f1ed0cd6be477d2d11c8b409a512d116b1e7cd38b18c38a3548c16b196da7c",
+    "89c50fffa1c3fb89adedc3dc3a29d4e4246dfdca9319cc6353a4bde3ea0a8eaf",
+    "8b4bcf4284440068776584e47c3ae32de29ecfd15a415a81cb88f1b38cf04685",
+    "8ea17d134883fb8e5fbd124e9d2b8268cdd13a15b8fd31e10efc672a680f281d",
+    "8fbd7414c560edd4aea8dfb41cfba993b330d41d62bb172880060398070a8846",
+    "9068aed01415575cf37dfc746132c067e610c77df96833eeb2a3315378ee0b11",
+    "948fd4b5303e276b86ad8f97d1067e6eea90c806307b676c051472f6f9487ff3",
+    "95528db6d64e0559fe9c76f2b3284a369dc3b3f33b3cf4eee17a74a2fec6c9c9",
+    "95f1e2e0ccfb2500061cf89d0ff2991a6e7fd4f23d3f84b2ef3c940b5ccfd5d2",
+    "9674e62d2601cbea42bcac51a80feeb3ec5a0e7b1153ba40962486d3e035cf4b",
+    "979e2d052462b49a38197627d319a77e9aad9932c4b36825fbc39781d9628682",
+    "989078b4500898ddab739244a8db226c57f7cfdb6e7af62efd526e5ffbb5584d",
+    "98a0d589a35b3dd8c0c54a5018ca1f272752cef0987247f180d0ed0145b8329d",
+    "9ba19bf68cae3c728551559d2ea341a97dde083a5ddaa57334a4a5c8a797ba96",
+    "9da130b8345afa853db3ef2cc87a2507a58df9268523a55b930db82ecd3bcbbd",
+    "9e2bd06d584cbd5340a0753b576519a7678bb283985dc38b87e5fdaa602fa1d7",
+    "9f3f8bf9f2486d118e453a5aebe7ddc19ccdaf9d0c20214975cc9daa0ab32cc6",
+    "a2d2610e4bdb62b791b8585b89cb92654f8027cbba2c4336d007c598d57a5ac7",
+    "a5ef38c641f72cb2856b37e924bec55c5edafac4c235238ab5512521396f8252",
+    "accfd3ccd1340de7b3bf442ca56a4597071bbb056e6b24df15f6255d372a4bd5",
+    "adcb2af83aefdb6c49a221e14d0ef399575bae909cd7a0cb81008934196c33c4",
+    "ae150f32a2166467560b1ea74ba3cd011fbfeb1ce5ae87139b2b64394e860668",
+    "aeeb5b4671b24359317617f36dca9a3b705bd03cce3ded1aa7d9c8873f2bfe36",
+    "b26649ceb2015a9223c6b52a2cb6b234da7b67f0328f05cde01e56f9a43729b7",
+    "b3ee31583daee564154bd822979b06a8c6bf7ca35b1bc7f09903f5e811a46323",
+    "b4b9f83cb142f4be69930f6c8601dcc7906c2c2fb2b48fdcf471484b02e5011e",
+    "b6129a47c0cfa2612d477b3fa617715d13595252399fa635d45f9c6f0456dee5",
+    "b9d03ad52d157796ea01cafa5906326fe3075a942a4826b8df8a5e911d25d89d",
+    "bba6ded4bb850673bdfac335a80ff14006dca9a2d946b7fe70180969233abfa3",
+    "bbbeee89328fb97136f1b1ed3b4fb07ba8a65ed37c9aa46f2c93b253e71b5bf2",
+    "c0ac91381b47d463c26a9c52c75a8dae579933d11a4b8426c9c64c76beee6342",
+    "c4672fdea33d597cbc586955ff9fd07bd58b5053ae0ba1cc0afdfd4c61bd69ad",
+    "c7e520bf29dd4dd11e5673d2f915978454f3e61ad2a85713833f6d3b27772b53",
+    "cd8916f886b30eb69b5fa3fd57a6fafbf19e3a3757211f0be2dd148e6489c87e",
+    "ce0f8b183217e6247e16695f63719e11e86d0c790fabfad7446f770a4e002f07",
+    "ce702919e43696fd5d0dfc68f0bc482ddd73dbb57777b7e6a6148c5a92339f16",
+    "cf8a791fbc2499a0814cd76dfff80ef929c506814d3cbb693905f1f11b09752c",
+    "d125e754f679499c425b157d167a84ff5b2ddb70d4240c23efcd83e8692b6ca3",
+    "d3e81cebbe4261a0d91808a4493176819a2fb86984766d5b78d1a1cc1d09c942",
+    "d958393a4f11fe0091fbfce51e3a136bb945b19ba7d32dd85b4fb4b492f3a692",
+    "da46f3a3580ace6695af8eac8a3d25e536d11c0a9cf7972f34ecfd03b267d46d",
+    "dc257b562007baa2c653453895d07d15a282888ed3194250ac67c0ad8bc33472",
+    "dc8641e31876a53d5902c48c1ea13f12865fb7060a48ad2f798a9594d02fa324",
+    "def9b8bbe9e3e3320f0d6e2ebffbcd6ed1e5e36f08f55f6d8b6efa45d83ef7f5",
+    "e40c5258c52a6119f6ac3bde3aac03cc88d6435e1928be2d1bea0c7c6c3b12bb",
+    "edefb0884954f412c1110801613a1ce5da31e4793dae3cbb6110a9e7bbb5ca30",
+    "f3f1bd6c97cb42ec18c2ffdc9c2ac27326b2327504c5cba1af0cdaf3cbc6a18a",
+    "f6bcd02561e93512a073b6987c3e29874b14cb3b99bb258294e044600e7b0c44",
+    "fe716f137ca2375932a4400b572bab2df1a65e554fc3ba5026d50b0e1fdc4f49"
+  ],
+  "history": [
+    {
+      "day": "2026-12-09",
+      "at": "2026-12-09T14:44:07.479Z",
+      "total": null,
+      "subtotal": 24,
+      "assessed": 2
+    }
+  ],
+  "company": "medrx",
+  "sources": {
+    "schemaVersion": 1,
+    "sources": {
+      "ir": {
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T14:44:04.872Z",
+        "lastSuccessAt": "2026-12-09T14:44:04.872Z",
+        "dataResult": "initial",
+        "url": "https://www.xj-storage.jp/public-list/GetList2.aspx?company=AS98942&len=100&output=json",
+        "coverage": "メドレックス公式サイト指定のXJ-Storage・最新100開示。過去の保存分は保持。"
+      },
+      "documents": {
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T14:44:04.872Z",
+        "lastSuccessAt": "2026-12-09T14:44:04.872Z",
+        "coverage": "対象公式PDFのみ。既読PDFは再取得せず、未確認の表現は採点しない。"
+      }
+    }
+  },
+  "retrievalWarnings": [],
+  "unassessed": [
+    "overseas",
+    "industry",
+    "novelty"
+  ]
+}

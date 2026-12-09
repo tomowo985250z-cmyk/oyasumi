@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "rubricVersion": 1,
+  "total": null,
+  "subtotal": 16,
+  "assessed": 2,
+  "delta": null,
+  "deltaDay": null,
+  "updatedAt": "2026-12-09T14:44:07.808Z",
+  "lastCheckedAt": "2026-12-09T14:44:07.808Z",
+  "status": "updated",
+  "metrics": {
+    "overseas": {
+      "score": null,
+      "evidence": [],
+      "reason": "採点に必要な公式根拠を確認できていません。"
+    },
+    "industry": {
+      "score": null,
+      "evidence": [],
+      "reason": "採点に必要な公式根拠を確認できていません。"
+    },
+    "development": {
+      "score": 12,
+      "evidence": [
+        {
+          "url": "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+          "title": "Joby会社公表・認証進捗",
+          "page": "7",
+          "original": "[{\"stage\":1,\"joby\":100,\"faa\":100},{\"stage\":2,\"joby\":100,\"faa\":100},{\"stage\":3,\"joby\":100,\"faa\":100},{\"stage\":4,\"joby\":83,\"faa\":78},{\"stage\":5,\"joby\":25,\"faa\":14}]",
+          "asOf": "2026-10-30"
+        }
+      ],
+      "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+    },
+    "partnership": {
+      "score": 4,
+      "evidence": [
+        {
+          "url": "https://ir.jobyaviation.com/sec-filings/all-sec-filings/content/0001819848-26-000432/joby-8kx20260805xexx99_2.htm",
+          "title": "2026年第2四半期 株主資料（提出資料HTML）",
+          "page": "7",
+          "original": "会社は第2四半期中の合弁設立を説明。将来の生産能力や投資効果は実績と扱いません。",
+          "asOf": "2026"
+        }
+      ],
+      "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+    },
+    "novelty": {
+      "score": null,
+      "evidence": [],
+      "reason": "採点に必要な公式根拠を確認できていません。"
+    }
+  },
+  "observed": [
+    "0cd0a582fa3df1c10090aef2ff4c87b79469d2cc8b5c2a1971bb67f17f5b1419",
+    "1be5bae447082f83770ba0f80e208344cd1be65ceb54202f0b93fd82a6336606",
+    "28133690cc58c98fdde206df6be4c9249d94dd49c9f0dc5c8f96b9ef194c6670",
+    "2c6cdf11fb8735f1f54f752094ba5345759219ca634dd2e6b0a00c63bf63d036",
+    "3380d55d7b1a28e54b5090d9d47ce46fa92d9a742f351a0a99e253616108a41f",
+    "456728125b5a8f2d6fff90be8a622aa56766a00c38dfee16a5290a2683a0f256",
+    "47f7662b19c4cb60ecfa8c0add17c4bebd6a5ac49d2334b4af72ad401dc02179",
+    "51b2bff0d76f8b8c185dfdd94085abb82ffde7117f0213f5b571b8e45093ccb4",
+    "5799e513cd8ba440d131c6654fcb22c31934616e72af750741bfbefaf86deafd",
+    "5e3ef2771205e0ca6361cdc4e1aa3ef68379d00cc43d55716336aff0ad8a7eff",
+    "693aec94fee46370928f7581aa32aab72b38bdbce07c895612fcb9b61dcdee3f",
+    "6c383db811d68723a46de07d3876b2064f23c874b4a295e166ee453e52d73eb7",
+    "6c83260c5cdc76f1fc8305b2f7f5b09c79772d530181927b9b9153cd11905bfd",
+    "7748cd5238c3d77f3d32daba25c721d2695f52ed5d97faaeb1cdd212dcf7df42",
+    "7a09326c93e21ecc9f04370cef9d454aed5f496a00b305a8b007c1175f9af3af",
+    "7a47509dafe4d554c805e24743335835cfd05c56c1b0de5f041d83d610548239",
+    "d005a31118db5f53317e8bbd9476dc606e25b77ec1c8bdbf9462fd89663d2c41",
+    "df5eacab9b0092565e87d18928ca32bc1b912e2b82587c6eae701d2617e96399"
+  ],
+  "history": [
+    {
+      "day": "2026-12-09",
+      "at": "2026-12-09T14:44:07.808Z",
+      "total": null,
+      "subtotal": 16,
+      "assessed": 2
+    }
+  ],
+  "company": "joby",
+  "sources": {
+    "schemaVersion": 1,
+    "sources": {
+      "ir": {
+        "result": "success",
+        "mode": "direct",
+        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-09T14:44:04.867Z",
+        "lastSuccessAt": "2026-12-09T14:44:04.867Z",
+        "lastDirectSuccessAt": "2026-12-09T14:44:04.867Z",
+        "snapshotHash": "1a7e3b63cc5678e7c2393b3c686b36c094ad27ea0e849d86c91ced9f140a0708",
+        "error": null,
+        "primaryError": null,
+        "coverage": "公式RSSの最新一覧（過去取得分を保持）"
+      },
+      "shareholders": {
+        "result": "success",
+        "mode": "direct",
+        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-09T14:44:04.867Z",
+        "lastSuccessAt": "2026-12-09T14:44:04.867Z",
+        "lastDirectSuccessAt": "2026-12-09T14:44:04.867Z",
+        "snapshotHash": "06d20d12bff9fea8c8bc3f0b09de298b6257c34459a8d675a8cfb876d71bdd7d",
+        "error": null,
+        "primaryError": null,
+        "coverage": "公式決算ページ掲載の株主資料リンク。本文・進捗率は確認後反映"
+      },
+      "sec": {
+        "result": "failed",
+        "mode": "issuer_mirror",
+        "dataResult": null,
+        "lastAttemptAt": "2026-12-09T14:44:04.867Z",
+        "lastSuccessAt": "2026-12-07T16:58:11.625Z",
+        "lastDirectSuccessAt": null,
+        "snapshotHash": "5df65916b50895cc37dcf82715a9fb550f61b95323363bbd619fdd0e24b4935a",
+        "error": "公式情報の必須項目・形式を確認できません（提出行）。",
+        "primaryError": "SEC直接取得：HTTP 403",
+        "coverage": "Joby公式IRのSEC提出一覧の先頭ページで代替検出。SEC直接取得の成功ではありません"
+      },
+      "faa": {
+        "result": "success",
+        "mode": "direct",
+        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-09T14:44:04.867Z",
+        "lastSuccessAt": "2026-12-09T14:44:04.867Z",
+        "lastDirectSuccessAt": "2026-12-09T14:44:04.867Z",
+        "snapshotHash": "163711affacc1b0082c614fc651e0b3eccd16323fef70a930e6954eac9f6fc0c",
+        "error": null,
+        "primaryError": null,
+        "coverage": "FAAニュース先頭の関連見出し＋指定eIPP記事の本文変更。FAA全情報の網羅取得ではありません"
+      }
+    },
+    "automation": {
+      "result": "success",
+      "lastAttemptAt": "2026-12-09T14:44:04.867Z",
+      "checks": {
+        "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z",
+        "https://d1io3yog0oux5.cloudfront.net/_da64a6e9ee2702ceb539f731067e17d1/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-08T16:40:34.724Z",
+        "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T14:44:04.867Z"
+      },
+      "error": null
+    }
+  },
+  "retrievalWarnings": [
+    {
+      "source": "sec",
+      "error": "公式情報の必須項目・形式を確認できません（提出行）。"
+    }
+  ],
+  "unassessed": [
+    "overseas",
+    "industry",
+    "novelty"
+  ]
+}

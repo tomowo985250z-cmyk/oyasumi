@@ -1,4 +1,4 @@
-const order=['canbas','kringle','joby'];
+const order=['canbas','kringle','joby','medrx'];
 const frames=new Map([...document.querySelectorAll('iframe')].map(frame=>[frame.dataset.company,frame]));
 let current='canbas',transition=null,swipeUntil=0,suppressClickUntil=0;
 // Retire only this monitor's old portfolio entries; leave other app storage alone.
@@ -41,7 +41,7 @@ function attachSwipe(doc){
   doc.addEventListener('click',event=>{if(performance.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();}},true);
 }
 for(const frame of frames.values())frame.addEventListener('load',()=>{
-  const doc=frame.contentDocument;if(!doc)return;const link=doc.createElement('link');link.rel='stylesheet';link.href=new URL('./embedded.css?v=3',import.meta.url).href;doc.head.append(link);
+  const doc=frame.contentDocument;if(!doc)return;const link=doc.createElement('link');link.rel='stylesheet';link.href=new URL('./embedded.css?v=4',import.meta.url).href;doc.head.append(link);
   resetScroll(frame);const pending=()=>['#monitor','#ev-monitor'].some(selector=>doc.querySelector(selector)?.getAttribute('aria-busy')==='true');if(pending()){const settled=new MutationObserver(()=>{if(!pending()){settled.disconnect();resetScroll(frame);}});settled.observe(doc.body,{subtree:true,attributes:true,attributeFilter:['aria-busy']});}
   attachSwipe(doc);
 });
