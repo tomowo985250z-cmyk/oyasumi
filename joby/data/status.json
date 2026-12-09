@@ -5,9 +5,9 @@
       "result": "success",
       "mode": "direct",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-09T14:44:04.867Z",
-      "lastSuccessAt": "2026-12-09T14:44:04.867Z",
-      "lastDirectSuccessAt": "2026-12-09T14:44:04.867Z",
+      "lastAttemptAt": "2026-12-09T18:56:34.317Z",
+      "lastSuccessAt": "2026-12-09T18:56:34.317Z",
+      "lastDirectSuccessAt": "2026-12-09T18:56:34.317Z",
       "snapshotHash": "1a7e3b63cc5678e7c2393b3c686b36c094ad27ea0e849d86c91ced9f140a0708",
       "error": null,
       "primaryError": null,
@@ -16,11 +16,11 @@
     "shareholders": {
       "result": "success",
       "mode": "direct",
-      "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-09T14:44:04.867Z",
-      "lastSuccessAt": "2026-12-09T14:44:04.867Z",
-      "lastDirectSuccessAt": "2026-12-09T14:44:04.867Z",
-      "snapshotHash": "06d20d12bff9fea8c8bc3f0b09de298b6257c34459a8d675a8cfb876d71bdd7d",
+      "dataResult": "changed",
+      "lastAttemptAt": "2026-12-09T18:56:34.317Z",
+      "lastSuccessAt": "2026-12-09T18:56:34.317Z",
+      "lastDirectSuccessAt": "2026-12-09T18:56:34.317Z",
+      "snapshotHash": "f75a0e6f82ddb3f771d09e19e393b9c4f7b3e025e5b5691de7a93df36b3443f9",
       "error": null,
       "primaryError": null,
       "coverage": "公式決算ページ掲載の株主資料リンク。本文・進捗率は確認後反映"
@@ -29,7 +29,7 @@
       "result": "failed",
       "mode": "issuer_mirror",
       "dataResult": null,
-      "lastAttemptAt": "2026-12-09T14:44:04.867Z",
+      "lastAttemptAt": "2026-12-09T18:56:34.317Z",
       "lastSuccessAt": "2026-12-07T16:58:11.625Z",
       "lastDirectSuccessAt": null,
       "snapshotHash": "5df65916b50895cc37dcf82715a9fb550f61b95323363bbd619fdd0e24b4935a",
@@ -41,9 +41,9 @@
       "result": "success",
       "mode": "direct",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-09T14:44:04.867Z",
-      "lastSuccessAt": "2026-12-09T14:44:04.867Z",
-      "lastDirectSuccessAt": "2026-12-09T14:44:04.867Z",
+      "lastAttemptAt": "2026-12-09T18:56:34.317Z",
+      "lastSuccessAt": "2026-12-09T18:56:34.317Z",
+      "lastDirectSuccessAt": "2026-12-09T18:56:34.317Z",
       "snapshotHash": "163711affacc1b0082c614fc651e0b3eccd16323fef70a930e6954eac9f6fc0c",
       "error": null,
       "primaryError": null,
@@ -52,11 +52,12 @@
   },
   "automation": {
     "result": "success",
-    "lastAttemptAt": "2026-12-09T14:44:04.867Z",
+    "lastAttemptAt": "2026-12-09T18:56:34.317Z",
     "checks": {
       "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z",
       "https://d1io3yog0oux5.cloudfront.net/_da64a6e9ee2702ceb539f731067e17d1/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-08T16:40:34.724Z",
-      "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T14:44:04.867Z"
+      "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T14:44:04.867Z",
+      "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T18:56:34.317Z"
     },
     "error": null
   }
