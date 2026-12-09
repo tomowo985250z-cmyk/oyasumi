@@ -33,6 +33,8 @@ const companies=['canbas','kringle','joby','medrx'],symbols=['4575.T','4884.T','
    await frame.locator('.temperature-card').waitFor();
    await frame.waitForFunction(()=>document.querySelector('.temperature-card .temperature-state')?.textContent.includes('最終調査'));
    assert(await frame.locator('.temperature-card').isVisible());
+   const score=JSON.parse(fs.readFileSync(path.join(root,'stocks/data/'+id+'.json'),'utf8'));
+   if(score.assessed){assert.equal(await frame.locator('.temperature-value').textContent(),Math.round(score.subtotal/(score.assessed*20)*100)+'%');assert((await frame.locator('.temperature-card').textContent()).includes('評価済み '+score.assessed+'/5項目'));assert((await frame.locator('.temperature-top').textContent()).includes(score.assessed===5?'総合温度感':'暫定温度感'));}
    assert.equal(await frame.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    if(id==='medrx'){
     assert(await frame.locator('#medrx-news .disclosure').count()>0);

@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assess,uniqueEvidence,validateTemperature} from '../temperature-model.mjs';
+import {assess,uniqueEvidence,validateTemperature,temperatureSummary} from '../temperature-model.mjs';
+import {parseExternal,collectExternal,sourcesFor,deduplicateExternal,externalSignals} from '../scripts/external.mjs';
+import {candidatesFor} from '../scripts/temperature.mjs';
 import {normalizeIR,documentSignals,officialURL,update} from '../../medrx/scripts/update.mjs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -36,4 +38,29 @@ test('メドレックス取得失敗で直前の正常データと根拠を保�
  await fs.writeFile(path.join(directory,'events.json'),JSON.stringify(old));
  const r=await update({directory,fetchImpl:async()=>{throw Error('offline');},now:new Date('2026-12-09T05:47:00Z')});assert.equal(r.ok,false);assert.deepEqual(JSON.parse(await fs.readFile(path.join(directory,'events.json'),'utf8')),old);
  }finally{await fs.rm(directory,{recursive:true,force:true});}
+});
+test('暫定は評価済みの得点率、0項目は未評価、全5項目は正式値',()=>{
+ assert.deepEqual(temperatureSummary({assessed:2,subtotal:24}),{percent:60,provisional:true,assessed:2});
+ assert.equal(temperatureSummary({assessed:0,subtotal:0}).percent,null);
+ assert.deepEqual(temperatureSummary({assessed:5,subtotal:47}),{percent:47,provisional:false,assessed:5});
+ const a=assess({candidates:{development:metric(10)},observed:['a'],at:'2026-12-09T05:00:00Z'});
+ const b=assess({previous:a,candidates:{industry:metric(4)},observed:['b'],at:'2026-12-10T05:00:00Z'});assert.equal(b.percent,35);assert.equal(b.delta,null,'母数変更による見かけの前日比を出さない');
+});
+test('学会書誌を会社・形式で照合し、同じ組織とDOIを重複加点しない',()=>{
+ const source=sourcesFor('canbas').find(s=>s.kind==='society'),item={title:['Abstract 1: CBP501 clinical study'],publisher:'American Association for Cancer Research (AACR)',DOI:'10.1158/example1',type:'journal-article',issue:'8_Supplement',published:{'date-parts':[[2025,4]]}};
+ const parsed=parseExternal(source,JSON.stringify({status:'ok',message:{items:[item,{...item,title:['Abstract 2: Unrelated compound'],DOI:'10.1158/unrelated'},{...item,title:['CBP501 non-conference article'],issue:'8'}]}}),'canbas');assert.equal(parsed.length,1);
+ const a=deduplicateExternal([...parsed,...parsed]);assert.equal(a.length,1);
+ const {candidates}=candidatesFor('canbas',{signals:externalSignals([...a,{...a[0],url:'https://doi.org/10.1158/example2',title:'Abstract 2: another CBP501 study',topicId:'doi:second'}])},'2026-12-10T05:00:00Z');assert.equal(candidates.overseas.score,4);assert.equal(candidates.industry.score,8);
+});
+test('日本発の英語記事・予定・製品ナビを海外評価や実施反応に混ぜない',()=>{
+ const toyota=sourcesFor('joby').find(s=>s.kind==='partner');
+ const rows=parseExternal(toyota,'Toyota <a href="/en/newsroom/corporate/1.html">Joby Aviation enters a manufacturing partnership with Toyota</a>','joby');assert.equal(rows[0].industry,true);assert.deepEqual(externalSignals(rows).map(s=>s.category),['industry']);
+ const claris=sourcesFor('kringle').find(s=>s.kind==='partner');
+ const items=parseExternal(claris,'Press Releases <a href="/news/test/">Claris Bio to present CSB-001 results at upcoming conference</a><a href="/csb-001/">CSB-001</a>','kringle');assert.equal(items.length,1);assert.equal(items[0].industry,false);
+});
+test('外部取得失敗は既存根拠を保持し、失敗後も23時間は再取得しない',async()=>{
+ const prior={schemaVersion:1,sources:{media:{items:[{...e,publisher:'媒体',kind:'media',foreign:true}],lastSuccessAt:'2026-12-08T05:00:00Z',lastAttemptAt:'2026-12-08T05:00:00Z'}}};let calls=0;
+ const fetchImpl=async()=>{calls++;return new Response('unavailable',{status:503});};
+ const a=await collectExternal('kringle',{previous:prior,fetchImpl,now:new Date('2026-12-10T05:00:00Z')});assert.equal(a.sources.media.items[0].url,e.url);assert.equal(a.sources.media.result,'failed');assert.equal(calls,3);
+ await collectExternal('kringle',{previous:a,fetchImpl,now:new Date('2026-12-10T06:00:00Z')});assert.equal(calls,3);
 });

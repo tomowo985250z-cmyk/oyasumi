@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {CATEGORIES,RULES,assess,titleKey,uniqueEvidence,validateTemperature} from '../temperature-model.mjs';
+import {collectExternal} from './external.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 export const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 export async function read(file){try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT')return null;throw e;}}
@@ -22,7 +23,7 @@ export function candidatesFor(company,data,at){
  const partnerships=(reviewed.events||[]).filter(e=>e.certainty==='confirmed'&&['completed','in_progress'].includes(e.progress)&&/提携|共同研究|ライセンス/.test(e.category+' '+e.title)&&!/新株|資金調達|検討|予定/.test(e.title)).map(e=>evidence(e));
  partnerships.push(...signals.filter(s=>s.category==='partnership').map(s=>s.evidence));
  const unique=uniqueEvidence(partnerships);if(unique.length)candidates.partnership=metric(Math.min(20,unique.length*4),unique,RULES.partnership);
- for(const k of ['overseas','industry']){const a=uniqueEvidence(signals.filter(s=>s.category===k&&s.independentOfficial===true).map(s=>s.evidence));if(a.length)candidates[k]=metric(Math.min(20,a.length*4),a,RULES[k]);}
+ for(const k of ['overseas','industry']){let a=uniqueEvidence(signals.filter(s=>s.category===k&&s.independentOfficial===true).map(s=>s.evidence));if(k==='overseas'){const publishers=new Set();a=a.filter(e=>{const p=e.publisher||new URL(e.url).hostname;if(publishers.has(p))return false;publishers.add(p);return true;});}if(a.length)candidates[k]=metric(Math.min(20,a.length*4),a,RULES[k]);}
  const entries=Object.entries(data.sources||{}).filter(([id])=>id==='ir'||id==='tdnet').flatMap(([,s])=>s.record?.entries||[]).filter(e=>!e.calendar);
  const dated=entries.map(e=>({...e,publishedAt:e.fields?.['開示日時']||e.fields?.['公表日時']||e.publishedAt})).filter(e=>e.publishedAt&&Date.parse(e.publishedAt)<=Date.parse(at)&&Date.parse(e.publishedAt)>=Date.parse(at)-30*86400000);
  const material=uniqueEvidence(dated.filter(e=>/MRX|CBP|KP-|Bondlido|治験|臨床|FDA|薬事|販売承認|提携|共同研究|導出|ライセンス|flight|certification|partnership|contract|acqui|launch|FAA/i.test(e.title)&&!/新株|株式|行使|資金調達|決算|業績|financial results|conference call|market segment/i.test(e.title)).map(e=>evidence(e,{asOf:e.publishedAt})));
@@ -30,7 +31,7 @@ export function candidatesFor(company,data,at){
  const observed=[...new Set([...entries.map(e=>hash([e.url,titleKey(e.title),e.fields])),...Object.values(candidates).flatMap(m=>m.evidence.map(e=>hash([e.url,e.original,e.asOf])))])].sort();
  return {candidates,observed};
 }
-export async function updateTemperature(company,{directory=root,now=new Date()}={}){
+export async function updateTemperature(company,{directory=root,now=new Date(),fetchImpl=fetch,forceExternal=false}={}){
  const data=await read(path.join(directory,company,'data/events.json'));if(!data)throw Error('公式保存データがありません。');
  const health=await read(path.join(directory,company,'data',company==='canbas'?'events-status.json':'status.json'));
  // Only freeze for a source used by these metrics. jRCT can fail while the
@@ -38,7 +39,11 @@ export async function updateTemperature(company,{directory=root,now=new Date()}=
  const used=['ir','ctis','ctgov','documents'].map(k=>health?.sources?.[k]).filter(Boolean);
  const failed=!health||used.some(s=>s.result==='failed')||health.automation?.result==='failed';
  const file=path.join(directory,'stocks/data',company+'.json'),previous=await read(file),at=now.toISOString();
- const {candidates,observed}=candidatesFor(company,data,at),next=assess({previous,candidates,observed,at,failed});
+ const external=await collectExternal(company,{previous:previous?.external,fetchImpl,now,force:forceExternal,data,health});
+ const {candidates,observed}=candidatesFor(company,{...data,signals:[...(data.signals||[]),...external.signals]},at);
+ if(failed)for(const k of ['development','partnership','novelty'])delete candidates[k];
+ const inputs=failed?Object.values(candidates).flatMap(m=>m.evidence.map(e=>hash([e.url,e.original,e.asOf]))):observed;
+ const next=assess({previous,candidates,observed:inputs,at});if(failed)next.status='failed';next.external=external;
  next.company=company;next.sources=health;next.retrievalWarnings=Object.entries(health?.sources||{}).filter(([,s])=>s.result==='failed').map(([id,s])=>({source:id,error:s.error||'取得失敗'}));next.unassessed=Object.keys(CATEGORIES).filter(k=>next.metrics[k].score===null);
  validateTemperature(next);await write(file,next);return {company,status:next.status,total:next.total,assessed:next.assessed};
 }

@@ -1,24 +1,54 @@
 {
   "schemaVersion": 1,
-  "rubricVersion": 1,
+  "rubricVersion": 2,
   "total": null,
-  "subtotal": 24,
-  "assessed": 2,
+  "subtotal": 32,
+  "assessed": 4,
+  "percent": 40,
+  "provisional": true,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-09T14:44:07.479Z",
-  "lastCheckedAt": "2026-12-09T15:17:42.580Z",
+  "updatedAt": "2026-12-09T20:34:13.451Z",
+  "lastCheckedAt": "2026-12-09T20:42:43.184Z",
   "status": "unchanged",
   "metrics": {
     "overseas": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 4,
+      "evidence": [
+        {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
+          "title": "FDA BONDLIDO 販売承認（NDA215029）",
+          "original": "MEDRX USA / BONDLIDO / ORIG / AP / 20250924",
+          "page": "FDA承認書・公式承認記録",
+          "publisher": "FDA Drugs@FDA / openFDA",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "topicId": "NDA215029",
+          "publishedAt": "2025-09-24",
+          "asOf": "2025-09-24"
+        }
+      ],
+      "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
     },
     "industry": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 4,
+      "evidence": [
+        {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
+          "title": "FDA BONDLIDO 販売承認（NDA215029）",
+          "original": "MEDRX USA / BONDLIDO / ORIG / AP / 20250924",
+          "page": "FDA承認書・公式承認記録",
+          "publisher": "FDA Drugs@FDA / openFDA",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "topicId": "NDA215029",
+          "publishedAt": "2025-09-24",
+          "asOf": "2025-09-24"
+        }
+      ],
+      "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
     },
     "development": {
       "score": 20,
@@ -156,7 +186,8 @@
     "edefb0884954f412c1110801613a1ce5da31e4793dae3cbb6110a9e7bbb5ca30",
     "f3f1bd6c97cb42ec18c2ffdc9c2ac27326b2327504c5cba1af0cdaf3cbc6a18a",
     "f6bcd02561e93512a073b6987c3e29874b14cb3b99bb258294e044600e7b0c44",
-    "fe716f137ca2375932a4400b572bab2df1a65e554fc3ba5026d50b0e1fdc4f49"
+    "fe716f137ca2375932a4400b572bab2df1a65e554fc3ba5026d50b0e1fdc4f49",
+    "677672dc83af2ebefd94a8818eb26fdda8583a9080f2bf11a4e37f7cdb1369a1"
   ],
   "history": [
     {
@@ -168,12 +199,137 @@
     },
     {
       "day": "2026-12-10",
-      "at": "2026-12-09T15:17:42.580Z",
+      "at": "2026-12-09T20:34:13.451Z",
       "total": null,
-      "subtotal": 24,
-      "assessed": 2
+      "subtotal": 32,
+      "assessed": 4,
+      "percent": 40
     }
   ],
+  "external": {
+    "schemaVersion": 1,
+    "sources": {
+      "media": {
+        "name": "BioPharma Dive",
+        "kind": "media",
+        "url": "https://www.biopharmadive.com/feeds/news/",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:34:13.451Z",
+        "lastSuccessAt": "2026-12-09T20:34:13.451Z",
+        "etag": null,
+        "lastModified": "Wed, 09 Dec 2026 16:24:00 GMT",
+        "hash": "c1ed932992f43cdae0d54dc93a6dfdc8cf2c47c459f5d44d5a62f23dbe0d4012",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "society": {
+        "name": "学会登録書誌（Crossref）",
+        "kind": "society",
+        "url": "https://api.crossref.org/works?query.title=ALTO-101&rows=12&filter=type%3Ajournal-article",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:35:21.930Z",
+        "lastSuccessAt": "2026-12-09T20:35:21.930Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "6bc8deb83d0f5edf2e7e7ba703979c40614d3b4bcdb99609ea02d6eee1b29ec2",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "alto": {
+        "name": "Alto Neuroscience",
+        "kind": "partner",
+        "url": "https://investors.altoneuroscience.com/news/default.aspx",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:34:13.451Z",
+        "lastSuccessAt": "2026-12-09T20:34:13.451Z",
+        "etag": "\"a95327efc8912826797026a3e339d432\"",
+        "lastModified": null,
+        "hash": "532760bc57e863a53aa691df2fffa932926e917cea96c6aa305feb03aa6caf3a",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "fda": {
+        "name": "FDA Drugs@FDA / openFDA",
+        "kind": "regulator",
+        "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:BONDLIDO&limit=1",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:34:13.451Z",
+        "lastSuccessAt": "2026-12-09T20:34:13.451Z",
+        "etag": "W/\"d69-9rrCgSOLBX8v10F1EXKserTK8sw\"",
+        "lastModified": null,
+        "hash": "9e89753a864bace6bc23ec6856219fbc0cf2e9621527856f4ec803c691ebc71d",
+        "items": [
+          {
+            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
+            "title": "FDA BONDLIDO 販売承認（NDA215029）",
+            "original": "MEDRX USA / BONDLIDO / ORIG / AP / 20250924",
+            "page": "FDA承認書・公式承認記録",
+            "publisher": "FDA Drugs@FDA / openFDA",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "topicId": "NDA215029",
+            "publishedAt": "2025-09-24"
+          }
+        ],
+        "matchCount": 1,
+        "error": null
+      }
+    },
+    "items": [
+      {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
+        "title": "FDA BONDLIDO 販売承認（NDA215029）",
+        "original": "MEDRX USA / BONDLIDO / ORIG / AP / 20250924",
+        "page": "FDA承認書・公式承認記録",
+        "publisher": "FDA Drugs@FDA / openFDA",
+        "kind": "regulator",
+        "foreign": true,
+        "industry": true,
+        "topicId": "NDA215029",
+        "publishedAt": "2025-09-24"
+      }
+    ],
+    "signals": [
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
+          "title": "FDA BONDLIDO 販売承認（NDA215029）",
+          "original": "MEDRX USA / BONDLIDO / ORIG / AP / 20250924",
+          "page": "FDA承認書・公式承認記録",
+          "publisher": "FDA Drugs@FDA / openFDA",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "topicId": "NDA215029",
+          "publishedAt": "2025-09-24",
+          "asOf": "2025-09-24"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
+          "title": "FDA BONDLIDO 販売承認（NDA215029）",
+          "original": "MEDRX USA / BONDLIDO / ORIG / AP / 20250924",
+          "page": "FDA承認書・公式承認記録",
+          "publisher": "FDA Drugs@FDA / openFDA",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "topicId": "NDA215029",
+          "publishedAt": "2025-09-24",
+          "asOf": "2025-09-24"
+        }
+      }
+    ]
+  },
   "company": "medrx",
   "sources": {
     "schemaVersion": 1,
@@ -196,8 +352,6 @@
   },
   "retrievalWarnings": [],
   "unassessed": [
-    "overseas",
-    "industry",
     "novelty"
   ]
 }

@@ -1,24 +1,103 @@
 {
   "schemaVersion": 1,
-  "rubricVersion": 1,
+  "rubricVersion": 2,
   "total": null,
-  "subtotal": 16,
-  "assessed": 2,
+  "subtotal": 40,
+  "assessed": 4,
+  "percent": 50,
+  "provisional": true,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-09T14:44:07.808Z",
-  "lastCheckedAt": "2026-12-09T18:56:35.279Z",
+  "updatedAt": "2026-12-09T20:37:09.116Z",
+  "lastCheckedAt": "2026-12-09T20:42:43.088Z",
   "status": "unchanged",
   "metrics": {
     "overseas": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 8,
+      "evidence": [
+        {
+          "url": "https://doi.org/10.2514/6.2024-3231",
+          "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
+          "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2024-05-30",
+          "topicId": "doi:10.2514/6.2024-3231",
+          "industry": true,
+          "asOf": "2024-05-30"
+        },
+        {
+          "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
+          "title": "The FAA's eVTOL Integration Pilot Program is Advancing Aviation's Next Frontier",
+          "original": "FAA公開記事にJobyへの言及を本文確認（既存取得処理）",
+          "page": "公開見出し",
+          "publisher": "FAA",
+          "kind": "regulator",
+          "foreign": true,
+          "publishedAt": null,
+          "asOf": null
+        }
+      ],
+      "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
     },
     "industry": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 16,
+      "evidence": [
+        {
+          "url": "https://doi.org/10.2514/6.2024-3231",
+          "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
+          "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2024-05-30",
+          "topicId": "doi:10.2514/6.2024-3231",
+          "industry": true,
+          "asOf": "2024-05-30"
+        },
+        {
+          "url": "https://doi.org/10.2514/6.2024-3232",
+          "title": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft",
+          "original": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2024-05-30",
+          "topicId": "doi:10.2514/6.2024-3232",
+          "industry": true,
+          "asOf": "2024-05-30"
+        },
+        {
+          "url": "https://doi.org/10.2514/6.2022-3036",
+          "title": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle",
+          "original": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle · 28th AIAA/CEAS Aeroacoustics 2022 Conference · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2022-06-13",
+          "topicId": "doi:10.2514/6.2022-3036",
+          "industry": true,
+          "asOf": "2022-06-13"
+        },
+        {
+          "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
+          "title": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+          "original": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+          "page": "公開見出し",
+          "publisher": "Toyota Global（日本発・製造協業の公表）",
+          "kind": "partner",
+          "foreign": false,
+          "industry": true,
+          "publishedAt": null,
+          "asOf": null
+        }
+      ],
+      "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
     },
     "development": {
       "score": 12,
@@ -70,7 +149,12 @@
     "7a09326c93e21ecc9f04370cef9d454aed5f496a00b305a8b007c1175f9af3af",
     "7a47509dafe4d554c805e24743335835cfd05c56c1b0de5f041d83d610548239",
     "d005a31118db5f53317e8bbd9476dc606e25b77ec1c8bdbf9462fd89663d2c41",
-    "df5eacab9b0092565e87d18928ca32bc1b912e2b82587c6eae701d2617e96399"
+    "df5eacab9b0092565e87d18928ca32bc1b912e2b82587c6eae701d2617e96399",
+    "0f882b797f7fa371cfda8e0a83dae2c6e0e094dd0f8acd5dea72ce14793514cc",
+    "1d013f81a237ef7b9c64fcfb3a5a395aea3886c95d5b393a684cc4b53d1d8963",
+    "d6b80c5f5fa8c055ad27efa55541fd2c761e581e7c6cfae77ee367c838a7cd03",
+    "d73e9eaf426e04255453bf1dff6de30b8a9316d13e6a8d463b27949fa97cd7bc",
+    "e2dc5069956267ed6ca5d5a4971faf16fd56cf877d704fb31913f4e63f2a1ded"
   ],
   "history": [
     {
@@ -82,12 +166,338 @@
     },
     {
       "day": "2026-12-10",
-      "at": "2026-12-09T18:56:35.279Z",
+      "at": "2026-12-09T20:37:09.116Z",
       "total": null,
-      "subtotal": 16,
-      "assessed": 2
+      "subtotal": 40,
+      "assessed": 4,
+      "percent": 50
     }
   ],
+  "external": {
+    "schemaVersion": 1,
+    "sources": {
+      "toyota": {
+        "name": "Toyota Global（日本発）",
+        "kind": "partner",
+        "url": "https://global.toyota/en/newsroom/corporate/",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:37:09.116Z",
+        "lastSuccessAt": "2026-12-09T20:37:09.116Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "9140a0366d331e5a869dca0ae9d1bab19c0532892d316974fae7f58d179e0420",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "society": {
+        "name": "学会登録書誌（Crossref）",
+        "kind": "society",
+        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:37:09.116Z",
+        "lastSuccessAt": "2026-12-09T20:37:09.116Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "6221be383d5e2a22d1014a4a220250189e6496896157d1e6104ac763cdc77953",
+        "items": [
+          {
+            "url": "https://doi.org/10.2514/6.2024-3231",
+            "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
+            "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Institute of Aeronautics and Astronautics",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2024-05-30",
+            "topicId": "doi:10.2514/6.2024-3231",
+            "industry": true
+          },
+          {
+            "url": "https://doi.org/10.2514/6.2024-3232",
+            "title": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft",
+            "original": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Institute of Aeronautics and Astronautics",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2024-05-30",
+            "topicId": "doi:10.2514/6.2024-3232",
+            "industry": true
+          },
+          {
+            "url": "https://doi.org/10.2514/6.2022-3036",
+            "title": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle",
+            "original": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle · 28th AIAA/CEAS Aeroacoustics 2022 Conference · American Institute of Aeronautics and Astronautics",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Institute of Aeronautics and Astronautics",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2022-06-13",
+            "topicId": "doi:10.2514/6.2022-3036",
+            "industry": true
+          }
+        ],
+        "matchCount": 3,
+        "error": null
+      },
+      "media": {
+        "name": "Aviation International News",
+        "kind": "media",
+        "url": "https://www.ainonline.com/",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:38:29.539Z",
+        "lastSuccessAt": "2026-12-09T20:38:29.539Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "80986b7b6162067ffe744c9735e4ef8733c495e6b2e477597414f8db9ef121bf",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "regulator": {
+        "name": "FAA",
+        "kind": "regulator",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T18:56:34.317Z",
+        "lastSuccessAt": "2026-12-09T18:56:34.317Z",
+        "error": null,
+        "items": [
+          {
+            "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
+            "title": "The FAA's eVTOL Integration Pilot Program is Advancing Aviation's Next Frontier",
+            "original": "FAA公開記事にJobyへの言及を本文確認（既存取得処理）",
+            "page": "公開見出し",
+            "publisher": "FAA",
+            "kind": "regulator",
+            "foreign": true,
+            "publishedAt": null
+          }
+        ],
+        "coverage": "既存の毎日取得を再利用。登録・募集状態のみでは反応と判定しない。"
+      },
+      "toyota-alliance": {
+        "name": "Toyota Global（日本発・製造協業の公表）",
+        "kind": "partner",
+        "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:37:09.116Z",
+        "lastSuccessAt": "2026-12-09T20:37:09.116Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "c47c5a6be02ae2fdf27960114c1366a31306ebf20e77b80086ca116b0245fe86",
+        "items": [
+          {
+            "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
+            "title": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+            "original": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+            "page": "公開見出し",
+            "publisher": "Toyota Global（日本発・製造協業の公表）",
+            "kind": "partner",
+            "foreign": false,
+            "industry": true,
+            "publishedAt": null
+          }
+        ],
+        "matchCount": 1,
+        "error": null
+      }
+    },
+    "items": [
+      {
+        "url": "https://doi.org/10.2514/6.2024-3231",
+        "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
+        "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Institute of Aeronautics and Astronautics",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2024-05-30",
+        "topicId": "doi:10.2514/6.2024-3231",
+        "industry": true
+      },
+      {
+        "url": "https://doi.org/10.2514/6.2024-3232",
+        "title": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft",
+        "original": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Institute of Aeronautics and Astronautics",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2024-05-30",
+        "topicId": "doi:10.2514/6.2024-3232",
+        "industry": true
+      },
+      {
+        "url": "https://doi.org/10.2514/6.2022-3036",
+        "title": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle",
+        "original": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle · 28th AIAA/CEAS Aeroacoustics 2022 Conference · American Institute of Aeronautics and Astronautics",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Institute of Aeronautics and Astronautics",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2022-06-13",
+        "topicId": "doi:10.2514/6.2022-3036",
+        "industry": true
+      },
+      {
+        "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
+        "title": "The FAA's eVTOL Integration Pilot Program is Advancing Aviation's Next Frontier",
+        "original": "FAA公開記事にJobyへの言及を本文確認（既存取得処理）",
+        "page": "公開見出し",
+        "publisher": "FAA",
+        "kind": "regulator",
+        "foreign": true,
+        "publishedAt": null
+      },
+      {
+        "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
+        "title": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+        "original": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+        "page": "公開見出し",
+        "publisher": "Toyota Global（日本発・製造協業の公表）",
+        "kind": "partner",
+        "foreign": false,
+        "industry": true,
+        "publishedAt": null
+      }
+    ],
+    "signals": [
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.2514/6.2024-3231",
+          "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
+          "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2024-05-30",
+          "topicId": "doi:10.2514/6.2024-3231",
+          "industry": true,
+          "asOf": "2024-05-30"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.2514/6.2024-3231",
+          "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
+          "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2024-05-30",
+          "topicId": "doi:10.2514/6.2024-3231",
+          "industry": true,
+          "asOf": "2024-05-30"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.2514/6.2024-3232",
+          "title": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft",
+          "original": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2024-05-30",
+          "topicId": "doi:10.2514/6.2024-3232",
+          "industry": true,
+          "asOf": "2024-05-30"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.2514/6.2024-3232",
+          "title": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft",
+          "original": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2024-05-30",
+          "topicId": "doi:10.2514/6.2024-3232",
+          "industry": true,
+          "asOf": "2024-05-30"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.2514/6.2022-3036",
+          "title": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle",
+          "original": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle · 28th AIAA/CEAS Aeroacoustics 2022 Conference · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2022-06-13",
+          "topicId": "doi:10.2514/6.2022-3036",
+          "industry": true,
+          "asOf": "2022-06-13"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.2514/6.2022-3036",
+          "title": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle",
+          "original": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle · 28th AIAA/CEAS Aeroacoustics 2022 Conference · American Institute of Aeronautics and Astronautics",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Institute of Aeronautics and Astronautics",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2022-06-13",
+          "topicId": "doi:10.2514/6.2022-3036",
+          "industry": true,
+          "asOf": "2022-06-13"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
+          "title": "The FAA's eVTOL Integration Pilot Program is Advancing Aviation's Next Frontier",
+          "original": "FAA公開記事にJobyへの言及を本文確認（既存取得処理）",
+          "page": "公開見出し",
+          "publisher": "FAA",
+          "kind": "regulator",
+          "foreign": true,
+          "publishedAt": null,
+          "asOf": null
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
+          "title": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+          "original": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+          "page": "公開見出し",
+          "publisher": "Toyota Global（日本発・製造協業の公表）",
+          "kind": "partner",
+          "foreign": false,
+          "industry": true,
+          "publishedAt": null,
+          "asOf": null
+        }
+      }
+    ]
+  },
   "company": "joby",
   "sources": {
     "schemaVersion": 1,
@@ -160,8 +570,6 @@
     }
   ],
   "unassessed": [
-    "overseas",
-    "industry",
     "novelty"
   ]
 }

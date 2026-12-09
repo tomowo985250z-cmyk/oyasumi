@@ -1,24 +1,52 @@
 {
   "schemaVersion": 1,
-  "rubricVersion": 1,
+  "rubricVersion": 2,
   "total": null,
-  "subtotal": 19,
-  "assessed": 2,
+  "subtotal": 27,
+  "assessed": 4,
+  "percent": 34,
+  "provisional": true,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-09T14:44:06.293Z",
-  "lastCheckedAt": "2026-12-09T18:29:12.624Z",
+  "updatedAt": "2026-12-09T20:34:12.259Z",
+  "lastCheckedAt": "2026-12-09T20:42:43.009Z",
   "status": "unchanged",
   "metrics": {
     "overseas": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 4,
+      "evidence": [
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+          "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": null,
+          "asOf": null
+        }
+      ],
+      "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
     },
     "industry": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 4,
+      "evidence": [
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": null,
+          "asOf": null
+        }
+      ],
+      "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
     },
     "development": {
       "score": 15,
@@ -265,7 +293,9 @@
     "fc2f9c6fa43ceb2595dd49551dd220dfd5e1a8f151204dedf68e972f715650bc",
     "fd63495b480f69298ec2d35bb9519ecf1cfa2a7f53ba6262fdf19655ccca75c9",
     "fdc4195d71c8b3e94606804e6291f1d09cdd3969909749e162a76e63a427399a",
-    "ffd6e54462ddbb0b63966a67ba6db276f1bfd007d9e4739c33ae2beccbecc695"
+    "ffd6e54462ddbb0b63966a67ba6db276f1bfd007d9e4739c33ae2beccbecc695",
+    "7ca26fba013c160af553a6b810cd85aa21f8cc9cf7ed1e434931d97947045cf0",
+    "edf2f7bd59be377a9326209aebc5523421444461341b45ab41be3bbe69ed74c7"
   ],
   "history": [
     {
@@ -277,12 +307,167 @@
     },
     {
       "day": "2026-12-10",
-      "at": "2026-12-09T18:29:12.624Z",
+      "at": "2026-12-09T20:34:12.259Z",
       "total": null,
-      "subtotal": 19,
-      "assessed": 2
+      "subtotal": 27,
+      "assessed": 4,
+      "percent": 34
     }
   ],
+  "external": {
+    "schemaVersion": 1,
+    "sources": {
+      "media": {
+        "name": "BioPharma Dive",
+        "kind": "media",
+        "url": "https://www.biopharmadive.com/feeds/news/",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:34:12.259Z",
+        "lastSuccessAt": "2026-12-09T20:34:12.259Z",
+        "etag": null,
+        "lastModified": "Wed, 09 Dec 2026 16:24:00 GMT",
+        "hash": "c1ed932992f43cdae0d54dc93a6dfdc8cf2c47c459f5d44d5a62f23dbe0d4012",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "claris": {
+        "name": "Claris Bio",
+        "kind": "partner",
+        "url": "https://www.clarisbio.com/news/press-releases/",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:34:12.259Z",
+        "lastSuccessAt": "2026-12-09T20:34:12.259Z",
+        "etag": null,
+        "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
+        "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
+        "items": [
+          {
+            "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+            "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+            "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+            "page": "公開見出し",
+            "publisher": "Claris Bio",
+            "kind": "partner",
+            "foreign": true,
+            "industry": false,
+            "publishedAt": null
+          },
+          {
+            "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+            "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+            "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+            "page": "公開見出し",
+            "publisher": "Claris Bio",
+            "kind": "partner",
+            "foreign": true,
+            "industry": true,
+            "publishedAt": null
+          }
+        ],
+        "matchCount": 2,
+        "error": null
+      },
+      "society": {
+        "name": "学会登録書誌（Crossref）",
+        "kind": "society",
+        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:35:21.344Z",
+        "lastSuccessAt": "2026-12-09T20:35:21.344Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "8d545aea6bbc98a6b6277e93a774d8ad0216cb47e18edf497fc4eccaf6aa6103",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "regulator": {
+        "name": "ClinicalTrials.gov",
+        "kind": "regulator",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T18:29:10.151Z",
+        "lastSuccessAt": "2026-12-09T18:29:10.151Z",
+        "error": null,
+        "items": [],
+        "coverage": "既存の毎日取得を再利用。登録・募集状態のみでは反応と判定しない。"
+      }
+    },
+    "items": [
+      {
+        "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+        "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+        "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+        "page": "公開見出し",
+        "publisher": "Claris Bio",
+        "kind": "partner",
+        "foreign": true,
+        "industry": false,
+        "publishedAt": null
+      },
+      {
+        "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+        "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+        "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+        "page": "公開見出し",
+        "publisher": "Claris Bio",
+        "kind": "partner",
+        "foreign": true,
+        "industry": true,
+        "publishedAt": null
+      }
+    ],
+    "signals": [
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+          "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": null,
+          "asOf": null
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": null,
+          "asOf": null
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": null,
+          "asOf": null
+        }
+      }
+    ]
+  },
   "company": "kringle",
   "sources": {
     "schemaVersion": 1,
@@ -341,8 +526,6 @@
     }
   ],
   "unassessed": [
-    "overseas",
-    "industry",
     "novelty"
   ]
 }

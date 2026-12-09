@@ -1,24 +1,132 @@
 {
   "schemaVersion": 1,
-  "rubricVersion": 1,
-  "total": null,
-  "subtotal": 21,
-  "assessed": 3,
+  "rubricVersion": 2,
+  "total": 45,
+  "subtotal": 45,
+  "assessed": 5,
+  "percent": 45,
+  "provisional": false,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-09T14:15:35.339Z",
-  "lastCheckedAt": "2026-12-09T17:53:33.096Z",
+  "updatedAt": "2026-12-09T20:35:20.219Z",
+  "lastCheckedAt": "2026-12-09T20:42:42.899Z",
   "status": "unchanged",
   "metrics": {
     "overseas": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 4,
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
+          "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
+          "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2019-07-01",
+          "topicId": "doi:10.1158/1538-7445.am2019-ct228",
+          "industry": true,
+          "asOf": "2019-07-01"
+        }
+      ],
+      "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
     },
     "industry": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 20,
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
+          "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
+          "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2019-07-01",
+          "topicId": "doi:10.1158/1538-7445.am2019-ct228",
+          "industry": true,
+          "asOf": "2019-07-01"
+        },
+        {
+          "url": "https://doi.org/10.1158/2326-6074.tumimm16-a37",
+          "title": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice",
+          "original": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice · Cancer Immunology Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2017-02-28",
+          "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
+          "industry": true,
+          "asOf": "2017-02-28"
+        },
+        {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-c106",
+          "title": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model",
+          "original": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-c106",
+          "industry": true,
+          "asOf": "2015-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-a112",
+          "title": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501",
+          "original": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501 · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-a112",
+          "industry": true,
+          "asOf": "2015-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1158/1538-7445.am2011-2635",
+          "title": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM",
+          "original": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM · Cancer Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2011-04",
+          "topicId": "doi:10.1158/1538-7445.am2011-2635",
+          "industry": true,
+          "asOf": "2011-04"
+        },
+        {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-a110",
+          "title": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma",
+          "original": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-a110",
+          "industry": true,
+          "asOf": "2015-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1158/1535-7163.targ-09-b47",
+          "title": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies",
+          "original": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2009-12",
+          "topicId": "doi:10.1158/1535-7163.targ-09-b47",
+          "industry": true,
+          "asOf": "2009-12"
+        }
+      ],
+      "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
     },
     "development": {
       "score": 5,
@@ -176,7 +284,14 @@
     "fd50297f7b7c5a0e9b8b7d7d050d5860224dab023a7a313c7f44ccfb0e61d903",
     "fd67047f994067470b9540d173e19aa36e565df8b7e67446a25b35782a2587c7",
     "fe13807421af63ef5aad20e8d3f0c2914cfbf718d652cd2e9a35c21e75582b92",
-    "ff8eb497de7b7f4932a569e6cb4a4dd961e3aa255bac84308637a3e2aa9ff748"
+    "ff8eb497de7b7f4932a569e6cb4a4dd961e3aa255bac84308637a3e2aa9ff748",
+    "37b56f90dd8cee37f86cb770a7971b4a29bfd56c1b6e799eb67911ed3b18c988",
+    "abf3c828f5e6f8d1e874c94005042f0bb42b884af68344160638bfeb2889cb21",
+    "d6d5b518356985c0f1f9651f3d0c4ff8e115e66f9add45a48745c385bc39e350",
+    "f00554662046b735e9267d4165fb259f1e751117c7599b12bfc47b541e69493c",
+    "f7a6f34c34f8fd9c1ebf5a022ab7335bbcdd582139488eb7551b1f58ee482f6e",
+    "8ce2882bf003915a130519eab6fc1d83a4862f54c302647179d21a23d2a72554",
+    "cacef259da6c64538087893fc813ab6932a10b952bdd61384f3e95e9ae7b1c3e"
   ],
   "history": [
     {
@@ -188,12 +303,481 @@
     },
     {
       "day": "2026-12-10",
-      "at": "2026-12-09T17:53:33.096Z",
-      "total": null,
-      "subtotal": 21,
-      "assessed": 3
+      "at": "2026-12-09T20:35:20.219Z",
+      "total": 45,
+      "subtotal": 45,
+      "assessed": 5,
+      "percent": 45
     }
   ],
+  "external": {
+    "schemaVersion": 1,
+    "sources": {
+      "media": {
+        "name": "BioPharma Dive",
+        "kind": "media",
+        "url": "https://www.biopharmadive.com/feeds/news/",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:34:09.231Z",
+        "lastSuccessAt": "2026-12-09T20:34:09.231Z",
+        "etag": null,
+        "lastModified": "Wed, 09 Dec 2026 16:24:00 GMT",
+        "hash": "c1ed932992f43cdae0d54dc93a6dfdc8cf2c47c459f5d44d5a62f23dbe0d4012",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "stemline": {
+        "name": "Stemline（旧ライセンス先・現在の契約を意味しない）",
+        "kind": "partner",
+        "url": "https://stemline.com/news-and-media/",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:34:09.231Z",
+        "lastSuccessAt": "2026-12-09T20:34:09.231Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "46a978f9784528fc7660636d7a44ab2203a860dd494a9214a4811463a9c6fbc7",
+        "items": [],
+        "matchCount": 0,
+        "error": null
+      },
+      "society": {
+        "name": "学会登録書誌（Crossref）",
+        "kind": "society",
+        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T20:35:20.219Z",
+        "lastSuccessAt": "2026-12-09T20:35:20.219Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "e4b5947af88727c02bb6b1665fdbd5e50a4ca19e91016fe74cafef518711cd1c",
+        "items": [
+          {
+            "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
+            "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
+            "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Association for Cancer Research (AACR)",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2019-07-01",
+            "topicId": "doi:10.1158/1538-7445.am2019-ct228",
+            "industry": true
+          },
+          {
+            "url": "https://doi.org/10.1158/2326-6074.tumimm16-a37",
+            "title": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice",
+            "original": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice · Cancer Immunology Research · American Association for Cancer Research (AACR)",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Association for Cancer Research (AACR)",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2017-02-28",
+            "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
+            "industry": true
+          },
+          {
+            "url": "https://doi.org/10.1158/1535-7163.targ-15-c106",
+            "title": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model",
+            "original": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Association for Cancer Research (AACR)",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2015-12-01",
+            "topicId": "doi:10.1158/1535-7163.targ-15-c106",
+            "industry": true
+          },
+          {
+            "url": "https://doi.org/10.1158/1535-7163.targ-15-a112",
+            "title": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501",
+            "original": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501 · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Association for Cancer Research (AACR)",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2015-12-01",
+            "topicId": "doi:10.1158/1535-7163.targ-15-a112",
+            "industry": true
+          },
+          {
+            "url": "https://doi.org/10.1158/1538-7445.am2011-2635",
+            "title": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM",
+            "original": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM · Cancer Research · American Association for Cancer Research (AACR)",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Association for Cancer Research (AACR)",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2011-04",
+            "topicId": "doi:10.1158/1538-7445.am2011-2635",
+            "industry": true
+          },
+          {
+            "url": "https://doi.org/10.1158/1535-7163.targ-15-a110",
+            "title": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma",
+            "original": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Association for Cancer Research (AACR)",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2015-12-01",
+            "topicId": "doi:10.1158/1535-7163.targ-15-a110",
+            "industry": true
+          },
+          {
+            "url": "https://doi.org/10.1158/1535-7163.targ-09-b47",
+            "title": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies",
+            "original": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+            "page": "出版社・学会登録書誌",
+            "publisher": "American Association for Cancer Research (AACR)",
+            "kind": "society",
+            "foreign": true,
+            "publishedAt": "2009-12",
+            "topicId": "doi:10.1158/1535-7163.targ-09-b47",
+            "industry": true
+          }
+        ],
+        "matchCount": 7,
+        "error": null
+      },
+      "regulator": {
+        "name": "CTIS",
+        "kind": "regulator",
+        "result": "success",
+        "lastAttemptAt": "2026-12-09T17:53:28.910Z",
+        "lastSuccessAt": "2026-12-09T17:53:27.855Z",
+        "error": null,
+        "items": [],
+        "coverage": "既存の毎日取得を再利用。登録・募集状態のみでは反応と判定しない。"
+      }
+    },
+    "items": [
+      {
+        "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
+        "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
+        "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2019-07-01",
+        "topicId": "doi:10.1158/1538-7445.am2019-ct228",
+        "industry": true
+      },
+      {
+        "url": "https://doi.org/10.1158/2326-6074.tumimm16-a37",
+        "title": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice",
+        "original": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice · Cancer Immunology Research · American Association for Cancer Research (AACR)",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2017-02-28",
+        "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
+        "industry": true
+      },
+      {
+        "url": "https://doi.org/10.1158/1535-7163.targ-15-c106",
+        "title": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model",
+        "original": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2015-12-01",
+        "topicId": "doi:10.1158/1535-7163.targ-15-c106",
+        "industry": true
+      },
+      {
+        "url": "https://doi.org/10.1158/1535-7163.targ-15-a112",
+        "title": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501",
+        "original": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501 · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2015-12-01",
+        "topicId": "doi:10.1158/1535-7163.targ-15-a112",
+        "industry": true
+      },
+      {
+        "url": "https://doi.org/10.1158/1538-7445.am2011-2635",
+        "title": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM",
+        "original": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM · Cancer Research · American Association for Cancer Research (AACR)",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2011-04",
+        "topicId": "doi:10.1158/1538-7445.am2011-2635",
+        "industry": true
+      },
+      {
+        "url": "https://doi.org/10.1158/1535-7163.targ-15-a110",
+        "title": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma",
+        "original": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2015-12-01",
+        "topicId": "doi:10.1158/1535-7163.targ-15-a110",
+        "industry": true
+      },
+      {
+        "url": "https://doi.org/10.1158/1535-7163.targ-09-b47",
+        "title": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies",
+        "original": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+        "page": "出版社・学会登録書誌",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "kind": "society",
+        "foreign": true,
+        "publishedAt": "2009-12",
+        "topicId": "doi:10.1158/1535-7163.targ-09-b47",
+        "industry": true
+      }
+    ],
+    "signals": [
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
+          "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
+          "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2019-07-01",
+          "topicId": "doi:10.1158/1538-7445.am2019-ct228",
+          "industry": true,
+          "asOf": "2019-07-01"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
+          "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
+          "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2019-07-01",
+          "topicId": "doi:10.1158/1538-7445.am2019-ct228",
+          "industry": true,
+          "asOf": "2019-07-01"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/2326-6074.tumimm16-a37",
+          "title": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice",
+          "original": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice · Cancer Immunology Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2017-02-28",
+          "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
+          "industry": true,
+          "asOf": "2017-02-28"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/2326-6074.tumimm16-a37",
+          "title": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice",
+          "original": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice · Cancer Immunology Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2017-02-28",
+          "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
+          "industry": true,
+          "asOf": "2017-02-28"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-c106",
+          "title": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model",
+          "original": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-c106",
+          "industry": true,
+          "asOf": "2015-12-01"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-c106",
+          "title": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model",
+          "original": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-c106",
+          "industry": true,
+          "asOf": "2015-12-01"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-a112",
+          "title": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501",
+          "original": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501 · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-a112",
+          "industry": true,
+          "asOf": "2015-12-01"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-a112",
+          "title": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501",
+          "original": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501 · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-a112",
+          "industry": true,
+          "asOf": "2015-12-01"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1538-7445.am2011-2635",
+          "title": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM",
+          "original": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM · Cancer Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2011-04",
+          "topicId": "doi:10.1158/1538-7445.am2011-2635",
+          "industry": true,
+          "asOf": "2011-04"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1538-7445.am2011-2635",
+          "title": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM",
+          "original": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM · Cancer Research · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2011-04",
+          "topicId": "doi:10.1158/1538-7445.am2011-2635",
+          "industry": true,
+          "asOf": "2011-04"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-a110",
+          "title": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma",
+          "original": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-a110",
+          "industry": true,
+          "asOf": "2015-12-01"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1535-7163.targ-15-a110",
+          "title": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma",
+          "original": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2015-12-01",
+          "topicId": "doi:10.1158/1535-7163.targ-15-a110",
+          "industry": true,
+          "asOf": "2015-12-01"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1535-7163.targ-09-b47",
+          "title": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies",
+          "original": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2009-12",
+          "topicId": "doi:10.1158/1535-7163.targ-09-b47",
+          "industry": true,
+          "asOf": "2009-12"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://doi.org/10.1158/1535-7163.targ-09-b47",
+          "title": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies",
+          "original": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+          "page": "出版社・学会登録書誌",
+          "publisher": "American Association for Cancer Research (AACR)",
+          "kind": "society",
+          "foreign": true,
+          "publishedAt": "2009-12",
+          "topicId": "doi:10.1158/1535-7163.targ-09-b47",
+          "industry": true,
+          "asOf": "2009-12"
+        }
+      }
+    ]
+  },
   "company": "canbas",
   "sources": {
     "schemaVersion": 1,
@@ -257,8 +841,5 @@
     }
   },
   "retrievalWarnings": [],
-  "unassessed": [
-    "overseas",
-    "industry"
-  ]
+  "unassessed": []
 }
