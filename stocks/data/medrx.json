@@ -8,8 +8,8 @@
   "provisional": false,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-10T12:16:22.036Z",
-  "lastCheckedAt": "2026-12-10T12:16:22.036Z",
+  "updatedAt": "2026-12-10T12:37:33.358Z",
+  "lastCheckedAt": "2026-12-10T12:37:33.358Z",
   "status": "updated",
   "metrics": {
     "overseas": {
@@ -20,7 +20,7 @@
           "title": "BioPharma Dive",
           "page": "取得範囲",
           "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -28,7 +28,7 @@
           "title": "学会登録書誌（Crossref・90日）",
           "page": "取得範囲",
           "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -36,7 +36,7 @@
           "title": "Alto Neuroscience",
           "page": "取得範囲",
           "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -44,7 +44,7 @@
           "title": "FDA Drugs@FDA / openFDA",
           "page": "取得範囲",
           "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -52,7 +52,7 @@
           "title": "Bondlido米国製品サイト",
           "page": "取得範囲",
           "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -60,7 +60,31 @@
           "title": "Terrain Rx（現行の販売・製品情報）",
           "page": "取得範囲",
           "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
+          "kind": "coverage"
+        },
+        {
+          "url": "https://news.google.com/rss/search?q=%28%22Terrain+Pharmaceuticals%22+OR+%28%22Terrain+Rx%22+Bondlido%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+          "title": "Google News RSS・partner",
+          "page": "取得範囲",
+          "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:37:33.358Z",
+          "kind": "coverage"
+        },
+        {
+          "url": "https://news.google.com/rss/search?q=%28MedRx+%28pharma+OR+pharmaceutical+OR+lidocaine+OR+%22MRX-5LBT%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+          "title": "Google News RSS・company",
+          "page": "取得範囲",
+          "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:37:33.358Z",
+          "kind": "coverage"
+        },
+        {
+          "url": "https://news.google.com/rss/search?q=%28Bondlido+OR+%22MRX-5LBT%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+          "title": "Google News RSS・products",
+          "page": "取得範囲",
+          "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         }
       ],
@@ -75,7 +99,7 @@
           "title": "学会登録書誌（Crossref・90日）",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -83,7 +107,7 @@
           "title": "Alto Neuroscience",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -91,7 +115,7 @@
           "title": "FDA Drugs@FDA / openFDA",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -99,7 +123,7 @@
           "title": "Bondlido米国製品サイト",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         },
         {
@@ -107,7 +131,7 @@
           "title": "Terrain Rx（現行の販売・製品情報）",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         }
       ],
@@ -156,7 +180,7 @@
           "title": "直近30日の重要材料の取得記録",
           "page": "取得範囲",
           "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:22.036Z",
+          "asOf": "2026-12-10T12:37:33.358Z",
           "kind": "coverage"
         }
       ],
@@ -291,7 +315,22 @@
     "7113cf6313d3b13c67e3d0ed1d516b6790a5cb72ab08f79095c16ab6ba141789",
     "7c496e2a1fa5336d799781f258a07c5cdbfe676d4d6aff9e925f63c93d7864da",
     "a30016c5c3a3dbaa05ced8a39b719db87291c78e60dd3871c4ad97b347db22c1",
-    "b944970b0e96a6f33f784c02f7aac230da85a53c2de9f4ca1646f88c2a48743a"
+    "b944970b0e96a6f33f784c02f7aac230da85a53c2de9f4ca1646f88c2a48743a",
+    "0445c603eddf863b015e097c2b9e48c477f06e654424c5637dda50867c43191e",
+    "0c0662ea077e9894604cccaddf97f7a228f94fa2780fb83a0ae5e19b804f858a",
+    "194df79f18671133c9706b5e7f25bc38a678feeac648a6ec17a03f6853f7ced8",
+    "1b0d3b7dd159953f45d58f9bd4d1b2e445b73b6bcd5af28c744fc18635f92aee",
+    "75d3240bb00a0623c4af69d4341bd278f6f36f77802f10c7937cb80ab7f90d4c",
+    "84dc71e71de876a422b25d45d42f6d2faaf0492c11c1674df2238d3106fa2f10",
+    "878fe22ff53dac4177b7de15a26321f86dbae948536fae0098d16b2f11f1d1dc",
+    "899f6b2440cfe97ef65e2426921823c06e23bd76cb9203655ac396a03f1656db",
+    "96fe605412976227d56b023a9e8513a4db360bc0d5f06970b8948b6d4de663db",
+    "980605f344df85be030ea06ef9861682b8db5df4e661cb3fd164c20c2bb3dae8",
+    "b737451ca2809b1e37d21185fa567244b35278797681c93242d4b35941e727cf",
+    "c2e9aa126fe0626aed726db6cc9735dfbe269fc635c96dc53d6484d19bacc508",
+    "d7e47b1d47a6121d53f650343979156a24937a40f20c3e37496f51beea18198a",
+    "d89ccdbe6f361ea6b83379c4ab5168613b316e923bea053df4af48e18fb0f36b",
+    "e1caa2d4a8d517f1a89d98cfaf89828a9db4cce74a0c6c9165f04abeab5921f5"
   ],
   "history": [
     {
@@ -312,6 +351,15 @@
     {
       "day": "2026-12-10",
       "at": "2026-12-10T12:16:22.036Z",
+      "total": 22,
+      "subtotal": 22,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 22
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-10T12:37:33.358Z",
       "total": 22,
       "subtotal": 22,
       "assessed": 5,
@@ -400,6 +448,165 @@
           "score": null,
           "evidence": [],
           "reason": "採点に必要な公式根拠を確認できていません。"
+        }
+      }
+    },
+    {
+      "at": "2026-12-10T12:16:22.036Z",
+      "rubricVersion": 3,
+      "percent": 22,
+      "assessed": 5,
+      "metrics": {
+        "overseas": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://www.biopharmadive.com/feeds/news/",
+              "title": "BioPharma Dive",
+              "page": "取得範囲",
+              "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://api.crossref.org/works?query.title=Bondlido&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-12",
+              "title": "学会登録書誌（Crossref・90日）",
+              "page": "取得範囲",
+              "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://investors.altoneuroscience.com/news/default.aspx",
+              "title": "Alto Neuroscience",
+              "page": "取得範囲",
+              "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:BONDLIDO&limit=1",
+              "title": "FDA Drugs@FDA / openFDA",
+              "page": "取得範囲",
+              "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://www.bondlido.com/",
+              "title": "Bondlido米国製品サイト",
+              "page": "取得範囲",
+              "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://terrainrx.com/",
+              "title": "Terrain Rx（現行の販売・製品情報）",
+              "page": "取得範囲",
+              "original": "直近30日の海外認知度：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で直近30日の海外認知度の該当情報なし（0点）。",
+          "status": "no_matches"
+        },
+        "industry": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://api.crossref.org/works?query.title=Bondlido&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-12",
+              "title": "学会登録書誌（Crossref・90日）",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://investors.altoneuroscience.com/news/default.aspx",
+              "title": "Alto Neuroscience",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:BONDLIDO&limit=1",
+              "title": "FDA Drugs@FDA / openFDA",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://www.bondlido.com/",
+              "title": "Bondlido米国製品サイト",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://terrainrx.com/",
+              "title": "Terrain Rx（現行の販売・製品情報）",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で直近90日の業界反応の該当情報なし（0点）。",
+          "status": "no_matches"
+        },
+        "development": {
+          "score": 20,
+          "evidence": [
+            {
+              "url": "https://contents.xj-storage.jp/xcontents/AS98942/6948e755/d8d5/4a33/8d0c/b34fabffe341/140120250925561941.pdf",
+              "title": "MRX-5LBT“Bondlido”米国における販売承認取得のお知らせ",
+              "page": "1",
+              "original": "ug Administration, FDA）より、成人の帯状疱疹後の神経疼痛を適応として販売承認を取得しましたのでお知 らせします。今後は、販売提携先の選定等の上市準備を進めて、2026年前半に米国での販売を開始 する計画です。 Bondlidoは、イ",
+              "publishedAt": "2025-09-25T08:50:00+09:00",
+              "asOf": "2025-09-25T08:50:00+09:00",
+              "confirmedAt": "2026-12-09T14:44:04.872Z",
+              "documentHash": "c6a19b3cfc2dd50ecd52c269a80286e398d81f3bbb27616cede11dc6e20cd6a8"
+            }
+          ],
+          "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+          "status": "evaluated"
+        },
+        "partnership": {
+          "score": 2,
+          "evidence": [
+            {
+              "url": "https://contents.xj-storage.jp/xcontents/AS98942/920fc8bd/32e8/4888/99a1/f1f32d6e7612/140120261030560641.pdf",
+              "title": "Terrainとの米国における“Bondlido”販売提携と上市時期について",
+              "page": "1",
+              "original": "ダ州リノ、以下「Terrain」）と米国 での販売提携について法的拘束力のある契約条件書を締結して、販売ライセンス契約に関する条件 詳細を詰めています（2026年５月15日付「Terrainとの米国における“Bondlido”販売提携について」ご ",
+              "publishedAt": "2026-10-30T15:30:00+09:00",
+              "asOf": "2026-10-30T15:30:00+09:00",
+              "confirmedAt": "2026-12-09T14:44:04.872Z",
+              "documentHash": "a8858826aeb1ee7ef54a1de4818e888f4d2eda4ac9d6c06e2be374fd3a5d9d56"
+            }
+          ],
+          "reason": "現在有効と確認できる事業提携を1話題4点、法的拘束力のある基本条件合意は2点、最大20点。解消・失効・返還済み、交渉・予定だけは加点しない。",
+          "status": "evaluated"
+        },
+        "novelty": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://www.xj-storage.jp/public-list/GetList2.aspx?company=AS98942&len=100&output=json",
+              "title": "直近30日の重要材料の取得記録",
+              "page": "取得範囲",
+              "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:22.036Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で直近30日の重要材料の該当情報なし（0点）。",
+          "status": "no_matches"
         }
       }
     }
@@ -539,6 +746,114 @@
         "details": {},
         "matchCount": 1,
         "error": null
+      },
+      "google-partner": {
+        "name": "Google News RSS・partner",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%22Terrain+Pharmaceuticals%22+OR+%28%22Terrain+Rx%22+Bondlido%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:33.064Z",
+        "lastSuccessAt": "2026-12-10T12:37:33.064Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "fabd294b3051e04b56b111af7a1500695d8568c7d3f1352411e9ed2152b0b8e7",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null,
+        "query": "\"Terrain Pharmaceuticals\" OR (\"Terrain Rx\" Bondlido) when:90d",
+        "group": "partner",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "partner",
+          "query": "\"Terrain Pharmaceuticals\" OR (\"Terrain Rx\" Bondlido) when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "google-company": {
+        "name": "Google News RSS・company",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28MedRx+%28pharma+OR+pharmaceutical+OR+lidocaine+OR+%22MRX-5LBT%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:33.064Z",
+        "lastSuccessAt": "2026-12-10T12:37:33.064Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "18b8f854a210c141ca23012fb0a544e373e57ea070fcf78d59b6994ed02bafa2",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null,
+        "query": "MedRx (pharma OR pharmaceutical OR lidocaine OR \"MRX-5LBT\") when:90d",
+        "group": "company",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "company",
+          "query": "MedRx (pharma OR pharmaceutical OR lidocaine OR \"MRX-5LBT\") when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "google-products": {
+        "name": "Google News RSS・products",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28Bondlido+OR+%22MRX-5LBT%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:33.064Z",
+        "lastSuccessAt": "2026-12-10T12:37:33.064Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "6f683c9210829441e7db1adb15d2466047d4456176b2cf8370486ce5526a5420",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null,
+        "query": "Bondlido OR \"MRX-5LBT\" when:90d",
+        "group": "products",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "products",
+          "query": "Bondlido OR \"MRX-5LBT\" when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
       }
     },
     "items": [
@@ -622,7 +937,18 @@
           "asOf": "2025-09-24"
         }
       }
-    ]
+    ],
+    "searchCoverage": {
+      "status": "limited",
+      "sufficient": false,
+      "completedGroups": [
+        "partner",
+        "company",
+        "products"
+      ],
+      "failedGroups": [],
+      "reason": "設定検索の取得成否と検索範囲の十分性は別。英語版RSS・索引収録・記事上限に制約があり、全世界の情報なしを証明しません。"
+    }
   },
   "company": "medrx",
   "sources": {

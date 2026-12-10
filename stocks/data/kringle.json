@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "rubricVersion": 3,
-  "total": 25,
-  "subtotal": 25,
+  "total": 29,
+  "subtotal": 29,
   "assessed": 5,
-  "percent": 25,
+  "percent": 29,
   "provisional": false,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-10T12:16:21.382Z",
-  "lastCheckedAt": "2026-12-10T12:16:21.382Z",
+  "updatedAt": "2026-12-10T12:37:31.251Z",
+  "lastCheckedAt": "2026-12-10T12:37:31.251Z",
   "status": "updated",
   "metrics": {
     "overseas": {
-      "score": 2,
+      "score": 6,
       "evidence": [
         {
           "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
@@ -29,6 +29,29 @@
           "sourceId": "claris",
           "retrievalStatus": "success",
           "asOf": "2026-12-07"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+          "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-12-04T18:18:13.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-04T18:18:13.000Z"
         }
       ],
       "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
@@ -92,7 +115,7 @@
           "title": "直近30日の重要材料の取得記録",
           "page": "取得範囲",
           "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:21.382Z",
+          "asOf": "2026-12-10T12:37:31.251Z",
           "kind": "coverage"
         }
       ],
@@ -320,7 +343,9 @@
     "e2c1b1ad28e1dd980f68267f62ac723bd4030ba72edadeb7ae7671c2aa601e1b",
     "fdd8691afe924182b14a08735d8dc1a14184b9863c012cb0573545774cd6a4db",
     "bef8d86cce169530e0bab06be237e0ec026866ccd4ad0054c046adc0b87fc353",
-    "2381c1753e0aa66c4beeb372246b238d4f65c25288cb9266c62b8efbf7a2b8aa"
+    "2381c1753e0aa66c4beeb372246b238d4f65c25288cb9266c62b8efbf7a2b8aa",
+    "05f53105d0d6888fe67df13d18626430fbf403350f0fd51136c99c71fac98b55",
+    "72a92e2ec5d6094c6e8a318ffff7f91aafb6190962ca766904fa1139a4be7d76"
   ],
   "history": [
     {
@@ -346,6 +371,15 @@
       "assessed": 5,
       "rubricVersion": 3,
       "percent": 25
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-10T12:37:31.251Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 29
     }
   ],
   "assessmentRevisions": [
@@ -421,6 +455,101 @@
           "score": null,
           "evidence": [],
           "reason": "採点に必要な公式根拠を確認できていません。"
+        }
+      }
+    },
+    {
+      "at": "2026-12-10T12:16:21.382Z",
+      "rubricVersion": 3,
+      "percent": 25,
+      "assessed": 5,
+      "metrics": {
+        "overseas": {
+          "score": 2,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+              "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+              "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-12-07",
+              "needsDetail": false,
+              "sourceId": "claris",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-07"
+            }
+          ],
+          "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
+          "status": "evaluated"
+        },
+        "industry": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+              "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": true,
+              "publishedAt": "2026-10-11",
+              "needsDetail": false,
+              "sourceId": "claris",
+              "retrievalStatus": "success",
+              "asOf": "2026-10-11"
+            }
+          ],
+          "reason": "直近90暦日の学会掲載・規制判断・提携先の具体的な臨床結果や協業実施を1話題4点、最大20点。古い論文、予定だけの発表、日付不明は加点しない。好評・有効性の保証ではない。",
+          "status": "evaluated"
+        },
+        "development": {
+          "score": 15,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 4頁",
+              "original": "追加試験を実施中。承認申請時期は未定。",
+              "asOf": "2026-11-21"
+            }
+          ],
+          "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+          "status": "evaluated"
+        },
+        "partnership": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 7頁",
+              "original": "国内の独占的販売許諾等に関する契約を締結。販売開始日・承認日は未定です。",
+              "asOf": "2026-09"
+            }
+          ],
+          "reason": "現在有効と確認できる事業提携を1話題4点、法的拘束力のある基本条件合意は2点、最大20点。解消・失効・返還済み、交渉・予定だけは加点しない。",
+          "status": "evaluated"
+        },
+        "novelty": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://www.kringle-pharma.com/ir_info/news/",
+              "title": "直近30日の重要材料の取得記録",
+              "page": "取得範囲",
+              "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:21.382Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で直近30日の重要材料の該当情報なし（0点）。",
+          "status": "no_matches"
         }
       }
     }
@@ -591,6 +720,256 @@
         "error": null,
         "items": [],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
+      },
+      "google-company": {
+        "name": "Google News RSS・company",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%22Kringle+Pharma%22+OR+%22Kringle+Pharmaceuticals%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:30.894Z",
+        "lastSuccessAt": "2026-12-10T12:37:30.894Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "93b7be53438858bdb179d68230b3f0247c22095ae804f10badefd9489d35bba8",
+        "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT0NnMFZhdWF0SFJiU3ZDa3pnZEU1Z2pfNjU2TDBxY1MyYm8zdHRCa2pxRmc2czFCZkdILVBteXptV091emdZZjc2YWVlQjEtZ3Q0UWFGRld0OHRiT0MzYmRKSlZURGZvUV9YeE92b0w2UmZxT1N0VHJzcnhnOW84cEV6VEZZSFEtNHpHYjRR?oc=5",
+            "title": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+            "original": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Tokyo Brief",
+            "publisherURL": "https://tokyobrief.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-09-16T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdmg3b2lkaU5Vc1kwXzZSMGpNSjNqT1dtOFNUZnFBTXVsd3hXUjlSS3ZfZVlKYUxQNTV4dWhiVlU0S19LX0JRQXRkVDE1bWk0VV85RUQzenhNakxia29oUTBDVGlLbDhJYTVxT1pnVEhCN2l4Q1Y2MWtVOXBFT3gyREpIRFBlV1FPMnBzU1MtZlNBVVppZGFianBScmx6bExjOFhfY1FFSFUwY2NGdDlFemZJc1p1YTd5UzZ4d0RnTWE?oc=5",
+            "title": "Kringle Pharma Reports Fiscal 2026 Results",
+            "original": "Kringle Pharma Reports Fiscal 2026 Results",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "The Globe and Mail",
+            "publisherURL": "https://www.theglobeandmail.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-11-24T08:00:00.000Z",
+            "windowEligible": false,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "syndication_unresolved"
+            },
+            "industry": false
+          }
+        ],
+        "details": {},
+        "matchCount": 2,
+        "error": null,
+        "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
+        "group": "company",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "company",
+          "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 2,
+          "accepted": 2,
+          "retained": 2,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "google-products": {
+        "name": "Google News RSS・products",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%28HGF+OR+%22hepatocyte+growth+factor%22+OR+%22KP-100%22%29+%28Kringle+OR+Claris+OR+%22CSB-001%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:30.894Z",
+        "lastSuccessAt": "2026-12-10T12:37:30.894Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "e8a707e37ea42823acee713d7845d6da544a1710fc0bfcaef5e959279c378352",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null,
+        "query": "(HGF OR \"hepatocyte growth factor\" OR \"KP-100\") (Kringle OR Claris OR \"CSB-001\") when:90d",
+        "group": "products",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "products",
+          "query": "(HGF OR \"hepatocyte growth factor\" OR \"KP-100\") (Kringle OR Claris OR \"CSB-001\") when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "google-partner": {
+        "name": "Google News RSS・partner",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%22Claris+Bio%22+OR+%22Claris+Biotherapeutics%22+OR+%22CSB-001%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:30.894Z",
+        "lastSuccessAt": "2026-12-10T12:37:30.894Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "80c03c31425e0d6370a5f5ab79e5c2b71daafa88ba0a4466fd5b6ce9c24a4039",
+        "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+            "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+            "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Yahoo Finance",
+            "publisherURL": "https://finance.yahoo.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-12-04T18:18:13.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdk9RNGdIQlZkQ1o0Y1pzUVZDMkdPTlJ5NmVoa3JyQURvSFQwR3VqVTJfWUczT3dtaUNkdTJyNmNnY2U1bmk1eldONF9mVFVXZEEzYkZPUlBfaDlod0JUOFNBenJJR3NEMmUyVkJCRklDTDZvR1hvbEpEOE9jZWRJaFN1MVBqWU5fZ3d1T3FlNGR1MzBlMVVPOHlCTFp2TzVoSXc0UjlxQ0dZUDEtTGF3YWgzVQ?oc=5",
+            "title": "Claris Biotherapeutics Appoints Kawa Chiu Chief Technology Officer",
+            "original": "Claris Biotherapeutics Appoints Kawa Chiu Chief Technology Officer",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "VisionMonday.com",
+            "publisherURL": "https://www.visionmonday.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-12-01T05:21:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+            "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+            "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Wisevoter",
+            "publisherURL": "https://wisevoter.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-10-11T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+            "title": "Claris Biotherapeutics moving HQ from Jersey City",
+            "original": "Claris Biotherapeutics moving HQ from Jersey City",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "NJBIZ",
+            "publisherURL": "https://njbiz.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-09-29T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQS0VWeHdIRXcyNVFwRlhmaTlnYzVGSEhiQVhrNHdWVFVZR215aXowM3RoZ2FoNVNXN3pUWEYxNlNobGpyWTBGV0c3MFlSUXlMN0RBdnlBcVdWeEFpUl8zVkVuMFR0OFhkZVhiRklqcEFMT3FsLXFyNExpcTVtbm9aTzRtemJIOGllUU5sOFRWb3NsdnVSeC1uTWF1UGNIUlprdDMzVnpIYURrajhPbHN5ek8tY3lPTldweU5RUS1oeFU5bGlMMERsMlRFT0tHZGtDNmItNWVOVmVRREJ5VkR2Qnplc1lUajBYUXUxM3FPQdIB9AFBVV95cUxPUVVfN2Z4QVBudks0MXIxUEcwR3M3RUEwUU5EWkFIOXQ1M0FQZmlHa2paWDhpR1BsTEZDWGJhVWlxY3NNOXRGaHVlWGFCVXVIWFIyQ2ZHOG90QlZpNmN2Zm1RdUlrNXBwaFRZX2F2aHNRZmhCblRjeFJJeE1yYklrT0I2TlZlcTBmTlBlMjFGdHNRYTJwcnNFMk1JRGtuQXZ1N3RnUGROOUlSbmhTZFl3VE5WOVREMDdBc2p6TV9RNWo4YXYydGZkSVpTWmpESm82VGFscmM4X0tIWjVseXAtekZxbDhIak1mUjdFb3pjTzdZMnY2?oc=5",
+            "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+            "original": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "The Manila Times",
+            "publisherURL": "https://www.manilatimes.net/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-12-07T13:23:47.000Z",
+            "windowEligible": false,
+            "syndicated": true,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          }
+        ],
+        "details": {},
+        "matchCount": 5,
+        "error": null,
+        "query": "\"Claris Bio\" OR \"Claris Biotherapeutics\" OR \"CSB-001\" when:90d",
+        "group": "partner",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "partner",
+          "query": "\"Claris Bio\" OR \"Claris Biotherapeutics\" OR \"CSB-001\" when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 7,
+          "accepted": 5,
+          "retained": 5,
+          "excluded": {
+            "unrelated": 2,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
       }
     },
     "items": [
@@ -648,6 +1027,116 @@
         "publishedAt": "2026-10-11",
         "needsDetail": false,
         "sourceId": "claris",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT0NnMFZhdWF0SFJiU3ZDa3pnZEU1Z2pfNjU2TDBxY1MyYm8zdHRCa2pxRmc2czFCZkdILVBteXptV091emdZZjc2YWVlQjEtZ3Q0UWFGRld0OHRiT0MzYmRKSlZURGZvUV9YeE92b0w2UmZxT1N0VHJzcnhnOW84cEV6VEZZSFEtNHpHYjRR?oc=5",
+        "title": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+        "original": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Tokyo Brief",
+        "publisherURL": "https://tokyobrief.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-09-16T07:00:00.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdmg3b2lkaU5Vc1kwXzZSMGpNSjNqT1dtOFNUZnFBTXVsd3hXUjlSS3ZfZVlKYUxQNTV4dWhiVlU0S19LX0JRQXRkVDE1bWk0VV85RUQzenhNakxia29oUTBDVGlLbDhJYTVxT1pnVEhCN2l4Q1Y2MWtVOXBFT3gyREpIRFBlV1FPMnBzU1MtZlNBVVppZGFianBScmx6bExjOFhfY1FFSFUwY2NGdDlFemZJc1p1YTd5UzZ4d0RnTWE?oc=5",
+        "title": "Kringle Pharma Reports Fiscal 2026 Results",
+        "original": "Kringle Pharma Reports Fiscal 2026 Results",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "The Globe and Mail",
+        "publisherURL": "https://www.theglobeandmail.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-11-24T08:00:00.000Z",
+        "windowEligible": false,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "syndication_unresolved"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+        "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+        "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Yahoo Finance",
+        "publisherURL": "https://finance.yahoo.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-12-04T18:18:13.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-partner",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+        "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+        "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Wisevoter",
+        "publisherURL": "https://wisevoter.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-10-11T07:00:00.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-partner",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+        "title": "Claris Biotherapeutics moving HQ from Jersey City",
+        "original": "Claris Biotherapeutics moving HQ from Jersey City",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "NJBIZ",
+        "publisherURL": "https://njbiz.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-09-29T07:00:00.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-partner",
         "retrievalStatus": "success"
       }
     ],
@@ -746,8 +1235,127 @@
           "retrievalStatus": "success",
           "asOf": "2026-10-11"
         }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT0NnMFZhdWF0SFJiU3ZDa3pnZEU1Z2pfNjU2TDBxY1MyYm8zdHRCa2pxRmc2czFCZkdILVBteXptV091emdZZjc2YWVlQjEtZ3Q0UWFGRld0OHRiT0MzYmRKSlZURGZvUV9YeE92b0w2UmZxT1N0VHJzcnhnOW84cEV6VEZZSFEtNHpHYjRR?oc=5",
+          "title": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+          "original": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-16T07:00:00.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+          "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-12-04T18:18:13.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-04T18:18:13.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+          "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Wisevoter",
+          "publisherURL": "https://wisevoter.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-10-11T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11T07:00:00.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+          "title": "Claris Biotherapeutics moving HQ from Jersey City",
+          "original": "Claris Biotherapeutics moving HQ from Jersey City",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "NJBIZ",
+          "publisherURL": "https://njbiz.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-09-29T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-29T07:00:00.000Z"
+        }
       }
-    ]
+    ],
+    "searchCoverage": {
+      "status": "limited",
+      "sufficient": false,
+      "completedGroups": [
+        "company",
+        "products",
+        "partner"
+      ],
+      "failedGroups": [],
+      "reason": "設定検索の取得成否と検索範囲の十分性は別。英語版RSS・索引収録・記事上限に制約があり、全世界の情報なしを証明しません。"
+    }
   },
   "company": "kringle",
   "sources": {

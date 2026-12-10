@@ -8,8 +8,8 @@
   "provisional": false,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-10T12:16:21.282Z",
-  "lastCheckedAt": "2026-12-10T12:16:21.282Z",
+  "updatedAt": "2026-12-10T12:37:30.813Z",
+  "lastCheckedAt": "2026-12-10T12:37:30.813Z",
   "status": "updated",
   "metrics": {
     "overseas": {
@@ -78,7 +78,7 @@
           "title": "現在有効な提携の取得記録",
           "page": "取得範囲",
           "original": "現在有効な提携：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:16:21.282Z",
+          "asOf": "2026-12-10T12:37:30.813Z",
           "kind": "coverage"
         }
       ],
@@ -218,7 +218,8 @@
     "b1021f0d1f69b126be051bbba423c9bcae8c947fee1307e34436bb6960f22182",
     "d38ce293a0673d75553622a87d601c481ed6e89a8ec8dcd259da8b056034fb72",
     "e5c23efa51563e2b2ba6bd328b9245af54724339fbb529746bfa95284b7818d8",
-    "493e843249c03cba0b132ba56e528ced0a37368ec9d9ef9ae84c072042e3b828"
+    "493e843249c03cba0b132ba56e528ced0a37368ec9d9ef9ae84c072042e3b828",
+    "ae06270f5a5fd7105e1cfd12137797233db9c28de464550e2ff3cd18359b59ef"
   ],
   "history": [
     {
@@ -239,6 +240,15 @@
     {
       "day": "2026-12-10",
       "at": "2026-12-10T12:16:21.282Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 29
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-10T12:37:30.813Z",
       "total": 29,
       "subtotal": 29,
       "assessed": 5,
@@ -726,6 +736,114 @@
           }
         ],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
+      },
+      "google-products": {
+        "name": "Google News RSS・products",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28CBP501+OR+%22CBP-501%22+OR+%22FUJI-PanC01%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:30.069Z",
+        "lastSuccessAt": "2026-12-10T12:37:30.069Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "e37c2ff5a9d9154b73148c7b510582f0844dc9f5cce548c9e84f2778c4270f99",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null,
+        "query": "CBP501 OR \"CBP-501\" OR \"FUJI-PanC01\" when:90d",
+        "group": "products",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "products",
+          "query": "CBP501 OR \"CBP-501\" OR \"FUJI-PanC01\" when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "google-company": {
+        "name": "Google News RSS・company",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%22CanBas%22+%28pharma+OR+oncology+OR+pancreatic+OR+CBP501%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:30.069Z",
+        "lastSuccessAt": "2026-12-10T12:37:30.069Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "4dddd3ecbda8e4849fdc30a0d95215f19167564bf95f3beeaea94b7f26db60b0",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null,
+        "query": "\"CanBas\" (pharma OR oncology OR pancreatic OR CBP501) when:90d",
+        "group": "company",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "company",
+          "query": "\"CanBas\" (pharma OR oncology OR pancreatic OR CBP501) when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "google-europe": {
+        "name": "Google News RSS・europe",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%28CBP501+OR+%22FUJI-PanC01%22%29+%28CTIS+OR+trial+OR+essai+OR+Studie+OR+ensayo+OR+sperimentazione+OR+Europe%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-10T12:37:30.069Z",
+        "lastSuccessAt": "2026-12-10T12:37:30.069Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "b21d9ff1c32568409a980d4328ca829ec42fee79142e42b93427e064c4fa694a",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null,
+        "query": "(CBP501 OR \"FUJI-PanC01\") (CTIS OR trial OR essai OR Studie OR ensayo OR sperimentazione OR Europe) when:90d",
+        "group": "europe",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "europe",
+          "query": "(CBP501 OR \"FUJI-PanC01\") (CTIS OR trial OR essai OR Studie OR ensayo OR sperimentazione OR Europe) when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
       }
     },
     "items": [
@@ -1147,7 +1265,18 @@
           "asOf": "2026-11-23"
         }
       }
-    ]
+    ],
+    "searchCoverage": {
+      "status": "limited",
+      "sufficient": false,
+      "completedGroups": [
+        "products",
+        "company",
+        "europe"
+      ],
+      "failedGroups": [],
+      "reason": "設定検索の取得成否と検索範囲の十分性は別。英語版RSS・索引収録・記事上限に制約があり、全世界の情報なしを証明しません。"
+    }
   },
   "company": "canbas",
   "sources": {

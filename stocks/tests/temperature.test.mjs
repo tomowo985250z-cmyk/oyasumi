@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {assess,uniqueEvidence,validateTemperature,temperatureSummary} from '../temperature-model.mjs';
 import {parseExternal,collectExternal,sourcesFor,deduplicateExternal,externalSignals} from '../scripts/external.mjs';
 import {candidatesFor,materialIdentity} from '../scripts/temperature.mjs';
+import {newsSources,parseNews,newsCoverage} from '../scripts/news-rss.mjs';
 import {normalizeIR,documentSignals,officialURL,update} from '../../medrx/scripts/update.mjs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -88,6 +89,19 @@ test('日本発の英語記事・予定・製品ナビを海外評価や実施�
 test('外部取得失敗は既存根拠を保持し、失敗後も23時間は再取得しない',async()=>{
  const prior={schemaVersion:1,sources:{media:{items:[{...e,publisher:'媒体',kind:'media',foreign:true}],lastSuccessAt:'2026-12-08T05:00:00Z',lastAttemptAt:'2026-12-08T05:00:00Z'}}};let calls=0;
  const fetchImpl=async()=>{calls++;return new Response('unavailable',{status:503});};
- const a=await collectExternal('kringle',{previous:prior,fetchImpl,now:new Date('2026-12-10T05:00:00Z')});assert.equal(a.sources.media.items[0].url,e.url);assert.equal(a.sources.media.result,'failed');assert.equal(calls,3);
- await collectExternal('kringle',{previous:a,fetchImpl,now:new Date('2026-12-10T06:00:00Z')});assert.equal(calls,3);
+ const a=await collectExternal('kringle',{previous:prior,fetchImpl,now:new Date('2026-12-10T05:00:00Z')});assert.equal(a.sources.media.items[0].url,e.url);assert.equal(a.sources.media.result,'failed');assert.equal(calls,6);assert.equal(a.searchCoverage.status,'incomplete');
+ await collectExternal('kringle',{previous:a,fetchImpl,now:new Date('2026-12-10T06:00:00Z')});assert.equal(calls,6);
+});
+test('Google RSSの日付・会社名を確認し、転載・自社・国内発信・重複を除外',()=>{
+ const source=newsSources('joby')[0],at='2026-12-10T05:00:00Z';
+ const item=(heading,publisher='FlightGlobal',host='https://www.flightglobal.com',date='Thu, 03 Dec 2026 08:00:00 GMT',id='1')=>'<item><title>'+heading+' - '+publisher+'</title><link>https://news.google.com/rss/articles/'+id+'</link><pubDate>'+date+'</pubDate><source url="'+host+'">'+publisher+'</source></item>';
+ const body='<rss><channel>'+item('Joby Aviation FAA certification advances')+item('Joby Aviation FAA certification advances','Yahoo Finance','https://finance.yahoo.com',undefined,'2')+item('Camera accessories by Joby')+item('Joby Aviation old update',undefined,undefined,'Wed, 03 Dec 2025 08:00:00 GMT')+item('Joby Aviation signed deal','PR Newswire','https://www.prnewswire.com',undefined,'3')+item('Joby Aviation self release','Joby Aviation','https://ir.jobyaviation.com',undefined,'4')+item('Joby Aviation Japan update','Nikkei Asia','https://asia.nikkei.com',undefined,'5')+'</channel></rss>';
+ const rows=parseNews(source,body,'joby',at);assert.equal(rows.length,5);assert.equal(rows.searchCoverage.received,7);assert.equal(rows.searchCoverage.excluded.unrelated,1);assert.equal(rows.searchCoverage.excluded.date,1);assert.equal(rows.searchCoverage.sufficient,false);
+ const unique=deduplicateExternal(rows);assert.equal(unique.length,4);const signals=externalSignals(unique);assert.equal(signals.length,1);assert.equal(signals[0].evidence.publisher,'FlightGlobal');assert.equal(signals[0].evidence.verification.article,'not_fetched');
+ assert.equal(newsCoverage({a:{query:'Joby',group:'company',result:'success'}}).status,'limited');assert.equal(newsCoverage({a:{query:'Joby',group:'company',result:'failed'}}).status,'incomplete');
+ assert.throws(()=>parseNews(source,'<html>error</html>','joby',at));
+ assert.equal(newsSources('kringle').some(s=>s.query.includes('HGF')&&s.query.includes('Claris')),true);assert.equal(newsSources('canbas').some(s=>s.query.includes('FUJI-PanC01')&&s.query.includes('CTIS')),true);
+ assert.equal(deduplicateExternal([{...e,title:'Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer'},{...e,url:e.url+'/copy',title:'Claris Biotherapeutics Appoints Kawa Chiu Chief Technology Officer'}]).length,1);
+ const ignored=parseNews(source,'<rss><channel>'+item('Joby Aviation auto-aggregated results','The Globe and Mail','https://www.theglobeandmail.com',undefined,'8')+item('Joby Aviation social post','Instagram','https://www.instagram.com',undefined,'9')+item('Joby Aviation domestic report','Local News','https://example.co.jp',undefined,'10')+'</channel></rss>','joby',at);assert.equal(externalSignals(ignored).length,0);
+ assert.equal(parseNews(source,'<rss><channel>'+Array.from({length:20},(_,i)=>item('Joby Aviation flight report '+i,undefined,undefined,undefined,String(i))).join('')+'</channel></rss>','joby',at).length,8);
 });

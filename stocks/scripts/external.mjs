@@ -3,6 +3,7 @@
 import {createHash} from 'node:crypto';
 import {plain} from '../../kringle/scripts/sources.mjs';
 import {safeURL,titleKey,day,inWindow} from '../temperature-model.mjs';
+import {newsSources,parseNews,headlineKey,newsCoverage} from './news-rss.mjs';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const identities={canbas:/\bCBP[ -]?501\b|\bCanBas\s+(?:Co|Ltd)/i,kringle:/\bKringle\s+Pharma|\bKP[ -]?100(?:IT|LI)\b|\bCSB[ -]?001\b/i,joby:/\bJoby(?:\s+Aviation)?\b/i,medrx:/\bMRX[ -]?(?:4TZT|5LBT|7MLL|9FLT|6LDT)\b|\bBondlido\b|\bTerrain\s+Pharmaceuticals\b|\bALTO[ -]?101\b|\bMEDRx\s+(?:Co|USA)/i};
 const queries={canbas:'CBP501',kringle:'CSB-001',joby:'"Joby Aviation"',medrx:'Bondlido'};
@@ -20,7 +21,7 @@ export function sourcesFor(company,at=new Date().toISOString()){const since=day(
  ...company==='medrx'?[{id:'fda',kind:'regulator',name:'FDA Drugs@FDA / openFDA',url:'https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:BONDLIDO&limit=1',format:'fda'},
  {id:'terrain',kind:'partner',name:'Terrain Rx（現行の販売・製品情報）',url:'https://terrainrx.com/',format:'catalog',marker:/Terrain/i},
  {id:'bondlido',kind:'partner',name:'Bondlido米国製品サイト',url:'https://www.bondlido.com/',format:'catalog',marker:/BONDLIDO|Bondlido/i}]:[]
- ];}
+ ,...newsSources(company)];}
 const title=v=>plain(String(v||'').replace(/^<!\[CDATA\[|\]\]>$/g,''));
 function allowedLink(value,source){const url=safeURL(value);if(!url)return null;const host=new URL(url).hostname,base=new URL(source.url).hostname.replace(/^www\./,'');return host===base||host.endsWith('.'+base)?url:null;}
 const entry=(source,url,heading,extra={})=>({url,title:title(heading),original:title(heading),page:source.kind==='society'?'出版社・学会登録書誌':'公開見出し',publisher:source.name,kind:source.kind,foreign:source.foreign!==false,...extra});
@@ -33,8 +34,9 @@ export function publicationDate(body,url=''){
  const date=text.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2}),?\s+(20\d{2})\b/i)?.[0];return date&&Number.isFinite(Date.parse(date))?new Date(date.replaceAll('.','')).toISOString().slice(0,10):null;
 }
 const reacted=t=>/releases?.*(?:data|results)|reports?.*(?:topline|clinical|results)|(?:signs?|enters?|completes?|establishes?|launch).*(?:agreement|partnership|collaboration|venture|alliance)|(?:initiates?|completes?).*(?:trial|study)|(?:presents?).*(?:data|results)/i.test(t)&&!/\bto (?:present|host)|\bwill\b|upcoming|planned|financial results|investor conference/i.test(t);
-export function parseExternal(source,body,company){
+export function parseExternal(source,body,company,at=new Date().toISOString()){
  const matches=t=>identities[company].test(t),out=[];
+ if(source.format==='google-news')return parseNews(source,body,company,at);
  if(source.format==='crossref'){
   const j=JSON.parse(body);if(j.status!=='ok'||!Array.isArray(j.message?.items))throw Error('Crossref書誌形式エラー');
   for(const i of j.message.items){const heading=title(i.title?.[0]),publisher=title(i.publisher);
@@ -74,7 +76,7 @@ export function parseExternal(source,body,company){
  return out;
 }
 export function deduplicateExternal(items){const urls=new Set(),topics=new Set();return items.filter(i=>{
- const url=safeURL(i.url),topic=i.topicId||titleKey(i.title.replace(/^abstract\s+[\w.-]+\s*:\s*/i,''));if(!url||urls.has(url)||topics.has(topic))return false;urls.add(url);topics.add(topic);return true;
+ const url=safeURL(i.url),topic=i.topicId||headlineKey(i.title.replace(/^abstract\s+[\w.-]+\s*:\s*/i,''));if(!url||urls.has(url)||topics.has(topic))return false;urls.add(url);topics.add(topic);return true;
 });}
 export function externalSignals(items){return items.flatMap(i=>[
  ...i.foreign&&i.windowEligible!==false?[{category:'overseas',independentOfficial:true,evidence:{...i,asOf:i.publishedAt||null}}]:[],
@@ -95,16 +97,16 @@ async function retrieve(source,prior,fetchImpl){
 export async function collectExternal(company,{previous,fetchImpl=fetch,now=new Date(),force=false,data,health}={}){
  const at=now.toISOString(),state=structuredClone(previous||{schemaVersion:1,sources:{}});
  await Promise.all(sourcesFor(company,at).map(async source=>{
-  const prior=state.sources[source.id],compatible=prior?.parserVersion===3&&prior?.url===source.url&&prior?.kind===source.kind;if(!force&&compatible&&prior?.lastAttemptAt&&Date.parse(at)-Date.parse(prior.lastAttemptAt)<23*3600000)return;
-  try{const r=await retrieve(source,compatible?prior:null,fetchImpl),fresh=r.unchanged?[]:parseExternal(source,r.body,company),details=structuredClone(prior?.details||{});
+  const version=source.format==='google-news'?4:3,prior=state.sources[source.id],compatible=prior?.parserVersion===version&&prior?.url===source.url&&prior?.kind===source.kind;if(!force&&compatible&&prior?.lastAttemptAt&&Date.parse(at)-Date.parse(prior.lastAttemptAt)<23*3600000)return;
+  try{const r=await retrieve(source,compatible?prior:null,fetchImpl),fresh=r.unchanged?[]:parseExternal(source,r.body,company,at),details=structuredClone(prior?.details||{});
    for(const item of fresh.filter(e=>e.needsDetail).slice(0,3)){
     const p=details[item.url],doc=await retrieve({...source,url:item.url},p,fetchImpl);if(doc.unchanged){Object.assign(item,p.item||{exclude:true});continue;}
     const scoped=doc.body.slice(Math.max(0,doc.body.search(/<h1\b/i))).split(/(?:About Claris|About Terrain|Forward-Looking Statements)/i)[0],text=plain(scoped),match=text.match(identities[company]);
     Object.assign(item,{publishedAt:publicationDate(doc.body,item.url),needsDetail:false,...match?{original:text.slice(Math.max(0,match.index-30),match.index+170)}:{exclude:true}});details[item.url]={hash:doc.hash,etag:doc.etag,lastModified:doc.lastModified,lastSuccessAt:at,item:{...item}};
    }
-   const usable=fresh.filter(e=>!e.exclude&&!e.needsDetail),freshURLs=new Set(fresh.map(i=>i.url)),merged=deduplicateExternal([...(prior?.items||[]).filter(i=>!freshURLs.has(i.url)).map(i=>({...i,publishedAt:i.publishedAt||publicationDate('',i.url)})),...usable]);
-   state.sources[source.id]={name:source.name,kind:source.kind,url:source.url,result:'success',parserVersion:3,lastAttemptAt:at,lastSuccessAt:at,etag:r.etag||prior?.etag||null,lastModified:r.lastModified||prior?.lastModified||null,hash:r.hash||prior?.hash||null,items:merged,details,matchCount:merged.length,error:null};
-  }catch(e){state.sources[source.id]={...prior,name:source.name,kind:source.kind,url:source.url,result:'failed',parserVersion:3,lastAttemptAt:at,lastSuccessAt:prior?.lastSuccessAt||null,items:prior?.items||[],error:e.message};}
+   const usable=fresh.filter(e=>!e.exclude&&!e.needsDetail),freshURLs=new Set(fresh.map(i=>i.url));let merged=deduplicateExternal([...(source.query&&!compatible?[]:prior?.items||[]).filter(i=>!freshURLs.has(i.url)).map(i=>({...i,publishedAt:i.publishedAt||publicationDate('',i.url)})),...usable]);if(source.query)merged=merged.sort((a,b)=>Number(b.windowEligible)-Number(a.windowEligible)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,8);
+   state.sources[source.id]={name:source.name,kind:source.kind,url:source.url,result:'success',parserVersion:version,lastAttemptAt:at,lastSuccessAt:at,etag:r.etag||prior?.etag||null,lastModified:r.lastModified||prior?.lastModified||null,hash:r.hash||prior?.hash||null,items:merged,details,matchCount:merged.length,error:null,...source.query?{query:source.query,group:source.group,searchCoverage:fresh.searchCoverage||prior?.searchCoverage}:{}};
+  }catch(e){state.sources[source.id]={...prior,name:source.name,kind:source.kind,url:source.url,result:'failed',parserVersion:version,lastAttemptAt:at,lastSuccessAt:prior?.lastSuccessAt||null,items:prior?.items||[],error:e.message,...source.query?{query:source.query,group:source.group,searchCoverage:{status:'incomplete',sufficient:false,reason:'取得失敗のため検索範囲を確認できません。'}}:{}};}
  }));
  // Reuse daily regulator retrievals; registry listings alone do not earn points.
  if(company!=='medrx'){
@@ -113,5 +115,5 @@ export async function collectExternal(company,{previous,fetchImpl=fetch,now=new 
   if(company==='joby'&&items.some(i=>!i.publishedAt)&&status?.result==='success')try{for(const item of items.filter(i=>!i.publishedAt)){const doc=await retrieve({url:item.url},null,fetchImpl);item.publishedAt=publicationDate(doc.body,item.url);}}catch(e){status.result='failed';status.error=e.message;}
   state.sources.regulator={name:company==='canbas'?'CTIS・欧州8参加国':company==='joby'?'FAA':'ClinicalTrials.gov',kind:'regulator',url:company==='canbas'?'https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01':company==='joby'?'https://www.faa.gov/':'https://clinicaltrials.gov/',result:status?.result||'failed',lastAttemptAt:status?.lastAttemptAt||at,lastSuccessAt:status?.lastSuccessAt||null,error:status?.error||null,items,...company==='canbas'?{countries:snapshot?.record?.entries.map(e=>({country:e.id,approval:e.original?.approval,recruitment:e.original?.recruitment,decisionDate:e.fields?.['判断日'],sites:e.fields?.['公開施設数']}))||[]}:{},coverage:'既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。'};
  }
- state.items=deduplicateExternal(Object.entries(state.sources).flatMap(([id,s])=>(s.items||[]).map(i=>({...i,sourceId:id,retrievalStatus:s.result}))));state.signals=externalSignals(state.items.filter(i=>i.retrievalStatus==='success'));return state;
+ state.items=deduplicateExternal(Object.entries(state.sources).sort(([,a],[,b])=>Number(Boolean(a.query))-Number(Boolean(b.query))).flatMap(([id,s])=>(s.items||[]).map(i=>({...i,sourceId:id,retrievalStatus:s.result}))));state.signals=externalSignals(state.items.filter(i=>i.retrievalStatus==='success'));state.searchCoverage=newsCoverage(state.sources);return state;
 }
