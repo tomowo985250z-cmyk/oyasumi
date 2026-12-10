@@ -6,10 +6,10 @@
   "assessed": 5,
   "percent": 40,
   "provisional": false,
-  "delta": null,
-  "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-10T12:37:32.905Z",
-  "lastCheckedAt": "2026-12-10T12:37:32.905Z",
+  "delta": 0,
+  "deltaDay": "2026-12-10",
+  "updatedAt": "2026-12-10T20:51:47.597Z",
+  "lastCheckedAt": "2026-12-10T20:51:47.597Z",
   "status": "updated",
   "metrics": {
     "overseas": {
@@ -37,29 +37,6 @@
           "sourceId": "google-aviation",
           "retrievalStatus": "success",
           "asOf": "2026-11-18T08:00:00.000Z"
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRkR1MnE3QjdvZDk1Yk1rSDMya1hOc3pOSllwQXM1YlRxeWh2UUxCTGMxSmxRODU1MC1mV05TdTBybDYtRHRDYnBldTBUY1RkZ1UwYU1yN3NFOW5raUdEdUdBR1ExaWxsbzhaVUw5VFBreGFfSWpWVjRLdjJuWU9TSElUUVpiWGNmNVJ5US1mWDZSUVZsRlAzYUt6VmpXQU8wWUd3ZVltUVp6UTJfdklWM1YxZw?oc=5",
-          "title": "Joby and Archer Push eVTOL Passenger Flights to 2027",
-          "original": "Joby and Archer Push eVTOL Passenger Flights to 2027",
-          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Aviation International News",
-          "publisherURL": "https://www.ainonline.com/",
-          "kind": "media",
-          "foreign": true,
-          "publishedAt": "2026-11-11T08:00:00.000Z",
-          "windowEligible": true,
-          "syndicated": false,
-          "verification": {
-            "date": "RSS pubDate",
-            "relevance": "会社・製品の見出し照合",
-            "article": "not_fetched",
-            "origin": "RSS publisher"
-          },
-          "industry": false,
-          "sourceId": "google-aviation",
-          "retrievalStatus": "success",
-          "asOf": "2026-11-11T08:00:00.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNLVpDT05DRjc2V2ZESGlqM2VNanlaRDYtNjRoalllNU13MFJwRDlzeHFuOUZrenpydi1fNFp4ZmVBRjJZQlFoM2dUSUM4dHVMYl92SFJzWUI2VE1lUG5qa2Zfbl9UYWMxLW9OaC16M212dmNSNktIejFxMTU1ZlBkSFlIcDh1VWQwT2R3M3EzMVcxR0JjT2w3d05LU21kZGF5RWVTMHg5dEhOWHM4ZEFlNDgxcGFtSGZQNHR5M3NobGFmN3JKNVVHX0JR0gHcAUFVX3lxTE96anN5ZWZ6ZHNBck1MX29Ga3p6cmp3WTRSd0JLMFY2b3FzU1kxOGFQYlM5T2ZOcXQ2V1dJOERKNzdBbjV4aXEwUkdtMVMxdFIxMlVjOHBqZVlsakZGYjNMQVhFNEtOanQ4dEFFeUtpSTlWWFlSMjJaSVhCdWtZcHF5QkRzRzd4djdjNE5Xb1BJbEw2RkUxRm5mTThDNEJheFNJVWhqcDJJUmtVVGlhSzhIVFU3V2JJTGgzRktpemZHV1BqSTBfVjJIVmw4RkdndlZxcXM3UEczRWI1SmQ?oc=5",
@@ -303,15 +280,15 @@
           "title": "Toyota Global（日本発）",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:37:32.905Z",
+          "asOf": "2026-12-10T20:51:47.597Z",
           "kind": "coverage"
         },
         {
-          "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-12",
+          "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-13",
           "title": "学会登録書誌（Crossref・90日）",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:37:32.905Z",
+          "asOf": "2026-12-10T20:51:47.597Z",
           "kind": "coverage"
         },
         {
@@ -319,7 +296,7 @@
           "title": "FAA",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:37:32.905Z",
+          "asOf": "2026-12-10T20:51:47.597Z",
           "kind": "coverage"
         },
         {
@@ -327,7 +304,7 @@
           "title": "Toyota Global（日本発・製造協業の公表）",
           "page": "取得範囲",
           "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:37:32.905Z",
+          "asOf": "2026-12-10T20:51:47.597Z",
           "kind": "coverage"
         }
       ],
@@ -370,7 +347,7 @@
           "title": "直近30日の重要材料の取得記録",
           "page": "取得範囲",
           "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T12:37:32.905Z",
+          "asOf": "2026-12-10T20:51:47.597Z",
           "kind": "coverage"
         }
       ],
@@ -434,7 +411,12 @@
     "b52a0aa4d162d9e0761da31465d5c5172eff5c7e910c08fe16bb3c3bfe6d8983",
     "b636e4e02b4afa02b541a8d05fa5cc1fe506f9d4a9f805e3b386be90f910ed71",
     "e751d5895369b7add55c2d5b1f20a66b4bc2ec79f5de2f07c92c7e88f2634be2",
-    "ec7792792958cc6aafb1b9b8c4da856669a414d971dd2c85783e1b3483b1845f"
+    "ec7792792958cc6aafb1b9b8c4da856669a414d971dd2c85783e1b3483b1845f",
+    "2c5cdd993520f939090346ca550b91ffebff4a5431e021c2f32804f04a1d18fb",
+    "6bdb6fd8bc17f9cf19a0d310271651ed249f3de8dcf398d87f5e7e194771139f",
+    "74472ca71f6fe5498260b0c1f04f72bcf12036acfe3139e0f9a4c7de50b86101",
+    "e86ab545e87bc7a7ebbd2001f7ab529aaefcea35aaa9f5054dc6ba764553f1f5",
+    "f96814dab3ca2f5c151ade9b6387750ef3099041be04b92b56496786abb32b99"
   ],
   "history": [
     {
@@ -464,6 +446,15 @@
     {
       "day": "2026-12-10",
       "at": "2026-12-10T12:37:32.905Z",
+      "total": 40,
+      "subtotal": 40,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 40
+    },
+    {
+      "day": "2026-12-11",
+      "at": "2026-12-10T20:51:47.597Z",
       "total": 40,
       "subtotal": 40,
       "assessed": 5,
@@ -693,6 +684,379 @@
           "status": "no_matches"
         }
       }
+    },
+    {
+      "at": "2026-12-10T12:37:32.905Z",
+      "rubricVersion": 3,
+      "percent": 40,
+      "assessed": 5,
+      "metrics": {
+        "overseas": {
+          "score": 20,
+          "evidence": [
+            {
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQcmNuNEYtTmI3NWVUSlZyZUIxSm1KUE5YbGF6VHdxOGprZ3JiNkRTUU9mWTlIQ1pHQVdjbXJfamo5NWtSQkRNTjl4bHFqX3BLelZibFRXYkJSSXNGdEhuZ3RhYmxIQzB2QkxYbS1weHdPZ1cyaW1ITE9LZ0lZQ2FQYjdNR0NnS2xtTDVyZ3NwY2RvRTFsSWhGdnpWWmNwMWJIQzJxclRZMFFFSHVKbndQZ2FSbFVPN01LR29R?oc=5",
+              "title": "Skyports Certifies Second Dubai Vertiport For Joby’s Air Taxi Route",
+              "original": "Skyports Certifies Second Dubai Vertiport For Joby’s Air Taxi Route",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Aviation Week",
+              "publisherURL": "https://aviationweek.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-11-18T08:00:00.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-aviation",
+              "retrievalStatus": "success",
+              "asOf": "2026-11-18T08:00:00.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRkR1MnE3QjdvZDk1Yk1rSDMya1hOc3pOSllwQXM1YlRxeWh2UUxCTGMxSmxRODU1MC1mV05TdTBybDYtRHRDYnBldTBUY1RkZ1UwYU1yN3NFOW5raUdEdUdBR1ExaWxsbzhaVUw5VFBreGFfSWpWVjRLdjJuWU9TSElUUVpiWGNmNVJ5US1mWDZSUVZsRlAzYUt6VmpXQU8wWUd3ZVltUVp6UTJfdklWM1YxZw?oc=5",
+              "title": "Joby and Archer Push eVTOL Passenger Flights to 2027",
+              "original": "Joby and Archer Push eVTOL Passenger Flights to 2027",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Aviation International News",
+              "publisherURL": "https://www.ainonline.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-11-11T08:00:00.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-aviation",
+              "retrievalStatus": "success",
+              "asOf": "2026-11-11T08:00:00.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNLVpDT05DRjc2V2ZESGlqM2VNanlaRDYtNjRoalllNU13MFJwRDlzeHFuOUZrenpydi1fNFp4ZmVBRjJZQlFoM2dUSUM4dHVMYl92SFJzWUI2VE1lUG5qa2Zfbl9UYWMxLW9OaC16M212dmNSNktIejFxMTU1ZlBkSFlIcDh1VWQwT2R3M3EzMVcxR0JjT2w3d05LU21kZGF5RWVTMHg5dEhOWHM4ZEFlNDgxcGFtSGZQNHR5M3NobGFmN3JKNVVHX0JR0gHcAUFVX3lxTE96anN5ZWZ6ZHNBck1MX29Ga3p6cmp3WTRSd0JLMFY2b3FzU1kxOGFQYlM5T2ZOcXQ2V1dJOERKNzdBbjV4aXEwUkdtMVMxdFIxMlVjOHBqZVlsakZGYjNMQVhFNEtOanQ4dEFFeUtpSTlWWFlSMjJaSVhCdWtZcHF5QkRzRzd4djdjNE5Xb1BJbEw2RkUxRm5mTThDNEJheFNJVWhqcDJJUmtVVGlhSzhIVFU3V2JJTGgzRktpemZHV1BqSTBfVjJIVmw4RkdndlZxcXM3UEczRWI1SmQ?oc=5",
+              "title": "Dubai air taxis: Joby begins near-daily test flights ahead of commercial rollout",
+              "original": "Dubai air taxis: Joby begins near-daily test flights ahead of commercial rollout",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Gulf News",
+              "publisherURL": "https://gulfnews.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-10T01:00:00.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-dubai",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-10T01:00:00.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdnFGVHVjTkdHdGZGYWhjZGcwSmRzd29HSFQtWXhudEItVWZkZF9VWm5QX3RLa3VzQlAtY0hBbjBZT2oyXzRpOE5lTG1NMWxXSzZ5UjRfQWZzMzF5WC1WU2duMGZlRGUtdWVzOUhfSXBPYnRLZHNYTllMeGM0QjF1dGt2cGhCaGZVSjI1emZ1NEk1NllDSDZuWUtRQnZhSDE5T2h0NHRTbnpmMEhGVUNSag?oc=5",
+              "title": "Joby Aviation Air Taxi 2026: eIPP Flights, Dubai Launch and FAA Timeline",
+              "original": "Joby Aviation Air Taxi 2026: eIPP Flights, Dubai Launch and FAA Timeline",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "stupidDOPE",
+              "publisherURL": "https://stupiddope.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-08T02:59:59.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-dubai",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-08T02:59:59.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4tR1VzTWtaOGc1d3JFWE5SckNBaTlicHEzTENuc3oxdWZzSHJkY2pmc005dWlhLXJLaFRJM3JCNnVHWllvMERHSGNDT1UwZF9PT2RCUU05RFBndE1jTmdGZ1ZheGNPNElKcjBoN25VRGRoeDg?oc=5",
+              "title": "Joby and Archer Edge Toward eVTOL Launches in UAE as Regulatory Approvals Remain Pending",
+              "original": "Joby and Archer Edge Toward eVTOL Launches in UAE as Regulatory Approvals Remain Pending",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Avi-Go",
+              "publisherURL": "https://avi-go.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-04T16:52:07.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-dubai",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-04T16:52:07.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQdjJ3cnViMkp5SHIwc3l6WDVRZkJueFVFbmRDTDBFMVc4Ny1CX0ZXR3ladmRHcjAtNXctRVNvaXh6N2lLOVVXN2hNNVFwUlU4NUJWczlpaXJkeTNfb1lObHcyUTVQTGFBSk9ERVN5c0wtMWJ4ZWFudlNieGdPSWUzZEFpWlo5ZG1nRVFremktUmRsenNtUWFwT1ZHa2JXcWVSSGMtMUp3djNlbjhTeWZQR2tnaWp3V3V3YkRHNWdPS1NLN2FYNnJMeElBSlk0SVU3MTBXcVF2VzhnSmMtQ0JMRDBOU2ZOeXg5NE5WYzBvUVNmNWR1T1hxbU15UmFCZTZzZ3hSNGJhRkJfZkNyRVE?oc=5",
+              "title": "Joby Aviation (NYSE:JOBY): The eVTOL Leader With Dubai Rights, Autonomous Coast-to-Coast Flight, and a $2.2B Cash Cushion Closes In on Commercial Launch",
+              "original": "Joby Aviation (NYSE:JOBY): The eVTOL Leader With Dubai Rights, Autonomous Coast-to-Coast Flight, and a $2.2B Cash Cushion Closes In on Commercial Launch",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "kalkine.com",
+              "publisherURL": "https://kalkine.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-01T12:32:00.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-dubai",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-01T12:32:00.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVDlJQUxwM0I3YlFudzBEc29xUDN5eVJYam1Od1RyZWhtUGtZdFpINFpnUlFfcnhoYzJQRjBmbDM0cTdPaG9RT0Raa1IwUG80NXV4NDYyNmpqZ0pLbmk5OXE1aENuNWVTOFN5aUVqbDJHMDB2UHNEWmgtZzRZWGlsT3MzMzREUjVHcnh3YWt4aXhRUXZJU1lKc3Y2cw?oc=5",
+              "title": "Joby Aviation (JOBY) Stock Looks Rich As Dubai Air Taxi Tests Near",
+              "original": "Joby Aviation (JOBY) Stock Looks Rich As Dubai Air Taxi Tests Near",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Yahoo Finance",
+              "publisherURL": "https://finance.yahoo.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-01T08:00:00.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-dubai",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-01T08:00:00.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNeGhwZjdHSW05LWd5WTNDdURmSXd4cDdWcXRsbGRkZjNqRUNkc0FLWkZNWE8tT2s2N1hCTldEWXQzQ3RWRVVOU045TDFYdVZUMjBfRjJRaUEwZGdVUVd1cFVWRE5CTHkwVXItNTJ0OXRXLUZkTXZsT1pXV2ktZzYwdjRNMmR5S253RXFoWUtjMHAwX0NU?oc=5",
+              "title": "Joby Aviation: Dilution Overhang If TIA Is Delayed (NYSE:JOBY)",
+              "original": "Joby Aviation: Dilution Overhang If TIA Is Delayed (NYSE:JOBY)",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Seeking Alpha",
+              "publisherURL": "https://seekingalpha.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-08T15:49:49.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-company",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-08T15:49:49.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPd1RHdF9EMmdjZ2hpaU42MVc3ejA5VjR6QUMza3M4OTdZVlNacFlPalgwNjJQaTREN3Zxb2xPVGhzbWNaV2FncGRFYi12UE0xVkZId2FzMzBHX05UMzJ4V1FQOWg5bkJzc0NkRmlSMk9WUnQ1cF90SUJZZ2FLRUlGOTdrN1dsRlZ4RjVpbk5WdS1mNTN2ZWo4Z1dBZldTZVdneVNidGdPVkZDczBVSHUtVWFDTFRRR1EwZHVFWlYyTFMyaDJfU25v?oc=5",
+              "title": "Should You Forget Joby Aviation and Archer Aviation and Buy Beta Technologies Instead?",
+              "original": "Should You Forget Joby Aviation and Archer Aviation and Buy Beta Technologies Instead?",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "The Motley Fool",
+              "publisherURL": "https://www.fool.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-07T11:55:02.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-company",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-07T11:55:02.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMHUyeFhqNk5vZk1jRHRkX1h6MlVidXNoT0p3Zzlyb0h3NU02bjJpdU1jWkVqdFRwZUdqT0hyLThOOHZUVjVqN0pYd1p0N2RqYm41Yl9WZDBLRi1lRlFHc2xzUHJWbktGdHBBdjVFbWd5akU1eHR4UzM3ZDNPOEV4a0U4bWRIdFozYnlR?oc=5",
+              "title": "Joby Aviation Stock Has Dropped 36%. Is Now the Time to Buy?",
+              "original": "Joby Aviation Stock Has Dropped 36%. Is Now the Time to Buy?",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "TIKR.com",
+              "publisherURL": "https://www.tikr.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-04T15:59:41.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-company",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-04T15:59:41.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMnAzZ2F1SlNLU2RHZUJDa0Z3NTlpNjBSR0J0XzJGNzdEWDlYcXZyUTV1NzF6Y25lNERDaHFhSFVKcnM2cTd6N1BuNV9NMF9EOUk0Y0lodmNzSEx6Q3RfcE5DZU9sbnA5bHU1dmpCanBLQktjekJrcWE1VEhjQVBjYm0yV2trU0xrX2xxNTJuQzVHaGhva0lnMEhUeERmSDdQYkhfT053?oc=5",
+              "title": "1 Major Milestone Could Change Everything for Joby Aviation",
+              "original": "1 Major Milestone Could Change Everything for Joby Aviation",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "24/7 Wall St.",
+              "publisherURL": "https://247wallst.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-03T16:33:00.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-company",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-03T16:33:00.000Z"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZlBBcUdUak80aFZ2RXdqSUc0bnZ6TlZVcjd6ejFtbG1TMjFyY3d4bDZNV2pPbk5DaklHSkJRRmRleXd4XzNXOWNjRndfQ1pWN3FMNFBxbzVYMWRJdzJQU0xlb1UyZVdMRmgwclNZak1vam9ySGdsV1lMVnVrS1hONTExbkdwUm9SRzVuYWE2eldYRGZhY2lnelRoZVcyRFNZdVY3ZDNZSDVPRzl0MU5YWVFWTXJCQ3NCYkZfM3lZcjBlWWtkUFpOUlB3?oc=5",
+              "title": "Joby Aviation advances towards pilotless flights with FAA-approved AI and Superpilot test routes",
+              "original": "Joby Aviation advances towards pilotless flights with FAA-approved AI and Superpilot test routes",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Dealroom",
+              "publisherURL": "https://app.dealroom.co/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-10T07:10:15.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-faa",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-10T07:10:15.000Z"
+            }
+          ],
+          "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
+          "status": "evaluated"
+        },
+        "industry": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://global.toyota/en/newsroom/corporate/",
+              "title": "Toyota Global（日本発）",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:37:32.905Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-12",
+              "title": "学会登録書誌（Crossref・90日）",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:37:32.905Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://www.faa.gov/",
+              "title": "FAA",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:37:32.905Z",
+              "kind": "coverage"
+            },
+            {
+              "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
+              "title": "Toyota Global（日本発・製造協業の公表）",
+              "page": "取得範囲",
+              "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:37:32.905Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で直近90日の業界反応の該当情報なし（0点）。",
+          "status": "no_matches"
+        },
+        "development": {
+          "score": 16,
+          "evidence": [
+            {
+              "url": "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+              "title": "Joby会社公表・FAA各段階の途中進捗",
+              "page": "7",
+              "original": "FAA系列 100% / 100% / 100% / 78% / 14%。合計÷5×20/100 = 15.68点（四捨五入）。",
+              "asOf": "2026-10-30"
+            }
+          ],
+          "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+          "status": "evaluated"
+        },
+        "partnership": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://ir.jobyaviation.com/sec-filings/all-sec-filings/content/0001819848-26-000432/joby-8kx20260805xexx99_2.htm",
+              "title": "2026年第2四半期 株主資料（提出資料HTML）",
+              "page": "7",
+              "original": "会社は第2四半期中の合弁設立を説明。将来の生産能力や投資効果は実績と扱いません。",
+              "asOf": "2026"
+            }
+          ],
+          "reason": "現在有効と確認できる事業提携を1話題4点、法的拘束力のある基本条件合意は2点、最大20点。解消・失効・返還済み、交渉・予定だけは加点しない。",
+          "status": "evaluated"
+        },
+        "novelty": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://ir.jobyaviation.com/",
+              "title": "直近30日の重要材料の取得記録",
+              "page": "取得範囲",
+              "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:37:32.905Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で直近30日の重要材料の該当情報なし（0点）。",
+          "status": "no_matches"
+        }
+      }
     }
   ],
   "external": {
@@ -717,14 +1081,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-12",
+        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-13",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-10T12:08:09.889Z",
-        "lastSuccessAt": "2026-12-10T12:08:09.889Z",
+        "lastAttemptAt": "2026-12-10T20:51:47.597Z",
+        "lastSuccessAt": "2026-12-10T20:51:47.597Z",
         "etag": null,
         "lastModified": null,
-        "hash": "fc9a156d6ae8c1c2869eeeed02410b164d8f509fd5130ae3afd601210c34ca9f",
+        "hash": "135c89b1b9314b5be2673cc430c7d1416d8871d42b6dcc2f79defa80b399de0d",
         "items": [
           {
             "url": "https://doi.org/10.2514/6.2024-3231",
@@ -788,8 +1152,8 @@
         "kind": "regulator",
         "url": "https://www.faa.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T18:56:34.317Z",
-        "lastSuccessAt": "2026-12-09T18:56:34.317Z",
+        "lastAttemptAt": "2026-12-10T20:51:46.078Z",
+        "lastSuccessAt": "2026-12-10T20:51:46.078Z",
         "error": null,
         "items": [
           {
@@ -3166,9 +3530,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-09T18:56:34.317Z",
-        "lastSuccessAt": "2026-12-09T18:56:34.317Z",
-        "lastDirectSuccessAt": "2026-12-09T18:56:34.317Z",
+        "lastAttemptAt": "2026-12-10T20:51:46.078Z",
+        "lastSuccessAt": "2026-12-10T20:51:46.078Z",
+        "lastDirectSuccessAt": "2026-12-10T20:51:46.078Z",
         "snapshotHash": "1a7e3b63cc5678e7c2393b3c686b36c094ad27ea0e849d86c91ced9f140a0708",
         "error": null,
         "primaryError": null,
@@ -3177,10 +3541,10 @@
       "shareholders": {
         "result": "success",
         "mode": "direct",
-        "dataResult": "changed",
-        "lastAttemptAt": "2026-12-09T18:56:34.317Z",
-        "lastSuccessAt": "2026-12-09T18:56:34.317Z",
-        "lastDirectSuccessAt": "2026-12-09T18:56:34.317Z",
+        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-10T20:51:46.078Z",
+        "lastSuccessAt": "2026-12-10T20:51:46.078Z",
+        "lastDirectSuccessAt": "2026-12-10T20:51:46.078Z",
         "snapshotHash": "f75a0e6f82ddb3f771d09e19e393b9c4f7b3e025e5b5691de7a93df36b3443f9",
         "error": null,
         "primaryError": null,
@@ -3190,7 +3554,7 @@
         "result": "failed",
         "mode": "issuer_mirror",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-09T18:56:34.317Z",
+        "lastAttemptAt": "2026-12-10T20:51:46.078Z",
         "lastSuccessAt": "2026-12-07T16:58:11.625Z",
         "lastDirectSuccessAt": null,
         "snapshotHash": "5df65916b50895cc37dcf82715a9fb550f61b95323363bbd619fdd0e24b4935a",
@@ -3202,9 +3566,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-09T18:56:34.317Z",
-        "lastSuccessAt": "2026-12-09T18:56:34.317Z",
-        "lastDirectSuccessAt": "2026-12-09T18:56:34.317Z",
+        "lastAttemptAt": "2026-12-10T20:51:46.078Z",
+        "lastSuccessAt": "2026-12-10T20:51:46.078Z",
+        "lastDirectSuccessAt": "2026-12-10T20:51:46.078Z",
         "snapshotHash": "163711affacc1b0082c614fc651e0b3eccd16323fef70a930e6954eac9f6fc0c",
         "error": null,
         "primaryError": null,
@@ -3213,12 +3577,12 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-09T18:56:34.317Z",
+      "lastAttemptAt": "2026-12-10T20:51:46.078Z",
       "checks": {
         "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z",
         "https://d1io3yog0oux5.cloudfront.net/_da64a6e9ee2702ceb539f731067e17d1/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-08T16:40:34.724Z",
         "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T14:44:04.867Z",
-        "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T18:56:34.317Z"
+        "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-10T20:51:46.078Z"
       },
       "error": null
     }
