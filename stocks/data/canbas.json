@@ -1,185 +1,105 @@
 {
   "schemaVersion": 1,
-  "rubricVersion": 2,
-  "total": 45,
-  "subtotal": 45,
+  "rubricVersion": 3,
+  "total": 29,
+  "subtotal": 29,
   "assessed": 5,
-  "percent": 45,
+  "percent": 29,
   "provisional": false,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-09T20:35:20.219Z",
-  "lastCheckedAt": "2026-12-09T20:42:42.899Z",
-  "status": "unchanged",
+  "updatedAt": "2026-12-10T12:16:21.282Z",
+  "lastCheckedAt": "2026-12-10T12:16:21.282Z",
+  "status": "updated",
   "metrics": {
     "overseas": {
+      "score": 2,
+      "evidence": [
+        {
+          "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+          "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+          "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+          "page": "CTIS国別決定・募集・施設情報",
+          "publisher": "CTIS・欧州各国の治験当局",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "eventTopic": "cbp501:phase3-authorization:eu",
+          "publishedAt": "2026-11-23",
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-23"
+        }
+      ],
+      "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
+      "status": "evaluated"
+    },
+    "industry": {
       "score": 4,
       "evidence": [
         {
-          "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
-          "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
-          "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Association for Cancer Research (AACR)",
-          "kind": "society",
+          "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+          "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+          "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+          "page": "CTIS国別決定・募集・施設情報",
+          "publisher": "CTIS・欧州各国の治験当局",
+          "kind": "regulator",
           "foreign": true,
-          "publishedAt": "2019-07-01",
-          "topicId": "doi:10.1158/1538-7445.am2019-ct228",
           "industry": true,
-          "asOf": "2019-07-01"
+          "eventTopic": "cbp501:phase3-authorization:eu",
+          "publishedAt": "2026-11-23",
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-23"
         }
       ],
-      "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
-    },
-    "industry": {
-      "score": 20,
-      "evidence": [
-        {
-          "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
-          "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
-          "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Association for Cancer Research (AACR)",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2019-07-01",
-          "topicId": "doi:10.1158/1538-7445.am2019-ct228",
-          "industry": true,
-          "asOf": "2019-07-01"
-        },
-        {
-          "url": "https://doi.org/10.1158/2326-6074.tumimm16-a37",
-          "title": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice",
-          "original": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice · Cancer Immunology Research · American Association for Cancer Research (AACR)",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Association for Cancer Research (AACR)",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2017-02-28",
-          "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
-          "industry": true,
-          "asOf": "2017-02-28"
-        },
-        {
-          "url": "https://doi.org/10.1158/1535-7163.targ-15-c106",
-          "title": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model",
-          "original": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Association for Cancer Research (AACR)",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2015-12-01",
-          "topicId": "doi:10.1158/1535-7163.targ-15-c106",
-          "industry": true,
-          "asOf": "2015-12-01"
-        },
-        {
-          "url": "https://doi.org/10.1158/1535-7163.targ-15-a112",
-          "title": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501",
-          "original": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501 · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Association for Cancer Research (AACR)",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2015-12-01",
-          "topicId": "doi:10.1158/1535-7163.targ-15-a112",
-          "industry": true,
-          "asOf": "2015-12-01"
-        },
-        {
-          "url": "https://doi.org/10.1158/1538-7445.am2011-2635",
-          "title": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM",
-          "original": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM · Cancer Research · American Association for Cancer Research (AACR)",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Association for Cancer Research (AACR)",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2011-04",
-          "topicId": "doi:10.1158/1538-7445.am2011-2635",
-          "industry": true,
-          "asOf": "2011-04"
-        },
-        {
-          "url": "https://doi.org/10.1158/1535-7163.targ-15-a110",
-          "title": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma",
-          "original": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Association for Cancer Research (AACR)",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2015-12-01",
-          "topicId": "doi:10.1158/1535-7163.targ-15-a110",
-          "industry": true,
-          "asOf": "2015-12-01"
-        },
-        {
-          "url": "https://doi.org/10.1158/1535-7163.targ-09-b47",
-          "title": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies",
-          "original": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Association for Cancer Research (AACR)",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2009-12",
-          "topicId": "doi:10.1158/1535-7163.targ-09-b47",
-          "industry": true,
-          "asOf": "2009-12"
-        }
-      ],
-      "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
+      "reason": "直近90暦日の学会掲載・規制判断・提携先の具体的な臨床結果や協業実施を1話題4点、最大20点。古い論文、予定だけの発表、日付不明は加点しない。好評・有効性の保証ではない。",
+      "status": "evaluated"
     },
     "development": {
-      "score": 5,
+      "score": 15,
       "evidence": [
         {
-          "url": "https://www.canbas.co.jp/pipeline/clinical/",
-          "title": "公式臨床開発パイプライン一覧",
-          "page": "CBP501／CBS9106",
-          "original": "公式一覧は第Ⅰ相終了。ライセンス解消・返還合意後の次段階・開始時期は未確認です。",
+          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
+          "title": "欧州臨床第3相試験開始承認受領（2026年11月19日）",
+          "page": "1–2",
+          "original": "開始承認を受領し、各国手続き・施設開設・募集の開始準備。開始実績はCTISの国別情報で別途確認します。公式パイプライン一覧は第Ⅱ相終了表記で、11月19日の開始承認開示と記載時点が異なります。",
           "asOf": "2026-11-21"
         }
       ],
-      "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+      "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+      "status": "evaluated"
     },
     "partnership": {
-      "score": 4,
+      "score": 0,
       "evidence": [
         {
-          "url": "https://www.canbas.co.jp/ir/faq/",
-          "title": "CanBas公式FAQ",
-          "page": "CBS9106契約解消／CBP501提携",
-          "original": "公式FAQは2025年6月の合意を説明。具体的な日付と次の開発方針は補完しません。",
-          "asOf": "2025-06"
+          "url": "https://www.canbas.co.jp/ir/",
+          "title": "現在有効な提携の取得記録",
+          "page": "取得範囲",
+          "original": "現在有効な提携：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:16:21.282Z",
+          "kind": "coverage"
         }
       ],
-      "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+      "reason": "正常取得した設定範囲で現在有効な提携の該当情報なし（0点）。",
+      "status": "no_matches"
     },
     "novelty": {
-      "score": 12,
+      "score": 8,
       "evidence": [
-        {
-          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf",
-          "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
-          "page": "公式開示一覧",
-          "original": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
-          "asOf": "2026-11-30T12:00:00+09:00"
-        },
         {
           "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
           "title": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
           "page": "公式開示一覧",
           "original": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
-          "asOf": "2026-11-19T12:04:00+09:00"
-        },
-        {
-          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf",
-          "title": "（開示事項の経過）CBP501欧州臨床第3相試験開始承認後の動向について",
-          "page": "公式開示一覧",
-          "original": "（開示事項の経過）CBP501欧州臨床第3相試験開始承認後の動向について",
-          "asOf": "2026-11-24T08:30:00+09:00"
+          "asOf": "2026-11-19T12:04:00+09:00",
+          "topicId": "cbp501:phase3-authorization:eu",
+          "importance": 8
         }
       ],
-      "reason": "直近30日の新しい事業・開発・薬事・提携の公式開示を1話題4点、最大20点。定例決算・資金調達・翻訳・同一表題の再掲は除外。好悪を判定する点数ではない。"
+      "reason": "直近30暦日の重要材料。販売承認・主要試験結果10点、主力第III相開始承認8点、試験開始・実行済み提携5点、その他の重要な開発更新2点、最大20点。同一製品・地域・事象は出典や表題が異なっても1材料。",
+      "status": "evaluated"
     }
   },
   "observed": [
@@ -291,7 +211,14 @@
     "f00554662046b735e9267d4165fb259f1e751117c7599b12bfc47b541e69493c",
     "f7a6f34c34f8fd9c1ebf5a022ab7335bbcdd582139488eb7551b1f58ee482f6e",
     "8ce2882bf003915a130519eab6fc1d83a4862f54c302647179d21a23d2a72554",
-    "cacef259da6c64538087893fc813ab6932a10b952bdd61384f3e95e9ae7b1c3e"
+    "cacef259da6c64538087893fc813ab6932a10b952bdd61384f3e95e9ae7b1c3e",
+    "45035f49a5be4cedd6e86424e25bfd65b3bbd3fca69e1203d007699b0985188a",
+    "4cde5f16b52977ef131b36a6e4d1598b9b5638653f428d3ccb95e17681af5fa5",
+    "6ee0e1e7dd329ba5089e4f8fc9c3bfd38d3ec7bd4cf888228c9b9277a8704698",
+    "b1021f0d1f69b126be051bbba423c9bcae8c947fee1307e34436bb6960f22182",
+    "d38ce293a0673d75553622a87d601c481ed6e89a8ec8dcd259da8b056034fb72",
+    "e5c23efa51563e2b2ba6bd328b9245af54724339fbb529746bfa95284b7818d8",
+    "493e843249c03cba0b132ba56e528ced0a37368ec9d9ef9ae84c072042e3b828"
   ],
   "history": [
     {
@@ -308,6 +235,194 @@
       "subtotal": 45,
       "assessed": 5,
       "percent": 45
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-10T12:16:21.282Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 29
+    }
+  ],
+  "assessmentRevisions": [
+    {
+      "at": "2026-12-09T20:42:42.899Z",
+      "rubricVersion": 2,
+      "percent": 45,
+      "assessed": 5,
+      "metrics": {
+        "overseas": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
+              "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
+              "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Association for Cancer Research (AACR)",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2019-07-01",
+              "topicId": "doi:10.1158/1538-7445.am2019-ct228",
+              "industry": true,
+              "asOf": "2019-07-01"
+            }
+          ],
+          "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
+        },
+        "industry": {
+          "score": 20,
+          "evidence": [
+            {
+              "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
+              "title": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort",
+              "original": "Abstract CT228: Phase Ib clinical study of CBP501, cisplatin and nivolumab administered every 3 weeks in patients with advanced refractory tumors. Dose escalation cohort · Cancer Research · American Association for Cancer Research (AACR)",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Association for Cancer Research (AACR)",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2019-07-01",
+              "topicId": "doi:10.1158/1538-7445.am2019-ct228",
+              "industry": true,
+              "asOf": "2019-07-01"
+            },
+            {
+              "url": "https://doi.org/10.1158/2326-6074.tumimm16-a37",
+              "title": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice",
+              "original": "Abstract A37: CBP501 induces tumor immunogenic cell death and CD8 T cell infiltration into tumor in combination with platinum, thereby increasing the efficacy of immune checkpoint inhibitors against tumors in mice · Cancer Immunology Research · American Association for Cancer Research (AACR)",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Association for Cancer Research (AACR)",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2017-02-28",
+              "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
+              "industry": true,
+              "asOf": "2017-02-28"
+            },
+            {
+              "url": "https://doi.org/10.1158/1535-7163.targ-15-c106",
+              "title": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model",
+              "original": "Abstract C106: CBP501 potentiates the appearance of cisplatin-induced indicators of immunogenic cell death and promotes anti-tumor effects in an immuno-competent mouse model · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Association for Cancer Research (AACR)",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2015-12-01",
+              "topicId": "doi:10.1158/1535-7163.targ-15-c106",
+              "industry": true,
+              "asOf": "2015-12-01"
+            },
+            {
+              "url": "https://doi.org/10.1158/1535-7163.targ-15-a112",
+              "title": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501",
+              "original": "Abstract A112: Observed separation of survival curves by WBC in CBP501-treated patients leads to experimental identification of macrophage functions suppressed by CBP501 · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Association for Cancer Research (AACR)",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2015-12-01",
+              "topicId": "doi:10.1158/1535-7163.targ-15-a112",
+              "industry": true,
+              "asOf": "2015-12-01"
+            },
+            {
+              "url": "https://doi.org/10.1158/1538-7445.am2011-2635",
+              "title": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM",
+              "original": "Abstract 2635: CBP501-calmodulin binding contributes to sensitizing tumor cells to CDDP and BLM · Cancer Research · American Association for Cancer Research (AACR)",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Association for Cancer Research (AACR)",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2011-04",
+              "topicId": "doi:10.1158/1538-7445.am2011-2635",
+              "industry": true,
+              "asOf": "2011-04"
+            },
+            {
+              "url": "https://doi.org/10.1158/1535-7163.targ-15-a110",
+              "title": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma",
+              "original": "Abstract A110: CBP501 suppresses cell migration, invasion and epithelial-mesenchymal transition (EMT) in non-small cell lung carcinoma · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Association for Cancer Research (AACR)",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2015-12-01",
+              "topicId": "doi:10.1158/1535-7163.targ-15-a110",
+              "industry": true,
+              "asOf": "2015-12-01"
+            },
+            {
+              "url": "https://doi.org/10.1158/1535-7163.targ-09-b47",
+              "title": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies",
+              "original": "Abstract B47: CBP501, a novel cell cycle dysregulator, in combination with cisplatin (CDDP) and pemetrexed (PM) - results of two phase I/II studies · Molecular Cancer Therapeutics · American Association for Cancer Research (AACR)",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Association for Cancer Research (AACR)",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2009-12",
+              "topicId": "doi:10.1158/1535-7163.targ-09-b47",
+              "industry": true,
+              "asOf": "2009-12"
+            }
+          ],
+          "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
+        },
+        "development": {
+          "score": 5,
+          "evidence": [
+            {
+              "url": "https://www.canbas.co.jp/pipeline/clinical/",
+              "title": "公式臨床開発パイプライン一覧",
+              "page": "CBP501／CBS9106",
+              "original": "公式一覧は第Ⅰ相終了。ライセンス解消・返還合意後の次段階・開始時期は未確認です。",
+              "asOf": "2026-11-21"
+            }
+          ],
+          "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+        },
+        "partnership": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www.canbas.co.jp/ir/faq/",
+              "title": "CanBas公式FAQ",
+              "page": "CBS9106契約解消／CBP501提携",
+              "original": "公式FAQは2025年6月の合意を説明。具体的な日付と次の開発方針は補完しません。",
+              "asOf": "2025-06"
+            }
+          ],
+          "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+        },
+        "novelty": {
+          "score": 12,
+          "evidence": [
+            {
+              "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf",
+              "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
+              "page": "公式開示一覧",
+              "original": "CBP501欧州臨床第3相試験のインフォグラフィックス資料を公表しました",
+              "asOf": "2026-11-30T12:00:00+09:00"
+            },
+            {
+              "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
+              "title": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
+              "page": "公式開示一覧",
+              "original": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
+              "asOf": "2026-11-19T12:04:00+09:00"
+            },
+            {
+              "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf",
+              "title": "（開示事項の経過）CBP501欧州臨床第3相試験開始承認後の動向について",
+              "page": "公式開示一覧",
+              "original": "（開示事項の経過）CBP501欧州臨床第3相試験開始承認後の動向について",
+              "asOf": "2026-11-24T08:30:00+09:00"
+            }
+          ],
+          "reason": "直近30日の新しい事業・開発・薬事・提携の公式開示を1話題4点、最大20点。定例決算・資金調達・翻訳・同一表題の再掲は除外。好悪を判定する点数ではない。"
+        }
+      }
     }
   ],
   "external": {
@@ -318,12 +433,14 @@
         "kind": "media",
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:34:09.231Z",
-        "lastSuccessAt": "2026-12-09T20:34:09.231Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:05.938Z",
+        "lastSuccessAt": "2026-12-10T12:08:05.938Z",
         "etag": null,
         "lastModified": "Wed, 09 Dec 2026 16:24:00 GMT",
         "hash": "c1ed932992f43cdae0d54dc93a6dfdc8cf2c47c459f5d44d5a62f23dbe0d4012",
         "items": [],
+        "details": {},
         "matchCount": 0,
         "error": null
       },
@@ -332,25 +449,28 @@
         "kind": "partner",
         "url": "https://stemline.com/news-and-media/",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:34:09.231Z",
-        "lastSuccessAt": "2026-12-09T20:34:09.231Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:05.938Z",
+        "lastSuccessAt": "2026-12-10T12:08:05.938Z",
         "etag": null,
         "lastModified": null,
-        "hash": "46a978f9784528fc7660636d7a44ab2203a860dd494a9214a4811463a9c6fbc7",
+        "hash": "e91d8c8a379a423f2550c1805b6669eaf89a7ecca0ae755e7c772ecdf77cd18f",
         "items": [],
+        "details": {},
         "matchCount": 0,
         "error": null
       },
       "society": {
-        "name": "学会登録書誌（Crossref）",
+        "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article",
+        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-12",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:35:20.219Z",
-        "lastSuccessAt": "2026-12-09T20:35:20.219Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:05.938Z",
+        "lastSuccessAt": "2026-12-10T12:08:05.938Z",
         "etag": null,
         "lastModified": null,
-        "hash": "e4b5947af88727c02bb6b1665fdbd5e50a4ca19e91016fe74cafef518711cd1c",
+        "hash": "464be54ded7b96446ab288162070398ef35de9b4fe6ba7ff6ce76e6fbe524f5d",
         "items": [
           {
             "url": "https://doi.org/10.1158/1538-7445.am2019-ct228",
@@ -437,18 +557,175 @@
             "industry": true
           }
         ],
+        "details": {},
         "matchCount": 7,
         "error": null
       },
       "regulator": {
-        "name": "CTIS",
+        "name": "CTIS・欧州8参加国",
         "kind": "regulator",
+        "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T17:53:28.910Z",
-        "lastSuccessAt": "2026-12-09T17:53:27.855Z",
+        "lastAttemptAt": "2026-12-10T12:08:02.752Z",
+        "lastSuccessAt": "2026-12-10T12:08:00.392Z",
         "error": null,
-        "items": [],
-        "coverage": "既存の毎日取得を再利用。登録・募集状態のみでは反応と判定しない。"
+        "items": [
+          {
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+            "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+            "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+            "page": "CTIS国別決定・募集・施設情報",
+            "publisher": "CTIS・欧州各国の治験当局",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "eventTopic": "cbp501:phase3-authorization:eu",
+            "publishedAt": "2026-11-23"
+          },
+          {
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+            "title": "CBP501欧州第III相・FUJI-PanC01・ベルギー開始承認",
+            "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"BE\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 5",
+            "page": "CTIS国別決定・募集・施設情報",
+            "publisher": "CTIS・欧州各国の治験当局",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "eventTopic": "cbp501:phase3-authorization:eu",
+            "publishedAt": "2026-11-23"
+          },
+          {
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+            "title": "CBP501欧州第III相・FUJI-PanC01・チェコ開始承認",
+            "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"CZ\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 4",
+            "page": "CTIS国別決定・募集・施設情報",
+            "publisher": "CTIS・欧州各国の治験当局",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "eventTopic": "cbp501:phase3-authorization:eu",
+            "publishedAt": "2026-11-19"
+          },
+          {
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+            "title": "CBP501欧州第III相・FUJI-PanC01・ドイツ開始承認",
+            "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"DE\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 9",
+            "page": "CTIS国別決定・募集・施設情報",
+            "publisher": "CTIS・欧州各国の治験当局",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "eventTopic": "cbp501:phase3-authorization:eu",
+            "publishedAt": "2026-11-19"
+          },
+          {
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+            "title": "CBP501欧州第III相・FUJI-PanC01・スペイン開始承認",
+            "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"ES\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 11",
+            "page": "CTIS国別決定・募集・施設情報",
+            "publisher": "CTIS・欧州各国の治験当局",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "eventTopic": "cbp501:phase3-authorization:eu",
+            "publishedAt": "2026-11-23"
+          },
+          {
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+            "title": "CBP501欧州第III相・FUJI-PanC01・フランス開始承認",
+            "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"FR\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 9",
+            "page": "CTIS国別決定・募集・施設情報",
+            "publisher": "CTIS・欧州各国の治験当局",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "eventTopic": "cbp501:phase3-authorization:eu",
+            "publishedAt": "2026-11-18"
+          },
+          {
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+            "title": "CBP501欧州第III相・FUJI-PanC01・ハンガリー開始承認",
+            "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"HU\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+            "page": "CTIS国別決定・募集・施設情報",
+            "publisher": "CTIS・欧州各国の治験当局",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "eventTopic": "cbp501:phase3-authorization:eu",
+            "publishedAt": "2026-11-20"
+          },
+          {
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+            "title": "CBP501欧州第III相・FUJI-PanC01・イタリア開始承認",
+            "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"IT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 5",
+            "page": "CTIS国別決定・募集・施設情報",
+            "publisher": "CTIS・欧州各国の治験当局",
+            "kind": "regulator",
+            "foreign": true,
+            "industry": true,
+            "eventTopic": "cbp501:phase3-authorization:eu",
+            "publishedAt": "2026-11-20"
+          }
+        ],
+        "countries": [
+          {
+            "country": "AT",
+            "approval": "approved",
+            "recruitment": "pending",
+            "decisionDate": "2026-11-23",
+            "sites": 2
+          },
+          {
+            "country": "BE",
+            "approval": "approved",
+            "recruitment": "pending",
+            "decisionDate": "2026-11-23",
+            "sites": 5
+          },
+          {
+            "country": "CZ",
+            "approval": "approved",
+            "recruitment": "pending",
+            "decisionDate": "2026-11-19",
+            "sites": 4
+          },
+          {
+            "country": "DE",
+            "approval": "approved",
+            "recruitment": "pending",
+            "decisionDate": "2026-11-19",
+            "sites": 9
+          },
+          {
+            "country": "ES",
+            "approval": "approved",
+            "recruitment": "pending",
+            "decisionDate": "2026-11-23",
+            "sites": 11
+          },
+          {
+            "country": "FR",
+            "approval": "approved",
+            "recruitment": "pending",
+            "decisionDate": "2026-11-18",
+            "sites": 9
+          },
+          {
+            "country": "HU",
+            "approval": "approved",
+            "recruitment": "pending",
+            "decisionDate": "2026-11-20",
+            "sites": 2
+          },
+          {
+            "country": "IT",
+            "approval": "approved",
+            "recruitment": "pending",
+            "decisionDate": "2026-11-20",
+            "sites": 5
+          }
+        ],
+        "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
       }
     },
     "items": [
@@ -462,7 +739,9 @@
         "foreign": true,
         "publishedAt": "2019-07-01",
         "topicId": "doi:10.1158/1538-7445.am2019-ct228",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://doi.org/10.1158/2326-6074.tumimm16-a37",
@@ -474,7 +753,9 @@
         "foreign": true,
         "publishedAt": "2017-02-28",
         "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://doi.org/10.1158/1535-7163.targ-15-c106",
@@ -486,7 +767,9 @@
         "foreign": true,
         "publishedAt": "2015-12-01",
         "topicId": "doi:10.1158/1535-7163.targ-15-c106",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://doi.org/10.1158/1535-7163.targ-15-a112",
@@ -498,7 +781,9 @@
         "foreign": true,
         "publishedAt": "2015-12-01",
         "topicId": "doi:10.1158/1535-7163.targ-15-a112",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://doi.org/10.1158/1538-7445.am2011-2635",
@@ -510,7 +795,9 @@
         "foreign": true,
         "publishedAt": "2011-04",
         "topicId": "doi:10.1158/1538-7445.am2011-2635",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://doi.org/10.1158/1535-7163.targ-15-a110",
@@ -522,7 +809,9 @@
         "foreign": true,
         "publishedAt": "2015-12-01",
         "topicId": "doi:10.1158/1535-7163.targ-15-a110",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://doi.org/10.1158/1535-7163.targ-09-b47",
@@ -534,7 +823,23 @@
         "foreign": true,
         "publishedAt": "2009-12",
         "topicId": "doi:10.1158/1535-7163.targ-09-b47",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+        "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+        "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+        "page": "CTIS国別決定・募集・施設情報",
+        "publisher": "CTIS・欧州各国の治験当局",
+        "kind": "regulator",
+        "foreign": true,
+        "industry": true,
+        "eventTopic": "cbp501:phase3-authorization:eu",
+        "publishedAt": "2026-11-23",
+        "sourceId": "regulator",
+        "retrievalStatus": "success"
       }
     ],
     "signals": [
@@ -552,6 +857,8 @@
           "publishedAt": "2019-07-01",
           "topicId": "doi:10.1158/1538-7445.am2019-ct228",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2019-07-01"
         }
       },
@@ -569,6 +876,8 @@
           "publishedAt": "2019-07-01",
           "topicId": "doi:10.1158/1538-7445.am2019-ct228",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2019-07-01"
         }
       },
@@ -586,6 +895,8 @@
           "publishedAt": "2017-02-28",
           "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2017-02-28"
         }
       },
@@ -603,6 +914,8 @@
           "publishedAt": "2017-02-28",
           "topicId": "doi:10.1158/2326-6074.tumimm16-a37",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2017-02-28"
         }
       },
@@ -620,6 +933,8 @@
           "publishedAt": "2015-12-01",
           "topicId": "doi:10.1158/1535-7163.targ-15-c106",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2015-12-01"
         }
       },
@@ -637,6 +952,8 @@
           "publishedAt": "2015-12-01",
           "topicId": "doi:10.1158/1535-7163.targ-15-c106",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2015-12-01"
         }
       },
@@ -654,6 +971,8 @@
           "publishedAt": "2015-12-01",
           "topicId": "doi:10.1158/1535-7163.targ-15-a112",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2015-12-01"
         }
       },
@@ -671,6 +990,8 @@
           "publishedAt": "2015-12-01",
           "topicId": "doi:10.1158/1535-7163.targ-15-a112",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2015-12-01"
         }
       },
@@ -688,6 +1009,8 @@
           "publishedAt": "2011-04",
           "topicId": "doi:10.1158/1538-7445.am2011-2635",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2011-04"
         }
       },
@@ -705,6 +1028,8 @@
           "publishedAt": "2011-04",
           "topicId": "doi:10.1158/1538-7445.am2011-2635",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2011-04"
         }
       },
@@ -722,6 +1047,8 @@
           "publishedAt": "2015-12-01",
           "topicId": "doi:10.1158/1535-7163.targ-15-a110",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2015-12-01"
         }
       },
@@ -739,6 +1066,8 @@
           "publishedAt": "2015-12-01",
           "topicId": "doi:10.1158/1535-7163.targ-15-a110",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2015-12-01"
         }
       },
@@ -756,6 +1085,8 @@
           "publishedAt": "2009-12",
           "topicId": "doi:10.1158/1535-7163.targ-09-b47",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2009-12"
         }
       },
@@ -773,7 +1104,47 @@
           "publishedAt": "2009-12",
           "topicId": "doi:10.1158/1535-7163.targ-09-b47",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2009-12"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+          "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+          "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+          "page": "CTIS国別決定・募集・施設情報",
+          "publisher": "CTIS・欧州各国の治験当局",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "eventTopic": "cbp501:phase3-authorization:eu",
+          "publishedAt": "2026-11-23",
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-23"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+          "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+          "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+          "page": "CTIS国別決定・募集・施設情報",
+          "publisher": "CTIS・欧州各国の治験当局",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "eventTopic": "cbp501:phase3-authorization:eu",
+          "publishedAt": "2026-11-23",
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-23"
         }
       }
     ]
@@ -784,18 +1155,18 @@
     "sources": {
       "ir": {
         "result": "success",
-        "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-09T17:53:28.910Z",
-        "lastSuccessAt": "2026-12-09T17:53:28.910Z",
-        "snapshotHash": "f5016d362d34ed72d44bd80ad2adff7b2e39b5e46e1c290fe15206483d945c4e",
+        "dataResult": "changed",
+        "lastAttemptAt": "2026-12-10T12:08:02.752Z",
+        "lastSuccessAt": "2026-12-10T12:08:02.752Z",
+        "snapshotHash": "3c8e1dfa539bdc8da89ed45b1fdafcca232fc566463149af44c23a0877128deb",
         "error": null,
         "coverage": "2025年以降の公開IR一覧。過去取得分も保持"
       },
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-09T17:53:28.910Z",
-        "lastSuccessAt": "2026-12-09T17:53:28.910Z",
+        "lastAttemptAt": "2026-12-10T12:08:02.752Z",
+        "lastSuccessAt": "2026-12-10T12:08:02.752Z",
         "snapshotHash": "ba13f94f978bd1f9efa825e155affb209e45cf76e037bf65e16a5f9142c03bf8",
         "error": null,
         "coverage": "20261208〜20261210（全ページ・過去取得分保持）"
@@ -803,8 +1174,8 @@
       "ctis": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-09T17:53:28.910Z",
-        "lastSuccessAt": "2026-12-09T17:53:27.855Z",
+        "lastAttemptAt": "2026-12-10T12:08:02.752Z",
+        "lastSuccessAt": "2026-12-10T12:08:00.392Z",
         "snapshotHash": "707bd76dc68b646c498a725b77dd4ac31d02b3403b241a0ee3ca114e63a12d30",
         "error": null,
         "coverage": "既存のCTIS取得結果と照合。国・施設情報（同じ取得で通信を重複しない）"
@@ -812,8 +1183,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-09T17:53:28.910Z",
-        "lastSuccessAt": "2026-12-09T17:53:28.910Z",
+        "lastAttemptAt": "2026-12-10T12:08:02.752Z",
+        "lastSuccessAt": "2026-12-10T12:08:02.752Z",
         "snapshotHash": "8277944d9b8fdf525121f01d341e3d7daefc753412293152d425f66b52c07802",
         "error": null,
         "coverage": "スポンサー名CanBasの公開試験。FUJI-PanC01との対応は未確認"
@@ -821,21 +1192,22 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-09T17:53:28.910Z",
+      "lastAttemptAt": "2026-12-10T12:08:02.752Z",
       "checks": {
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-09T17:53:28.910Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921320/00.pdf": "2026-12-09T14:44:07.211Z",
         "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-09T17:53:28.910Z",
-        "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-12-09T14:15:34.607Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-09T14:44:07.211Z",
+        "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-12-10T12:08:02.752Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-10T12:08:02.752Z",
         "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-12-09T14:44:07.211Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-12-09T17:53:28.910Z",
-        "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-09T14:44:07.211Z",
+        "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-10T12:08:02.752Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-12-09T17:53:28.910Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-12-09T17:53:28.910Z",
         "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-12-09T17:53:28.910Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-09T14:44:07.211Z",
-        "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-09T14:44:07.211Z"
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-10T12:08:02.752Z",
+        "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-10T12:08:02.752Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": "2026-12-10T12:08:02.752Z"
       },
       "error": null
     }

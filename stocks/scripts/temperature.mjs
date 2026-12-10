@@ -2,48 +2,73 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {CATEGORIES,RULES,assess,titleKey,uniqueEvidence,validateTemperature} from '../temperature-model.mjs';
+import {CATEGORIES,RULES,assess,titleKey,uniqueEvidence,validateTemperature,inWindow,day} from '../temperature-model.mjs';
 import {collectExternal} from './external.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 export const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 export async function read(file){try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT')return null;throw e;}}
 export async function write(file,data){await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file+'.tmp',JSON.stringify(data,null,2)+'\n');await fs.rename(file+'.tmp',file);}
 const evidence=(item,extra={})=>({url:item.source?.url||item.url,title:item.source?.title||item.title,page:String(item.source?.page||'公式開示一覧'),original:item.original||item.detail||item.note||item.title,asOf:item.date||item.reviewedAt||item.publishedAt||null,...extra});
-const metric=(score,entries,reason)=>({score,evidence:uniqueEvidence(entries),reason});
-export function candidatesFor(company,data,at){
+const metric=(score,entries,reason,status=score===null?'insufficient':score===0?'no_matches':'evaluated')=>({score,evidence:uniqueEvidence(entries),reason,status});
+const ended=/解消|失効|解除|返還|契約終了|提携終了|撤回|terminated|expired|termination/i;
+const official={canbas:'https://www.canbas.co.jp/ir/',kringle:'https://www.kringle-pharma.com/ir_info/news/',joby:'https://ir.jobyaviation.com/',medrx:'https://www.medrx.co.jp/ir/index.html'};
+const success=s=>['success','fallback'].includes(s?.result);
+function noMatches(company,label,sources,at){
+ if(!sources.length||sources.some(s=>!success(s)))return metric(null,[],'取得失敗・未取得の情報源があり、'+label+'の有無を判定できません。','failed');
+ return metric(0,sources.map(s=>({url:s.url||official[company],title:s.name||label+'の取得記録',page:'取得範囲',original:label+'：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。',asOf:at,kind:'coverage'})),'正常取得した設定範囲で'+label+'の該当情報なし（0点）。');
+}
+export function materialIdentity(company,e){
+ const t=(e.title+' '+(e.fields?.['原文表題']||'')).normalize('NFKC'),project=/CBP[ -]?501/i.test(t)?'cbp501':/CBS[ -]?9106/i.test(t)?'cbs9106':/Bondlido|MRX[ -]?5LBT/i.test(t)?'bondlido':/CSB[ -]?001/i.test(t)?'csb001':/KP[ -]?100/i.test(t)?'kp100':company;
+ const phase3=/第(?:3|III|Ⅲ)相|phase\s*(?:3|iii)/i.test(t),eu=/欧州|Europe|\bEU\b/i.test(t),approval=/承認|approval|authori[sz]/i.test(t);
+ if(phase3&&approval)return {key:project+':phase3-authorization:'+(eu?'eu':'other'),weight:8};
+ if(/販売承認|marketing approval|NDA.*approv/i.test(t))return {key:project+':marketing-approval',weight:10};
+ if(/トップライン|主要.*結果|topline|pivotal.*results/i.test(t))return {key:project+':pivotal-results',weight:10};
+ if(/解消|中止|terminated|discontinu/i.test(t))return {key:project+':termination',weight:5};
+ if(/提携|契約|partnership|agreement/i.test(t))return {key:project+':partnership:'+( /Terrain/i.test(t)?'terrain':/Toyota/i.test(t)?'toyota':'business'),weight:/締結|signed|enters|establish/i.test(t)?5:2};
+ if(/開始|start|initiates?|launch/i.test(t))return {key:project+':start',weight:5};
+ return {key:project+':'+titleKey(t),weight:2};
+}
+export function candidatesFor(company,data,at,{health=data.health,external=data.external}={}){
  const candidates={},reviewed=data.reviewed||{},facts=Object.values(data.automation?.facts||{}),signals=data.signals||[];
  const stages={'第Ⅰ相':5,'第Ⅱ相':10,'第Ⅲ相':15,'承認申請':18,'承認':20};
- const pipelines=(reviewed.pipelines||[]).filter(p=>p.state!=='planned'&&stages[p.stage]);
- for(const f of facts.filter(f=>f.kind==='pipeline'&&f.value.state!=='planned'&&stages[f.value.stage]))pipelines.push({...f.value,source:f.evidence,original:f.evidence.original});
- const dev=[...pipelines.map(p=>({score:stages[p.stage],e:evidence(p)})),...signals.filter(s=>s.category==='development').map(s=>({score:s.score,e:s.evidence}))];
+ const primary=p=>company==='canbas'?p.id==='cbp501-eu':company==='kringle'?['sci-jp','vfs-jp'].includes(p.id):false;
+ const pipelines=(reviewed.pipelines||[]).filter(p=>primary(p)&&stages[p.stage]);
+ for(const f of facts.filter(f=>f.kind==='pipeline'&&primary({id:f.target})&&stages[f.value.stage]))pipelines.push({...f.value,id:f.target,source:f.evidence,original:f.evidence.original});
+ const dev=pipelines.filter(p=>p.state!=='planned'||company==='canbas'&&p.stage==='第Ⅲ相'&&/開始承認|承認.*受領/.test(p.note||p.original||'')).map(p=>({score:stages[p.stage],e:evidence(p,{asOf:p.source?.publishedAt||p.reviewedAt})}));
+ if(company==='medrx')dev.push(...signals.filter(s=>s.category==='development'&&/Bondlido|MRX[ -]?5LBT/i.test(s.evidence.title)).map(s=>({score:s.score,e:s.evidence})));
+ if(company==='canbas'&&success(health?.sources?.ctis)){const country=data.sources?.ctis?.record.entries.find(e=>e.original?.trialId==='2024-511500-16-01'&&e.original.approval==='approved');if(country)dev.push({score:15,e:evidence(country,{asOf:country.fields['判断日'],page:'CTIS国別承認情報',original:'CBP501欧州第III相 FUJI-PanC01：'+JSON.stringify(country.original)})});}
  if(company==='joby'){
-  const cert=reviewed.certifications?.at(-1);if(cert){const n=cert.stages.filter(s=>s.joby===100&&s.faa===100).length;dev.push({score:n*4,e:{...evidence({source:cert.source||{},title:'会社公表の認証進捗',detail:JSON.stringify(cert.stages),date:cert.asOf}),url:cert.source?.url||facts.find(f=>f.kind==='certification'&&f.target===cert.asOf)?.evidence.url,title:'Joby会社公表・認証進捗',page:String(cert.source?.page||'7')}});}
+  const cert=reviewed.certifications?.at(-1);if(cert?.stages.length===5&&cert.stages.every(s=>Number.isFinite(s.faa)&&s.faa>=0&&s.faa<=100)&&success(health?.sources?.shareholders)&&health?.automation?.result!=='failed'){const sum=cert.stages.reduce((n,s)=>n+s.faa,0);dev.push({score:Math.round(sum/25),e:{...evidence({source:cert.source||{},title:'会社公表のFAA認証進捗',detail:'FAA系列 '+cert.stages.map(s=>s.faa+'%').join(' / ')+'。合計÷5×20/100 = '+(sum/25).toFixed(2)+'点（四捨五入）。',date:cert.asOf}),title:'Joby会社公表・FAA各段階の途中進捗',page:String(cert.source?.page||'7')}});}
  }
- if(dev.length){const best=dev.sort((a,b)=>b.score-a.score)[0];candidates.development=metric(best.score,[best.e],RULES.development);}
- const partnerships=(reviewed.events||[]).filter(e=>e.certainty==='confirmed'&&['completed','in_progress'].includes(e.progress)&&/提携|共同研究|ライセンス/.test(e.category+' '+e.title)&&!/新株|資金調達|検討|予定/.test(e.title)).map(e=>evidence(e));
- partnerships.push(...signals.filter(s=>s.category==='partnership').map(s=>s.evidence));
- const unique=uniqueEvidence(partnerships);if(unique.length)candidates.partnership=metric(Math.min(20,unique.length*4),unique,RULES.partnership);
- for(const k of ['overseas','industry']){let a=uniqueEvidence(signals.filter(s=>s.category===k&&s.independentOfficial===true).map(s=>s.evidence));if(k==='overseas'){const publishers=new Set();a=a.filter(e=>{const p=e.publisher||new URL(e.url).hostname;if(publishers.has(p))return false;publishers.add(p);return true;});}if(a.length)candidates[k]=metric(Math.min(20,a.length*4),a,RULES[k]);}
- const entries=Object.entries(data.sources||{}).filter(([id])=>id==='ir'||id==='tdnet').flatMap(([,s])=>s.record?.entries||[]).filter(e=>!e.calendar);
- const dated=entries.map(e=>({...e,publishedAt:e.fields?.['開示日時']||e.fields?.['公表日時']||e.publishedAt})).filter(e=>e.publishedAt&&Date.parse(e.publishedAt)<=Date.parse(at)&&Date.parse(e.publishedAt)>=Date.parse(at)-30*86400000);
- const material=uniqueEvidence(dated.filter(e=>/MRX|CBP|KP-|Bondlido|治験|臨床|FDA|薬事|販売承認|提携|共同研究|導出|ライセンス|flight|certification|partnership|contract|acqui|launch|FAA/i.test(e.title)&&!/新株|株式|行使|資金調達|決算|業績|financial results|conference call|market segment/i.test(e.title)).map(e=>evidence(e,{asOf:e.publishedAt})));
- if(material.length)candidates.novelty=metric(Math.min(20,material.length*4),material,RULES.novelty);
+ const primaryOK=company==='joby'?success(health?.sources?.shareholders):company==='medrx'?success(external?.sources?.fda)||success(health?.sources?.documents):company==='canbas'?['ir','ctis'].some(k=>success(health?.sources?.[k])):['ir','ctgov','jrct'].some(k=>success(health?.sources?.[k]));
+ candidates.development=dev.length&&primaryOK?metric(dev.sort((a,b)=>b.score-a.score)[0].score,[dev[0].e],RULES.development):metric(null,[],'主力製品の最新段階を確認できる正常取得・根拠が不足しています。',primaryOK?'insufficient':'failed');
+ const events=reviewed.events||[],terminated=events.filter(e=>ended.test(e.title+' '+e.detail));
+ const inactive=e=>ended.test(e.title+' '+(e.detail||''))||e.expiresAt&&e.expiresAt<day(at)||terminated.some(t=>t.pipeline&&t.pipeline===e.pipeline||/CBS9106|Stemline/i.test(t.title)&&/CBS9106|Stemline/i.test(e.title));
+ const partnerships=events.filter(e=>e.certainty==='confirmed'&&['completed','in_progress'].includes(e.progress)&&/提携|共同研究|ライセンス/.test(e.category+' '+e.title)&&!/新株|資金調達|検討|予定/.test(e.title)&&!inactive(e)).map(e=>evidence(e));
+ partnerships.push(...signals.filter(s=>s.category==='partnership'&&!ended.test(s.evidence.title+' '+s.evidence.original)).map(s=>s.evidence));
+ const unique=uniqueEvidence(partnerships),ir=health?.sources?.ir;
+ candidates.partnership=success(ir)&&health?.sources?.documents?.result!=='failed'?(unique.length?metric(Math.min(20,unique.reduce((sum,e)=>sum+(/契約条件書|基本合意|term sheet/i.test(e.original)?2:4),0)),unique,RULES.partnership):noMatches(company,'現在有効な提携',[{...ir,url:official[company]}],at)):metric(null,[],'提携情報の取得に失敗したため未評価です。','failed');
+ for(const k of ['overseas','industry']){const days=k==='overseas'?30:90,all=uniqueEvidence(signals.filter(s=>s.category===k&&s.independentOfficial===true&&s.evidence.windowEligible!==false).map(s=>s.evidence)),recent=all.filter(e=>inWindow(e.publishedAt||e.asOf,days,at)===true);let a=recent,score=0;
+  if(k==='overseas'){const publishers=new Set();a=a.filter(e=>{const p=e.publisher||new URL(e.url).hostname;if(publishers.has(p))return false;publishers.add(p);return true;});score=a.reduce((sum,e)=>sum+({media:4,society:3,regulator:2,partner:2}[e.kind]||2),0);}else{const topics=new Set();a=a.filter(e=>{const key=e.eventTopic||e.topicId||titleKey(e.title);if(topics.has(key))return false;topics.add(key);return true;});score=a.length*4;}
+  const sources=Object.values(external?.sources||{}).filter(s=>(k==='overseas'?['media','society','partner','regulator']:['society','partner','regulator']).includes(s.kind));
+  candidates[k]=a.length?metric(Math.min(20,score),a,RULES[k]):all.some(e=>inWindow(e.publishedAt||e.asOf,days,at)===null)?metric(null,[],'公表日を確認できない情報があり、直近'+days+'日の評価根拠が不足しています。'):noMatches(company,'直近'+days+'日の'+CATEGORIES[k],sources,at);
+ }
+ const entries=Object.entries(data.sources||{}).filter(([id])=>(id==='ir'||id==='tdnet')&&success(health?.sources?.[id])).flatMap(([,s])=>s.record?.entries||[]).filter(e=>!e.calendar);
+ const dated=entries.map(e=>({...e,publishedAt:e.fields?.['開示日時']||e.fields?.['公表日時']||e.publishedAt})).filter(e=>inWindow(e.publishedAt,30,at)===true);
+ const material=uniqueEvidence(dated.filter(e=>/MRX|CBP|KP-|Bondlido|治験|臨床|FDA|薬事|販売承認|提携|共同研究|導出|ライセンス|flight|certification|partnership|contract|acqui|launch|FAA/i.test(e.title)&&!/新株|株式|行使|資金調達|決算|業績|インフォグラフィックス|infographic|financial results|conference call|market segment/i.test(e.title)).map(e=>evidence(e,{asOf:e.publishedAt})));
+ const topics=new Map();for(const e of material){const m=materialIdentity(company,e),old=topics.get(m.key);if(!old||m.weight>old.weight)topics.set(m.key,{...m,e});}
+ const materialSources=['ir','tdnet'].map(k=>health?.sources?.[k]).filter(Boolean);
+ candidates.novelty=material.length?metric(Math.min(20,[...topics.values()].reduce((sum,m)=>sum+m.weight,0)),[...topics.values()].map(m=>({...m.e,topicId:m.key,importance:m.weight})),RULES.novelty):noMatches(company,'直近30日の重要材料',materialSources,at);
  const observed=[...new Set([...entries.map(e=>hash([e.url,titleKey(e.title),e.fields])),...Object.values(candidates).flatMap(m=>m.evidence.map(e=>hash([e.url,e.original,e.asOf])))])].sort();
  return {candidates,observed};
 }
 export async function updateTemperature(company,{directory=root,now=new Date(),fetchImpl=fetch,forceExternal=false}={}){
  const data=await read(path.join(directory,company,'data/events.json'));if(!data)throw Error('公式保存データがありません。');
  const health=await read(path.join(directory,company,'data',company==='canbas'?'events-status.json':'status.json'));
- // Only freeze for a source used by these metrics. jRCT can fail while the
- // same trial is confirmed by ClinicalTrials.gov; SEC is outside the rubric.
- const used=['ir','ctis','ctgov','documents'].map(k=>health?.sources?.[k]).filter(Boolean);
- const failed=!health||used.some(s=>s.result==='failed')||health.automation?.result==='failed';
  const file=path.join(directory,'stocks/data',company+'.json'),previous=await read(file),at=now.toISOString();
  const external=await collectExternal(company,{previous:previous?.external,fetchImpl,now,force:forceExternal,data,health});
- const {candidates,observed}=candidatesFor(company,{...data,signals:[...(data.signals||[]),...external.signals]},at);
- if(failed)for(const k of ['development','partnership','novelty'])delete candidates[k];
- const inputs=failed?Object.values(candidates).flatMap(m=>m.evidence.map(e=>hash([e.url,e.original,e.asOf]))):observed;
- const next=assess({previous,candidates,observed:inputs,at});if(failed)next.status='failed';next.external=external;
+ const {candidates,observed}=candidatesFor(company,{...data,signals:[...(data.signals||[]),...external.signals]},at,{health,external});
+ const next=assess({previous,candidates,observed,at,replaceMissing:true});if(Object.values(candidates).some(m=>m.status==='failed'))next.status='failed';next.external=external;
  next.company=company;next.sources=health;next.retrievalWarnings=Object.entries(health?.sources||{}).filter(([,s])=>s.result==='failed').map(([id,s])=>({source:id,error:s.error||'取得失敗'}));next.unassessed=Object.keys(CATEGORIES).filter(k=>next.metrics[k].score===null);
  validateTemperature(next);await write(file,next);return {company,status:next.status,total:next.total,assessed:next.assessed};
 }

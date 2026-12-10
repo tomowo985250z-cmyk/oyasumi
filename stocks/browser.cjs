@@ -39,7 +39,7 @@ const companies=['canbas','kringle','joby','medrx'],symbols=['4575.T','4884.T','
    if(id==='medrx'){
     assert(await frame.locator('#medrx-news .disclosure').count()>0);
     if(width===390&&process.env.STOCKS_AUTO_TEST==='1'){
-     const payload=JSON.parse(fs.readFileSync(path.join(root,'stocks/data/medrx.json'),'utf8'));payload.metrics.development.score=19;payload.subtotal--;let fail=false,hits=0;
+     const payload=JSON.parse(fs.readFileSync(path.join(root,'stocks/data/medrx.json'),'utf8'));payload.metrics.development.score=19;payload.subtotal--;payload.total=payload.assessed===5?payload.subtotal:null;payload.percent=Math.round(payload.subtotal/(payload.assessed*20)*100);let fail=false,hits=0;
      const pattern='**/stocks/data/medrx.json';await page.route(pattern,route=>{hits++;return route.fulfill({status:fail?503:200,contentType:'application/json',body:JSON.stringify(payload)});});
      await frame.evaluate(()=>{const real=Date.now;Date.now=()=>real()+16*60*1000;});
      await page.locator('#tab-joby').click();await frame.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));assert.equal(hits,0,'Hidden company must not poll');

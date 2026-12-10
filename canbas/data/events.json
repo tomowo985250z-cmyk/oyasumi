@@ -258,6 +258,17 @@
             }
           },
           {
+            "id": "pr_2927974",
+            "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料（試験内容編）を公表しました",
+            "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf",
+            "category": "治験",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-10T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "press_2545416",
             "title": "第三者割当による行使価額修正条項付新株予約権の月間行使状況に関するお知らせ",
             "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2545416/00.pdf",
@@ -963,20 +974,20 @@
           }
         ]
       },
-      "hash": "f5016d362d34ed72d44bd80ad2adff7b2e39b5e46e1c290fe15206483d945c4e",
-      "observedAt": "2026-12-05T13:16:18.629Z",
+      "hash": "3c8e1dfa539bdc8da89ed45b1fdafcca232fc566463149af44c23a0877128deb",
+      "observedAt": "2026-12-10T12:08:02.752Z",
       "latestChanges": [
         {
-          "id": "5415c090b40b3c2f3d2ce260",
+          "id": "8b34575b8e0ffd2ecf81be38",
           "source": "ir",
-          "entityId": "pr_2926388",
-          "title": "会社プレゼンテーション資料2026年12月版",
-          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2926388/00.pdf",
+          "entityId": "pr_2927974",
+          "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料（試験内容編）を公表しました",
+          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-05T13:16:18.629Z"
+          "confirmedAt": "2026-12-10T12:08:02.752Z"
         }
       ]
     },
@@ -3077,6 +3088,18 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-05T13:16:18.629Z"
+    },
+    {
+      "id": "8b34575b8e0ffd2ecf81be38",
+      "source": "ir",
+      "entityId": "pr_2927974",
+      "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料（試験内容編）を公表しました",
+      "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-10T12:08:02.752Z"
     }
   ],
   "automation": {
@@ -3248,6 +3271,19 @@
         "lastModified": "Tue, 01 Dec 2026 06:29:01 GMT",
         "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261201589480.pdf",
         "observedAt": "2026-12-01T22:34:17.487Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf",
+        "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料（試験内容編）を公表しました",
+        "publishedAt": "2026-12-10",
+        "source": "ir",
+        "hash": "9f80462a67e83c7d2bccb7bf96799fbc059b0e39d45ea50f6e93f6cf8d648962",
+        "etag": null,
+        "lastModified": "Thu, 10 Dec 2026 06:33:06 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf",
+        "observedAt": "2026-12-10T12:08:02.752Z",
         "result": "pending",
         "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
       }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assess,uniqueEvidence,validateTemperature,temperatureSummary} from '../temperature-model.mjs';
 import {parseExternal,collectExternal,sourcesFor,deduplicateExternal,externalSignals} from '../scripts/external.mjs';
-import {candidatesFor} from '../scripts/temperature.mjs';
+import {candidatesFor,materialIdentity} from '../scripts/temperature.mjs';
 import {normalizeIR,documentSignals,officialURL,update} from '../../medrx/scripts/update.mjs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -47,16 +47,43 @@ test('暫定は評価済みの得点率、0項目は未評価、全5項目は正
  const b=assess({previous:a,candidates:{industry:metric(4)},observed:['b'],at:'2026-12-10T05:00:00Z'});assert.equal(b.percent,35);assert.equal(b.delta,null,'母数変更による見かけの前日比を出さない');
 });
 test('学会書誌を会社・形式で照合し、同じ組織とDOIを重複加点しない',()=>{
- const source=sourcesFor('canbas').find(s=>s.kind==='society'),item={title:['Abstract 1: CBP501 clinical study'],publisher:'American Association for Cancer Research (AACR)',DOI:'10.1158/example1',type:'journal-article',issue:'8_Supplement',published:{'date-parts':[[2025,4]]}};
+ const source=sourcesFor('canbas').find(s=>s.kind==='society'),item={title:['Abstract 1: CBP501 clinical study'],publisher:'American Association for Cancer Research (AACR)',DOI:'10.1158/example1',type:'journal-article',issue:'8_Supplement',published:{'date-parts':[[2026,12,1]]}};
  const parsed=parseExternal(source,JSON.stringify({status:'ok',message:{items:[item,{...item,title:['Abstract 2: Unrelated compound'],DOI:'10.1158/unrelated'},{...item,title:['CBP501 non-conference article'],issue:'8'}]}}),'canbas');assert.equal(parsed.length,1);
  const a=deduplicateExternal([...parsed,...parsed]);assert.equal(a.length,1);
- const {candidates}=candidatesFor('canbas',{signals:externalSignals([...a,{...a[0],url:'https://doi.org/10.1158/example2',title:'Abstract 2: another CBP501 study',topicId:'doi:second'}])},'2026-12-10T05:00:00Z');assert.equal(candidates.overseas.score,4);assert.equal(candidates.industry.score,8);
+ const {candidates}=candidatesFor('canbas',{signals:externalSignals([...a,{...a[0],url:'https://doi.org/10.1158/example2',title:'Abstract 2: another CBP501 study',topicId:'doi:second'}])},'2026-12-10T05:00:00Z');assert.equal(candidates.overseas.score,3);assert.equal(candidates.industry.score,8);
+});
+const healthy={sources:{ir:{result:'success'},tdnet:{result:'success'},ctis:{result:'success'},ctgov:{result:'success'},shareholders:{result:'success'},documents:{result:'success'}},automation:{result:'success'}};
+const externalOK={sources:{media:{name:'媒体',kind:'media',url:e.url,result:'success'},society:{name:'学会',kind:'society',url:e.url,result:'success'}}};
+test('古い論文は30/90日の加点外。正常な該当なしは0、失敗・日付不明は未評価',()=>{
+ const old={...e,kind:'society',foreign:true,industry:true,publishedAt:'2019-07-01'};
+ const data={sources:{ir:{record:{entries:[]}}},signals:externalSignals([old]),health:healthy,external:externalOK};
+ const a=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(a.overseas.score,0);assert.equal(a.industry.score,0);assert.equal(a.novelty.score,0);assert(a.overseas.evidence.length);
+ data.external={sources:{media:{kind:'media',result:'failed'}}};const b=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(b.overseas.score,null);assert.equal(b.overseas.status,'failed');
+ data.external=externalOK;data.signals=externalSignals([{...old,publishedAt:null}]);assert.equal(candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates.industry.score,null);
+});
+test('CanBasはCBP501開始承認15点。CBS9106の段階・解消契約は加点しない',()=>{
+ const data={health:healthy,external:externalOK,reviewed:{pipelines:[{id:'cbp501-eu',stage:'第Ⅲ相',state:'planned',note:'開始承認を受領',source:{url:e.url,title:e.title,page:'1'}},{id:'cbs9106',stage:'承認',state:'completed',source:{url:e.url,title:'CBS9106',page:'1'}}],events:[{title:'CBS9106・Stemlineとのライセンス解消・返還合意',category:'提携',certainty:'confirmed',progress:'completed',source:{url:e.url,title:e.title,page:'1'}}]}};
+ const c=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(c.development.score,15);assert.equal(c.partnership.score,0);
+});
+test('Joby FAA途中進捗と同一材料の重要度を反映し、同一事象は1回だけ',()=>{
+ const data={health:healthy,reviewed:{certifications:[{source:{url:e.url,title:e.title,page:'1'},stages:[100,100,100,78,14].map((faa,i)=>({stage:i+1,faa,joby:100}))}]}};
+ assert.equal(candidatesFor('joby',data,'2026-12-10T05:00:00Z').candidates.development.score,16);
+ const ir={entries:[{title:'CBP501 欧州第3相試験開始承認',url:e.url,fields:{'開示日時':'2026-11-19T10:00:00+09:00'}},{title:'CBP501 European Phase 3 Trial Authorization',url:e.url+'/mirror',fields:{'開示日時':'2026-11-19T11:00:00+09:00'}}]};
+ ir.entries.push({title:'CBP501欧州第3相試験のインフォグラフィックス資料を公表',url:e.url+'/chart',fields:{'開示日時':'2026-12-10T10:00:00+09:00'}});
+ const c=candidatesFor('canbas',{health:healthy,sources:{ir:{record:ir}}},'2026-12-10T05:00:00Z').candidates;assert.equal(c.novelty.score,8);assert.equal(c.novelty.evidence.length,1);
+ assert.equal(materialIdentity('canbas',ir.entries[0]).key,materialIdentity('canbas',ir.entries[1]).key);
+});
+test('新ルールで未評価と0へ変更しても旧スコア・根拠・履歴を残す',()=>{
+ const a=assess({candidates:all(10),observed:['a'],at:'2026-12-10T04:00:00Z'}),oldHistory=structuredClone(a.history);
+ const c=all(0);c.industry={score:null,evidence:[],reason:'取得失敗',status:'failed'};
+ const b=assess({previous:a,candidates:c,observed:['a'],at:'2026-12-10T05:00:00Z',replaceMissing:true});assert.equal(b.metrics.industry.score,null);assert.equal(b.metrics.overseas.score,0);assert.deepEqual(b.history.slice(0,oldHistory.length),oldHistory);assert.deepEqual(b.assessmentRevisions[0].metrics,a.metrics);validateTemperature(b);
 });
 test('日本発の英語記事・予定・製品ナビを海外評価や実施反応に混ぜない',()=>{
  const toyota=sourcesFor('joby').find(s=>s.kind==='partner');
  const rows=parseExternal(toyota,'Toyota <a href="/en/newsroom/corporate/1.html">Joby Aviation enters a manufacturing partnership with Toyota</a>','joby');assert.equal(rows[0].industry,true);assert.deepEqual(externalSignals(rows).map(s=>s.category),['industry']);
  const claris=sourcesFor('kringle').find(s=>s.kind==='partner');
  const items=parseExternal(claris,'Press Releases <a href="/news/test/">Claris Bio to present CSB-001 results at upcoming conference</a><a href="/csb-001/">CSB-001</a>','kringle');assert.equal(items.length,1);assert.equal(items[0].industry,false);
+ const terrain=sourcesFor('medrx').find(s=>s.id==='terrain'),catalog=parseExternal(terrain,'<h1>Terrain Pharmaceuticals</h1><a href="/products/bondlido/">Bondlido product information and prescribing guide</a><a href="/news/2026/12/bondlido/">Terrain Pharmaceuticals launches Bondlido commercial partnership</a>','medrx');assert.equal(catalog.filter(i=>i.windowEligible!==false).length,1);assert.equal(catalog.find(i=>i.needsDetail).industry,true);
 });
 test('外部取得失敗は既存根拠を保持し、失敗後も23時間は再取得しない',async()=>{
  const prior={schemaVersion:1,sources:{media:{items:[{...e,publisher:'媒体',kind:'media',foreign:true}],lastSuccessAt:'2026-12-08T05:00:00Z',lastAttemptAt:'2026-12-08T05:00:00Z'}}};let calls=0;

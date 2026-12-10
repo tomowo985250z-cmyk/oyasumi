@@ -1,34 +1,38 @@
 {
   "schemaVersion": 1,
-  "rubricVersion": 2,
-  "total": null,
-  "subtotal": 27,
-  "assessed": 4,
-  "percent": 34,
-  "provisional": true,
+  "rubricVersion": 3,
+  "total": 25,
+  "subtotal": 25,
+  "assessed": 5,
+  "percent": 25,
+  "provisional": false,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-09T20:34:12.259Z",
-  "lastCheckedAt": "2026-12-09T20:42:43.009Z",
-  "status": "unchanged",
+  "updatedAt": "2026-12-10T12:16:21.382Z",
+  "lastCheckedAt": "2026-12-10T12:16:21.382Z",
+  "status": "updated",
   "metrics": {
     "overseas": {
-      "score": 4,
+      "score": 2,
       "evidence": [
         {
-          "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
-          "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
-          "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+          "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
           "page": "公開見出し",
           "publisher": "Claris Bio",
           "kind": "partner",
           "foreign": true,
           "industry": false,
-          "publishedAt": null,
-          "asOf": null
+          "publishedAt": "2026-12-07",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-07"
         }
       ],
-      "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
+      "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
+      "status": "evaluated"
     },
     "industry": {
       "score": 4,
@@ -42,11 +46,15 @@
           "kind": "partner",
           "foreign": true,
           "industry": true,
-          "publishedAt": null,
-          "asOf": null
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
         }
       ],
-      "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
+      "reason": "直近90暦日の学会掲載・規制判断・提携先の具体的な臨床結果や協業実施を1話題4点、最大20点。古い論文、予定だけの発表、日付不明は加点しない。好評・有効性の保証ではない。",
+      "status": "evaluated"
     },
     "development": {
       "score": 15,
@@ -59,7 +67,8 @@
           "asOf": "2026-11-21"
         }
       ],
-      "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+      "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+      "status": "evaluated"
     },
     "partnership": {
       "score": 4,
@@ -72,12 +81,23 @@
           "asOf": "2026-09"
         }
       ],
-      "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+      "reason": "現在有効と確認できる事業提携を1話題4点、法的拘束力のある基本条件合意は2点、最大20点。解消・失効・返還済み、交渉・予定だけは加点しない。",
+      "status": "evaluated"
     },
     "novelty": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 0,
+      "evidence": [
+        {
+          "url": "https://www.kringle-pharma.com/ir_info/news/",
+          "title": "直近30日の重要材料の取得記録",
+          "page": "取得範囲",
+          "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:16:21.382Z",
+          "kind": "coverage"
+        }
+      ],
+      "reason": "正常取得した設定範囲で直近30日の重要材料の該当情報なし（0点）。",
+      "status": "no_matches"
     }
   },
   "observed": [
@@ -295,7 +315,12 @@
     "fdc4195d71c8b3e94606804e6291f1d09cdd3969909749e162a76e63a427399a",
     "ffd6e54462ddbb0b63966a67ba6db276f1bfd007d9e4739c33ae2beccbecc695",
     "7ca26fba013c160af553a6b810cd85aa21f8cc9cf7ed1e434931d97947045cf0",
-    "edf2f7bd59be377a9326209aebc5523421444461341b45ab41be3bbe69ed74c7"
+    "edf2f7bd59be377a9326209aebc5523421444461341b45ab41be3bbe69ed74c7",
+    "d9731dd19ea057699b454db93821c318af74637f907c345417dbcc710de82d2b",
+    "e2c1b1ad28e1dd980f68267f62ac723bd4030ba72edadeb7ae7671c2aa601e1b",
+    "fdd8691afe924182b14a08735d8dc1a14184b9863c012cb0573545774cd6a4db",
+    "bef8d86cce169530e0bab06be237e0ec026866ccd4ad0054c046adc0b87fc353",
+    "2381c1753e0aa66c4beeb372246b238d4f65c25288cb9266c62b8efbf7a2b8aa"
   ],
   "history": [
     {
@@ -312,6 +337,92 @@
       "subtotal": 27,
       "assessed": 4,
       "percent": 34
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-10T12:16:21.382Z",
+      "total": 25,
+      "subtotal": 25,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 25
+    }
+  ],
+  "assessmentRevisions": [
+    {
+      "at": "2026-12-09T20:42:43.009Z",
+      "rubricVersion": 2,
+      "percent": 34,
+      "assessed": 4,
+      "metrics": {
+        "overseas": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+              "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+              "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": null,
+              "asOf": null
+            }
+          ],
+          "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
+        },
+        "industry": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+              "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": true,
+              "publishedAt": null,
+              "asOf": null
+            }
+          ],
+          "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
+        },
+        "development": {
+          "score": 15,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 4頁",
+              "original": "追加試験を実施中。承認申請時期は未定。",
+              "asOf": "2026-11-21"
+            }
+          ],
+          "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+        },
+        "partnership": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 7頁",
+              "original": "国内の独占的販売許諾等に関する契約を締結。販売開始日・承認日は未定です。",
+              "asOf": "2026-09"
+            }
+          ],
+          "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+        },
+        "novelty": {
+          "score": null,
+          "evidence": [],
+          "reason": "採点に必要な公式根拠を確認できていません。"
+        }
+      }
     }
   ],
   "external": {
@@ -322,12 +433,14 @@
         "kind": "media",
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:34:12.259Z",
-        "lastSuccessAt": "2026-12-09T20:34:12.259Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:07.530Z",
+        "lastSuccessAt": "2026-12-10T12:08:07.530Z",
         "etag": null,
         "lastModified": "Wed, 09 Dec 2026 16:24:00 GMT",
         "hash": "c1ed932992f43cdae0d54dc93a6dfdc8cf2c47c459f5d44d5a62f23dbe0d4012",
         "items": [],
+        "details": {},
         "matchCount": 0,
         "error": null
       },
@@ -336,12 +449,37 @@
         "kind": "partner",
         "url": "https://www.clarisbio.com/news/press-releases/",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:34:12.259Z",
-        "lastSuccessAt": "2026-12-09T20:34:12.259Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:07.530Z",
+        "lastSuccessAt": "2026-12-10T12:08:07.530Z",
         "etag": null,
         "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
         "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
         "items": [
+          {
+            "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+            "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+            "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+            "page": "公開見出し",
+            "publisher": "Claris Bio",
+            "kind": "partner",
+            "foreign": true,
+            "industry": false,
+            "publishedAt": "2026-12-07",
+            "needsDetail": false
+          },
+          {
+            "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+            "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+            "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+            "page": "公開見出し",
+            "publisher": "Claris Bio",
+            "kind": "partner",
+            "foreign": true,
+            "industry": false,
+            "publishedAt": "2026-11-30",
+            "needsDetail": false
+          },
           {
             "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
             "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
@@ -351,7 +489,8 @@
             "kind": "partner",
             "foreign": true,
             "industry": false,
-            "publishedAt": null
+            "publishedAt": "2026-10-15",
+            "needsDetail": false
           },
           {
             "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
@@ -362,38 +501,127 @@
             "kind": "partner",
             "foreign": true,
             "industry": true,
-            "publishedAt": null
+            "publishedAt": "2026-10-11",
+            "needsDetail": false
           }
         ],
-        "matchCount": 2,
+        "details": {
+          "https://www.clarisbio.com/news/press-releases/12-07-2026/": {
+            "hash": "aaa6237a4a130151d4c67252618e49788242a1debfe349c27465c713a3a27dbe",
+            "etag": null,
+            "lastModified": "Tue, 08 Dec 2026 23:06:32 GMT",
+            "lastSuccessAt": "2026-12-10T12:08:07.530Z",
+            "item": {
+              "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+              "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+              "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-12-07",
+              "needsDetail": false
+            }
+          },
+          "https://www.clarisbio.com/news/press-releases/11-30-2026/": {
+            "hash": "ef463193e172ce70372398b4652d8ce0bc34da58a90290020ef1b7017ee4c7f2",
+            "etag": null,
+            "lastModified": "Tue, 08 Dec 2026 23:06:32 GMT",
+            "lastSuccessAt": "2026-12-10T12:08:07.530Z",
+            "item": {
+              "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+              "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+              "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-11-30",
+              "needsDetail": false
+            }
+          },
+          "https://www.clarisbio.com/news/press-releases/11-23-2026/": {
+            "hash": "3ced7124a81d17a2c392150fd5e5c30c1690a392f1e36142b5dec24ae1b0b476",
+            "etag": null,
+            "lastModified": "Tue, 08 Dec 2026 23:06:33 GMT",
+            "lastSuccessAt": "2026-12-10T12:08:07.530Z",
+            "item": {
+              "url": "https://www.clarisbio.com/news/press-releases/11-23-2026/",
+              "title": "Claris Biotherapeutics to Present at Piper Sandler 38th Annual Healthcare Conference",
+              "original": "Claris Biotherapeutics to Present at Piper Sandler 38th Annual Healthcare Conference",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-11-23",
+              "needsDetail": false,
+              "exclude": true
+            }
+          }
+        },
+        "matchCount": 4,
         "error": null
       },
       "society": {
-        "name": "学会登録書誌（Crossref）",
+        "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article",
+        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-12",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:35:21.344Z",
-        "lastSuccessAt": "2026-12-09T20:35:21.344Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:07.530Z",
+        "lastSuccessAt": "2026-12-10T12:08:07.530Z",
         "etag": null,
         "lastModified": null,
-        "hash": "8d545aea6bbc98a6b6277e93a774d8ad0216cb47e18edf497fc4eccaf6aa6103",
+        "hash": "f372d11f144efafb3bd49e023b687a174b067c7856d3fee521e68e79e0869e47",
         "items": [],
+        "details": {},
         "matchCount": 0,
         "error": null
       },
       "regulator": {
         "name": "ClinicalTrials.gov",
         "kind": "regulator",
+        "url": "https://clinicaltrials.gov/",
         "result": "success",
         "lastAttemptAt": "2026-12-09T18:29:10.151Z",
         "lastSuccessAt": "2026-12-09T18:29:10.151Z",
         "error": null,
         "items": [],
-        "coverage": "既存の毎日取得を再利用。登録・募集状態のみでは反応と判定しない。"
+        "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
       }
     },
     "items": [
+      {
+        "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+        "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+        "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+        "page": "公開見出し",
+        "publisher": "Claris Bio",
+        "kind": "partner",
+        "foreign": true,
+        "industry": false,
+        "publishedAt": "2026-12-07",
+        "needsDetail": false,
+        "sourceId": "claris",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+        "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+        "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+        "page": "公開見出し",
+        "publisher": "Claris Bio",
+        "kind": "partner",
+        "foreign": true,
+        "industry": false,
+        "publishedAt": "2026-11-30",
+        "needsDetail": false,
+        "sourceId": "claris",
+        "retrievalStatus": "success"
+      },
       {
         "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
         "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
@@ -403,7 +631,10 @@
         "kind": "partner",
         "foreign": true,
         "industry": false,
-        "publishedAt": null
+        "publishedAt": "2026-10-15",
+        "needsDetail": false,
+        "sourceId": "claris",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
@@ -414,10 +645,51 @@
         "kind": "partner",
         "foreign": true,
         "industry": true,
-        "publishedAt": null
+        "publishedAt": "2026-10-11",
+        "needsDetail": false,
+        "sourceId": "claris",
+        "retrievalStatus": "success"
       }
     ],
     "signals": [
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+          "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-12-07",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-07"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+          "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+          "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-11-30",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-30"
+        }
+      },
       {
         "category": "overseas",
         "independentOfficial": true,
@@ -430,8 +702,11 @@
           "kind": "partner",
           "foreign": true,
           "industry": false,
-          "publishedAt": null,
-          "asOf": null
+          "publishedAt": "2026-10-15",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-15"
         }
       },
       {
@@ -446,8 +721,11 @@
           "kind": "partner",
           "foreign": true,
           "industry": true,
-          "publishedAt": null,
-          "asOf": null
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
         }
       },
       {
@@ -462,8 +740,11 @@
           "kind": "partner",
           "foreign": true,
           "industry": true,
-          "publishedAt": null,
-          "asOf": null
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
         }
       }
     ]
@@ -525,7 +806,5 @@
       "error": "公式情報源がHTTP 503を返しました。"
     }
   ],
-  "unassessed": [
-    "novelty"
-  ]
+  "unassessed": []
 }

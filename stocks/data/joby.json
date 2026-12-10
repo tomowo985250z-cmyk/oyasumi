@@ -1,116 +1,75 @@
 {
   "schemaVersion": 1,
-  "rubricVersion": 2,
+  "rubricVersion": 3,
   "total": null,
-  "subtotal": 40,
+  "subtotal": 20,
   "assessed": 4,
-  "percent": 50,
+  "percent": 25,
   "provisional": true,
   "delta": null,
   "deltaDay": "2026-12-09",
-  "updatedAt": "2026-12-09T20:37:09.116Z",
-  "lastCheckedAt": "2026-12-09T20:42:43.088Z",
-  "status": "unchanged",
+  "updatedAt": "2026-12-10T12:16:21.440Z",
+  "lastCheckedAt": "2026-12-10T12:16:21.440Z",
+  "status": "updated",
   "metrics": {
     "overseas": {
-      "score": 8,
-      "evidence": [
-        {
-          "url": "https://doi.org/10.2514/6.2024-3231",
-          "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
-          "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Institute of Aeronautics and Astronautics",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2024-05-30",
-          "topicId": "doi:10.2514/6.2024-3231",
-          "industry": true,
-          "asOf": "2024-05-30"
-        },
-        {
-          "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
-          "title": "The FAA's eVTOL Integration Pilot Program is Advancing Aviation's Next Frontier",
-          "original": "FAA公開記事にJobyへの言及を本文確認（既存取得処理）",
-          "page": "公開見出し",
-          "publisher": "FAA",
-          "kind": "regulator",
-          "foreign": true,
-          "publishedAt": null,
-          "asOf": null
-        }
-      ],
-      "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
+      "score": null,
+      "evidence": [],
+      "reason": "公表日を確認できない情報があり、直近30日の評価根拠が不足しています。",
+      "status": "insufficient"
     },
     "industry": {
-      "score": 16,
+      "score": 0,
       "evidence": [
         {
-          "url": "https://doi.org/10.2514/6.2024-3231",
-          "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
-          "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Institute of Aeronautics and Astronautics",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2024-05-30",
-          "topicId": "doi:10.2514/6.2024-3231",
-          "industry": true,
-          "asOf": "2024-05-30"
+          "url": "https://global.toyota/en/newsroom/corporate/",
+          "title": "Toyota Global（日本発）",
+          "page": "取得範囲",
+          "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:16:21.440Z",
+          "kind": "coverage"
         },
         {
-          "url": "https://doi.org/10.2514/6.2024-3232",
-          "title": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft",
-          "original": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Institute of Aeronautics and Astronautics",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2024-05-30",
-          "topicId": "doi:10.2514/6.2024-3232",
-          "industry": true,
-          "asOf": "2024-05-30"
+          "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-12",
+          "title": "学会登録書誌（Crossref・90日）",
+          "page": "取得範囲",
+          "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:16:21.440Z",
+          "kind": "coverage"
         },
         {
-          "url": "https://doi.org/10.2514/6.2022-3036",
-          "title": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle",
-          "original": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle · 28th AIAA/CEAS Aeroacoustics 2022 Conference · American Institute of Aeronautics and Astronautics",
-          "page": "出版社・学会登録書誌",
-          "publisher": "American Institute of Aeronautics and Astronautics",
-          "kind": "society",
-          "foreign": true,
-          "publishedAt": "2022-06-13",
-          "topicId": "doi:10.2514/6.2022-3036",
-          "industry": true,
-          "asOf": "2022-06-13"
+          "url": "https://www.faa.gov/",
+          "title": "FAA",
+          "page": "取得範囲",
+          "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:16:21.440Z",
+          "kind": "coverage"
         },
         {
           "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
-          "title": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
-          "original": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
-          "page": "公開見出し",
-          "publisher": "Toyota Global（日本発・製造協業の公表）",
-          "kind": "partner",
-          "foreign": false,
-          "industry": true,
-          "publishedAt": null,
-          "asOf": null
+          "title": "Toyota Global（日本発・製造協業の公表）",
+          "page": "取得範囲",
+          "original": "直近90日の業界反応：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:16:21.440Z",
+          "kind": "coverage"
         }
       ],
-      "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
+      "reason": "正常取得した設定範囲で直近90日の業界反応の該当情報なし（0点）。",
+      "status": "no_matches"
     },
     "development": {
-      "score": 12,
+      "score": 16,
       "evidence": [
         {
           "url": "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
-          "title": "Joby会社公表・認証進捗",
+          "title": "Joby会社公表・FAA各段階の途中進捗",
           "page": "7",
-          "original": "[{\"stage\":1,\"joby\":100,\"faa\":100},{\"stage\":2,\"joby\":100,\"faa\":100},{\"stage\":3,\"joby\":100,\"faa\":100},{\"stage\":4,\"joby\":83,\"faa\":78},{\"stage\":5,\"joby\":25,\"faa\":14}]",
+          "original": "FAA系列 100% / 100% / 100% / 78% / 14%。合計÷5×20/100 = 15.68点（四捨五入）。",
           "asOf": "2026-10-30"
         }
       ],
-      "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+      "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+      "status": "evaluated"
     },
     "partnership": {
       "score": 4,
@@ -123,12 +82,23 @@
           "asOf": "2026"
         }
       ],
-      "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+      "reason": "現在有効と確認できる事業提携を1話題4点、法的拘束力のある基本条件合意は2点、最大20点。解消・失効・返還済み、交渉・予定だけは加点しない。",
+      "status": "evaluated"
     },
     "novelty": {
-      "score": null,
-      "evidence": [],
-      "reason": "採点に必要な公式根拠を確認できていません。"
+      "score": 0,
+      "evidence": [
+        {
+          "url": "https://ir.jobyaviation.com/",
+          "title": "直近30日の重要材料の取得記録",
+          "page": "取得範囲",
+          "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+          "asOf": "2026-12-10T12:16:21.440Z",
+          "kind": "coverage"
+        }
+      ],
+      "reason": "正常取得した設定範囲で直近30日の重要材料の該当情報なし（0点）。",
+      "status": "no_matches"
     }
   },
   "observed": [
@@ -154,7 +124,23 @@
     "1d013f81a237ef7b9c64fcfb3a5a395aea3886c95d5b393a684cc4b53d1d8963",
     "d6b80c5f5fa8c055ad27efa55541fd2c761e581e7c6cfae77ee367c838a7cd03",
     "d73e9eaf426e04255453bf1dff6de30b8a9316d13e6a8d463b27949fa97cd7bc",
-    "e2dc5069956267ed6ca5d5a4971faf16fd56cf877d704fb31913f4e63f2a1ded"
+    "e2dc5069956267ed6ca5d5a4971faf16fd56cf877d704fb31913f4e63f2a1ded",
+    "01fcd96c119e6b057fbefd18fe727b3e239caeda5743d16928009fe24e1f7c24",
+    "1c3b1857eea73411289c50da00f6eebaa186f7b788ae3f900d42595d6f117982",
+    "cc4fa8aba20577d8ee1e070409d1a489442151707e079ef867c29c1d47118056",
+    "de8223fe943759d05c77ee5a26b307bfaac308fc9ecaf4a21cc4299abf94a759",
+    "e5aae3106051d3b6cc127b9830c385097e25638c4c3ed3b563b85429dbc4df0f",
+    "ed48e7c27d0b5c03ea230b72da0ade728e75c31ef5cad199a1eea4c44769374e",
+    "17f2b949b82b7afe3d5e2f250b4100c52c1eb5831d503a1a234f7c3891a01c51",
+    "2e3f183f2d86ca51133c16af5b7a4945020621d3fb59464f28dd642b4a3e3d54",
+    "7f0338f61938e29073027ea370e66f4b95f49f5d80104ec295c93c5254c91d86",
+    "ae31ab77012e9f2fd435dd050a71eb7795b7f01bb067e9b0f30506c0fb5f01bf",
+    "c19734182b0f4d9f4f68855ee33262934a5dd511d8f068a224f9600ade6349fa",
+    "2a788fab3e5f61aea22af1c08bcac84f187fb3118d684ab88fd083f5f2c908f5",
+    "384080f507de149ad4fdc8ea44b18b0dd7db930d0962ca646865ce4a5cd16c93",
+    "3bc923ee9c695f5819833d30783a49f10bad70aaa4f0f9e0b1f42ed632449dab",
+    "4facceffa0071e23312f53b5b307ba9ca21845b1997a72552ba30279a1f546c8",
+    "d5a9b883011c35687b26cd2a2ef98fb858da35c288817584f2abd7f189dc1ab0"
   ],
   "history": [
     {
@@ -171,6 +157,143 @@
       "subtotal": 40,
       "assessed": 4,
       "percent": 50
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-10T12:16:21.440Z",
+      "total": null,
+      "subtotal": 20,
+      "assessed": 4,
+      "rubricVersion": 3,
+      "percent": 25
+    }
+  ],
+  "assessmentRevisions": [
+    {
+      "at": "2026-12-09T20:42:43.088Z",
+      "rubricVersion": 2,
+      "percent": 50,
+      "assessed": 4,
+      "metrics": {
+        "overseas": {
+          "score": 8,
+          "evidence": [
+            {
+              "url": "https://doi.org/10.2514/6.2024-3231",
+              "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
+              "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Institute of Aeronautics and Astronautics",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2024-05-30",
+              "topicId": "doi:10.2514/6.2024-3231",
+              "industry": true,
+              "asOf": "2024-05-30"
+            },
+            {
+              "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
+              "title": "The FAA's eVTOL Integration Pilot Program is Advancing Aviation's Next Frontier",
+              "original": "FAA公開記事にJobyへの言及を本文確認（既存取得処理）",
+              "page": "公開見出し",
+              "publisher": "FAA",
+              "kind": "regulator",
+              "foreign": true,
+              "publishedAt": null,
+              "asOf": null
+            }
+          ],
+          "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
+        },
+        "industry": {
+          "score": 16,
+          "evidence": [
+            {
+              "url": "https://doi.org/10.2514/6.2024-3231",
+              "title": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft",
+              "original": "Propeller Source Noise Separation from Flight Test Measurements of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Institute of Aeronautics and Astronautics",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2024-05-30",
+              "topicId": "doi:10.2514/6.2024-3231",
+              "industry": true,
+              "asOf": "2024-05-30"
+            },
+            {
+              "url": "https://doi.org/10.2514/6.2024-3232",
+              "title": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft",
+              "original": "Identification and Computation of Individual Propeller Acoustics of the Joby Aviation Aircraft · 30th AIAA/CEAS Aeroacoustics Conference (2024) · American Institute of Aeronautics and Astronautics",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Institute of Aeronautics and Astronautics",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2024-05-30",
+              "topicId": "doi:10.2514/6.2024-3232",
+              "industry": true,
+              "asOf": "2024-05-30"
+            },
+            {
+              "url": "https://doi.org/10.2514/6.2022-3036",
+              "title": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle",
+              "original": "Acoustic Flight Test of the Joby Aviation Advanced Air Mobility Prototype Vehicle · 28th AIAA/CEAS Aeroacoustics 2022 Conference · American Institute of Aeronautics and Astronautics",
+              "page": "出版社・学会登録書誌",
+              "publisher": "American Institute of Aeronautics and Astronautics",
+              "kind": "society",
+              "foreign": true,
+              "publishedAt": "2022-06-13",
+              "topicId": "doi:10.2514/6.2022-3036",
+              "industry": true,
+              "asOf": "2022-06-13"
+            },
+            {
+              "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
+              "title": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+              "original": "Joby Aviation and Toyota Motor Corporation Launch Initial Phase of a Strategic Manufacturing Alliance to Realize Air Mobility for All To build up commercial production capability, advance manufacturing excellence, and prepare for scale-up of electric air taxi production",
+              "page": "公開見出し",
+              "publisher": "Toyota Global（日本発・製造協業の公表）",
+              "kind": "partner",
+              "foreign": false,
+              "industry": true,
+              "publishedAt": null,
+              "asOf": null
+            }
+          ],
+          "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
+        },
+        "development": {
+          "score": 12,
+          "evidence": [
+            {
+              "url": "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+              "title": "Joby会社公表・認証進捗",
+              "page": "7",
+              "original": "[{\"stage\":1,\"joby\":100,\"faa\":100},{\"stage\":2,\"joby\":100,\"faa\":100},{\"stage\":3,\"joby\":100,\"faa\":100},{\"stage\":4,\"joby\":83,\"faa\":78},{\"stage\":5,\"joby\":25,\"faa\":14}]",
+              "asOf": "2026-10-30"
+            }
+          ],
+          "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+        },
+        "partnership": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://ir.jobyaviation.com/sec-filings/all-sec-filings/content/0001819848-26-000432/joby-8kx20260805xexx99_2.htm",
+              "title": "2026年第2四半期 株主資料（提出資料HTML）",
+              "page": "7",
+              "original": "会社は第2四半期中の合弁設立を説明。将来の生産能力や投資効果は実績と扱いません。",
+              "asOf": "2026"
+            }
+          ],
+          "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+        },
+        "novelty": {
+          "score": null,
+          "evidence": [],
+          "reason": "採点に必要な公式根拠を確認できていません。"
+        }
+      }
     }
   ],
   "external": {
@@ -181,25 +304,28 @@
         "kind": "partner",
         "url": "https://global.toyota/en/newsroom/corporate/",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:37:09.116Z",
-        "lastSuccessAt": "2026-12-09T20:37:09.116Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:09.889Z",
+        "lastSuccessAt": "2026-12-10T12:08:09.889Z",
         "etag": null,
         "lastModified": null,
-        "hash": "9140a0366d331e5a869dca0ae9d1bab19c0532892d316974fae7f58d179e0420",
+        "hash": "524a96b1f318febefef79e0b9194e5cea86b17bf0c30a325d236257dfcfbb55e",
         "items": [],
+        "details": {},
         "matchCount": 0,
         "error": null
       },
       "society": {
-        "name": "学会登録書誌（Crossref）",
+        "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article",
+        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-12",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:37:09.116Z",
-        "lastSuccessAt": "2026-12-09T20:37:09.116Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:09.889Z",
+        "lastSuccessAt": "2026-12-10T12:08:09.889Z",
         "etag": null,
         "lastModified": null,
-        "hash": "6221be383d5e2a22d1014a4a220250189e6496896157d1e6104ac763cdc77953",
+        "hash": "fc9a156d6ae8c1c2869eeeed02410b164d8f509fd5130ae3afd601210c34ca9f",
         "items": [
           {
             "url": "https://doi.org/10.2514/6.2024-3231",
@@ -238,6 +364,7 @@
             "industry": true
           }
         ],
+        "details": {},
         "matchCount": 3,
         "error": null
       },
@@ -246,18 +373,21 @@
         "kind": "media",
         "url": "https://www.ainonline.com/",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:38:29.539Z",
-        "lastSuccessAt": "2026-12-09T20:38:29.539Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:09.889Z",
+        "lastSuccessAt": "2026-12-10T12:08:09.889Z",
         "etag": null,
         "lastModified": null,
-        "hash": "80986b7b6162067ffe744c9735e4ef8733c495e6b2e477597414f8db9ef121bf",
+        "hash": "b21f12a662e4e025aa23e62380e5e9d28e81544541ac34f35d89a8673abc119b",
         "items": [],
+        "details": {},
         "matchCount": 0,
         "error": null
       },
       "regulator": {
         "name": "FAA",
         "kind": "regulator",
+        "url": "https://www.faa.gov/",
         "result": "success",
         "lastAttemptAt": "2026-12-09T18:56:34.317Z",
         "lastSuccessAt": "2026-12-09T18:56:34.317Z",
@@ -274,18 +404,19 @@
             "publishedAt": null
           }
         ],
-        "coverage": "既存の毎日取得を再利用。登録・募集状態のみでは反応と判定しない。"
+        "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
       },
       "toyota-alliance": {
         "name": "Toyota Global（日本発・製造協業の公表）",
         "kind": "partner",
         "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
         "result": "success",
-        "lastAttemptAt": "2026-12-09T20:37:09.116Z",
-        "lastSuccessAt": "2026-12-09T20:37:09.116Z",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-10T12:08:09.889Z",
+        "lastSuccessAt": "2026-12-10T12:08:09.889Z",
         "etag": null,
         "lastModified": null,
-        "hash": "c47c5a6be02ae2fdf27960114c1366a31306ebf20e77b80086ca116b0245fe86",
+        "hash": "4835d8398b0cdba8b51d6c90c7153cb645751821d25e05c0595caa1e58411225",
         "items": [
           {
             "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
@@ -296,9 +427,10 @@
             "kind": "partner",
             "foreign": false,
             "industry": true,
-            "publishedAt": null
+            "publishedAt": "2026-06-30"
           }
         ],
+        "details": {},
         "matchCount": 1,
         "error": null
       }
@@ -314,7 +446,9 @@
         "foreign": true,
         "publishedAt": "2024-05-30",
         "topicId": "doi:10.2514/6.2024-3231",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://doi.org/10.2514/6.2024-3232",
@@ -326,7 +460,9 @@
         "foreign": true,
         "publishedAt": "2024-05-30",
         "topicId": "doi:10.2514/6.2024-3232",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://doi.org/10.2514/6.2022-3036",
@@ -338,7 +474,9 @@
         "foreign": true,
         "publishedAt": "2022-06-13",
         "topicId": "doi:10.2514/6.2022-3036",
-        "industry": true
+        "industry": true,
+        "sourceId": "society",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
@@ -348,7 +486,9 @@
         "publisher": "FAA",
         "kind": "regulator",
         "foreign": true,
-        "publishedAt": null
+        "publishedAt": null,
+        "sourceId": "regulator",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
@@ -359,7 +499,9 @@
         "kind": "partner",
         "foreign": false,
         "industry": true,
-        "publishedAt": null
+        "publishedAt": "2026-06-30",
+        "sourceId": "toyota-alliance",
+        "retrievalStatus": "success"
       }
     ],
     "signals": [
@@ -377,6 +519,8 @@
           "publishedAt": "2024-05-30",
           "topicId": "doi:10.2514/6.2024-3231",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2024-05-30"
         }
       },
@@ -394,6 +538,8 @@
           "publishedAt": "2024-05-30",
           "topicId": "doi:10.2514/6.2024-3231",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2024-05-30"
         }
       },
@@ -411,6 +557,8 @@
           "publishedAt": "2024-05-30",
           "topicId": "doi:10.2514/6.2024-3232",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2024-05-30"
         }
       },
@@ -428,6 +576,8 @@
           "publishedAt": "2024-05-30",
           "topicId": "doi:10.2514/6.2024-3232",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2024-05-30"
         }
       },
@@ -445,6 +595,8 @@
           "publishedAt": "2022-06-13",
           "topicId": "doi:10.2514/6.2022-3036",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2022-06-13"
         }
       },
@@ -462,6 +614,8 @@
           "publishedAt": "2022-06-13",
           "topicId": "doi:10.2514/6.2022-3036",
           "industry": true,
+          "sourceId": "society",
+          "retrievalStatus": "success",
           "asOf": "2022-06-13"
         }
       },
@@ -477,6 +631,8 @@
           "kind": "regulator",
           "foreign": true,
           "publishedAt": null,
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
           "asOf": null
         }
       },
@@ -492,8 +648,10 @@
           "kind": "partner",
           "foreign": false,
           "industry": true,
-          "publishedAt": null,
-          "asOf": null
+          "publishedAt": "2026-06-30",
+          "sourceId": "toyota-alliance",
+          "retrievalStatus": "success",
+          "asOf": "2026-06-30"
         }
       }
     ]
@@ -570,6 +728,6 @@
     }
   ],
   "unassessed": [
-    "novelty"
+    "overseas"
   ]
 }
