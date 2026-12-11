@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "rubricVersion": 3,
-  "total": 29,
-  "subtotal": 29,
+  "total": 33,
+  "subtotal": 33,
   "assessed": 5,
-  "percent": 29,
+  "percent": 33,
   "provisional": false,
-  "delta": 0,
-  "deltaDay": "2026-12-10",
-  "updatedAt": "2026-12-10T19:37:19.307Z",
-  "lastCheckedAt": "2026-12-10T19:37:19.307Z",
+  "delta": 4,
+  "deltaDay": "2026-12-11",
+  "updatedAt": "2026-12-11T20:48:36.761Z",
+  "lastCheckedAt": "2026-12-11T20:48:36.761Z",
   "status": "updated",
   "metrics": {
     "overseas": {
-      "score": 2,
+      "score": 6,
       "evidence": [
         {
           "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
@@ -29,6 +29,29 @@
           "sourceId": "regulator",
           "retrievalStatus": "success",
           "asOf": "2026-11-23"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
+          "title": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+          "original": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-11-24T00:31:15.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-products",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-24T00:31:15.000Z"
         }
       ],
       "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
@@ -78,7 +101,7 @@
           "title": "現在有効な提携の取得記録",
           "page": "取得範囲",
           "original": "現在有効な提携：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T19:37:19.307Z",
+          "asOf": "2026-12-11T20:48:36.761Z",
           "kind": "coverage"
         }
       ],
@@ -220,7 +243,9 @@
     "e5c23efa51563e2b2ba6bd328b9245af54724339fbb529746bfa95284b7818d8",
     "493e843249c03cba0b132ba56e528ced0a37368ec9d9ef9ae84c072042e3b828",
     "ae06270f5a5fd7105e1cfd12137797233db9c28de464550e2ff3cd18359b59ef",
-    "9ae19963b92b0bf9e86d83ea87bd0ef0a809995552bea0f91578e5ebb9aacfbb"
+    "9ae19963b92b0bf9e86d83ea87bd0ef0a809995552bea0f91578e5ebb9aacfbb",
+    "40e746cf122b1e8b06b6292d2be39ff2be642757953abd69d1d2ec53a405e3b1",
+    "ade14fc13dd3d962633aa602a4c7b398a6c5ccf937cfdfbe6e1ac9c671d5b687"
   ],
   "history": [
     {
@@ -264,6 +289,15 @@
       "assessed": 5,
       "rubricVersion": 3,
       "percent": 29
+    },
+    {
+      "day": "2026-12-12",
+      "at": "2026-12-11T20:48:36.761Z",
+      "total": 33,
+      "subtotal": 33,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 33
     }
   ],
   "assessmentRevisions": [
@@ -443,6 +477,103 @@
           "reason": "直近30日の新しい事業・開発・薬事・提携の公式開示を1話題4点、最大20点。定例決算・資金調達・翻訳・同一表題の再掲は除外。好悪を判定する点数ではない。"
         }
       }
+    },
+    {
+      "at": "2026-12-10T19:37:19.307Z",
+      "rubricVersion": 3,
+      "percent": 29,
+      "assessed": 5,
+      "metrics": {
+        "overseas": {
+          "score": 2,
+          "evidence": [
+            {
+              "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+              "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+              "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+              "page": "CTIS国別決定・募集・施設情報",
+              "publisher": "CTIS・欧州各国の治験当局",
+              "kind": "regulator",
+              "foreign": true,
+              "industry": true,
+              "eventTopic": "cbp501:phase3-authorization:eu",
+              "publishedAt": "2026-11-23",
+              "sourceId": "regulator",
+              "retrievalStatus": "success",
+              "asOf": "2026-11-23"
+            }
+          ],
+          "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
+          "status": "evaluated"
+        },
+        "industry": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+              "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+              "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+              "page": "CTIS国別決定・募集・施設情報",
+              "publisher": "CTIS・欧州各国の治験当局",
+              "kind": "regulator",
+              "foreign": true,
+              "industry": true,
+              "eventTopic": "cbp501:phase3-authorization:eu",
+              "publishedAt": "2026-11-23",
+              "sourceId": "regulator",
+              "retrievalStatus": "success",
+              "asOf": "2026-11-23"
+            }
+          ],
+          "reason": "直近90暦日の学会掲載・規制判断・提携先の具体的な臨床結果や協業実施を1話題4点、最大20点。古い論文、予定だけの発表、日付不明は加点しない。好評・有効性の保証ではない。",
+          "status": "evaluated"
+        },
+        "development": {
+          "score": 15,
+          "evidence": [
+            {
+              "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
+              "title": "欧州臨床第3相試験開始承認受領（2026年11月19日）",
+              "page": "1–2",
+              "original": "開始承認を受領し、各国手続き・施設開設・募集の開始準備。開始実績はCTISの国別情報で別途確認します。公式パイプライン一覧は第Ⅱ相終了表記で、11月19日の開始承認開示と記載時点が異なります。",
+              "asOf": "2026-11-21"
+            }
+          ],
+          "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+          "status": "evaluated"
+        },
+        "partnership": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://www.canbas.co.jp/ir/",
+              "title": "現在有効な提携の取得記録",
+              "page": "取得範囲",
+              "original": "現在有効な提携：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T19:37:19.307Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で現在有効な提携の該当情報なし（0点）。",
+          "status": "no_matches"
+        },
+        "novelty": {
+          "score": 8,
+          "evidence": [
+            {
+              "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
+              "title": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
+              "page": "公式開示一覧",
+              "original": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
+              "asOf": "2026-11-19T12:04:00+09:00",
+              "topicId": "cbp501:phase3-authorization:eu",
+              "importance": 8
+            }
+          ],
+          "reason": "直近30暦日の重要材料。販売承認・主要試験結果10点、主力第III相開始承認8点、試験開始・実行済み提携5点、その他の重要な開発更新2点、最大20点。同一製品・地域・事象は出典や表題が異なっても1材料。",
+          "status": "evaluated"
+        }
+      }
     }
   ],
   "external": {
@@ -454,11 +585,11 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-10T12:08:05.938Z",
-        "lastSuccessAt": "2026-12-10T12:08:05.938Z",
+        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
-        "lastModified": "Wed, 09 Dec 2026 16:24:00 GMT",
-        "hash": "c1ed932992f43cdae0d54dc93a6dfdc8cf2c47c459f5d44d5a62f23dbe0d4012",
+        "lastModified": "Fri, 11 Dec 2026 17:12:00 GMT",
+        "hash": "1a14c7104a607a471cd809ad5a6987013b518c5a0777aa586a4dd62159cf9767",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -470,11 +601,11 @@
         "url": "https://stemline.com/news-and-media/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-10T12:08:05.938Z",
-        "lastSuccessAt": "2026-12-10T12:08:05.938Z",
+        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
-        "hash": "e91d8c8a379a423f2550c1805b6669eaf89a7ecca0ae755e7c772ecdf77cd18f",
+        "hash": "801a261f49a4a4319a8327483b7e9344928074351cc38ed1d05fdd9fbc597d54",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -483,11 +614,11 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-13",
+        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-14",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-10T19:37:19.307Z",
-        "lastSuccessAt": "2026-12-10T19:37:19.307Z",
+        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
         "hash": "464be54ded7b96446ab288162070398ef35de9b4fe6ba7ff6ce76e6fbe524f5d",
@@ -586,8 +717,8 @@
         "kind": "regulator",
         "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
         "result": "success",
-        "lastAttemptAt": "2026-12-10T19:37:14.517Z",
-        "lastSuccessAt": "2026-12-10T19:37:13.378Z",
+        "lastAttemptAt": "2026-12-11T20:48:32.728Z",
+        "lastSuccessAt": "2026-12-11T20:48:31.023Z",
         "error": null,
         "items": [
           {
@@ -753,14 +884,35 @@
         "url": "https://news.google.com/rss/search?q=%28CBP501+OR+%22CBP-501%22+OR+%22FUJI-PanC01%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-10T12:37:30.069Z",
-        "lastSuccessAt": "2026-12-10T12:37:30.069Z",
+        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
-        "hash": "e37c2ff5a9d9154b73148c7b510582f0844dc9f5cce548c9e84f2778c4270f99",
-        "items": [],
+        "hash": "25769ea8f6302985839e8a5be273a8a1394e5ca68f4e9ea452feceabc28dbf52",
+        "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
+            "title": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+            "original": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Tokyo Brief",
+            "publisherURL": "https://tokyobrief.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-11-24T00:31:15.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          }
+        ],
         "details": {},
-        "matchCount": 0,
+        "matchCount": 1,
         "error": null,
         "query": "CBP501 OR \"CBP-501\" OR \"FUJI-PanC01\" when:90d",
         "group": "products",
@@ -771,9 +923,9 @@
           "query": "CBP501 OR \"CBP-501\" OR \"FUJI-PanC01\" when:90d",
           "locale": "en-US",
           "windowDays": 90,
-          "received": 0,
-          "accepted": 0,
-          "retained": 0,
+          "received": 1,
+          "accepted": 1,
+          "retained": 1,
           "excluded": {
             "unrelated": 0,
             "date": 0,
@@ -789,14 +941,35 @@
         "url": "https://news.google.com/rss/search?q=%28%22CanBas%22+%28pharma+OR+oncology+OR+pancreatic+OR+CBP501%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-10T12:37:30.069Z",
-        "lastSuccessAt": "2026-12-10T12:37:30.069Z",
+        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
-        "hash": "4dddd3ecbda8e4849fdc30a0d95215f19167564bf95f3beeaea94b7f26db60b0",
-        "items": [],
+        "hash": "369a30da4be19d75786455db7a792954bd60d1b512aa936d3c85ac261c6eb180",
+        "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
+            "title": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+            "original": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Tokyo Brief",
+            "publisherURL": "https://tokyobrief.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-11-24T00:31:15.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          }
+        ],
         "details": {},
-        "matchCount": 0,
+        "matchCount": 1,
         "error": null,
         "query": "\"CanBas\" (pharma OR oncology OR pancreatic OR CBP501) when:90d",
         "group": "company",
@@ -807,9 +980,9 @@
           "query": "\"CanBas\" (pharma OR oncology OR pancreatic OR CBP501) when:90d",
           "locale": "en-US",
           "windowDays": 90,
-          "received": 0,
-          "accepted": 0,
-          "retained": 0,
+          "received": 1,
+          "accepted": 1,
+          "retained": 1,
           "excluded": {
             "unrelated": 0,
             "date": 0,
@@ -825,11 +998,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28CBP501+OR+%22FUJI-PanC01%22%29+%28CTIS+OR+trial+OR+essai+OR+Studie+OR+ensayo+OR+sperimentazione+OR+Europe%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-10T12:37:30.069Z",
-        "lastSuccessAt": "2026-12-10T12:37:30.069Z",
+        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
-        "hash": "b21d9ff1c32568409a980d4328ca829ec42fee79142e42b93427e064c4fa694a",
+        "hash": "562c94938407fdd9e6cda373084f63279cc6346ac777a480f63d307fd84aa10d",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -967,6 +1140,28 @@
         "eventTopic": "cbp501:phase3-authorization:eu",
         "publishedAt": "2026-11-23",
         "sourceId": "regulator",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
+        "title": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+        "original": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Tokyo Brief",
+        "publisherURL": "https://tokyobrief.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-11-24T00:31:15.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-products",
         "retrievalStatus": "success"
       }
     ],
@@ -1274,6 +1469,33 @@
           "retrievalStatus": "success",
           "asOf": "2026-11-23"
         }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
+          "title": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+          "original": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-11-24T00:31:15.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-products",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-24T00:31:15.000Z"
+        }
       }
     ],
     "searchCoverage": {
@@ -1295,8 +1517,8 @@
       "ir": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-10T19:37:14.517Z",
-        "lastSuccessAt": "2026-12-10T19:37:14.517Z",
+        "lastAttemptAt": "2026-12-11T20:48:32.728Z",
+        "lastSuccessAt": "2026-12-11T20:48:32.728Z",
         "snapshotHash": "3c8e1dfa539bdc8da89ed45b1fdafcca232fc566463149af44c23a0877128deb",
         "error": null,
         "coverage": "2025年以降の公開IR一覧。過去取得分も保持"
@@ -1304,17 +1526,17 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-10T19:37:14.517Z",
-        "lastSuccessAt": "2026-12-10T19:37:14.517Z",
+        "lastAttemptAt": "2026-12-11T20:48:32.728Z",
+        "lastSuccessAt": "2026-12-11T20:48:32.728Z",
         "snapshotHash": "ba13f94f978bd1f9efa825e155affb209e45cf76e037bf65e16a5f9142c03bf8",
         "error": null,
-        "coverage": "20261209〜20261211（全ページ・過去取得分保持）"
+        "coverage": "20261209〜20261212（全ページ・過去取得分保持）"
       },
       "ctis": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-10T19:37:14.517Z",
-        "lastSuccessAt": "2026-12-10T19:37:13.378Z",
+        "lastAttemptAt": "2026-12-11T20:48:32.728Z",
+        "lastSuccessAt": "2026-12-11T20:48:31.023Z",
         "snapshotHash": "707bd76dc68b646c498a725b77dd4ac31d02b3403b241a0ee3ca114e63a12d30",
         "error": null,
         "coverage": "既存のCTIS取得結果と照合。国・施設情報（同じ取得で通信を重複しない）"
@@ -1322,8 +1544,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-10T19:37:14.517Z",
-        "lastSuccessAt": "2026-12-10T19:37:14.517Z",
+        "lastAttemptAt": "2026-12-11T20:48:32.728Z",
+        "lastSuccessAt": "2026-12-11T20:48:32.728Z",
         "snapshotHash": "8277944d9b8fdf525121f01d341e3d7daefc753412293152d425f66b52c07802",
         "error": null,
         "coverage": "スポンサー名CanBasの公開試験。FUJI-PanC01との対応は未確認"
@@ -1331,22 +1553,22 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-10T19:37:14.517Z",
+      "lastAttemptAt": "2026-12-11T20:48:32.728Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-09T17:53:28.910Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-11T20:48:32.728Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921320/00.pdf": "2026-12-10T19:37:14.517Z",
-        "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-09T17:53:28.910Z",
+        "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-11T20:48:32.728Z",
         "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-12-10T12:08:02.752Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-10T12:08:02.752Z",
         "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-12-10T19:37:14.517Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-12-10T19:37:14.517Z",
-        "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-10T12:08:02.752Z",
+        "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-11T20:48:32.728Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-12-10T19:37:14.517Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-12-10T19:37:14.517Z",
         "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-12-10T19:37:14.517Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-10T12:08:02.752Z",
-        "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-10T12:08:02.752Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": "2026-12-10T12:08:02.752Z"
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-11T20:48:32.728Z",
+        "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-11T20:48:32.728Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": "2026-12-11T20:48:32.728Z"
       },
       "error": null
     }
