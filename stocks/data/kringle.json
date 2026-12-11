@@ -7,9 +7,9 @@
   "percent": 29,
   "provisional": false,
   "delta": 0,
-  "deltaDay": "2026-12-10",
-  "updatedAt": "2026-12-10T20:16:55.385Z",
-  "lastCheckedAt": "2026-12-10T20:16:55.385Z",
+  "deltaDay": "2026-12-11",
+  "updatedAt": "2026-12-11T21:27:59.216Z",
+  "lastCheckedAt": "2026-12-11T21:27:59.216Z",
   "status": "updated",
   "metrics": {
     "overseas": {
@@ -115,7 +115,7 @@
           "title": "直近30日の重要材料の取得記録",
           "page": "取得範囲",
           "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-10T20:16:55.385Z",
+          "asOf": "2026-12-11T21:27:59.216Z",
           "kind": "coverage"
         }
       ],
@@ -346,7 +346,8 @@
     "2381c1753e0aa66c4beeb372246b238d4f65c25288cb9266c62b8efbf7a2b8aa",
     "05f53105d0d6888fe67df13d18626430fbf403350f0fd51136c99c71fac98b55",
     "72a92e2ec5d6094c6e8a318ffff7f91aafb6190962ca766904fa1139a4be7d76",
-    "cf9430741978192049e8b909be5acd9b0cf0dd575822a8dcbd92375803754c58"
+    "cf9430741978192049e8b909be5acd9b0cf0dd575822a8dcbd92375803754c58",
+    "12dbf42d15fb02709baca42252e21a3948f6a5b981d1e2a0c4502f191068604a"
   ],
   "history": [
     {
@@ -385,6 +386,15 @@
     {
       "day": "2026-12-11",
       "at": "2026-12-10T20:16:55.385Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 29
+    },
+    {
+      "day": "2026-12-12",
+      "at": "2026-12-11T21:27:59.216Z",
       "total": 29,
       "subtotal": 29,
       "assessed": 5,
@@ -573,11 +583,11 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-10T12:08:07.530Z",
-        "lastSuccessAt": "2026-12-10T12:08:07.530Z",
+        "lastAttemptAt": "2026-12-11T21:27:59.216Z",
+        "lastSuccessAt": "2026-12-11T21:27:59.216Z",
         "etag": null,
-        "lastModified": "Wed, 09 Dec 2026 16:24:00 GMT",
-        "hash": "c1ed932992f43cdae0d54dc93a6dfdc8cf2c47c459f5d44d5a62f23dbe0d4012",
+        "lastModified": "Fri, 11 Dec 2026 17:12:00 GMT",
+        "hash": "1a14c7104a607a471cd809ad5a6987013b518c5a0777aa586a4dd62159cf9767",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -589,8 +599,8 @@
         "url": "https://www.clarisbio.com/news/press-releases/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-10T12:08:07.530Z",
-        "lastSuccessAt": "2026-12-10T12:08:07.530Z",
+        "lastAttemptAt": "2026-12-11T21:27:59.216Z",
+        "lastSuccessAt": "2026-12-11T21:27:59.216Z",
         "etag": null,
         "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
         "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
@@ -707,14 +717,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-13",
+        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-14",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-10T20:16:55.385Z",
-        "lastSuccessAt": "2026-12-10T20:16:55.385Z",
+        "lastAttemptAt": "2026-12-11T21:27:59.216Z",
+        "lastSuccessAt": "2026-12-11T21:27:59.216Z",
         "etag": null,
         "lastModified": null,
-        "hash": "0a7b4a5c6ddff2bd058ad4bcf0b7891e5b6bd4ece2a12621956f14325f27fdf9",
+        "hash": "b99420abb75c4ffe01dc9423d26d088a0d3e9d8a07f623baa63339659c933027",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -725,8 +735,8 @@
         "kind": "regulator",
         "url": "https://clinicaltrials.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-10T20:16:51.447Z",
-        "lastSuccessAt": "2026-12-10T20:16:51.447Z",
+        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
+        "lastSuccessAt": "2026-12-11T21:27:54.322Z",
         "error": null,
         "items": [],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
@@ -737,11 +747,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Kringle+Pharma%22+OR+%22Kringle+Pharmaceuticals%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-10T12:37:30.894Z",
-        "lastSuccessAt": "2026-12-10T12:37:30.894Z",
+        "lastAttemptAt": "2026-12-11T21:27:59.216Z",
+        "lastSuccessAt": "2026-12-11T21:27:59.216Z",
         "etag": null,
         "lastModified": null,
-        "hash": "93b7be53438858bdb179d68230b3f0247c22095ae804f10badefd9489d35bba8",
+        "hash": "61d698ab70c89995aa6329864c7e2e669d39d2eba24a2e32eb96a212c3cb1c10",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT0NnMFZhdWF0SFJiU3ZDa3pnZEU1Z2pfNjU2TDBxY1MyYm8zdHRCa2pxRmc2czFCZkdILVBteXptV091emdZZjc2YWVlQjEtZ3Q0UWFGRld0OHRiT0MzYmRKSlZURGZvUV9YeE92b0w2UmZxT1N0VHJzcnhnOW84cEV6VEZZSFEtNHpHYjRR?oc=5",
@@ -796,9 +806,9 @@
           "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
           "locale": "en-US",
           "windowDays": 90,
-          "received": 2,
-          "accepted": 2,
-          "retained": 2,
+          "received": 1,
+          "accepted": 1,
+          "retained": 1,
           "excluded": {
             "unrelated": 0,
             "date": 0,
@@ -814,11 +824,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28HGF+OR+%22hepatocyte+growth+factor%22+OR+%22KP-100%22%29+%28Kringle+OR+Claris+OR+%22CSB-001%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-10T12:37:30.894Z",
-        "lastSuccessAt": "2026-12-10T12:37:30.894Z",
+        "lastAttemptAt": "2026-12-11T21:27:59.216Z",
+        "lastSuccessAt": "2026-12-11T21:27:59.216Z",
         "etag": null,
         "lastModified": null,
-        "hash": "e8a707e37ea42823acee713d7845d6da544a1710fc0bfcaef5e959279c378352",
+        "hash": "f7c659a9162cc09264d225abe65d4c5e180dd86c5c20db34602586877fc3de2e",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -850,11 +860,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Claris+Bio%22+OR+%22Claris+Biotherapeutics%22+OR+%22CSB-001%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-10T12:37:30.894Z",
-        "lastSuccessAt": "2026-12-10T12:37:30.894Z",
+        "lastAttemptAt": "2026-12-11T21:27:59.216Z",
+        "lastSuccessAt": "2026-12-11T21:27:59.216Z",
         "etag": null,
         "lastModified": null,
-        "hash": "80c03c31425e0d6370a5f5ab79e5c2b71daafa88ba0a4466fd5b6ce9c24a4039",
+        "hash": "1ad4a6436608c20729defe7ade1647c1b7c7c72c1cef5b232e1d285829971998",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
@@ -969,9 +979,9 @@
           "query": "\"Claris Bio\" OR \"Claris Biotherapeutics\" OR \"CSB-001\" when:90d",
           "locale": "en-US",
           "windowDays": 90,
-          "received": 7,
-          "accepted": 5,
-          "retained": 5,
+          "received": 5,
+          "accepted": 3,
+          "retained": 3,
           "excluded": {
             "unrelated": 2,
             "date": 0,
@@ -1374,8 +1384,8 @@
       "ir": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-10T20:16:51.447Z",
-        "lastSuccessAt": "2026-12-10T20:16:51.447Z",
+        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
+        "lastSuccessAt": "2026-12-11T21:27:54.322Z",
         "snapshotHash": "8341646a9a0528ad8dc86b82ba488b527433dc617a421593ff89cf68623ac895",
         "error": null,
         "coverage": "2025年以降の公式IR公開一覧"
@@ -1383,16 +1393,16 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-10T20:16:51.447Z",
-        "lastSuccessAt": "2026-12-10T20:16:51.447Z",
+        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
+        "lastSuccessAt": "2026-12-11T21:27:54.322Z",
         "snapshotHash": "be10b7e947052b5a8e22ad504a1e139d2d653662d75d10a315eef0e38f3aa3d8",
         "error": null,
-        "coverage": "20261208〜20261211（全ページ確認・過去取得分を保持）"
+        "coverage": "20261209〜20261212（全ページ確認・過去取得分を保持）"
       },
       "jrct": {
         "result": "failed",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-10T20:16:51.447Z",
+        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
         "lastSuccessAt": "2026-12-04T05:35:50.166Z",
         "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
         "error": "公式情報源がHTTP 503を返しました。",
@@ -1401,8 +1411,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-10T20:16:51.447Z",
-        "lastSuccessAt": "2026-12-10T20:16:51.447Z",
+        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
+        "lastSuccessAt": "2026-12-11T21:27:54.322Z",
         "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
         "error": null,
         "coverage": "対象2試験の公開JSON"
@@ -1410,10 +1420,10 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-10T20:16:51.447Z",
+      "lastAttemptAt": "2026-12-11T21:27:54.322Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-10T20:16:51.447Z",
-        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-10T20:16:51.447Z"
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-11T21:27:54.322Z",
+        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-11T21:27:54.322Z"
       },
       "error": null
     }
