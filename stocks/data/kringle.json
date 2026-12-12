@@ -7,9 +7,9 @@
   "percent": 29,
   "provisional": false,
   "delta": 0,
-  "deltaDay": "2026-12-11",
-  "updatedAt": "2026-12-11T21:27:59.216Z",
-  "lastCheckedAt": "2026-12-11T21:27:59.216Z",
+  "deltaDay": "2026-12-12",
+  "updatedAt": "2026-12-12T20:09:11.761Z",
+  "lastCheckedAt": "2026-12-12T20:09:11.761Z",
   "status": "updated",
   "metrics": {
     "overseas": {
@@ -115,7 +115,7 @@
           "title": "直近30日の重要材料の取得記録",
           "page": "取得範囲",
           "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-11T21:27:59.216Z",
+          "asOf": "2026-12-12T20:09:11.761Z",
           "kind": "coverage"
         }
       ],
@@ -347,7 +347,8 @@
     "05f53105d0d6888fe67df13d18626430fbf403350f0fd51136c99c71fac98b55",
     "72a92e2ec5d6094c6e8a318ffff7f91aafb6190962ca766904fa1139a4be7d76",
     "cf9430741978192049e8b909be5acd9b0cf0dd575822a8dcbd92375803754c58",
-    "12dbf42d15fb02709baca42252e21a3948f6a5b981d1e2a0c4502f191068604a"
+    "12dbf42d15fb02709baca42252e21a3948f6a5b981d1e2a0c4502f191068604a",
+    "1ba4e23bef25d6df40aa979a696aeb4e02446f99eda9b194fc7c3d87ff925bf4"
   ],
   "history": [
     {
@@ -395,6 +396,15 @@
     {
       "day": "2026-12-12",
       "at": "2026-12-11T21:27:59.216Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 3,
+      "percent": 29
+    },
+    {
+      "day": "2026-12-13",
+      "at": "2026-12-12T20:09:11.761Z",
       "total": 29,
       "subtotal": 29,
       "assessed": 5,
@@ -717,14 +727,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-14",
+        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-15",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-11T21:27:59.216Z",
-        "lastSuccessAt": "2026-12-11T21:27:59.216Z",
+        "lastAttemptAt": "2026-12-12T20:09:11.761Z",
+        "lastSuccessAt": "2026-12-12T20:09:11.761Z",
         "etag": null,
         "lastModified": null,
-        "hash": "b99420abb75c4ffe01dc9423d26d088a0d3e9d8a07f623baa63339659c933027",
+        "hash": "96a8123335f0ecf9ab6aca9cf75623847725f2ed3dccbfd851573577f27b4c78",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -735,8 +745,8 @@
         "kind": "regulator",
         "url": "https://clinicaltrials.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
-        "lastSuccessAt": "2026-12-11T21:27:54.322Z",
+        "lastAttemptAt": "2026-12-12T20:09:08.546Z",
+        "lastSuccessAt": "2026-12-12T20:09:08.546Z",
         "error": null,
         "items": [],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
@@ -1384,8 +1394,8 @@
       "ir": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
-        "lastSuccessAt": "2026-12-11T21:27:54.322Z",
+        "lastAttemptAt": "2026-12-12T20:09:08.546Z",
+        "lastSuccessAt": "2026-12-12T20:09:08.546Z",
         "snapshotHash": "8341646a9a0528ad8dc86b82ba488b527433dc617a421593ff89cf68623ac895",
         "error": null,
         "coverage": "2025年以降の公式IR公開一覧"
@@ -1393,16 +1403,16 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
-        "lastSuccessAt": "2026-12-11T21:27:54.322Z",
+        "lastAttemptAt": "2026-12-12T20:09:08.546Z",
+        "lastSuccessAt": "2026-12-12T20:09:08.546Z",
         "snapshotHash": "be10b7e947052b5a8e22ad504a1e139d2d653662d75d10a315eef0e38f3aa3d8",
         "error": null,
-        "coverage": "20261209〜20261212（全ページ確認・過去取得分を保持）"
+        "coverage": "20261210〜20261213（全ページ確認・過去取得分を保持）"
       },
       "jrct": {
         "result": "failed",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
+        "lastAttemptAt": "2026-12-12T20:09:08.546Z",
         "lastSuccessAt": "2026-12-04T05:35:50.166Z",
         "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
         "error": "公式情報源がHTTP 503を返しました。",
@@ -1411,8 +1421,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-11T21:27:54.322Z",
-        "lastSuccessAt": "2026-12-11T21:27:54.322Z",
+        "lastAttemptAt": "2026-12-12T20:09:08.546Z",
+        "lastSuccessAt": "2026-12-12T20:09:08.546Z",
         "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
         "error": null,
         "coverage": "対象2試験の公開JSON"
@@ -1420,10 +1430,10 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-11T21:27:54.322Z",
+      "lastAttemptAt": "2026-12-12T20:09:08.546Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-11T21:27:54.322Z",
-        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-11T21:27:54.322Z"
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-12T20:09:08.546Z",
+        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-12T20:09:08.546Z"
       },
       "error": null
     }
