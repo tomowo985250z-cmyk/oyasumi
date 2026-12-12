@@ -6,10 +6,10 @@
   "assessed": 3,
   "percent": 37,
   "provisional": true,
-  "delta": null,
-  "deltaDay": "2026-12-11",
-  "updatedAt": "2026-12-11T22:29:39.229Z",
-  "lastCheckedAt": "2026-12-11T22:29:39.229Z",
+  "delta": 0,
+  "deltaDay": "2026-12-12",
+  "updatedAt": "2026-12-12T21:06:57.256Z",
+  "lastCheckedAt": "2026-12-12T21:06:57.256Z",
   "status": "failed",
   "metrics": {
     "overseas": {
@@ -66,7 +66,7 @@
           "title": "直近30日の重要材料の取得記録",
           "page": "取得範囲",
           "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-11T22:29:39.229Z",
+          "asOf": "2026-12-12T21:06:57.256Z",
           "kind": "coverage"
         }
       ],
@@ -232,7 +232,8 @@
     "dbed10a9fed6c9e2d06d20e0f1f8d4959da5822d4a9a865cf569570c09c60f94",
     "f2152cfa2d5138b407b3cf97993e04c158f92058d18e9b9abeba3680f712f774",
     "f704957657af6a0787a667d5ac738ad894c98c95c9b16bc2aa1aabb4bdddad32",
-    "fc7781f40fc32bfcffe2e1de3815c7f60cf928d5731b171cdbbc89fdda14b0cd"
+    "fc7781f40fc32bfcffe2e1de3815c7f60cf928d5731b171cdbbc89fdda14b0cd",
+    "0ac76d099dcfc222d1ac8553f3acb97aff239d5f66dd1fff85d0b75b84756d89"
   ],
   "history": [
     {
@@ -280,6 +281,15 @@
     {
       "day": "2026-12-12",
       "at": "2026-12-11T22:29:39.229Z",
+      "total": null,
+      "subtotal": 22,
+      "assessed": 3,
+      "rubricVersion": 3,
+      "percent": 37
+    },
+    {
+      "day": "2026-12-13",
+      "at": "2026-12-12T21:06:57.256Z",
       "total": null,
       "subtotal": 22,
       "assessed": 3,
@@ -919,11 +929,11 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=Bondlido&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-14",
+        "url": "https://api.crossref.org/works?query.title=Bondlido&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-15",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-11T22:29:39.229Z",
-        "lastSuccessAt": "2026-12-11T22:29:39.229Z",
+        "lastAttemptAt": "2026-12-12T21:06:57.256Z",
+        "lastSuccessAt": "2026-12-12T21:06:57.256Z",
         "etag": null,
         "lastModified": null,
         "hash": "464be54ded7b96446ab288162070398ef35de9b4fe6ba7ff6ce76e6fbe524f5d",
@@ -1242,16 +1252,16 @@
     "sources": {
       "ir": {
         "result": "success",
-        "lastAttemptAt": "2026-12-11T22:29:35.659Z",
-        "lastSuccessAt": "2026-12-11T22:29:35.659Z",
+        "lastAttemptAt": "2026-12-12T21:06:56.874Z",
+        "lastSuccessAt": "2026-12-12T21:06:56.874Z",
         "dataResult": "unchanged",
         "url": "https://www.xj-storage.jp/public-list/GetList2.aspx?company=AS98942&len=100&output=json",
         "coverage": "メドレックス公式サイト指定のXJ-Storage・最新100開示。過去の保存分は保持。"
       },
       "documents": {
         "result": "success",
-        "lastAttemptAt": "2026-12-11T22:29:35.659Z",
-        "lastSuccessAt": "2026-12-11T22:29:35.659Z",
+        "lastAttemptAt": "2026-12-12T21:06:56.874Z",
+        "lastSuccessAt": "2026-12-12T21:06:56.874Z",
         "coverage": "対象公式PDFのみ。23時間キャッシュと条件付き取得を使用し、未確認の表現は採点しない。"
       }
     }
