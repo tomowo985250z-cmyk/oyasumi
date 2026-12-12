@@ -13,6 +13,7 @@ export function safeURL(v){try{const u=new URL(v);if(u.protocol!=='https:'||u.us
 export function uniqueEvidence(entries){const urls=new Set(),titles=new Set(),hashes=new Set();return entries.filter(e=>{const url=safeURL(e.url),title=titleKey(e.title);if(!url||!title||urls.has(url)||titles.has(title)||(e.documentHash&&hashes.has(e.documentHash)))return false;urls.add(url);titles.add(title);if(e.documentHash)hashes.add(e.documentHash);return true;});}
 export function previousDay(history,at){return history.filter(h=>h.day<day(at)).at(-1)||null;}
 export function temperatureSummary(d){const count=d.assessed??0,sum=d.subtotal??0;return {percent:count?Math.round(sum/(count*20)*100):null,provisional:count>0&&count<5,assessed:count};}
+export function trendClass(current,previous){if(!Number.isFinite(current)||!Number.isFinite(previous)||current===previous)return '';return current>previous?'is-up':'is-down';}
 export function inWindow(value,days,at){
  if(typeof value!=='string')return null;const today=day(at),cutoff=new Date(Date.parse(today+'T00:00:00+09:00')-(days-1)*86400000);const first=day(cutoff.toISOString());
  if(/^\d{4}(-\d{2})?$/.test(value)){const start=value+(value.length===4?'-01-01':'-01'),end=value.length===4?value+'-12-31':new Date(Date.UTC(Number(value.slice(0,4)),Number(value.slice(5,7)),0)).toISOString().slice(0,10);return end<first||start>today?false:start>=first&&end<=today?true:null;}
@@ -29,7 +30,7 @@ export function assess({previous=null,candidates={},observed=[],at,failed=false,
  }
  const values=Object.values(metrics),assessed=values.filter(m=>m.score!==null),total=assessed.length===5?assessed.reduce((s,m)=>s+m.score,0):null;
  const history=structuredClone(old.history||[]);if(changed||!history.length||history.at(-1).day!==day(at)){
-  const entry={day:day(at),at,total,subtotal:assessed.reduce((s,m)=>s+m.score,0),assessed:assessed.length,rubricVersion:replaceMissing?3:2};entry.percent=temperatureSummary(entry).percent;
+  const entry={day:day(at),at,total,subtotal:assessed.reduce((s,m)=>s+m.score,0),assessed:assessed.length,rubricVersion:replaceMissing?3:2,metricScores:Object.fromEntries(Object.entries(metrics).map(([k,m])=>[k,m.score]))};entry.percent=temperatureSummary(entry).percent;
   if(!replaceMissing&&history.at(-1)?.day===entry.day)history[history.length-1]=entry;else history.push(entry);
  }
  const baseline=previousDay(history,at),subtotal=assessed.reduce((s,m)=>s+m.score,0),summary=temperatureSummary({assessed:assessed.length,subtotal}),before=baseline?temperatureSummary(baseline):null;

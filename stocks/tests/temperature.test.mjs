@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assess,uniqueEvidence,validateTemperature,temperatureSummary} from '../temperature-model.mjs';
+import {assess,uniqueEvidence,validateTemperature,temperatureSummary,trendClass,previousDay} from '../temperature-model.mjs';
 import {parseExternal,collectExternal,sourcesFor,deduplicateExternal,externalSignals} from '../scripts/external.mjs';
 import {candidatesFor,materialIdentity} from '../scripts/temperature.mjs';
 import {newsSources,parseNews,newsCoverage} from '../scripts/news-rss.mjs';
@@ -46,6 +46,11 @@ test('暫定は評価済みの得点率、0項目は未評価、全5項目は正
  assert.deepEqual(temperatureSummary({assessed:5,subtotal:47}),{percent:47,provisional:false,assessed:5});
  const a=assess({candidates:{development:metric(10)},observed:['a'],at:'2026-12-09T05:00:00Z'});
  const b=assess({previous:a,candidates:{industry:metric(4)},observed:['b'],at:'2026-12-10T05:00:00Z'});assert.equal(b.percent,35);assert.equal(b.delta,null,'母数変更による見かけの前日比を出さない');
+});
+test('前日確定値との項目別・総合トレンドを同日履歴から分離',()=>{
+ assert.equal(trendClass(12,10),'is-up');assert.equal(trendClass(8,10),'is-down');assert.equal(trendClass(10,10),'');assert.equal(trendClass(null,10),'');
+ const h=[{day:'2026-12-10',metricScores:{development:10}},{day:'2026-12-10',metricScores:{development:15}},{day:'2026-12-11',metricScores:{development:16}}];assert.deepEqual(previousDay(h,'2026-12-11T05:00:00+09:00'),h[1]);assert.equal(previousDay(h,'2026-12-10T12:00:00+09:00'),null);
+ const d=assess({candidates:{development:metric(12)},observed:['a'],at:'2026-12-11T00:00:00Z',replaceMissing:true});assert.equal(d.history.at(-1).metricScores.development,12);
 });
 test('学会書誌を会社・形式で照合し、同じ組織とDOIを重複加点しない',()=>{
  const source=sourcesFor('canbas').find(s=>s.kind==='society'),item={title:['Abstract 1: CBP501 clinical study'],publisher:'American Association for Cancer Research (AACR)',DOI:'10.1158/example1',type:'journal-article',issue:'8_Supplement',published:{'date-parts':[[2026,12,1]]}};
