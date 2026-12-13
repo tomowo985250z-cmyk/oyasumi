@@ -79,6 +79,7 @@ export function deduplicateExternal(items){const urls=new Set(),topics=new Set()
  const url=safeURL(i.url),topic=i.topicId||headlineKey(i.title.replace(/^abstract\s+[\w.-]+\s*:\s*/i,''));if(!url||urls.has(url)||topics.has(topic))return false;urls.add(url);topics.add(topic);return true;
 });}
 export function externalSignals(items){return items.flatMap(i=>[
+ ...i.social?[{category:'social',independentOfficial:false,evidence:{...i,asOf:i.publishedAt||null}}]:[],
  ...i.foreign&&i.windowEligible!==false?[{category:'overseas',independentOfficial:true,evidence:{...i,asOf:i.publishedAt||null}}]:[],
  ...i.industry&&i.windowEligible!==false?[{category:'industry',independentOfficial:true,evidence:{...i,asOf:i.publishedAt||null}}]:[]
  ]);}
