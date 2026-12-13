@@ -1103,6 +1103,27 @@
           "status": "no_matches"
         }
       }
+    },
+    {
+      "at": "2026-12-13T07:40:58.426Z",
+      "rubricVersion": null,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "at": "2026-12-09T14:44:07.479Z",
+          "total": null,
+          "subtotal": 24,
+          "assessed": 2
+        },
+        {
+          "day": "2026-12-10",
+          "at": "2026-12-09T20:34:13.451Z",
+          "total": null,
+          "subtotal": 32,
+          "assessed": 4,
+          "percent": 40
+        }
+      ]
     }
   ],
   "external": {

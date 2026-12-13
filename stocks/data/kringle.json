@@ -868,6 +868,27 @@
           "status": "no_matches"
         }
       }
+    },
+    {
+      "at": "2026-12-13T07:40:57.034Z",
+      "rubricVersion": null,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "at": "2026-12-09T14:44:06.293Z",
+          "total": null,
+          "subtotal": 19,
+          "assessed": 2
+        },
+        {
+          "day": "2026-12-10",
+          "at": "2026-12-09T20:34:12.259Z",
+          "total": null,
+          "subtotal": 27,
+          "assessed": 4,
+          "percent": 34
+        }
+      ]
     }
   ],
   "external": {

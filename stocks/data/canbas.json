@@ -824,6 +824,27 @@
           "status": "evaluated"
         }
       }
+    },
+    {
+      "at": "2026-12-13T07:40:56.392Z",
+      "rubricVersion": null,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "at": "2026-12-09T14:15:35.339Z",
+          "total": null,
+          "subtotal": 21,
+          "assessed": 3
+        },
+        {
+          "day": "2026-12-10",
+          "at": "2026-12-09T20:35:20.219Z",
+          "total": 45,
+          "subtotal": 45,
+          "assessed": 5,
+          "percent": 45
+        }
+      ]
     }
   ],
   "external": {

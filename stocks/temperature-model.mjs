@@ -58,6 +58,11 @@ export function assessRubric4({previous=null,candidates={},observed=[],at,failed
    revisions.push({at:atKey,rubricVersion:old.rubricVersion,percent:old.percent,assessed:old.assessed,metrics:old.metrics,history:structuredClone(old.history||[])});
   next.assessmentRevisions=revisions;next.history=[...(old.history||[]),...next.history];next.observed=[...(old.observed||[]),...(next.observed||[])];next.delta=null;next.deltaDay=null;
  }
+ if(same){
+  const legacyHistory=(old.history||[]).filter(h=>h.rubricVersion!==RUBRIC_VERSION),revisions=next.assessmentRevisions||[];
+  if(legacyHistory.length&&!revisions.some(r=>Array.isArray(r.history)&&JSON.stringify(r.history)===JSON.stringify(legacyHistory)))
+   next.assessmentRevisions=[...revisions,{at:old.lastCheckedAt||at,rubricVersion:null,history:structuredClone(legacyHistory)}];
+ }
  // Preserve all legacy history entries exactly; only entries created by this
  // v4 assessment receive the new rubric version.
  for(let i=oldHistoryLength;i<next.history.length;i++)next.history[i].rubricVersion=RUBRIC_VERSION;

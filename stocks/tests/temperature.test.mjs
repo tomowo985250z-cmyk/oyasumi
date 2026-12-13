@@ -15,6 +15,18 @@ test('新情報なし・失敗は点と根拠と更新日時を保持、日付�
  const first=assess({candidates:all(10),observed:['a'],at:'2026-12-07T05:00:00Z'});
  for(const failed of [true,false]){const next=assess({previous:first,candidates:all(20),observed:failed?['b']:['a'],at:'2026-12-09T05:00:00Z',failed});assert.equal(next.total,50);assert.deepEqual(next.metrics,first.metrics);assert.equal(next.updatedAt,first.updatedAt);assert.equal(next.delta,0);validateTemperature(next);}
 });
+test('既存v4データの旧履歴補完は履歴を改変せず一度だけ行う',()=>{
+ const first=assessRubric4({candidates:all(10),observed:['v4'],at:'2026-12-10T00:00:00Z'});
+ const legacy={day:'2026-12-01',metricScores:{overseas:7}};
+ const current={...first,history:[legacy,...first.history]};
+ const beforeHistory=structuredClone(current.history),beforeMetrics=structuredClone(current.metrics);
+ const filled=assessRubric4({previous:current,candidates:all(10),observed:['v4'],at:'2026-12-11T00:00:00Z'});
+ assert.deepEqual(filled.history.slice(0,beforeHistory.length),beforeHistory);assert.deepEqual(filled.metrics,beforeMetrics);
+ const backfills=(filled.assessmentRevisions||[]).filter(r=>r.history?.some(h=>h.day===legacy.day));
+ assert.equal(backfills.length,1);assert.equal(backfills[0].history[0].rubricVersion,undefined);
+ const rerun=assessRubric4({previous:filled,candidates:all(10),observed:['v4'],at:'2026-12-12T00:00:00Z'});
+ assert.equal((rerun.assessmentRevisions||[]).filter(r=>r.history?.some(h=>h.day===legacy.day)).length,1);
+});
 test('当日中の再採点も前日基準、比較なしは未評価、欠落項目を0にしない',()=>{
  const a=assess({candidates:all(10),observed:['a'],at:'2026-12-08T05:00:00Z'});assert.equal(a.delta,null);
  const b=assess({previous:a,candidates:all(12),observed:['a','b'],at:'2026-12-09T05:00:00Z'});
