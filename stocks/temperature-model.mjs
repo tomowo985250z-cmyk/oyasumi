@@ -14,6 +14,9 @@ export function uniqueEvidence(entries){const urls=new Set(),titles=new Set(),ha
 export function previousDay(history,at){return history.filter(h=>h.day<day(at)).at(-1)||null;}
 export function temperatureSummary(d){const count=d.assessed??0,sum=d.subtotal??0;return {percent:count?Math.round(sum/(count*20)*100):null,provisional:count>0&&count<5,assessed:count};}
 export function trendClass(current,previous){if(!Number.isFinite(current)||!Number.isFinite(previous)||current===previous)return '';return current>previous?'is-up':'is-down';}
+export const RUBRIC_VERSION=4;
+export const CATEGORY_LABELS={overseas:'上昇材料',industry:'材料の実現確度',development:'株価・需給',partnership:'上値余地',novelty:'下落リスク'};
+Object.assign(RULES,{overseas:'今後3か月の株価を動かし得る具体的な好材料を固定配点で評価。ニュース件数や認知度は加点しない。',industry:'材料の実現可能性、進捗、距離、時期、実行済み事実と情報源の信頼度を評価。',development:'無料市場データの直近値、3か月トレンド、移動平均、出来高・売買代金を評価。薄商いの急騰は過大評価しない。',partnership:'確認済みの時価総額・企業価値、将来売上・収益化余地、同業比較を評価。根拠のない目標株価は作らない。',novelty:'希薄化、資金繰り、開発失敗、承認遅延、競争、需給悪化を評価し、リスクを減点として反映。'});
 export function inWindow(value,days,at){
  if(typeof value!=='string')return null;const today=day(at),cutoff=new Date(Date.parse(today+'T00:00:00+09:00')-(days-1)*86400000);const first=day(cutoff.toISOString());
  if(/^\d{4}(-\d{2})?$/.test(value)){const start=value+(value.length===4?'-01-01':'-01'),end=value.length===4?value+'-12-31':new Date(Date.UTC(Number(value.slice(0,4)),Number(value.slice(5,7)),0)).toISOString().slice(0,10);return end<first||start>today?false:start>=first&&end<=today?true:null;}
@@ -37,6 +40,16 @@ export function assess({previous=null,candidates={},observed=[],at,failed=false,
  const revisions=structuredClone(old.assessmentRevisions||[]),basis=m=>Object.entries(m||{}).map(([k,v])=>[k,v.score,v.status,v.evidence.map(e=>[e.url,e.kind==='coverage'?null:e.original,e.kind==='coverage'?null:e.asOf])]);
  if(replaceMissing&&previous&&(previous.rubricVersion!==3||JSON.stringify(basis(old.metrics))!==JSON.stringify(basis(metrics))))revisions.push({at:old.lastCheckedAt,rubricVersion:old.rubricVersion,percent:old.percent,assessed:old.assessed,metrics:old.metrics});
  return {schemaVersion:1,rubricVersion:replaceMissing?3:2,total,subtotal,assessed:assessed.length,percent:summary.percent,provisional:summary.provisional,delta:summary.percent!==null&&before?.percent!==null&&before?.percent!==undefined&&baseline.assessed===assessed.length&&previous?.rubricVersion===(replaceMissing?3:2)&&(!replaceMissing||baseline.rubricVersion===3)?summary.percent-before.percent:null,deltaDay:baseline?.day||null,updatedAt:changed?at:old.updatedAt,lastCheckedAt:at,status:failed?'failed':!previous?'initial':changed?'updated':'unchanged',metrics,observed:failed?[...seen]:[...new Set([...seen,...observed])],history,...revisions.length?{assessmentRevisions:revisions}:{}};
+}
+export function assessRubric4({previous=null,candidates={},observed=[],at,failed=false}){
+ const old=previous||{},same=old.rubricVersion===RUBRIC_VERSION;
+ if(failed)return {...old,status:'failed',lastCheckedAt:at};
+ const base=same?old:null;
+ const next=assess({previous:base,candidates,observed,at,failed:false,replaceMissing:true});
+ next.rubricVersion=RUBRIC_VERSION;
+ if(!same&&previous){next.assessmentRevisions=[...(old.assessmentRevisions||[]),{at:old.lastCheckedAt,rubricVersion:old.rubricVersion,percent:old.percent,assessed:old.assessed,metrics:old.metrics}];next.history=[...(old.history||[]),...next.history];next.observed=[...(old.observed||[]),...(next.observed||[])];next.delta=null;next.deltaDay=null;}
+ for(const h of next.history)if(h.rubricVersion===3)h.rubricVersion=RUBRIC_VERSION;
+ return next;
 }
 export function validateTemperature(d){
  if(d?.schemaVersion!==1||!d.metrics||!Array.isArray(d.history)||!Number.isFinite(Date.parse(d.lastCheckedAt)))throw Error('温度感JSONの形式が不正です。');

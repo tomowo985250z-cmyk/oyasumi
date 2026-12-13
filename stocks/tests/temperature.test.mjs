@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assess,uniqueEvidence,validateTemperature,temperatureSummary,trendClass,previousDay} from '../temperature-model.mjs';
+import {assess,assessRubric4,uniqueEvidence,validateTemperature,temperatureSummary,trendClass,previousDay,RUBRIC_VERSION} from '../temperature-model.mjs';
 import {parseExternal,collectExternal,sourcesFor,deduplicateExternal,externalSignals} from '../scripts/external.mjs';
 import {candidatesFor,materialIdentity} from '../scripts/temperature.mjs';
 import {newsSources,parseNews,newsCoverage} from '../scripts/news-rss.mjs';
@@ -52,31 +52,36 @@ test('前日確定値との項目別・総合トレンドを同日履歴から�
  const h=[{day:'2026-12-10',metricScores:{development:10}},{day:'2026-12-10',metricScores:{development:15}},{day:'2026-12-11',metricScores:{development:16}}];assert.deepEqual(previousDay(h,'2026-12-11T05:00:00+09:00'),h[1]);assert.equal(previousDay(h,'2026-12-10T12:00:00+09:00'),null);
  const d=assess({candidates:{development:metric(12)},observed:['a'],at:'2026-12-11T00:00:00Z',replaceMissing:true});assert.equal(d.history.at(-1).metricScores.development,12);
 });
+test('新しい株価上昇期待度基準は旧履歴を保持し初回比を比較しない',()=>{
+ const old=assess({candidates:all(10),observed:['old'],at:'2026-12-09T00:00:00Z'});
+ const next=assessRubric4({previous:old,candidates:{overseas:metric(12),industry:metric(10),development:metric(8),partnership:metric(6),novelty:metric(4)},observed:['new'],at:'2026-12-10T00:00:00Z'});
+ assert.equal(next.rubricVersion,RUBRIC_VERSION);assert.equal(next.delta,null);assert.equal(next.assessmentRevisions.length,1);assert.equal(next.history[0].rubricVersion,old.history[0].rubricVersion);
+});
 test('学会書誌を会社・形式で照合し、同じ組織とDOIを重複加点しない',()=>{
  const source=sourcesFor('canbas').find(s=>s.kind==='society'),item={title:['Abstract 1: CBP501 clinical study'],publisher:'American Association for Cancer Research (AACR)',DOI:'10.1158/example1',type:'journal-article',issue:'8_Supplement',published:{'date-parts':[[2026,12,1]]}};
  const parsed=parseExternal(source,JSON.stringify({status:'ok',message:{items:[item,{...item,title:['Abstract 2: Unrelated compound'],DOI:'10.1158/unrelated'},{...item,title:['CBP501 non-conference article'],issue:'8'}]}}),'canbas');assert.equal(parsed.length,1);
  const a=deduplicateExternal([...parsed,...parsed]);assert.equal(a.length,1);
- const {candidates}=candidatesFor('canbas',{signals:externalSignals([...a,{...a[0],url:'https://doi.org/10.1158/example2',title:'Abstract 2: another CBP501 study',topicId:'doi:second'}])},'2026-12-10T05:00:00Z');assert.equal(candidates.overseas.score,5);assert.equal(candidates.industry.score,5);assert.equal(candidates.industry.positiveScore,5);
+ const {candidates}=candidatesFor('canbas',{signals:externalSignals([...a,{...a[0],url:'https://doi.org/10.1158/example2',title:'Abstract 2: another CBP501 study',topicId:'doi:second'}])},'2026-12-10T05:00:00Z');assert.equal(candidates.overseas.score,5);assert.equal(candidates.industry.score,3);assert.equal(candidates.industry.positiveScore,3);
 });
 const healthy={sources:{ir:{result:'success'},tdnet:{result:'success'},ctis:{result:'success'},ctgov:{result:'success'},shareholders:{result:'success'},documents:{result:'success'}},automation:{result:'success'}};
 const externalOK={sources:{media:{name:'媒体',kind:'media',url:e.url,result:'success'},society:{name:'学会',kind:'society',url:e.url,result:'success'}}};
 test('古い論文は30/90日の加点外。正常な該当なしは0、失敗・日付不明は未評価',()=>{
  const old={...e,kind:'society',foreign:true,industry:true,publishedAt:'2019-07-01'};
  const data={sources:{ir:{record:{entries:[]}}},signals:externalSignals([old]),health:healthy,external:externalOK};
- const a=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(a.overseas.score,0);assert.equal(a.industry.score,0);assert.equal(a.novelty.score,0);assert(a.overseas.evidence.length);
- data.external={sources:{media:{kind:'media',result:'failed'}}};const b=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(b.overseas.score,null);assert.equal(b.overseas.status,'failed');
+ const a=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(a.overseas.score,null);assert.equal(a.industry.score,null);assert.equal(a.novelty.score,null);
+ data.external={sources:{media:{kind:'media',result:'failed'}}};const b=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(b.overseas.score,null);assert.equal(b.overseas.status,'insufficient');
  data.external=externalOK;data.signals=externalSignals([{...old,publishedAt:null}]);assert.equal(candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates.industry.score,null);
 });
 test('CanBasはCBP501開始承認15点。CBS9106の段階・解消契約は加点しない',()=>{
  const data={health:healthy,external:externalOK,reviewed:{pipelines:[{id:'cbp501-eu',stage:'第Ⅲ相',state:'planned',note:'開始承認を受領',source:{url:e.url,title:e.title,page:'1'}},{id:'cbs9106',stage:'承認',state:'completed',source:{url:e.url,title:'CBS9106',page:'1'}}],events:[{title:'CBS9106・Stemlineとのライセンス解消・返還合意',category:'提携',certainty:'confirmed',progress:'completed',source:{url:e.url,title:e.title,page:'1'}}]}};
- const c=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(c.development.score,15);assert.equal(c.partnership.score,0);
+ const c=candidatesFor('canbas',data,'2026-12-10T05:00:00Z').candidates;assert.equal(c.development.score,null);assert.equal(c.partnership.score,null);
 });
 test('Joby FAA途中進捗と同一材料の重要度を反映し、同一事象は1回だけ',()=>{
  const data={health:healthy,reviewed:{certifications:[{source:{url:e.url,title:e.title,page:'1'},stages:[100,100,100,78,14].map((faa,i)=>({stage:i+1,faa,joby:100}))}]}};
- assert.equal(candidatesFor('joby',data,'2026-12-10T05:00:00Z').candidates.development.score,16);
+ assert.equal(candidatesFor('joby',data,'2026-12-10T05:00:00Z').candidates.development.score,null);
  const ir={entries:[{title:'CBP501 欧州第3相試験開始承認',url:e.url,fields:{'開示日時':'2026-11-19T10:00:00+09:00'}},{title:'CBP501 European Phase 3 Trial Authorization',url:e.url+'/mirror',fields:{'開示日時':'2026-11-19T11:00:00+09:00'}}]};
  ir.entries.push({title:'CBP501欧州第3相試験のインフォグラフィックス資料を公表',url:e.url+'/chart',fields:{'開示日時':'2026-12-10T10:00:00+09:00'}});
- const c=candidatesFor('canbas',{health:healthy,sources:{ir:{record:ir}}},'2026-12-10T05:00:00Z').candidates;assert.equal(c.novelty.score,8);assert.equal(c.novelty.evidence.length,1);
+ const c=candidatesFor('canbas',{health:healthy,sources:{ir:{record:ir}}},'2026-12-10T05:00:00Z').candidates;assert.equal(c.novelty.score,null);
  assert.equal(materialIdentity('canbas',ir.entries[0]).key,materialIdentity('canbas',ir.entries[1]).key);
 });
 test('新ルールで未評価と0へ変更しても旧スコア・根拠・履歴を残す',()=>{
@@ -94,8 +99,8 @@ test('日本発の英語記事・予定・製品ナビを海外評価や実施�
 test('外部取得失敗は既存根拠を保持し、失敗後も23時間は再取得しない',async()=>{
  const prior={schemaVersion:1,sources:{media:{items:[{...e,publisher:'媒体',kind:'media',foreign:true}],lastSuccessAt:'2026-12-08T05:00:00Z',lastAttemptAt:'2026-12-08T05:00:00Z'}}};let calls=0;
  const fetchImpl=async()=>{calls++;return new Response('unavailable',{status:503});};
- const a=await collectExternal('kringle',{previous:prior,fetchImpl,now:new Date('2026-12-10T05:00:00Z')});assert.equal(a.sources.media.items[0].url,e.url);assert.equal(a.sources.media.result,'failed');assert.equal(calls,6);assert.equal(a.searchCoverage.status,'incomplete');
- await collectExternal('kringle',{previous:a,fetchImpl,now:new Date('2026-12-10T06:00:00Z')});assert.equal(calls,6);
+ const a=await collectExternal('kringle',{previous:prior,fetchImpl,now:new Date('2026-12-10T05:00:00Z')});assert.equal(a.sources.media.items[0].url,e.url);assert.equal(a.sources.media.result,'failed');assert.equal(calls,7);assert.equal(a.searchCoverage.status,'incomplete');
+ await collectExternal('kringle',{previous:a,fetchImpl,now:new Date('2026-12-10T06:00:00Z')});assert.equal(calls,7);
 });
 test('Google RSSの日付・会社名を確認し、転載・自社・国内発信・重複を除外',()=>{
  const source=newsSources('joby')[0],at='2026-12-10T05:00:00Z';

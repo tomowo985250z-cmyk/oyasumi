@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {CATEGORIES,RULES,assess,titleKey,uniqueEvidence,validateTemperature,inWindow,day} from '../temperature-model.mjs';
+import {CATEGORIES,CATEGORY_LABELS,RULES,assessRubric4,titleKey,uniqueEvidence,validateTemperature,inWindow,day} from '../temperature-model.mjs';
 import {collectExternal} from './external.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 export const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
@@ -69,6 +69,17 @@ export function candidatesFor(company,data,at,{health=data.health,external=data.
  const topics=new Map();for(const e of material){const m=materialIdentity(company,e),old=topics.get(m.key);if(!old||m.weight>old.weight)topics.set(m.key,{...m,e});}
  const materialSources=['ir','tdnet'].map(k=>health?.sources?.[k]).filter(Boolean);
  candidates.novelty=material.length?metric(Math.min(20,[...topics.values()].reduce((sum,m)=>sum+m.weight,0)),[...topics.values()].map(m=>({...m.e,topicId:m.key,importance:m.weight})),RULES.novelty):noMatches(company,'直近30日の重要材料',materialSources,at);
+ // Rubric 4: fixed five-factor stock-upside assessment. Legacy keys are retained for JSON/UI compatibility.
+ const marketEntries=signals.filter(s=>s.category==='market'&&s.evidence?.market).map(s=>s.evidence),market=marketEntries.at(-1)?.market;
+ const catalystEntries=signals.filter(s=>['overseas','industry','partnership'].includes(s.category)&&s.independentOfficial===true&&s.evidence?.windowEligible!==false&&inWindow(s.evidence.publishedAt||s.evidence.asOf,90,at)===true).map(s=>s.evidence);
+ if(catalystEntries.length){const f=fixedAssessment(catalystEntries);candidates.overseas=metric(Math.max(0,f.positiveScore-f.riskScore),catalystEntries,'今後3か月の株価を動かし得る具体的材料を固定配点で評価。','evaluated',{positiveScore:f.positiveScore,riskScore:f.riskScore,positiveEvidence:f.positiveEvidence,riskEvidence:f.riskEvidence});}else candidates.overseas=metric(null,[],'株価を動かす具体的な好材料を確認できないため未評価。');
+ const probabilityEvidence=[candidates.development?.evidence||[],candidates.partnership?.evidence||[],catalystEntries].flat().filter(e=>e.kind!=='coverage');
+ if(probabilityEvidence.length){const f=fixedAssessment(probabilityEvidence),progress=candidates.development?.score??0,p=Math.min(20,Math.max(0,Math.round(f.positiveScore*.6+progress*.4)));candidates.industry=metric(p,probabilityEvidence,'材料の進捗・実現距離・情報源の信頼度を固定配点で評価。','evaluated',{positiveScore:p,riskScore:f.riskScore,positiveEvidence:f.positiveEvidence,riskEvidence:f.riskEvidence});}else candidates.industry=metric(null,[],'材料の実現確度を確認できる根拠が不足しているため未評価。');
+ if(market){const trend=market.last>market.first,aboveMA=market.last>=market.ma20,liquid=market.avgVol>0&&market.vol>=market.avgVol*.8,score=(trend?6:2)+(aboveMA?6:2)+(liquid?4:1);candidates.development=metric(Math.min(20,score),marketEntries,'直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。','evaluated',{market,positiveScore:score,riskScore:trend?0:4});}else candidates.development=metric(null,[],'市場データを取得できないため株価・需給は未評価。',external?.sources?.market?.result==='failed'?'failed':'insufficient');
+ const valuation=data.valuation||data.sources?.valuation;
+ candidates.partnership=valuation?.marketCap&&valuation?.revenue?metric(Math.min(20,Math.max(0,Math.round((valuation.revenue/valuation.marketCap)*10))),[evidence(valuation)],'確認可能な時価総額・売上情報から上値余地を評価。','evaluated',{valuation}):metric(null,[],'時価総額・将来売上の確認可能な比較情報が不足しているため未評価。');
+ const riskEntries=uniqueEvidence([...material.filter(e=>/新株|希薄化|資金調達|行使|増資|delay|terminate|failure|競争|cash/i.test(e.title+' '+e.original)),...catalystEntries.filter(e=>risk.test(e.title+' '+e.original))]);
+ if(riskEntries.length){const f=fixedAssessment(riskEntries),riskScore=Math.min(20,f.positiveScore+f.riskScore);candidates.novelty=metric(Math.max(0,20-riskScore),riskEntries,'確認可能な下落要因を20点から減点。','evaluated',{positiveScore:0,riskScore,riskEvidence:riskEntries});}else candidates.novelty=metric(null,[],'確認可能な下落リスクが不足しているため未評価。');
  const observed=[...new Set([...entries.map(e=>hash([e.url,titleKey(e.title),e.fields])),...Object.values(candidates).flatMap(m=>m.evidence.map(e=>hash([e.url,e.original,e.asOf])))])].sort();
  return {candidates,observed};
 }
@@ -78,7 +89,7 @@ export async function updateTemperature(company,{directory=root,now=new Date(),f
  const file=path.join(directory,'stocks/data',company+'.json'),previous=await read(file),at=now.toISOString();
  const external=await collectExternal(company,{previous:previous?.external,fetchImpl,now,force:forceExternal,data,health});
  const {candidates,observed}=candidatesFor(company,{...data,signals:[...(data.signals||[]),...external.signals]},at,{health,external});
- const next=assess({previous,candidates,observed,at,replaceMissing:true});if(Object.values(candidates).some(m=>m.status==='failed'))next.status='failed';next.external=external;
+ const next=assessRubric4({previous,candidates,observed,at,failed:Object.values(candidates).some(m=>m.status==='failed')});next.external=external;
  next.company=company;next.sources=health;next.retrievalWarnings=Object.entries(health?.sources||{}).filter(([,s])=>s.result==='failed').map(([id,s])=>({source:id,error:s.error||'取得失敗'}));next.unassessed=Object.keys(CATEGORIES).filter(k=>next.metrics[k].score===null);
  validateTemperature(next);await write(file,next);return {company,status:next.status,total:next.total,assessed:next.assessed};
 }

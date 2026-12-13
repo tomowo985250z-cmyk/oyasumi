@@ -7,6 +7,7 @@ import {newsSources,parseNews,headlineKey,newsCoverage} from './news-rss.mjs';
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const identities={canbas:/\bCBP[ -]?501\b|\bCanBas\s+(?:Co|Ltd)/i,kringle:/\bKringle\s+Pharma|\bKP[ -]?100(?:IT|LI)\b|\bCSB[ -]?001\b/i,joby:/\bJoby(?:\s+Aviation)?\b/i,medrx:/\bMRX[ -]?(?:4TZT|5LBT|7MLL|9FLT|6LDT)\b|\bBondlido\b|\bTerrain\s+Pharmaceuticals\b|\bALTO[ -]?101\b|\bMEDRx\s+(?:Co|USA)/i};
 const queries={canbas:'CBP501',kringle:'CSB-001',joby:'"Joby Aviation"',medrx:'Bondlido'};
+const marketTicker={canbas:'4575.T',kringle:'4884.T',joby:'JOBY',medrx:'4586.T'};
 const partner={
  canbas:{id:'stemline',name:'Stemline（旧ライセンス先・現在の契約を意味しない）',url:'https://stemline.com/news-and-media/',marker:/Stemline News/i},
  kringle:{id:'claris',name:'Claris Bio',url:'https://www.clarisbio.com/news/press-releases/',marker:/Press Releases/i},
@@ -21,7 +22,7 @@ export function sourcesFor(company,at=new Date().toISOString()){const since=day(
  ...company==='medrx'?[{id:'fda',kind:'regulator',name:'FDA Drugs@FDA / openFDA',url:'https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:BONDLIDO&limit=1',format:'fda'},
  {id:'terrain',kind:'partner',name:'Terrain Rx（現行の販売・製品情報）',url:'https://terrainrx.com/',format:'catalog',marker:/Terrain/i},
  {id:'bondlido',kind:'partner',name:'Bondlido米国製品サイト',url:'https://www.bondlido.com/',format:'catalog',marker:/BONDLIDO|Bondlido/i}]:[]
- ,...newsSources(company)];}
+ ,{id:'market',kind:'market',name:'無料市場データ（Yahoo Finance chart）',url:'https://query1.finance.yahoo.com/v8/finance/chart/'+marketTicker[company]+'?range=3mo&interval=1d&events=history',format:'market',marker:/chart|timestamp/i},...newsSources(company)];}
 const title=v=>plain(String(v||'').replace(/^<!\[CDATA\[|\]\]>$/g,''));
 function allowedLink(value,source){const url=safeURL(value);if(!url)return null;const host=new URL(url).hostname,base=new URL(source.url).hostname.replace(/^www\./,'');return host===base||host.endsWith('.'+base)?url:null;}
 const entry=(source,url,heading,extra={})=>({url,title:title(heading),original:title(heading),page:source.kind==='society'?'出版社・学会登録書誌':'公開見出し',publisher:source.name,kind:source.kind,foreign:source.foreign!==false,...extra});
@@ -37,6 +38,12 @@ const reacted=t=>/releases?.*(?:data|results)|reports?.*(?:topline|clinical|resu
 export function parseExternal(source,body,company,at=new Date().toISOString()){
  const matches=t=>identities[company].test(t),out=[];
  if(source.format==='google-news')return parseNews(source,body,company,at);
+ if(source.format==='market'){
+  const j=JSON.parse(body),r=j.chart?.result?.[0],q=r?.indicators?.quote?.[0],cl=r?.timestamp?.map((t,i)=>({date:new Date(t*1000).toISOString(),close:q.close?.[i],volume:q.volume?.[i]})).filter(x=>Number.isFinite(x.close));
+  if(!cl?.length)throw Error('市場データが空です');
+  const recent=cl.slice(-63),last=recent.at(-1),first=recent[0],ma20=recent.slice(-20).reduce((n,x)=>n+x.close,0)/Math.min(20,recent.length),avgVol=recent.reduce((n,x)=>n+(x.volume||0),0)/recent.length,vol=recent.slice(-20).reduce((n,x)=>n+(x.volume||0),0)/Math.min(20,recent.length);
+  return [{url:source.url,title:source.name,original:JSON.stringify({ticker:marketTicker[company],last:last.close,first:first.close,ma20,avgVol,vol,points:recent.length}),page:'Yahoo Finance chart API',publisher:'Yahoo Finance',kind:'market',foreign:company==='joby',publishedAt:last.date,market:{last:last.close,first:first.close,ma20,avgVol,vol,points:recent.length}}];
+ }
  if(source.format==='crossref'){
   const j=JSON.parse(body);if(j.status!=='ok'||!Array.isArray(j.message?.items))throw Error('Crossref書誌形式エラー');
   for(const i of j.message.items){const heading=title(i.title?.[0]),publisher=title(i.publisher);
@@ -79,9 +86,10 @@ export function deduplicateExternal(items){const urls=new Set(),topics=new Set()
  const url=safeURL(i.url),topic=i.topicId||headlineKey(i.title.replace(/^abstract\s+[\w.-]+\s*:\s*/i,''));if(!url||urls.has(url)||topics.has(topic))return false;urls.add(url);topics.add(topic);return true;
 });}
 export function externalSignals(items){return items.flatMap(i=>[
+ ...i.kind==='market'&&i.market?[{category:'market',independentOfficial:true,evidence:{...i,asOf:i.publishedAt||null}}]:[],
  ...i.social?[{category:'social',independentOfficial:false,evidence:{...i,asOf:i.publishedAt||null}}]:[],
- ...i.foreign&&i.windowEligible!==false?[{category:'overseas',independentOfficial:true,evidence:{...i,asOf:i.publishedAt||null}}]:[],
- ...i.industry&&i.windowEligible!==false?[{category:'industry',independentOfficial:true,evidence:{...i,asOf:i.publishedAt||null}}]:[]
+ ...i.kind!=='market'&&i.foreign&&i.windowEligible!==false?[{category:'overseas',independentOfficial:true,evidence:{...i,asOf:i.publishedAt||null}}]:[],
+ ...i.kind!=='market'&&i.industry&&i.windowEligible!==false?[{category:'industry',independentOfficial:true,evidence:{...i,asOf:i.publishedAt||null}}]:[]
  ]);}
 async function retrieve(source,prior,fetchImpl){
  const headers={'User-Agent':'OyasumiPublicMonitor/1.0 (https://github.com/tomowo985250z-cmyk/oyasumi)','Accept':'application/json,application/rss+xml,text/html'};if(prior?.etag)headers['If-None-Match']=prior.etag;if(prior?.lastModified)headers['If-Modified-Since']=prior.lastModified;
