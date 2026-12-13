@@ -55,7 +55,9 @@ test('前日確定値との項目別・総合トレンドを同日履歴から�
 test('新しい株価上昇期待度基準は旧履歴を保持し初回比を比較しない',()=>{
  const old=assess({candidates:all(10),observed:['old'],at:'2026-12-09T00:00:00Z'});
  const next=assessRubric4({previous:old,candidates:{overseas:metric(12),industry:metric(10),development:metric(8),partnership:metric(6),novelty:metric(4)},observed:['new'],at:'2026-12-10T00:00:00Z'});
- assert.equal(next.rubricVersion,RUBRIC_VERSION);assert.equal(next.delta,null);assert.equal(next.assessmentRevisions.length,1);assert.equal(next.history[0].rubricVersion,old.history[0].rubricVersion);
+ assert.equal(next.rubricVersion,RUBRIC_VERSION);assert.equal(next.delta,null);assert.equal(next.assessmentRevisions.length,1);assert.equal(next.assessmentRevisions[0].history[0].rubricVersion,old.history[0].rubricVersion);assert.equal(next.history[0].rubricVersion,old.history[0].rubricVersion);assert.equal(next.history.at(-1).rubricVersion,RUBRIC_VERSION);
+ const rerun=assessRubric4({previous:next,candidates:{overseas:metric(12),industry:metric(10),development:metric(8),partnership:metric(6),novelty:metric(4)},observed:['new'],at:'2026-12-11T00:00:00Z'});
+ assert.equal(rerun.assessmentRevisions.length,1);assert.equal(rerun.history.filter(h=>h.rubricVersion===RUBRIC_VERSION).length,2);assert.equal(rerun.history.filter(h=>h.rubricVersion===old.history[0].rubricVersion).length,1);
 });
 test('学会書誌を会社・形式で照合し、同じ組織とDOIを重複加点しない',()=>{
  const source=sourcesFor('canbas').find(s=>s.kind==='society'),item={title:['Abstract 1: CBP501 clinical study'],publisher:'American Association for Cancer Research (AACR)',DOI:'10.1158/example1',type:'journal-article',issue:'8_Supplement',published:{'date-parts':[[2026,12,1]]}};

@@ -39,7 +39,7 @@ export function assess({previous=null,candidates={},observed=[],at,failed=false,
  }
  const baseline=previousDay(history,at),subtotal=assessed.reduce((s,m)=>s+m.score,0),summary=temperatureSummary({assessed:assessed.length,subtotal}),before=baseline?temperatureSummary(baseline):null;
  const revisions=structuredClone(old.assessmentRevisions||[]),basis=m=>Object.entries(m||{}).map(([k,v])=>[k,v.score,v.status,v.evidence.map(e=>[e.url,e.kind==='coverage'?null:e.original,e.kind==='coverage'?null:e.asOf])]);
- if(replaceMissing&&previous&&(previous.rubricVersion!==3||JSON.stringify(basis(old.metrics))!==JSON.stringify(basis(metrics))))revisions.push({at:old.lastCheckedAt,rubricVersion:old.rubricVersion,percent:old.percent,assessed:old.assessed,metrics:old.metrics});
+ if(replaceMissing&&previous&&previous.rubricVersion!==RUBRIC_VERSION&&(previous.rubricVersion!==3||JSON.stringify(basis(old.metrics))!==JSON.stringify(basis(metrics))))revisions.push({at:old.lastCheckedAt,rubricVersion:old.rubricVersion,percent:old.percent,assessed:old.assessed,metrics:old.metrics});
  return {schemaVersion:1,rubricVersion:replaceMissing?3:2,total,subtotal,assessed:assessed.length,percent:summary.percent,provisional:summary.provisional,delta:summary.percent!==null&&before?.percent!==null&&before?.percent!==undefined&&baseline.assessed===assessed.length&&previous?.rubricVersion===(replaceMissing?3:2)&&(!replaceMissing||baseline.rubricVersion===3)?summary.percent-before.percent:null,deltaDay:baseline?.day||null,updatedAt:changed?at:old.updatedAt,lastCheckedAt:at,status:failed?'failed':!previous?'initial':changed?'updated':'unchanged',metrics,observed:failed?[...seen]:[...new Set([...seen,...observed])],history,...revisions.length?{assessmentRevisions:revisions}:{}};
 }
 export function assessRubric4({previous=null,candidates={},observed=[],at,failed=false}){
@@ -49,10 +49,18 @@ export function assessRubric4({previous=null,candidates={},observed=[],at,failed
  const isolated={...candidates};
  if(same)for(const k of Object.keys(CATEGORIES))if(isolated[k]?.status==='failed'&&old.metrics?.[k])isolated[k]=old.metrics[k];
  const base=same?old:null;
+ const oldHistoryLength=(old.history||[]).length;
  const next=assess({previous:base,candidates:isolated,observed,at,failed:false,replaceMissing:true});
  next.rubricVersion=RUBRIC_VERSION;
- if(!same&&previous){next.assessmentRevisions=[...(old.assessmentRevisions||[]),{at:old.lastCheckedAt,rubricVersion:old.rubricVersion,percent:old.percent,assessed:old.assessed,metrics:old.metrics}];next.history=[...(old.history||[]),...next.history];next.observed=[...(old.observed||[]),...(next.observed||[])];next.delta=null;next.deltaDay=null;}
- for(const h of next.history)if(h.rubricVersion===3)h.rubricVersion=RUBRIC_VERSION;
+ if(!same&&previous){
+  const revisions=old.assessmentRevisions||[],atKey=old.lastCheckedAt||null;
+  if(!revisions.some(r=>r.at===atKey&&r.rubricVersion===old.rubricVersion&&Array.isArray(r.history)))
+   revisions.push({at:atKey,rubricVersion:old.rubricVersion,percent:old.percent,assessed:old.assessed,metrics:old.metrics,history:structuredClone(old.history||[])});
+  next.assessmentRevisions=revisions;next.history=[...(old.history||[]),...next.history];next.observed=[...(old.observed||[]),...(next.observed||[])];next.delta=null;next.deltaDay=null;
+ }
+ // Preserve all legacy history entries exactly; only entries created by this
+ // v4 assessment receive the new rubric version.
+ for(let i=oldHistoryLength;i<next.history.length;i++)next.history[i].rubricVersion=RUBRIC_VERSION;
  return next;
 }
 export function validateTemperature(d){
