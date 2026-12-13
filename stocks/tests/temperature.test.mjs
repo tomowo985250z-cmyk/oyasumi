@@ -27,6 +27,12 @@ test('既存v4データの旧履歴補完は履歴を改変せず一度だけ行
  const rerun=assessRubric4({previous:filled,candidates:all(10),observed:['v4'],at:'2026-12-12T00:00:00Z'});
  assert.equal((rerun.assessmentRevisions||[]).filter(r=>r.history?.some(h=>h.day===legacy.day)).length,1);
 });
+test('v4の情報不足項目は前回の正常評価を保持する',()=>{
+ const previous=assessRubric4({candidates:all(11),observed:['x'],at:'2026-12-10T00:00:00Z'});
+ const candidates=all(12);candidates.development={score:null,evidence:[],reason:'取得失敗',status:'insufficient'};
+ const next=assessRubric4({previous,candidates,observed:['y'],at:'2026-12-11T00:00:00Z'});
+ assert.equal(next.metrics.development.score,11);assert.equal(next.metrics.overseas.score,12);
+});
 test('当日中の再採点も前日基準、比較なしは未評価、欠落項目を0にしない',()=>{
  const a=assess({candidates:all(10),observed:['a'],at:'2026-12-08T05:00:00Z'});assert.equal(a.delta,null);
  const b=assess({previous:a,candidates:all(12),observed:['a','b'],at:'2026-12-09T05:00:00Z'});

@@ -47,7 +47,10 @@ export function assessRubric4({previous=null,candidates={},observed=[],at,failed
  // A failed source invalidates only its metric. Keep prior v4 values for that
  // metric while allowing independently retrieved metrics to update.
  const isolated={...candidates};
- if(same)for(const k of Object.keys(CATEGORIES))if(isolated[k]?.status==='failed'&&old.metrics?.[k])isolated[k]=old.metrics[k];
+ if(same)for(const k of Object.keys(CATEGORIES)){
+  const c=isolated[k];
+  if(c?.score===null&&(c.status==='failed'||c.status==='insufficient')&&old.metrics?.[k]?.score!==null)isolated[k]=old.metrics[k];
+ }
  const base=same?old:null;
  const oldHistoryLength=(old.history||[]).length;
  const next=assess({previous:base,candidates:isolated,observed,at,failed:false,replaceMissing:true});
