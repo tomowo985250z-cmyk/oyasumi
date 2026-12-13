@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "rubricVersion": 3,
-  "total": 33,
-  "subtotal": 33,
-  "assessed": 5,
-  "percent": 33,
-  "provisional": false,
-  "delta": 0,
-  "deltaDay": "2026-12-12",
-  "updatedAt": "2026-12-12T19:34:57.633Z",
-  "lastCheckedAt": "2026-12-12T19:34:57.633Z",
-  "status": "updated",
+  "rubricVersion": 4,
+  "total": null,
+  "subtotal": 21,
+  "assessed": 2,
+  "percent": 53,
+  "provisional": true,
+  "delta": null,
+  "deltaDay": null,
+  "updatedAt": "2026-12-13T07:40:56.392Z",
+  "lastCheckedAt": "2026-12-13T07:40:56.392Z",
+  "status": "initial",
   "metrics": {
     "overseas": {
-      "score": 6,
+      "score": 8,
       "evidence": [
         {
           "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
@@ -29,58 +29,33 @@
           "sourceId": "regulator",
           "retrievalStatus": "success",
           "asOf": "2026-11-23"
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
-          "title": "CanBas pancreatic cancer trial clears five European countries, three still pending",
-          "original": "CanBas pancreatic cancer trial clears five European countries, three still pending",
-          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Tokyo Brief",
-          "publisherURL": "https://tokyobrief.com/",
-          "kind": "media",
-          "foreign": true,
-          "publishedAt": "2026-11-24T00:31:15.000Z",
-          "windowEligible": true,
-          "syndicated": false,
-          "verification": {
-            "date": "RSS pubDate",
-            "relevance": "会社・製品の見出し照合",
-            "article": "not_fetched",
-            "origin": "RSS publisher"
-          },
-          "industry": false,
-          "sourceId": "google-products",
-          "retrievalStatus": "success",
-          "asOf": "2026-11-24T00:31:15.000Z"
         }
       ],
-      "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
-      "status": "evaluated"
+      "reason": "今後3か月の株価を動かし得る具体的材料を固定配点で評価。",
+      "status": "evaluated",
+      "positiveScore": 8,
+      "riskScore": 0,
+      "positiveEvidence": [
+        {
+          "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+          "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+          "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+          "page": "CTIS国別決定・募集・施設情報",
+          "publisher": "CTIS・欧州各国の治験当局",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "eventTopic": "cbp501:phase3-authorization:eu",
+          "publishedAt": "2026-11-23",
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-23"
+        }
+      ],
+      "riskEvidence": []
     },
     "industry": {
-      "score": 4,
-      "evidence": [
-        {
-          "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
-          "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
-          "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
-          "page": "CTIS国別決定・募集・施設情報",
-          "publisher": "CTIS・欧州各国の治験当局",
-          "kind": "regulator",
-          "foreign": true,
-          "industry": true,
-          "eventTopic": "cbp501:phase3-authorization:eu",
-          "publishedAt": "2026-11-23",
-          "sourceId": "regulator",
-          "retrievalStatus": "success",
-          "asOf": "2026-11-23"
-        }
-      ],
-      "reason": "直近90暦日の学会掲載・規制判断・提携先の具体的な臨床結果や協業実施を1話題4点、最大20点。古い論文、予定だけの発表、日付不明は加点しない。好評・有効性の保証ではない。",
-      "status": "evaluated"
-    },
-    "development": {
-      "score": 15,
+      "score": 13,
       "evidence": [
         {
           "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
@@ -88,41 +63,70 @@
           "page": "1–2",
           "original": "開始承認を受領し、各国手続き・施設開設・募集の開始準備。開始実績はCTISの国別情報で別途確認します。公式パイプライン一覧は第Ⅱ相終了表記で、11月19日の開始承認開示と記載時点が異なります。",
           "asOf": "2026-11-21"
-        }
-      ],
-      "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
-      "status": "evaluated"
-    },
-    "partnership": {
-      "score": 0,
-      "evidence": [
+        },
         {
-          "url": "https://www.canbas.co.jp/ir/",
-          "title": "現在有効な提携の取得記録",
-          "page": "取得範囲",
-          "original": "現在有効な提携：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
-          "asOf": "2026-12-12T19:34:57.633Z",
-          "kind": "coverage"
+          "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+          "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+          "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+          "page": "CTIS国別決定・募集・施設情報",
+          "publisher": "CTIS・欧州各国の治験当局",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "eventTopic": "cbp501:phase3-authorization:eu",
+          "publishedAt": "2026-11-23",
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-23"
         }
       ],
-      "reason": "正常取得した設定範囲で現在有効な提携の該当情報なし（0点）。",
-      "status": "no_matches"
-    },
-    "novelty": {
-      "score": 8,
-      "evidence": [
+      "reason": "材料の進捗・実現距離・情報源の信頼度を固定配点で評価。",
+      "status": "evaluated",
+      "positiveScore": 13,
+      "riskScore": 0,
+      "positiveEvidence": [
         {
           "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
-          "title": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
-          "page": "公式開示一覧",
-          "original": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
-          "asOf": "2026-11-19T12:04:00+09:00",
-          "topicId": "cbp501:phase3-authorization:eu",
-          "importance": 8
+          "title": "欧州臨床第3相試験開始承認受領（2026年11月19日）",
+          "page": "1–2",
+          "original": "開始承認を受領し、各国手続き・施設開設・募集の開始準備。開始実績はCTISの国別情報で別途確認します。公式パイプライン一覧は第Ⅱ相終了表記で、11月19日の開始承認開示と記載時点が異なります。",
+          "asOf": "2026-11-21"
+        },
+        {
+          "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+          "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+          "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+          "page": "CTIS国別決定・募集・施設情報",
+          "publisher": "CTIS・欧州各国の治験当局",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "eventTopic": "cbp501:phase3-authorization:eu",
+          "publishedAt": "2026-11-23",
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-23"
         }
       ],
-      "reason": "直近30暦日の重要材料。販売承認・主要試験結果10点、主力第III相開始承認8点、試験開始・実行済み提携5点、その他の重要な開発更新2点、最大20点。同一製品・地域・事象は出典や表題が異なっても1材料。",
-      "status": "evaluated"
+      "riskEvidence": []
+    },
+    "development": {
+      "score": null,
+      "evidence": [],
+      "reason": "市場データを取得できないため株価・需給は未評価。",
+      "status": "failed"
+    },
+    "partnership": {
+      "score": null,
+      "evidence": [],
+      "reason": "時価総額・将来売上の確認可能な比較情報が不足しているため未評価。",
+      "status": "insufficient"
+    },
+    "novelty": {
+      "score": null,
+      "evidence": [],
+      "reason": "確認可能な下落リスクが不足しているため未評価。",
+      "status": "insufficient"
     }
   },
   "observed": [
@@ -246,7 +250,107 @@
     "9ae19963b92b0bf9e86d83ea87bd0ef0a809995552bea0f91578e5ebb9aacfbb",
     "40e746cf122b1e8b06b6292d2be39ff2be642757953abd69d1d2ec53a405e3b1",
     "ade14fc13dd3d962633aa602a4c7b398a6c5ccf937cfdfbe6e1ac9c671d5b687",
-    "d6c2f35d5f1957201c83671bebd3e52fece9c4c4d5e0f703cb7d54055f8692e3"
+    "d6c2f35d5f1957201c83671bebd3e52fece9c4c4d5e0f703cb7d54055f8692e3",
+    "01a0c7af0de5dd01b3febe8c651edcd4288bba5a587802bf595abc7beb5af07a",
+    "03cc810c03636893649394fe8dc1518fff95b944e8c6c27e1b5c3f9b2a46c76c",
+    "0a6d58d618d1ef5cc5356a135bbb2607cc5a14bc5ad227040a2f4a2ec778fb7d",
+    "0c5076c75e6ff42812a9fad20f8b9b2f0de11d88346d5ab8687b221583649e07",
+    "1073779714f1ccb3eb02daf0e52b2b649f65e9eb62862472d98a80c73be34a32",
+    "119e5863c246380819d8ae7396dbbada22ddd66a9ba4e41bf8c79f8c2c00fa2d",
+    "15ee3ab29c1fbe5fe2570c6c76f5f117461d343c70b7e7e61f30881d5b4d3a20",
+    "182147b00354cad3bfbbca03b4c8290605a7938ef107f12a3cf7e421b8862645",
+    "1a35306424f6413b8efd425dafc1c51abadf2115886264c1e5db6fee9bec440b",
+    "1d2b9029042ba3019b622a91ebe5edf67adce94dbe824f01dcacc15748cb9060",
+    "1e31888bb5ea7e013d4c7f631b884407c0b42829d19b4b75d65f48c6bcb79dd8",
+    "237603cf4256fe08f0be55c342c3922467d7352a997be894d36129e6e25e09c9",
+    "23bd4472225bf76ab103994991facb382e812a87e3e57837ed2f66f88bce679a",
+    "2685cb70d0c3a10cbfa63989b52db01d394b041c20899f751acc50cd8f89efc6",
+    "26f5d7ef3bc3d20a502bdafbd09ec24134874c71119bce5656fb71271eb9238c",
+    "2b595a7ae481f636ad998407a928a0de71d6b658d327e8ca659495c0e992703c",
+    "2f3e2dd6fc300ec936c0650951695a15d49a22e01fd32e3b7fcfb7e03436e79b",
+    "33b7299693a6eb2d3ce4196d73db8cc431f09318685813f242bf3bcb95aad61c",
+    "378f2f5c6ec58cbed34ca32b5e78d2ef4d871011220aa477d72f81645f063df2",
+    "3d37d6264028a1c90bd59aca724c57884ce23d51227e57f105eee54a70b7000b",
+    "3d8870f4f84363d86c5bd0f78dc05e7532c8ec9c85c3d59f0655281b92239195",
+    "3f81d3a4cbda1216ec463887f8b8c723af485a5af66004cd0b61765678e37c82",
+    "4034d8e1046037e5486dfd86a7fad0aeffb6cc30dcf43ff500eb1e7375cce777",
+    "41ee226bb8827bcdaa14039efdc3853e463fa0c3e16d439c3873130d03d1861d",
+    "445d1c5ec23d868d63e4872622e51356b0f4ba8b40ba8e8939ecff46392860c7",
+    "44ee987fe5376ac6c197eaf91ea4bea75bd5f8428a6cec010e4a1f96d1fa0e0f",
+    "45035f49a5be4cedd6e86424e25bfd65b3bbd3fca69e1203d007699b0985188a",
+    "498ced56c2528f1daf23cea34c3d0f2f0947e8891d31c56e91e25f01249870cf",
+    "4cde5f16b52977ef131b36a6e4d1598b9b5638653f428d3ccb95e17681af5fa5",
+    "4f1b8c9e93d3bb9c3e80e186c62becec40fb732abce1823ab1458c00349a2642",
+    "50bbdba4e4f23a8716286a603976734226715cf3c6924456982a4d2727443521",
+    "54a07671519d108d0dada955c332ff47c2fcd838ef5b37416ab915ff07ee2a4b",
+    "55ccec9d83438f5c9267f0eb1622e41c95adbb71ae8546704513ef8e450b547c",
+    "5b3bad551cafaacbcf9eedf1027079e5a0a0acdf96ce23818f082d1df06ea2da",
+    "5c9bc8ed29d54d49fa03e934aa158be573e6c78a63c9b01fc45ab1aadf935e94",
+    "6002aec1416bfa6ad6868c0ea1a4bb96d9d4fc8270bcb2570147fa392176b1eb",
+    "6240a056edf74c2b4976851e0f45b6f26ca20aa444f442f5b6393fb5621a5b8b",
+    "642243e1350af02691e9e87c161dfbb64c21036c4548aa4f3e0dbee343b0782c",
+    "6475d5eb069d0d2ad22e955f7018e02f7ea6a1b8000e40c05dd6b8563568fc39",
+    "689c2b5c9348ebb4be97714fb4970e329b02b3db323430ad436d1fd0442c161e",
+    "6b3e1b3e22bbd9ed9e53abf2fecbe7539a5b8c91282b718c6ba6f428f05aa1ad",
+    "728fc1ebd6ae6cfdcb50ace1eb8e6f5504bbb194d91f01360b9f01f665a15cae",
+    "731c87a000a566294c289118b908c02ba9cc40e9696df09b6cb640284960d172",
+    "736151d68d67a663fc18683b4703840803fbbbdf3b61259332724080406f4ef2",
+    "7685525ebfc3e2f6f6b65b1189dd187d0ec300277e5dac2e49bd128b8fc1b3bc",
+    "808fb81eb36b6bd82518a391625be10444d8c08725e9b5bb64d3619ac047eb08",
+    "82b70dc0a6c29eb887f53a42109f9d0fc26d6d96d1192804ef024d721558ba6d",
+    "867ef8b48e0cff04929852d13a2acc69f108fec9dfa7dd79fa283265b3c0ec45",
+    "87d200a2985f247e94db76bb4006f0d7d2557651cce5cfec27bbfa40e56cf1c4",
+    "8a65d1598e07b8e3bf01826a7ceab97696cc69d680bbb564e0a322f05995fcc3",
+    "8a7e3c7a546dd4f79a2007934e853d8ed98d4f9da7648cd05fe8057c48195dac",
+    "8d86217031b1fb2e0e048c468ab3b19e08a62c11102425d44ff761397919929a",
+    "8e74410ba98b0a16ca46bbd8ee0757b675fb3fb3c951594ecf4fa3203e4b7fbc",
+    "8ecf8dbe859b7fbf9cb28e19f5b21cabbfcdba85ccc1b01b6ad339df1899d10c",
+    "904ed9d31c7d547c39a18ff9667988414eb1912a3ffa671cd68906fadfc9024e",
+    "91a012f048ddc2ab245bff77194b2f7f65f8c88e6bb3f3a5c25269b0a1353c93",
+    "91d3764b6495d6fc846bdc92d014cb656ec551a2431308bcc09e9af8fe5389db",
+    "968cffa32e0995bfca5cc077216d7219aaecb922e97f8f9bf6ae32f21cd409d7",
+    "9999ec57e2d5e7187bdac69c29f4a9de8e4f12f38b8e653567ca0901d10a1eb0",
+    "9a9acfe9dfbd61b4772b33d1ee11987b52c357e9c5c45708e96f3e27329bb722",
+    "9d799f6d69f9f964eee59fe2547e419d8e294b56b6f3e54e647189a7d7b3abea",
+    "9ef2a0279bf826d6be96698cd346af447d3372685a8fe443fa74932f67d895e8",
+    "a3ab0c9bd3726bc682565620ccda6031e5cfa96175f836940cf7d320a9e30c58",
+    "acbb137fc8c4a816730905371fc1240110bc1df17437365a6a84d8042ac6f4c8",
+    "b5356135e0f3d8ca5f8ce7d5b05a9e08d1906bb2a409c4fb6154d4c0df9c4cac",
+    "b6196d66fc6f76e14f4fe55e37d4cc17ec4ecfb6f687ddaef98a1ef257671cfa",
+    "bc2f3807bc5967aee2b8aaaffc578d404a7bbe3b31e506ae2188ae87ed585b3d",
+    "bf3c4de4f58661c215bb068a1b8e01329bd7392c7b4a242add17882a59a4127e",
+    "c170cbf19dbe155a9bde274943fba0bfdffb41026a57ddb44cf14fb0b3ba8b10",
+    "c1d5210e93790dd94d8f77250836d61ac9bdbcc7559c98ec1d3fd10815f65680",
+    "c808735b879433961b9682c87f1da097243e53baf8c590909a62fe4628792c41",
+    "cb8ae5d067fb59e752df822e8386440353cc08dbd66e8a05215e87a04a4dd590",
+    "cd23b4b6472b288cd5e4216da776d247febc533e2bc6483aaa1ebe18e8429e9d",
+    "d1d0f9d7c3dfb82322475cd79da808c1d551717ca231975c653d04bc7769ce39",
+    "d309f60e1517da05686d0027a591fcfed504e8bd2aa1f3c3bfc1013705a190be",
+    "d38ce293a0673d75553622a87d601c481ed6e89a8ec8dcd259da8b056034fb72",
+    "d3b2eed0da06a50d031962017294bca79361f9350c6f75542bfffdd0dc32388c",
+    "d4a4b678547e732314525b138f840e237c63278a4bbf38f33230a94b3a16a981",
+    "dd943e5acae72de32df3f64116ffb2268113b05ee53e7a41cf1978822b8d25d1",
+    "e08832855ceb3dd573ba289e6b933e4a45391460a82956ea893e83a1c5153897",
+    "e29bf3b3c28335370d5b78c05569ae7f030a15a30287e9a36568b429571ea498",
+    "e34107e55f49daeb4faa622873bb3de95e13a708974e15663c8d59ea79ec4d4f",
+    "e6e16710ee1a2d488f55ce8901b1318dd7ea8b551c25ad0a37dd7ba8a1f97ae4",
+    "e7fa16d060445e6859368d7d9bc8f32654460fa84f4ebacd0eaf1d0547b9d016",
+    "e871bbac9af366c4df0c0a92c29c926f25e3e54f21ea4e403f79f134b0860431",
+    "e87537c63b61970ab625dfdb60d7d7c4734118799ff2e17cf7377b42fac0e8ff",
+    "ea000ac45c48dfca19358452f49ad2e082e26b7bcc2c25821792e6a4f433c008",
+    "ec3f9e8cdc11786daeb72dcba1b1b0fec30dad65c629a0ea000d8a00dba30c23",
+    "ee84dbf8dd8387a61bafa92f6742835457b65608c0a5f3cf4cf993173f845843",
+    "eed8b0240e21836875a2e8314a314f60d68cbc5e590400f0b8a3328d30615fac",
+    "f298c235641828029f270c60e4e8ead4fbb2ebac656c842e5d89c7158f9d27b2",
+    "f2a3eb6284058955c7812bdbc7b301d5852d7fc075822e8fd23c2a99385a7c14",
+    "f94b18f876f1c0c031ef3631c6b6346e35f8073cef22a37352f3e9c5e42ae203",
+    "fa3220565e1f6a6414cde859a0990c00d7d76bae66993f5a743adb405c09c03a",
+    "fa44780ee966a513acd1b9454e8de4a086c390017635748fdbd63abcef7c4c8c",
+    "fccb297bb62537fc16fe06fdc7c1b79a7a020d88536d51fa1413443a9f339425",
+    "fcd3cce1211d2661e57db2552acf8c71ea1eeff011d4be027d6e66cd78c3ebb0",
+    "fd67047f994067470b9540d173e19aa36e565df8b7e67446a25b35782a2587c7",
+    "fe13807421af63ef5aad20e8d3f0c2914cfbf718d652cd2e9a35c21e75582b92",
+    "ff8eb497de7b7f4932a569e6cb4a4dd961e3aa255bac84308637a3e2aa9ff748"
   ],
   "history": [
     {
@@ -270,7 +374,7 @@
       "total": 29,
       "subtotal": 29,
       "assessed": 5,
-      "rubricVersion": 3,
+      "rubricVersion": 4,
       "percent": 29
     },
     {
@@ -279,7 +383,7 @@
       "total": 29,
       "subtotal": 29,
       "assessed": 5,
-      "rubricVersion": 3,
+      "rubricVersion": 4,
       "percent": 29
     },
     {
@@ -288,7 +392,7 @@
       "total": 29,
       "subtotal": 29,
       "assessed": 5,
-      "rubricVersion": 3,
+      "rubricVersion": 4,
       "percent": 29
     },
     {
@@ -297,7 +401,7 @@
       "total": 33,
       "subtotal": 33,
       "assessed": 5,
-      "rubricVersion": 3,
+      "rubricVersion": 4,
       "percent": 33
     },
     {
@@ -306,8 +410,24 @@
       "total": 33,
       "subtotal": 33,
       "assessed": 5,
-      "rubricVersion": 3,
+      "rubricVersion": 4,
       "percent": 33
+    },
+    {
+      "day": "2026-12-13",
+      "at": "2026-12-13T07:40:56.392Z",
+      "total": null,
+      "subtotal": 21,
+      "assessed": 2,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 8,
+        "industry": 13,
+        "development": null,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 53
     }
   ],
   "assessmentRevisions": [
@@ -584,6 +704,126 @@
           "status": "evaluated"
         }
       }
+    },
+    {
+      "at": "2026-12-12T19:34:57.633Z",
+      "rubricVersion": 3,
+      "percent": 33,
+      "assessed": 5,
+      "metrics": {
+        "overseas": {
+          "score": 6,
+          "evidence": [
+            {
+              "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+              "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+              "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+              "page": "CTIS国別決定・募集・施設情報",
+              "publisher": "CTIS・欧州各国の治験当局",
+              "kind": "regulator",
+              "foreign": true,
+              "industry": true,
+              "eventTopic": "cbp501:phase3-authorization:eu",
+              "publishedAt": "2026-11-23",
+              "sourceId": "regulator",
+              "retrievalStatus": "success",
+              "asOf": "2026-11-23"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
+              "title": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+              "original": "CanBas pancreatic cancer trial clears five European countries, three still pending",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Tokyo Brief",
+              "publisherURL": "https://tokyobrief.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-11-24T00:31:15.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-products",
+              "retrievalStatus": "success",
+              "asOf": "2026-11-24T00:31:15.000Z"
+            }
+          ],
+          "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
+          "status": "evaluated"
+        },
+        "industry": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
+              "title": "CBP501欧州第III相・FUJI-PanC01・オーストリア開始承認",
+              "original": "{\"trialId\":\"2024-511500-16-01\",\"country\":\"AT\",\"approval\":\"approved\",\"trialStatus\":\"authorised\",\"recruitment\":\"pending\",\"updatedAt\":\"2026-11-23\"} / 施設数 2",
+              "page": "CTIS国別決定・募集・施設情報",
+              "publisher": "CTIS・欧州各国の治験当局",
+              "kind": "regulator",
+              "foreign": true,
+              "industry": true,
+              "eventTopic": "cbp501:phase3-authorization:eu",
+              "publishedAt": "2026-11-23",
+              "sourceId": "regulator",
+              "retrievalStatus": "success",
+              "asOf": "2026-11-23"
+            }
+          ],
+          "reason": "直近90暦日の学会掲載・規制判断・提携先の具体的な臨床結果や協業実施を1話題4点、最大20点。古い論文、予定だけの発表、日付不明は加点しない。好評・有効性の保証ではない。",
+          "status": "evaluated"
+        },
+        "development": {
+          "score": 15,
+          "evidence": [
+            {
+              "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
+              "title": "欧州臨床第3相試験開始承認受領（2026年11月19日）",
+              "page": "1–2",
+              "original": "開始承認を受領し、各国手続き・施設開設・募集の開始準備。開始実績はCTISの国別情報で別途確認します。公式パイプライン一覧は第Ⅱ相終了表記で、11月19日の開始承認開示と記載時点が異なります。",
+              "asOf": "2026-11-21"
+            }
+          ],
+          "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+          "status": "evaluated"
+        },
+        "partnership": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://www.canbas.co.jp/ir/",
+              "title": "現在有効な提携の取得記録",
+              "page": "取得範囲",
+              "original": "現在有効な提携：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-12T19:34:57.633Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で現在有効な提携の該当情報なし（0点）。",
+          "status": "no_matches"
+        },
+        "novelty": {
+          "score": 8,
+          "evidence": [
+            {
+              "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2920239/00.pdf",
+              "title": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
+              "page": "公式開示一覧",
+              "original": "CBP501 欧州臨床第3相試験開始承認受領のお知らせ",
+              "asOf": "2026-11-19T12:04:00+09:00",
+              "topicId": "cbp501:phase3-authorization:eu",
+              "importance": 8
+            }
+          ],
+          "reason": "直近30暦日の重要材料。販売承認・主要試験結果10点、主力第III相開始承認8点、試験開始・実行済み提携5点、その他の重要な開発更新2点、最大20点。同一製品・地域・事象は出典や表題が異なっても1材料。",
+          "status": "evaluated"
+        }
+      }
     }
   ],
   "external": {
@@ -593,9 +833,9 @@
         "name": "BioPharma Dive",
         "kind": "media",
         "url": "https://www.biopharmadive.com/feeds/news/",
-        "result": "success",
+        "result": "failed",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastAttemptAt": "2026-12-13T07:40:56.392Z",
         "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": "Fri, 11 Dec 2026 17:12:00 GMT",
@@ -603,15 +843,15 @@
         "items": [],
         "details": {},
         "matchCount": 0,
-        "error": null
+        "error": "fetch failed"
       },
       "stemline": {
         "name": "Stemline（旧ライセンス先・現在の契約を意味しない）",
         "kind": "partner",
         "url": "https://stemline.com/news-and-media/",
-        "result": "success",
+        "result": "failed",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastAttemptAt": "2026-12-13T07:40:56.392Z",
         "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
@@ -619,7 +859,7 @@
         "items": [],
         "details": {},
         "matchCount": 0,
-        "error": null
+        "error": "fetch failed"
       },
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
@@ -892,9 +1132,9 @@
         "name": "Google News RSS・products",
         "kind": "media",
         "url": "https://news.google.com/rss/search?q=%28CBP501+OR+%22CBP-501%22+OR+%22FUJI-PanC01%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-        "result": "success",
+        "result": "failed",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastAttemptAt": "2026-12-13T07:40:56.392Z",
         "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
@@ -923,35 +1163,22 @@
         ],
         "details": {},
         "matchCount": 1,
-        "error": null,
+        "error": "fetch failed",
         "query": "CBP501 OR \"CBP-501\" OR \"FUJI-PanC01\" when:90d",
         "group": "products",
         "searchCoverage": {
-          "status": "limited",
+          "status": "incomplete",
           "sufficient": false,
-          "group": "products",
-          "query": "CBP501 OR \"CBP-501\" OR \"FUJI-PanC01\" when:90d",
-          "locale": "en-US",
-          "windowDays": 90,
-          "received": 1,
-          "accepted": 1,
-          "retained": 1,
-          "excluded": {
-            "unrelated": 0,
-            "date": 0,
-            "source": 0
-          },
-          "truncated": false,
-          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+          "reason": "取得失敗のため検索範囲を確認できません。"
         }
       },
       "google-company": {
         "name": "Google News RSS・company",
         "kind": "media",
         "url": "https://news.google.com/rss/search?q=%28%22CanBas%22+%28pharma+OR+oncology+OR+pancreatic+OR+CBP501%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-        "result": "success",
+        "result": "failed",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastAttemptAt": "2026-12-13T07:40:56.392Z",
         "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
@@ -980,35 +1207,22 @@
         ],
         "details": {},
         "matchCount": 1,
-        "error": null,
+        "error": "fetch failed",
         "query": "\"CanBas\" (pharma OR oncology OR pancreatic OR CBP501) when:90d",
         "group": "company",
         "searchCoverage": {
-          "status": "limited",
+          "status": "incomplete",
           "sufficient": false,
-          "group": "company",
-          "query": "\"CanBas\" (pharma OR oncology OR pancreatic OR CBP501) when:90d",
-          "locale": "en-US",
-          "windowDays": 90,
-          "received": 1,
-          "accepted": 1,
-          "retained": 1,
-          "excluded": {
-            "unrelated": 0,
-            "date": 0,
-            "source": 0
-          },
-          "truncated": false,
-          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+          "reason": "取得失敗のため検索範囲を確認できません。"
         }
       },
       "google-europe": {
         "name": "Google News RSS・europe",
         "kind": "media",
         "url": "https://news.google.com/rss/search?q=%28%28CBP501+OR+%22FUJI-PanC01%22%29+%28CTIS+OR+trial+OR+essai+OR+Studie+OR+ensayo+OR+sperimentazione+OR+Europe%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-        "result": "success",
+        "result": "failed",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-11T20:48:36.761Z",
+        "lastAttemptAt": "2026-12-13T07:40:56.392Z",
         "lastSuccessAt": "2026-12-11T20:48:36.761Z",
         "etag": null,
         "lastModified": null,
@@ -1016,27 +1230,25 @@
         "items": [],
         "details": {},
         "matchCount": 0,
-        "error": null,
+        "error": "fetch failed",
         "query": "(CBP501 OR \"FUJI-PanC01\") (CTIS OR trial OR essai OR Studie OR ensayo OR sperimentazione OR Europe) when:90d",
-        "group": "europe",
+        "group": "regulator",
         "searchCoverage": {
-          "status": "limited",
+          "status": "incomplete",
           "sufficient": false,
-          "group": "europe",
-          "query": "(CBP501 OR \"FUJI-PanC01\") (CTIS OR trial OR essai OR Studie OR ensayo OR sperimentazione OR Europe) when:90d",
-          "locale": "en-US",
-          "windowDays": 90,
-          "received": 0,
-          "accepted": 0,
-          "retained": 0,
-          "excluded": {
-            "unrelated": 0,
-            "date": 0,
-            "source": 0
-          },
-          "truncated": false,
-          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+          "reason": "取得失敗のため検索範囲を確認できません。"
         }
+      },
+      "market": {
+        "name": "無料市場データ（Yahoo Finance chart）",
+        "kind": "market",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/4575.T?range=3mo&interval=1d&events=history",
+        "result": "failed",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-13T07:40:56.392Z",
+        "lastSuccessAt": null,
+        "items": [],
+        "error": "fetch failed"
       }
     },
     "items": [
@@ -1172,7 +1384,7 @@
         },
         "industry": false,
         "sourceId": "google-products",
-        "retrievalStatus": "success"
+        "retrievalStatus": "failed"
       }
     ],
     "signals": [
@@ -1479,45 +1691,37 @@
           "retrievalStatus": "success",
           "asOf": "2026-11-23"
         }
-      },
-      {
-        "category": "overseas",
-        "independentOfficial": true,
-        "evidence": {
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
-          "title": "CanBas pancreatic cancer trial clears five European countries, three still pending",
-          "original": "CanBas pancreatic cancer trial clears five European countries, three still pending",
-          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Tokyo Brief",
-          "publisherURL": "https://tokyobrief.com/",
-          "kind": "media",
-          "foreign": true,
-          "publishedAt": "2026-11-24T00:31:15.000Z",
-          "windowEligible": true,
-          "syndicated": false,
-          "verification": {
-            "date": "RSS pubDate",
-            "relevance": "会社・製品の見出し照合",
-            "article": "not_fetched",
-            "origin": "RSS publisher"
-          },
-          "industry": false,
-          "sourceId": "google-products",
-          "retrievalStatus": "success",
-          "asOf": "2026-11-24T00:31:15.000Z"
-        }
       }
     ],
     "searchCoverage": {
-      "status": "limited",
+      "status": "incomplete",
       "sufficient": false,
-      "completedGroups": [
+      "expectedGroups": [
+        "company",
+        "products",
+        "partner",
+        "regulator",
+        "social"
+      ],
+      "completedGroups": [],
+      "failedGroups": [
         "products",
         "company",
-        "europe"
+        "regulator"
       ],
-      "failedGroups": [],
-      "reason": "設定検索の取得成否と検索範囲の十分性は別。英語版RSS・索引収録・記事上限に制約があり、全世界の情報なしを証明しません。"
+      "missingGroups": [
+        "company",
+        "products",
+        "partner",
+        "regulator",
+        "social"
+      ],
+      "domains": {
+        "foreign": false,
+        "domestic": true,
+        "social": true
+      },
+      "reason": "共通5分野の設定検索について取得成否を記録。国内情報は各社IR・治験・規制取得と併記し、SNS話題量は実質的進展の採点から分離。検索範囲の十分性は別管理。"
     }
   },
   "company": "canbas",
@@ -1584,5 +1788,9 @@
     }
   },
   "retrievalWarnings": [],
-  "unassessed": []
+  "unassessed": [
+    "development",
+    "partnership",
+    "novelty"
+  ]
 }

@@ -16,6 +16,7 @@ export function temperatureSummary(d){const count=d.assessed??0,sum=d.subtotal??
 export function trendClass(current,previous){if(!Number.isFinite(current)||!Number.isFinite(previous)||current===previous)return '';return current>previous?'is-up':'is-down';}
 export const RUBRIC_VERSION=4;
 export const CATEGORY_LABELS={overseas:'上昇材料',industry:'材料の実現確度',development:'株価・需給',partnership:'上値余地',novelty:'下落リスク'};
+Object.assign(CATEGORIES,CATEGORY_LABELS);
 Object.assign(RULES,{overseas:'今後3か月の株価を動かし得る具体的な好材料を固定配点で評価。ニュース件数や認知度は加点しない。',industry:'材料の実現可能性、進捗、距離、時期、実行済み事実と情報源の信頼度を評価。',development:'無料市場データの直近値、3か月トレンド、移動平均、出来高・売買代金を評価。薄商いの急騰は過大評価しない。',partnership:'確認済みの時価総額・企業価値、将来売上・収益化余地、同業比較を評価。根拠のない目標株価は作らない。',novelty:'希薄化、資金繰り、開発失敗、承認遅延、競争、需給悪化を評価し、リスクを減点として反映。'});
 export function inWindow(value,days,at){
  if(typeof value!=='string')return null;const today=day(at),cutoff=new Date(Date.parse(today+'T00:00:00+09:00')-(days-1)*86400000);const first=day(cutoff.toISOString());
@@ -43,9 +44,12 @@ export function assess({previous=null,candidates={},observed=[],at,failed=false,
 }
 export function assessRubric4({previous=null,candidates={},observed=[],at,failed=false}){
  const old=previous||{},same=old.rubricVersion===RUBRIC_VERSION;
- if(failed)return {...old,status:'failed',lastCheckedAt:at};
+ // A failed source invalidates only its metric. Keep prior v4 values for that
+ // metric while allowing independently retrieved metrics to update.
+ const isolated={...candidates};
+ if(same)for(const k of Object.keys(CATEGORIES))if(isolated[k]?.status==='failed'&&old.metrics?.[k])isolated[k]=old.metrics[k];
  const base=same?old:null;
- const next=assess({previous:base,candidates,observed,at,failed:false,replaceMissing:true});
+ const next=assess({previous:base,candidates:isolated,observed,at,failed:false,replaceMissing:true});
  next.rubricVersion=RUBRIC_VERSION;
  if(!same&&previous){next.assessmentRevisions=[...(old.assessmentRevisions||[]),{at:old.lastCheckedAt,rubricVersion:old.rubricVersion,percent:old.percent,assessed:old.assessed,metrics:old.metrics}];next.history=[...(old.history||[]),...next.history];next.observed=[...(old.observed||[]),...(next.observed||[])];next.delta=null;next.deltaDay=null;}
  for(const h of next.history)if(h.rubricVersion===3)h.rubricVersion=RUBRIC_VERSION;
