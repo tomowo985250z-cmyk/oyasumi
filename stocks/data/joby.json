@@ -7,10 +7,10 @@
   "percent": 40,
   "provisional": true,
   "delta": null,
-  "deltaDay": null,
+  "deltaDay": "2026-12-13",
   "updatedAt": "2026-12-13T07:40:57.652Z",
-  "lastCheckedAt": "2026-12-13T07:40:57.652Z",
-  "status": "initial",
+  "lastCheckedAt": "2026-12-13T19:54:48.774Z",
+  "status": "unchanged",
   "metrics": {
     "overseas": {
       "score": null,
@@ -156,25 +156,7 @@
     "3ec746aec56fc2959efb8e9a98997714eb5ff7b6536988568be3f5c895bebe5c",
     "5080dc38e4c1523db7c7de82960ad89a47b50237627e12ab054ecb1032f2e4d1",
     "ca9d54ce09c3ccb1169f188947c9c66c76ef8ce966cc0ce2439b0966142fffd7",
-    "e4d3b4dc30a416839acad5bbbb6864c6150da62407774b0621d662ded41514cf",
-    "0cd0a582fa3df1c10090aef2ff4c87b79469d2cc8b5c2a1971bb67f17f5b1419",
-    "1be5bae447082f83770ba0f80e208344cd1be65ceb54202f0b93fd82a6336606",
-    "28133690cc58c98fdde206df6be4c9249d94dd49c9f0dc5c8f96b9ef194c6670",
-    "2c6cdf11fb8735f1f54f752094ba5345759219ca634dd2e6b0a00c63bf63d036",
-    "3380d55d7b1a28e54b5090d9d47ce46fa92d9a742f351a0a99e253616108a41f",
-    "456728125b5a8f2d6fff90be8a622aa56766a00c38dfee16a5290a2683a0f256",
-    "47f7662b19c4cb60ecfa8c0add17c4bebd6a5ac49d2334b4af72ad401dc02179",
-    "51b2bff0d76f8b8c185dfdd94085abb82ffde7117f0213f5b571b8e45093ccb4",
-    "5799e513cd8ba440d131c6654fcb22c31934616e72af750741bfbefaf86deafd",
-    "5e3ef2771205e0ca6361cdc4e1aa3ef68379d00cc43d55716336aff0ad8a7eff",
-    "693aec94fee46370928f7581aa32aab72b38bdbce07c895612fcb9b61dcdee3f",
-    "6c83260c5cdc76f1fc8305b2f7f5b09c79772d530181927b9b9153cd11905bfd",
-    "7748cd5238c3d77f3d32daba25c721d2695f52ed5d97faaeb1cdd212dcf7df42",
-    "7a09326c93e21ecc9f04370cef9d454aed5f496a00b305a8b007c1175f9af3af",
-    "7a47509dafe4d554c805e24743335835cfd05c56c1b0de5f041d83d610548239",
-    "d005a31118db5f53317e8bbd9476dc606e25b77ec1c8bdbf9462fd89663d2c41",
-    "df5eacab9b0092565e87d18928ca32bc1b912e2b82587c6eae701d2617e96399",
-    "ed48e7c27d0b5c03ea230b72da0ade728e75c31ef5cad199a1eea4c44769374e"
+    "e4d3b4dc30a416839acad5bbbb6864c6150da62407774b0621d662ded41514cf"
   ],
   "history": [
     {
@@ -240,6 +222,22 @@
     {
       "day": "2026-12-13",
       "at": "2026-12-13T07:40:57.652Z",
+      "total": null,
+      "subtotal": 8,
+      "assessed": 1,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": null,
+        "industry": 8,
+        "development": null,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 40
+    },
+    {
+      "day": "2026-12-14",
+      "at": "2026-12-13T19:54:48.774Z",
       "total": null,
       "subtotal": 8,
       "assessed": 1,
@@ -2128,14 +2126,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-15",
+        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-16",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-12T20:42:48.998Z",
-        "lastSuccessAt": "2026-12-12T20:42:48.998Z",
+        "lastAttemptAt": "2026-12-13T19:54:48.774Z",
+        "lastSuccessAt": "2026-12-13T19:54:48.774Z",
         "etag": null,
         "lastModified": null,
-        "hash": "47541d30a6ed78f4ef9fdad31ff9a4d58bdedbd4ce65268ac4a73a2e5d05bea3",
+        "hash": "c36fedc402520d6036b348530108ca4a6279acd7c819426d7c8be35b7ad7f9db",
         "items": [
           {
             "url": "https://doi.org/10.2514/6.2024-3231",
@@ -2198,10 +2196,10 @@
         "name": "FAA",
         "kind": "regulator",
         "url": "https://www.faa.gov/",
-        "result": "failed",
-        "lastAttemptAt": "2026-12-12T20:42:47.829Z",
-        "lastSuccessAt": "2026-12-12T20:42:47.829Z",
-        "error": "fetch failed",
+        "result": "success",
+        "lastAttemptAt": "2026-12-13T19:54:47.453Z",
+        "lastSuccessAt": "2026-12-13T19:54:47.453Z",
+        "error": null,
         "items": [
           {
             "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
@@ -3045,7 +3043,7 @@
         "foreign": true,
         "publishedAt": null,
         "sourceId": "regulator",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
         "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
@@ -3791,6 +3789,23 @@
           "retrievalStatus": "success",
           "asOf": "2022-06-13"
         }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.faa.gov/blog/clearedfortakeoff/faas-evtol-integration-pilot-program-advancing-aviations-next-frontier",
+          "title": "The FAA's eVTOL Integration Pilot Program is Advancing Aviation's Next Frontier",
+          "original": "FAA公開記事にJobyへの言及を本文確認（既存取得処理）",
+          "page": "公開見出し",
+          "publisher": "FAA",
+          "kind": "regulator",
+          "foreign": true,
+          "publishedAt": null,
+          "sourceId": "regulator",
+          "retrievalStatus": "success",
+          "asOf": null
+        }
       }
     ],
     "searchCoverage": {
@@ -3833,9 +3848,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-12T20:42:47.829Z",
-        "lastSuccessAt": "2026-12-12T20:42:47.829Z",
-        "lastDirectSuccessAt": "2026-12-12T20:42:47.829Z",
+        "lastAttemptAt": "2026-12-13T19:54:47.453Z",
+        "lastSuccessAt": "2026-12-13T19:54:47.453Z",
+        "lastDirectSuccessAt": "2026-12-13T19:54:47.453Z",
         "snapshotHash": "1a7e3b63cc5678e7c2393b3c686b36c094ad27ea0e849d86c91ced9f140a0708",
         "error": null,
         "primaryError": null,
@@ -3845,9 +3860,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-12T20:42:47.829Z",
-        "lastSuccessAt": "2026-12-12T20:42:47.829Z",
-        "lastDirectSuccessAt": "2026-12-12T20:42:47.829Z",
+        "lastAttemptAt": "2026-12-13T19:54:47.453Z",
+        "lastSuccessAt": "2026-12-13T19:54:47.453Z",
+        "lastDirectSuccessAt": "2026-12-13T19:54:47.453Z",
         "snapshotHash": "f75a0e6f82ddb3f771d09e19e393b9c4f7b3e025e5b5691de7a93df36b3443f9",
         "error": null,
         "primaryError": null,
@@ -3857,7 +3872,7 @@
         "result": "failed",
         "mode": "issuer_mirror",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-12T20:42:47.829Z",
+        "lastAttemptAt": "2026-12-13T19:54:47.453Z",
         "lastSuccessAt": "2026-12-07T16:58:11.625Z",
         "lastDirectSuccessAt": null,
         "snapshotHash": "5df65916b50895cc37dcf82715a9fb550f61b95323363bbd619fdd0e24b4935a",
@@ -3869,9 +3884,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-12T20:42:47.829Z",
-        "lastSuccessAt": "2026-12-12T20:42:47.829Z",
-        "lastDirectSuccessAt": "2026-12-12T20:42:47.829Z",
+        "lastAttemptAt": "2026-12-13T19:54:47.453Z",
+        "lastSuccessAt": "2026-12-13T19:54:47.453Z",
+        "lastDirectSuccessAt": "2026-12-13T19:54:47.453Z",
         "snapshotHash": "163711affacc1b0082c614fc651e0b3eccd16323fef70a930e6954eac9f6fc0c",
         "error": null,
         "primaryError": null,
@@ -3880,12 +3895,12 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-12T20:42:47.829Z",
+      "lastAttemptAt": "2026-12-13T19:54:47.453Z",
       "checks": {
         "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z",
         "https://d1io3yog0oux5.cloudfront.net/_da64a6e9ee2702ceb539f731067e17d1/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-08T16:40:34.724Z",
         "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T14:44:04.867Z",
-        "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-12T20:42:47.829Z"
+        "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-13T19:54:47.453Z"
       },
       "error": null
     }
