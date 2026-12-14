@@ -179,83 +179,34 @@
               "原文表題": "Joby Reports Third Quarter 2026 Financial Results",
               "本文確認": "確認待ち"
             }
+          },
+          {
+            "id": "https://ir.jobyaviation.com/news-events/press-releases/detail/198/joby-brings-dubais-air-taxi-network-to-life-with-first-flights-between-dubai-international-airport-and-marina-vertiports",
+            "title": "Joby Brings Dubai’s Air Taxi Network to Life With First Flights Between Dubai International Airport and Marina Vertiports",
+            "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/198/joby-brings-dubais-air-taxi-network-to-life-with-first-flights-between-dubai-international-airport-and-marina-vertiports",
+            "kind": "IR発表",
+            "fields": {
+              "公表日時": "2026-12-14T13:00:00.000Z",
+              "原文表題": "Joby Brings Dubai’s Air Taxi Network to Life With First Flights Between Dubai International Airport and Marina Vertiports",
+              "本文確認": "確認待ち"
+            }
           }
         ]
       },
-      "hash": "1a7e3b63cc5678e7c2393b3c686b36c094ad27ea0e849d86c91ced9f140a0708",
-      "observedAt": "2026-12-08T16:40:34.724Z",
+      "hash": "6c48182a0e17fb033a9322b4e2678f4958494d9bbf6e0468524744c7345dd94f",
+      "observedAt": "2026-12-14T22:32:44.870Z",
       "latestChanges": [
         {
-          "id": "12638156d389a7a241d5e76f",
+          "id": "1c9e58506cf558c2c06994f5",
           "source": "ir",
-          "entityId": "https://ir.jobyaviation.com/news-events/press-releases/detail/188/joby-aviation-establishes-hub-at-perot-field-fort-worth-alliance-airport-advancing-air-mobility-innovation-in-texas",
-          "title": "Joby Aviation Establishes Hub at Perot Field Fort Worth Alliance Airport, Advancing Air Mobility Innovation in Texas",
-          "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/188/joby-aviation-establishes-hub-at-perot-field-fort-worth-alliance-airport-advancing-air-mobility-innovation-in-texas",
+          "entityId": "https://ir.jobyaviation.com/news-events/press-releases/detail/198/joby-brings-dubais-air-taxi-network-to-life-with-first-flights-between-dubai-international-airport-and-marina-vertiports",
+          "title": "Joby Brings Dubai’s Air Taxi Network to Life With First Flights Between Dubai International Airport and Marina Vertiports",
+          "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/198/joby-brings-dubais-air-taxi-network-to-life-with-first-flights-between-dubai-international-airport-and-marina-vertiports",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-08T16:40:34.724Z"
-        },
-        {
-          "id": "f800f2190c46f4c8d42454fc",
-          "source": "ir",
-          "entityId": "https://ir.jobyaviation.com/news-events/press-releases/detail/189/joby-aviation-to-scale-defense-business-through-acquisition-of-resonant-sciences",
-          "title": "Joby Aviation to Scale Defense Business Through Acquisition of Resonant Sciences",
-          "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/189/joby-aviation-to-scale-defense-business-through-acquisition-of-resonant-sciences",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-08T16:40:34.724Z"
-        },
-        {
-          "id": "f6097bc786768b66f5161a08",
-          "source": "ir",
-          "entityId": "https://ir.jobyaviation.com/news-events/press-releases/detail/192/joby-completes-first-ever-fully-autonomous-flight-across-the-united-states",
-          "title": "Joby Completes First-Ever Fully Autonomous Flight Across the United States",
-          "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/192/joby-completes-first-ever-fully-autonomous-flight-across-the-united-states",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-08T16:40:34.724Z"
-        },
-        {
-          "id": "ade47667209122ffe57e1f9b",
-          "source": "ir",
-          "entityId": "https://ir.jobyaviation.com/news-events/press-releases/detail/193/blades-bladeone-enhanced-jet-service-returns-with-flights-between-the-new-york-city-area-and-south-florida-in-partnership-with-aero",
-          "title": "Blade’s BLADEone Enhanced Jet Service Returns with Flights between the New York City area and South Florida, in Partnership with Aero",
-          "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/193/blades-bladeone-enhanced-jet-service-returns-with-flights-between-the-new-york-city-area-and-south-florida-in-partnership-with-aero",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-08T16:40:34.724Z"
-        },
-        {
-          "id": "db74f3658b1ea74739382640",
-          "source": "ir",
-          "entityId": "https://ir.jobyaviation.com/news-events/press-releases/detail/195/joby-brings-its-vertical-takeoff-and-landing-air-taxi-to-florida",
-          "title": "Joby Brings Its Vertical Takeoff and Landing Air Taxi to Florida",
-          "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/195/joby-brings-its-vertical-takeoff-and-landing-air-taxi-to-florida",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-08T16:40:34.724Z"
-        },
-        {
-          "id": "135b15ab1020f53c489b6647",
-          "source": "ir",
-          "entityId": "https://ir.jobyaviation.com/news-events/press-releases/detail/196/joby-expands-autonomous-flight-contracts-with-u-s-air-force-to-nearly-37-million-following-record-coast-to-coast-tour",
-          "title": "Joby Expands Autonomous Flight Contracts with U.S. Air Force to Nearly $37 Million Following Record Coast-to-Coast Tour",
-          "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/196/joby-expands-autonomous-flight-contracts-with-u-s-air-force-to-nearly-37-million-following-record-coast-to-coast-tour",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-08T16:40:34.724Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         }
       ]
     },
@@ -265,7 +216,7 @@
           {
             "id": "shareholder-FY-2021",
             "title": "FY 2021 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "FY 2021",
@@ -275,7 +226,7 @@
           {
             "id": "shareholder-FY-2022",
             "title": "FY 2022 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "FY 2022",
@@ -285,7 +236,7 @@
           {
             "id": "shareholder-FY-2023",
             "title": "FY 2023 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "FY 2023",
@@ -295,7 +246,7 @@
           {
             "id": "shareholder-FY-2024",
             "title": "FY 2024 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "FY 2024",
@@ -305,7 +256,7 @@
           {
             "id": "shareholder-FY-2025",
             "title": "FY 2025 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "FY 2025",
@@ -315,7 +266,7 @@
           {
             "id": "shareholder-Q1-2022",
             "title": "Q1 2022 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q1 2022",
@@ -325,7 +276,7 @@
           {
             "id": "shareholder-Q1-2023",
             "title": "Q1 2023 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q1 2023",
@@ -335,7 +286,7 @@
           {
             "id": "shareholder-Q1-2024",
             "title": "Q1 2024 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q1 2024",
@@ -345,7 +296,7 @@
           {
             "id": "shareholder-Q1-2025",
             "title": "Q1 2025 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q1 2025",
@@ -355,7 +306,7 @@
           {
             "id": "shareholder-Q1-2026",
             "title": "Q1 2026 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q1 2026",
@@ -365,7 +316,7 @@
           {
             "id": "shareholder-Q2-2022",
             "title": "Q2 2022 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q2 2022",
@@ -375,7 +326,7 @@
           {
             "id": "shareholder-Q2-2023",
             "title": "Q2 2023 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q2 2023",
@@ -385,7 +336,7 @@
           {
             "id": "shareholder-Q2-2024",
             "title": "Q2 2024 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q2 2024",
@@ -395,7 +346,7 @@
           {
             "id": "shareholder-Q2-2025",
             "title": "Q2 2025 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q2 2025",
@@ -405,7 +356,7 @@
           {
             "id": "shareholder-Q2-2026",
             "title": "Q2 2026 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q2 2026",
@@ -415,7 +366,7 @@
           {
             "id": "shareholder-Q3-2021",
             "title": "Q3 2021 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q3 2021",
@@ -425,7 +376,7 @@
           {
             "id": "shareholder-Q3-2022",
             "title": "Q3 2022 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q3 2022",
@@ -435,7 +386,7 @@
           {
             "id": "shareholder-Q3-2023",
             "title": "Q3 2023 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q3 2023",
@@ -445,7 +396,7 @@
           {
             "id": "shareholder-Q3-2024",
             "title": "Q3 2024 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q3 2024",
@@ -455,7 +406,7 @@
           {
             "id": "shareholder-Q3-2025",
             "title": "Q3 2025 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q3 2025",
@@ -465,7 +416,7 @@
           {
             "id": "shareholder-Q3-2026",
             "title": "Q3 2026 株主資料",
-            "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
             "kind": "株主資料",
             "fields": {
               "対象期": "Q3 2026",
@@ -474,260 +425,260 @@
           }
         ]
       },
-      "hash": "f75a0e6f82ddb3f771d09e19e393b9c4f7b3e025e5b5691de7a93df36b3443f9",
-      "observedAt": "2026-12-09T18:56:34.317Z",
+      "hash": "dc10a7e2443012b1a76fc36fc44eb5a6125d59f4a20f4f73e767599095e2402c",
+      "observedAt": "2026-12-14T22:32:44.870Z",
       "latestChanges": [
         {
-          "id": "adfefdf8c5660da87cd03bba",
+          "id": "15d06706a6cd599bfbe755be",
           "source": "shareholders",
           "entityId": "shareholder-FY-2021",
           "title": "FY 2021 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "9dfedd3d0334d88e891fba01",
+          "id": "81325b7dc2ada263a774a200",
           "source": "shareholders",
           "entityId": "shareholder-FY-2022",
           "title": "FY 2022 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "e43b5280154e31b9103aa98e",
+          "id": "dabd0b4fd4837e857f9fbbed",
           "source": "shareholders",
           "entityId": "shareholder-FY-2023",
           "title": "FY 2023 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "e0591b05c081a9f6ea00631f",
+          "id": "ceca81731365338ae5e3fe1d",
           "source": "shareholders",
           "entityId": "shareholder-FY-2024",
           "title": "FY 2024 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "2a2a9f827a6662af9d7708d3",
+          "id": "5f00afe4beb8efe0a01ac733",
           "source": "shareholders",
           "entityId": "shareholder-FY-2025",
           "title": "FY 2025 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "90a2a9d7b47cbd82a88f73c3",
+          "id": "2ad169f44c9c9982a9dfc814",
           "source": "shareholders",
           "entityId": "shareholder-Q1-2022",
           "title": "Q1 2022 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "219b5cd91000f5aa63351681",
+          "id": "9eb6150290161b279badab5c",
           "source": "shareholders",
           "entityId": "shareholder-Q1-2023",
           "title": "Q1 2023 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "837234be96881f9718945697",
+          "id": "ae6eb2e10853c9458a15acce",
           "source": "shareholders",
           "entityId": "shareholder-Q1-2024",
           "title": "Q1 2024 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "522c61f72d5700a373c57faa",
+          "id": "47c1547c81ead3a332bc982d",
           "source": "shareholders",
           "entityId": "shareholder-Q1-2025",
           "title": "Q1 2025 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "da8008f7c8b45c949285c069",
+          "id": "5b27e5690eca5880ed3a5c95",
           "source": "shareholders",
           "entityId": "shareholder-Q1-2026",
           "title": "Q1 2026 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "d261e075ee85f32fefe2d078",
+          "id": "4f54bcdca55f3c16f7fcdf8e",
           "source": "shareholders",
           "entityId": "shareholder-Q2-2022",
           "title": "Q2 2022 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "f669a5e2ce96c9fff58cf6c0",
+          "id": "90633f74532f2a0864ad5c5e",
           "source": "shareholders",
           "entityId": "shareholder-Q2-2023",
           "title": "Q2 2023 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "ba8ee5135abf55a5309ffc5d",
+          "id": "81eb5566753d156d2ba39560",
           "source": "shareholders",
           "entityId": "shareholder-Q2-2024",
           "title": "Q2 2024 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "37eeab274cba7a3b9a31980a",
+          "id": "8ae95cd4e32a7f59dd495dcd",
           "source": "shareholders",
           "entityId": "shareholder-Q2-2025",
           "title": "Q2 2025 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "105f40d10a805bf04865163a",
+          "id": "a64198ce803efe7ee42ce7c7",
           "source": "shareholders",
           "entityId": "shareholder-Q2-2026",
           "title": "Q2 2026 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "7f3bd2e4705293f45cd5f90d",
+          "id": "391a4291256a3a3025730a76",
           "source": "shareholders",
           "entityId": "shareholder-Q3-2021",
           "title": "Q3 2021 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "6dbb29b6c1c994e41a275326",
+          "id": "de22fb20c5a1105adc5e2f41",
           "source": "shareholders",
           "entityId": "shareholder-Q3-2022",
           "title": "Q3 2022 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "625108dd1749d2ac98771a94",
+          "id": "e933fb33a93de499c8d60fe5",
           "source": "shareholders",
           "entityId": "shareholder-Q3-2023",
           "title": "Q3 2023 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "7cc1ae55aac98290382f78d5",
+          "id": "525c3e2dec77c451a23b15aa",
           "source": "shareholders",
           "entityId": "shareholder-Q3-2024",
           "title": "Q3 2024 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "e387616db80c42dd571ddce9",
+          "id": "c54f0b8065bfec133fa40697",
           "source": "shareholders",
           "entityId": "shareholder-Q3-2025",
           "title": "Q3 2025 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         },
         {
-          "id": "3219568204289c24e4d69741",
+          "id": "0786e59a4b512bf1e5623be6",
           "source": "shareholders",
           "entityId": "shareholder-Q3-2026",
           "title": "Q3 2026 株主資料",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
           "field": "公式リンク",
-          "before": "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
-          "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+          "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+          "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
           "kind": "updated",
-          "confirmedAt": "2026-12-09T18:56:34.317Z"
+          "confirmedAt": "2026-12-14T22:32:44.870Z"
         }
       ]
     },
@@ -2297,6 +2248,270 @@
       "after": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
       "kind": "updated",
       "confirmedAt": "2026-12-09T18:56:34.317Z"
+    },
+    {
+      "id": "1c9e58506cf558c2c06994f5",
+      "source": "ir",
+      "entityId": "https://ir.jobyaviation.com/news-events/press-releases/detail/198/joby-brings-dubais-air-taxi-network-to-life-with-first-flights-between-dubai-international-airport-and-marina-vertiports",
+      "title": "Joby Brings Dubai’s Air Taxi Network to Life With First Flights Between Dubai International Airport and Marina Vertiports",
+      "url": "https://ir.jobyaviation.com/news-events/press-releases/detail/198/joby-brings-dubais-air-taxi-network-to-life-with-first-flights-between-dubai-international-airport-and-marina-vertiports",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "15d06706a6cd599bfbe755be",
+      "source": "shareholders",
+      "entityId": "shareholder-FY-2021",
+      "title": "FY 2021 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11521/shareholder_letter/Q4_Shareholder_Letter_FINAL_SIGNED_OFF_3-23.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "81325b7dc2ada263a774a200",
+      "source": "shareholders",
+      "entityId": "shareholder-FY-2022",
+      "title": "FY 2022 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11525/shareholder_letter/Joby_Q42022_Shareholder_Letter_%281%29.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "dabd0b4fd4837e857f9fbbed",
+      "source": "shareholders",
+      "entityId": "shareholder-FY-2023",
+      "title": "FY 2023 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11529/shareholder_letter/Joby-Q4-2023-Report-Final.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "ceca81731365338ae5e3fe1d",
+      "source": "shareholders",
+      "entityId": "shareholder-FY-2024",
+      "title": "FY 2024 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11533/shareholder_letter/Joby-Aviation_2024-Q4-Shareholder-Letter.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "5f00afe4beb8efe0a01ac733",
+      "source": "shareholders",
+      "entityId": "shareholder-FY-2025",
+      "title": "FY 2025 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11537/shareholder_letter/Joby_Aviation_2025-Q4-Shareholder_Letter_%5BCOMPRESSED%5D_022526.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "2ad169f44c9c9982a9dfc814",
+      "source": "shareholders",
+      "entityId": "shareholder-Q1-2022",
+      "title": "Q1 2022 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11522/shareholder_letter/Joby_-_Q1_-_2022-_Shareholder_Letter.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "9eb6150290161b279badab5c",
+      "source": "shareholders",
+      "entityId": "shareholder-Q1-2023",
+      "title": "Q1 2023 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11526/shareholder_letter/Joby_Shareholder_Letter_Q1_2023_WEB_050323.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "ae6eb2e10853c9458a15acce",
+      "source": "shareholders",
+      "entityId": "shareholder-Q1-2024",
+      "title": "Q1 2024 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11530/shareholder_letter/Joby_2024_Q1_Financial_Report.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "47c1547c81ead3a332bc982d",
+      "source": "shareholders",
+      "entityId": "shareholder-Q1-2025",
+      "title": "Q1 2025 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11534/shareholder_letter/2025Q1-Report%2B%25281%2529.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "5b27e5690eca5880ed3a5c95",
+      "source": "shareholders",
+      "entityId": "shareholder-Q1-2026",
+      "title": "Q1 2026 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11538/shareholder_letter/Joby_Aviation_2026_Q1_Shareholder_Letter_compressed.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "4f54bcdca55f3c16f7fcdf8e",
+      "source": "shareholders",
+      "entityId": "shareholder-Q2-2022",
+      "title": "Q2 2022 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11523/shareholder_letter/Joby_-_Q2_2022-_Shareholder_Letter_081122_1p.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "90633f74532f2a0864ad5c5e",
+      "source": "shareholders",
+      "entityId": "shareholder-Q2-2023",
+      "title": "Q2 2023 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11527/shareholder_letter/Joby-Q2-2023-Shareholder-Letter.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "81eb5566753d156d2ba39560",
+      "source": "shareholders",
+      "entityId": "shareholder-Q2-2024",
+      "title": "Q2 2024 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11531/shareholder_letter/Joby%2BQ2%2B2024%2BShareholder%2BLetter.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "8ae95cd4e32a7f59dd495dcd",
+      "source": "shareholders",
+      "entityId": "shareholder-Q2-2025",
+      "title": "Q2 2025 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11535/shareholder_letter/Joby_Aviation_2025-Q2-Report_080625_High_Res.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "a64198ce803efe7ee42ce7c7",
+      "source": "shareholders",
+      "entityId": "shareholder-Q2-2026",
+      "title": "Q2 2026 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11539/shareholder_letter/Joby+Aviation+2Q26+Shareholder+Letter_080526FINAL.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "391a4291256a3a3025730a76",
+      "source": "shareholders",
+      "entityId": "shareholder-Q3-2021",
+      "title": "Q3 2021 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11520/shareholder_letter/Joby_Q3_2021_Shareholder_Letter_Final_To_Publish.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "de22fb20c5a1105adc5e2f41",
+      "source": "shareholders",
+      "entityId": "shareholder-Q3-2022",
+      "title": "Q3 2022 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11524/shareholder_letter/Joby_-_Q3_2022-_Shareholder_Letter.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "e933fb33a93de499c8d60fe5",
+      "source": "shareholders",
+      "entityId": "shareholder-Q3-2023",
+      "title": "Q3 2023 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11528/shareholder_letter/Joby-Q3-2023-Shareholder-Letter.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "525c3e2dec77c451a23b15aa",
+      "source": "shareholders",
+      "entityId": "shareholder-Q3-2024",
+      "title": "Q3 2024 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11532/shareholder_letter/Joby%2BQ3%2B2024%2BShareholder%2BLetter.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "c54f0b8065bfec133fa40697",
+      "source": "shareholders",
+      "entityId": "shareholder-Q3-2025",
+      "title": "Q3 2025 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11536/shareholder_letter/Joby_2025-Q3-Shareholder_Letter_110525.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
+    },
+    {
+      "id": "0786e59a4b512bf1e5623be6",
+      "source": "shareholders",
+      "entityId": "shareholder-Q3-2026",
+      "title": "Q3 2026 株主資料",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+      "field": "公式リンク",
+      "before": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+      "after": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+      "kind": "updated",
+      "confirmedAt": "2026-12-14T22:32:44.870Z"
     }
   ],
   "automation": {
@@ -2355,6 +2570,20 @@
         "lastModified": "Mon, 07 Dec 2026 21:35:06 GMT",
         "resolvedUrl": "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
         "observedAt": "2026-12-09T18:56:34.317Z",
+        "result": "verified",
+        "reason": "本文・対象・日付を自動照合"
+      },
+      "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": {
+        "url": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+        "title": "Q3 2026 株主資料",
+        "publishedAt": "2026-11-04",
+        "source": "shareholders",
+        "period": "Q3 2026",
+        "hash": "d4cd01558cb8dcaca61f4bd912b0ff737b7ccb907a37f1ff6afe0ac54535ca3b",
+        "etag": "W/\"389a6506c93c8a71464fb2715f081f79\"",
+        "lastModified": "Mon, 07 Dec 2026 21:35:06 GMT",
+        "resolvedUrl": "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf",
+        "observedAt": "2026-12-14T22:32:44.870Z",
         "result": "verified",
         "reason": "本文・対象・日付を自動照合"
       }
