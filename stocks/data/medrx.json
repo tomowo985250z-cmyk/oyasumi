@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "rubricVersion": 4,
   "total": null,
-  "subtotal": 10,
-  "assessed": 1,
-  "percent": 50,
+  "subtotal": 26,
+  "assessed": 2,
+  "percent": 65,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-13",
-  "updatedAt": "2026-12-13T07:40:58.426Z",
-  "lastCheckedAt": "2026-12-13T20:26:40.574Z",
-  "status": "unchanged",
+  "deltaDay": "2026-12-14",
+  "updatedAt": "2026-12-14T23:33:29.762Z",
+  "lastCheckedAt": "2026-12-14T23:33:29.762Z",
+  "status": "updated",
   "metrics": {
     "overseas": {
       "score": null,
@@ -71,10 +71,42 @@
       "riskEvidence": []
     },
     "development": {
-      "score": null,
-      "evidence": [],
-      "reason": "市場データを取得できないため株価・需給は未評価。",
-      "status": "failed"
+      "score": 16,
+      "evidence": [
+        {
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
+          "title": "無料市場データ（Yahoo Finance chart）",
+          "original": "{\"ticker\":\"4586.T\",\"last\":112,\"first\":60,\"ma20\":95.65,\"avgVol\":6655450,\"vol\":18404030,\"points\":60}",
+          "page": "Yahoo Finance chart API",
+          "publisher": "Yahoo Finance",
+          "kind": "market",
+          "foreign": false,
+          "publishedAt": "2026-12-14T00:00:00.000Z",
+          "market": {
+            "last": 112,
+            "first": 60,
+            "ma20": 95.65,
+            "avgVol": 6655450,
+            "vol": 18404030,
+            "points": 60
+          },
+          "sourceId": "market",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-14T00:00:00.000Z"
+        }
+      ],
+      "reason": "直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。",
+      "status": "evaluated",
+      "market": {
+        "last": 112,
+        "first": 60,
+        "ma20": 95.65,
+        "avgVol": 6655450,
+        "vol": 18404030,
+        "points": 60
+      },
+      "positiveScore": 16,
+      "riskScore": 0
     },
     "partnership": {
       "score": null,
@@ -248,7 +280,8 @@
     "f2152cfa2d5138b407b3cf97993e04c158f92058d18e9b9abeba3680f712f774",
     "f704957657af6a0787a667d5ac738ad894c98c95c9b16bc2aa1aabb4bdddad32",
     "fc7781f40fc32bfcffe2e1de3815c7f60cf928d5731b171cdbbc89fdda14b0cd",
-    "0ac76d099dcfc222d1ac8553f3acb97aff239d5f66dd1fff85d0b75b84756d89"
+    "0ac76d099dcfc222d1ac8553f3acb97aff239d5f66dd1fff85d0b75b84756d89",
+    "ee83f0444fd1dd1f3ee1974b8d90e3fb642cd80753a8f88ab379368c98c0ae6f"
   ],
   "history": [
     {
@@ -342,6 +375,22 @@
         "novelty": null
       },
       "percent": 50
+    },
+    {
+      "day": "2026-12-15",
+      "at": "2026-12-14T23:33:29.762Z",
+      "total": null,
+      "subtotal": 26,
+      "assessed": 2,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": null,
+        "industry": 10,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 65
     }
   ],
   "assessmentRevisions": [
@@ -1051,26 +1100,26 @@
         "name": "BioPharma Dive",
         "kind": "media",
         "url": "https://www.biopharmadive.com/feeds/news/",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
-        "lastSuccessAt": "2026-12-11T22:29:39.229Z",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
         "etag": null,
-        "lastModified": "Fri, 11 Dec 2026 17:12:00 GMT",
-        "hash": "1a14c7104a607a471cd809ad5a6987013b518c5a0777aa586a4dd62159cf9767",
+        "lastModified": "Mon, 14 Dec 2026 20:05:00 GMT",
+        "hash": "3e52f6df3de76b28f6a3ad2630a05bd64ec2af10e8963cc3d198974c9368fd79",
         "items": [],
         "details": {},
         "matchCount": 0,
-        "error": "fetch failed"
+        "error": null
       },
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=Bondlido&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-16",
+        "url": "https://api.crossref.org/works?query.title=Bondlido&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-17",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-13T20:26:40.574Z",
-        "lastSuccessAt": "2026-12-13T20:26:40.574Z",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
         "etag": null,
         "lastModified": null,
         "hash": "464be54ded7b96446ab288162070398ef35de9b4fe6ba7ff6ce76e6fbe524f5d",
@@ -1085,7 +1134,7 @@
         "url": "https://investors.altoneuroscience.com/news/default.aspx",
         "result": "failed",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
         "lastSuccessAt": "2026-12-10T12:08:13.919Z",
         "etag": "\"04d16cef0ab990a96d52a5d8a1ff0085\"",
         "lastModified": null,
@@ -1093,19 +1142,19 @@
         "items": [],
         "details": {},
         "matchCount": 0,
-        "error": "fetch failed"
+        "error": "公開情報 HTTP 403"
       },
       "fda": {
         "name": "FDA Drugs@FDA / openFDA",
         "kind": "regulator",
         "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:BONDLIDO&limit=1",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
-        "lastSuccessAt": "2026-12-11T22:29:39.229Z",
-        "etag": "W/\"d69-E4iMM078/73cLKwYkpZRia9rhZA\"",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
+        "etag": "W/\"d69-Bd0OoY5xhNUutX1kfB+xGZyYl+U\"",
         "lastModified": null,
-        "hash": "0ea0764c8e23e829d9256bc5d6281280fe0ae7f6ef1f11fac4a2373a7cf7c4d7",
+        "hash": "7e2bdbbe96bcecf853fc0856285f6e72754fe77534bba49bf487c2256be16096",
         "items": [
           {
             "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
@@ -1122,16 +1171,16 @@
         ],
         "details": {},
         "matchCount": 1,
-        "error": "fetch failed"
+        "error": null
       },
       "bondlido": {
         "name": "Bondlido米国製品サイト",
         "kind": "partner",
         "url": "https://www.bondlido.com/",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
-        "lastSuccessAt": "2026-12-11T22:29:39.229Z",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
         "etag": null,
         "lastModified": null,
         "hash": "cdc6d8c840524840270881efcf931c0b37651d4e376fcc791686dd7ad3c359c2",
@@ -1150,16 +1199,16 @@
         ],
         "details": {},
         "matchCount": 1,
-        "error": "fetch failed"
+        "error": null
       },
       "terrain": {
         "name": "Terrain Rx（現行の販売・製品情報）",
         "kind": "partner",
         "url": "https://terrainrx.com/",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
-        "lastSuccessAt": "2026-12-11T22:29:39.229Z",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
         "etag": "W/\"44273e685734b7df400457795f9b4409-ssl\"",
         "lastModified": null,
         "hash": "4c72fcf4bf8553c0bbc2d2f3fae9a4926c15bba7d99b2e7948af2b441f8a9f6d",
@@ -1178,87 +1227,150 @@
         ],
         "details": {},
         "matchCount": 1,
-        "error": "fetch failed"
+        "error": null
       },
       "google-partner": {
         "name": "Google News RSS・partner",
         "kind": "media",
         "url": "https://news.google.com/rss/search?q=%28%22Terrain+Pharmaceuticals%22+OR+%28%22Terrain+Rx%22+Bondlido%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
-        "lastSuccessAt": "2026-12-11T22:29:39.229Z",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
         "etag": null,
         "lastModified": null,
-        "hash": "26371e21e84dab231c985be78a61fc5e6a238cc608bcdd34162b246631c9f581",
+        "hash": "a85b69ca9b9cf59174739174f88e3462ced9614d37e52e016fddaac7ef540daf",
         "items": [],
         "details": {},
         "matchCount": 0,
-        "error": "fetch failed",
+        "error": null,
         "query": "\"Terrain Pharmaceuticals\" OR (\"Terrain Rx\" Bondlido) when:90d",
         "group": "partner",
         "searchCoverage": {
-          "status": "incomplete",
+          "status": "limited",
           "sufficient": false,
-          "reason": "取得失敗のため検索範囲を確認できません。"
+          "group": "partner",
+          "query": "\"Terrain Pharmaceuticals\" OR (\"Terrain Rx\" Bondlido) when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
         }
       },
       "google-company": {
         "name": "Google News RSS・company",
         "kind": "media",
         "url": "https://news.google.com/rss/search?q=%28MedRx+%28pharma+OR+pharmaceutical+OR+lidocaine+OR+%22MRX-5LBT%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
-        "lastSuccessAt": "2026-12-11T22:29:39.229Z",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
         "etag": null,
         "lastModified": null,
-        "hash": "b1118248366bfb2ea74da785462bc75b0070354e15867b6643b7bf4329ca06a2",
+        "hash": "a6b9acd0b97ba88c1064b12cbe121744930a2ad6f6c46b1c04565f0ea2b4116c",
         "items": [],
         "details": {},
         "matchCount": 0,
-        "error": "fetch failed",
+        "error": null,
         "query": "MedRx (pharma OR pharmaceutical OR lidocaine OR \"MRX-5LBT\") when:90d",
         "group": "company",
         "searchCoverage": {
-          "status": "incomplete",
+          "status": "limited",
           "sufficient": false,
-          "reason": "取得失敗のため検索範囲を確認できません。"
+          "group": "company",
+          "query": "MedRx (pharma OR pharmaceutical OR lidocaine OR \"MRX-5LBT\") when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
         }
       },
       "google-products": {
         "name": "Google News RSS・products",
         "kind": "media",
         "url": "https://news.google.com/rss/search?q=%28Bondlido+OR+%22MRX-5LBT%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
-        "lastSuccessAt": "2026-12-11T22:29:39.229Z",
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
         "etag": null,
         "lastModified": null,
-        "hash": "b0653f1f1cf73e4b247e9dee0dd7af266b1122b64326449085ea90eec61eb71e",
+        "hash": "972f65d1a0cb89a77cb849a14f665e3dbba95d95fdeefa5402b29f77a7ca8342",
         "items": [],
         "details": {},
         "matchCount": 0,
-        "error": "fetch failed",
+        "error": null,
         "query": "Bondlido OR \"MRX-5LBT\" when:90d",
         "group": "products",
         "searchCoverage": {
-          "status": "incomplete",
+          "status": "limited",
           "sufficient": false,
-          "reason": "取得失敗のため検索範囲を確認できません。"
+          "group": "products",
+          "query": "Bondlido OR \"MRX-5LBT\" when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
         }
       },
       "market": {
         "name": "無料市場データ（Yahoo Finance chart）",
         "kind": "market",
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-13T07:40:58.426Z",
-        "lastSuccessAt": null,
-        "items": [],
-        "error": "fetch failed"
+        "lastAttemptAt": "2026-12-14T23:33:29.762Z",
+        "lastSuccessAt": "2026-12-14T23:33:29.762Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "74b1aa770a7d6e2ef00eaa4cb75fc657b3e4707d828c363d65cbac94cab47315",
+        "items": [
+          {
+            "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
+            "title": "無料市場データ（Yahoo Finance chart）",
+            "original": "{\"ticker\":\"4586.T\",\"last\":112,\"first\":60,\"ma20\":95.65,\"avgVol\":6655450,\"vol\":18404030,\"points\":60}",
+            "page": "Yahoo Finance chart API",
+            "publisher": "Yahoo Finance",
+            "kind": "market",
+            "foreign": false,
+            "publishedAt": "2026-12-14T00:00:00.000Z",
+            "market": {
+              "last": 112,
+              "first": 60,
+              "ma20": 95.65,
+              "avgVol": 6655450,
+              "vol": 18404030,
+              "points": 60
+            }
+          }
+        ],
+        "details": {},
+        "matchCount": 1,
+        "error": null
       }
     },
     "items": [
@@ -1274,7 +1386,7 @@
         "topicId": "NDA215029",
         "publishedAt": "2025-09-24",
         "sourceId": "fda",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
         "url": "https://www.bondlido.com/",
@@ -1287,7 +1399,7 @@
         "windowEligible": false,
         "publishedAt": null,
         "sourceId": "bondlido",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
         "url": "https://terrainrx.com/",
@@ -1300,12 +1412,96 @@
         "windowEligible": false,
         "publishedAt": null,
         "sourceId": "terrain",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
+        "title": "無料市場データ（Yahoo Finance chart）",
+        "original": "{\"ticker\":\"4586.T\",\"last\":112,\"first\":60,\"ma20\":95.65,\"avgVol\":6655450,\"vol\":18404030,\"points\":60}",
+        "page": "Yahoo Finance chart API",
+        "publisher": "Yahoo Finance",
+        "kind": "market",
+        "foreign": false,
+        "publishedAt": "2026-12-14T00:00:00.000Z",
+        "market": {
+          "last": 112,
+          "first": 60,
+          "ma20": 95.65,
+          "avgVol": 6655450,
+          "vol": 18404030,
+          "points": 60
+        },
+        "sourceId": "market",
+        "retrievalStatus": "success"
       }
     ],
-    "signals": [],
+    "signals": [
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
+          "title": "FDA BONDLIDO 販売承認（NDA215029）",
+          "original": "MEDRX USA / BONDLIDO / ORIG / AP / 20250924",
+          "page": "FDA承認書・公式承認記録",
+          "publisher": "FDA Drugs@FDA / openFDA",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "topicId": "NDA215029",
+          "publishedAt": "2025-09-24",
+          "sourceId": "fda",
+          "retrievalStatus": "success",
+          "asOf": "2025-09-24"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
+          "title": "FDA BONDLIDO 販売承認（NDA215029）",
+          "original": "MEDRX USA / BONDLIDO / ORIG / AP / 20250924",
+          "page": "FDA承認書・公式承認記録",
+          "publisher": "FDA Drugs@FDA / openFDA",
+          "kind": "regulator",
+          "foreign": true,
+          "industry": true,
+          "topicId": "NDA215029",
+          "publishedAt": "2025-09-24",
+          "sourceId": "fda",
+          "retrievalStatus": "success",
+          "asOf": "2025-09-24"
+        }
+      },
+      {
+        "category": "market",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
+          "title": "無料市場データ（Yahoo Finance chart）",
+          "original": "{\"ticker\":\"4586.T\",\"last\":112,\"first\":60,\"ma20\":95.65,\"avgVol\":6655450,\"vol\":18404030,\"points\":60}",
+          "page": "Yahoo Finance chart API",
+          "publisher": "Yahoo Finance",
+          "kind": "market",
+          "foreign": false,
+          "publishedAt": "2026-12-14T00:00:00.000Z",
+          "market": {
+            "last": 112,
+            "first": 60,
+            "ma20": 95.65,
+            "avgVol": 6655450,
+            "vol": 18404030,
+            "points": 60
+          },
+          "sourceId": "market",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-14T00:00:00.000Z"
+        }
+      }
+    ],
     "searchCoverage": {
-      "status": "incomplete",
+      "status": "limited",
       "sufficient": false,
       "expectedGroups": [
         "company",
@@ -1314,21 +1510,18 @@
         "regulator",
         "social"
       ],
-      "completedGroups": [],
-      "failedGroups": [
+      "completedGroups": [
         "partner",
         "company",
         "products"
       ],
+      "failedGroups": [],
       "missingGroups": [
-        "company",
-        "products",
-        "partner",
         "regulator",
         "social"
       ],
       "domains": {
-        "foreign": false,
+        "foreign": true,
         "domestic": true,
         "social": true
       },
@@ -1341,16 +1534,16 @@
     "sources": {
       "ir": {
         "result": "success",
-        "lastAttemptAt": "2026-12-13T20:26:36.505Z",
-        "lastSuccessAt": "2026-12-13T20:26:36.505Z",
+        "lastAttemptAt": "2026-12-14T23:33:24.345Z",
+        "lastSuccessAt": "2026-12-14T23:33:24.345Z",
         "dataResult": "unchanged",
         "url": "https://www.xj-storage.jp/public-list/GetList2.aspx?company=AS98942&len=100&output=json",
         "coverage": "メドレックス公式サイト指定のXJ-Storage・最新100開示。過去の保存分は保持。"
       },
       "documents": {
         "result": "success",
-        "lastAttemptAt": "2026-12-13T20:26:36.505Z",
-        "lastSuccessAt": "2026-12-13T20:26:36.505Z",
+        "lastAttemptAt": "2026-12-14T23:33:24.345Z",
+        "lastSuccessAt": "2026-12-14T23:33:24.345Z",
         "coverage": "対象公式PDFのみ。23時間キャッシュと条件付き取得を使用し、未確認の表現は採点しない。"
       }
     }
@@ -1358,7 +1551,6 @@
   "retrievalWarnings": [],
   "unassessed": [
     "overseas",
-    "development",
     "partnership",
     "novelty"
   ]
