@@ -2282,6 +2282,28 @@
             }
           },
           {
+            "id": "press_2928849",
+            "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
+            "category": "治験",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-14T09:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "press_2928851",
+            "title": "Completion of Last Patient Out in Phase 3 Study of Oremepermin Alfa for the Treatment of Vocal Fold Scarring",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928851/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-14T09:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2560283",
             "title": "2025年９月期第１四半期決算短信〔日本基準〕（非連結）",
             "category": "決算・IR",
@@ -2404,20 +2426,32 @@
           }
         ]
       },
-      "hash": "8341646a9a0528ad8dc86b82ba488b527433dc617a421593ff89cf68623ac895",
-      "observedAt": "2026-12-07T16:21:24.094Z",
+      "hash": "ef304ecedb776987058ab73e08afeedb12afa2451eccb9f5059dbbc699729b58",
+      "observedAt": "2026-12-14T21:41:21.812Z",
       "latestChanges": [
         {
-          "id": "8f5e4f98ae456901e993885a",
+          "id": "bd068b461fe4385824ef22cd",
           "source": "ir",
-          "entityId": "press_2926643",
-          "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf",
+          "entityId": "press_2928849",
+          "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-07T16:21:24.094Z"
+          "confirmedAt": "2026-12-14T21:41:21.812Z"
+        },
+        {
+          "id": "d4a4573e800c60ac3d7cd0e8",
+          "source": "ir",
+          "entityId": "press_2928851",
+          "title": "Completion of Last Patient Out in Phase 3 Study of Oremepermin Alfa for the Treatment of Vocal Fold Scarring",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928851/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-14T21:41:21.812Z"
         }
       ]
     },
@@ -2467,23 +2501,34 @@
               "開示日時": "2026-12-07T12:50:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "140120261213595707",
+            "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
+            "category": "治験",
+            "url": "https://www.release.tdnet.info/inbs/140120261213595707.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-14T09:00:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "be10b7e947052b5a8e22ad504a1e139d2d653662d75d10a315eef0e38f3aa3d8",
-      "observedAt": "2026-12-07T16:21:24.094Z",
+      "hash": "f006c8fe10e097458a2f2637790c9a54b7932d500a3ad2eab1a6b780693848b1",
+      "observedAt": "2026-12-14T21:41:21.812Z",
       "latestChanges": [
         {
-          "id": "8a6a4a2013e5da5e0ebc00a6",
+          "id": "0a39591faea536f69727260e",
           "source": "tdnet",
-          "entityId": "140120261207592553",
-          "title": "第三者割当による株式、第19回新株予約権及び第20回新株予約権（行使価額修正条項選択権付）の発行に係る払込完了に関するお知らせ",
-          "url": "https://www.release.tdnet.info/inbs/140120261207592553.pdf",
+          "entityId": "140120261213595707",
+          "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261213595707.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-07T16:21:24.094Z"
+          "confirmedAt": "2026-12-14T21:41:21.812Z"
         }
       ]
     },
@@ -3385,6 +3430,42 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-07T16:21:24.094Z"
+    },
+    {
+      "id": "bd068b461fe4385824ef22cd",
+      "source": "ir",
+      "entityId": "press_2928849",
+      "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-14T21:41:21.812Z"
+    },
+    {
+      "id": "d4a4573e800c60ac3d7cd0e8",
+      "source": "ir",
+      "entityId": "press_2928851",
+      "title": "Completion of Last Patient Out in Phase 3 Study of Oremepermin Alfa for the Treatment of Vocal Fold Scarring",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928851/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-14T21:41:21.812Z"
+    },
+    {
+      "id": "0a39591faea536f69727260e",
+      "source": "tdnet",
+      "entityId": "140120261213595707",
+      "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261213595707.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-14T21:41:21.812Z"
     }
   ],
   "automation": {
@@ -3413,6 +3494,32 @@
         "lastModified": "Mon, 07 Dec 2026 03:49:01 GMT",
         "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261207592553.pdf",
         "observedAt": "2026-12-07T16:21:24.094Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf",
+        "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
+        "publishedAt": "2026-12-14",
+        "source": "ir",
+        "hash": "fdf57f0c5393f0fa6387f59e2585f37e4344176ceb995ec112df1322f8719401",
+        "etag": null,
+        "lastModified": "Mon, 14 Dec 2026 00:02:53 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf",
+        "observedAt": "2026-12-14T21:41:21.812Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://www.release.tdnet.info/inbs/140120261213595707.pdf": {
+        "url": "https://www.release.tdnet.info/inbs/140120261213595707.pdf",
+        "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
+        "publishedAt": "2026-12-14",
+        "source": "tdnet",
+        "hash": "fdf57f0c5393f0fa6387f59e2585f37e4344176ceb995ec112df1322f8719401",
+        "etag": "\"100621-591d7-6628cb57bd900\"",
+        "lastModified": "Sun, 13 Dec 2026 23:59:00 GMT",
+        "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261213595707.pdf",
+        "observedAt": "2026-12-14T21:41:21.812Z",
         "result": "pending",
         "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
       }
