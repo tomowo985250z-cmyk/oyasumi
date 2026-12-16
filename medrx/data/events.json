@@ -963,18 +963,28 @@
               "開示日時": "2025-03-31T15:31:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "https://contents.xj-storage.jp/xcontents/AS98942/b17a168c/3b08/432f/926b/6926f19295d7/140120250327502702.pdf",
+            "title": "第三者割当による第32回新株予約権（行使価額修正条項付）の発行条件等の決定に関するお知らせ",
+            "url": "https://contents.xj-storage.jp/xcontents/AS98942/b17a168c/3b08/432f/926b/6926f19295d7/140120250327502702.pdf",
+            "publishedAt": "2025-03-28T16:00:00+09:00",
+            "fields": {
+              "開示日時": "2025-03-28T16:00:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "46195a28a3019ee157a917df35d8830806ba8471fc7c6542ebf9ab5e2fad201d",
-      "observedAt": "2026-12-09T14:44:04.872Z"
+      "hash": "772ec64d7a48c1ed210730e7f409b3612904ffb52ceecc363bee4a9c45e0b84d",
+      "observedAt": "2026-12-16T01:37:27.591Z"
     }
   },
   "documents": {
     "https://contents.xj-storage.jp/xcontents/AS98942/920fc8bd/32e8/4888/99a1/f1f32d6e7612/140120261030560641.pdf": {
       "result": "success",
       "hash": "a8858826aeb1ee7ef54a1de4818e888f4d2eda4ac9d6c06e2be374fd3a5d9d56",
-      "checkedAt": "2026-12-14T23:33:24.345Z",
+      "checkedAt": "2026-12-16T01:37:27.591Z",
       "signals": [
         {
           "category": "partnership",
@@ -995,7 +1005,7 @@
     "https://contents.xj-storage.jp/xcontents/AS98942/ef9e1dc9/12cb/48c1/b30e/f633197bae41/140120251223524996.pdf": {
       "result": "success",
       "hash": "b0b6442d4c939e7d1d5dcf2de7809c06f032cbb9bc91f6785c794232860939cf",
-      "checkedAt": "2026-12-14T23:33:24.345Z",
+      "checkedAt": "2026-12-16T01:37:27.591Z",
       "signals": [
         {
           "category": "development",
@@ -1016,7 +1026,7 @@
     "https://contents.xj-storage.jp/xcontents/AS98942/6948e755/d8d5/4a33/8d0c/b34fabffe341/140120250925561941.pdf": {
       "result": "success",
       "hash": "c6a19b3cfc2dd50ecd52c269a80286e398d81f3bbb27616cede11dc6e20cd6a8",
-      "checkedAt": "2026-12-14T23:33:24.345Z",
+      "checkedAt": "2026-12-16T01:37:27.591Z",
       "signals": [
         {
           "category": "development",
@@ -1180,6 +1190,13 @@
         "https://contents.xj-storage.jp/xcontents/AS98942/91b5b3c5/ecec/4ea5/bee0/7cbd9b62ad96/140120250407510208.pdf",
         "https://contents.xj-storage.jp/xcontents/AS98942/38450a48/9c11/4756/b45c/52dec8c27de8/140120250402507469.pdf",
         "https://contents.xj-storage.jp/xcontents/AS98942/d889774e/6312/4cc8/904b/0e5107f490e2/S100VJ6C.pdf"
+      ]
+    },
+    {
+      "at": "2026-12-16T01:37:27.591Z",
+      "kind": "updated",
+      "newURLs": [
+        "https://contents.xj-storage.jp/xcontents/AS98942/b17a168c/3b08/432f/926b/6926f19295d7/140120250327502702.pdf"
       ]
     }
   ]
