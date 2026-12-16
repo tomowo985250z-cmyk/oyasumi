@@ -3,9 +3,9 @@
   "sources": {
     "ir": {
       "result": "success",
-      "dataResult": "changed",
-      "lastAttemptAt": "2026-12-16T00:47:32.651Z",
-      "lastSuccessAt": "2026-12-16T00:47:32.651Z",
+      "dataResult": "unchanged",
+      "lastAttemptAt": "2026-12-16T15:39:45.915Z",
+      "lastSuccessAt": "2026-12-16T15:39:45.915Z",
       "snapshotHash": "1921c750a272cbdac77670f6d5bf7936af95f85f6c3cc73778b5f13b2da9bae0",
       "error": null,
       "coverage": "2025年以降の公式IR公開一覧"
@@ -13,16 +13,16 @@
     "tdnet": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-16T00:47:32.651Z",
-      "lastSuccessAt": "2026-12-16T00:47:32.651Z",
+      "lastAttemptAt": "2026-12-16T15:39:45.915Z",
+      "lastSuccessAt": "2026-12-16T15:39:45.915Z",
       "snapshotHash": "f006c8fe10e097458a2f2637790c9a54b7932d500a3ad2eab1a6b780693848b1",
       "error": null,
-      "coverage": "20261213〜20261216（全ページ確認・過去取得分を保持）"
+      "coverage": "20261215〜20261217（全ページ確認・過去取得分を保持）"
     },
     "jrct": {
       "result": "failed",
       "dataResult": null,
-      "lastAttemptAt": "2026-12-16T00:47:32.651Z",
+      "lastAttemptAt": "2026-12-16T15:39:45.915Z",
       "lastSuccessAt": "2026-12-04T05:35:50.166Z",
       "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
       "error": "公式情報源がHTTP 503を返しました。",
@@ -31,8 +31,8 @@
     "ctgov": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-16T00:47:32.651Z",
-      "lastSuccessAt": "2026-12-16T00:47:32.651Z",
+      "lastAttemptAt": "2026-12-16T15:39:45.915Z",
+      "lastSuccessAt": "2026-12-16T15:39:45.915Z",
       "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
       "error": null,
       "coverage": "対象2試験の公開JSON"
@@ -40,13 +40,13 @@
   },
   "automation": {
     "result": "success",
-    "lastAttemptAt": "2026-12-16T00:47:32.651Z",
+    "lastAttemptAt": "2026-12-16T15:39:45.915Z",
     "checks": {
-      "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-16T00:47:32.651Z",
-      "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-16T00:47:32.651Z",
-      "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-16T00:47:32.651Z",
-      "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-16T00:47:32.651Z",
-      "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-16T00:47:32.651Z"
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-16T15:39:45.915Z",
+      "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-16T15:39:45.915Z",
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-16T15:39:45.915Z",
+      "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-16T15:39:45.915Z",
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-16T15:39:45.915Z"
     },
     "error": null
   }
