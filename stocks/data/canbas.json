@@ -7,10 +7,10 @@
   "percent": 53,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-15",
+  "deltaDay": "2026-12-16",
   "updatedAt": "2026-12-16T00:19:04.992Z",
-  "lastCheckedAt": "2026-12-16T00:19:04.992Z",
-  "status": "updated",
+  "lastCheckedAt": "2026-12-16T15:21:21.290Z",
+  "status": "unchanged",
   "metrics": {
     "overseas": {
       "score": 11,
@@ -380,7 +380,8 @@
     "ade14fc13dd3d962633aa602a4c7b398a6c5ccf937cfdfbe6e1ac9c671d5b687",
     "d6c2f35d5f1957201c83671bebd3e52fece9c4c4d5e0f703cb7d54055f8692e3",
     "98ef36438af41195a193b5e12f547c151dace80be6372f6ac9c92e7f3876592b",
-    "20b9b1c4129b3e32948b0f7b0fef305330638c87c3c6be55af431649fafbd017"
+    "20b9b1c4129b3e32948b0f7b0fef305330638c87c3c6be55af431649fafbd017",
+    "6c8e4173924d24b92727013b947ca548357390e634261bae1a58a20dee96e388"
   ],
   "history": [
     {
@@ -494,6 +495,22 @@
     {
       "day": "2026-12-16",
       "at": "2026-12-16T00:19:04.992Z",
+      "total": null,
+      "subtotal": 32,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 11,
+        "industry": 13,
+        "development": 8,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 53
+    },
+    {
+      "day": "2026-12-17",
+      "at": "2026-12-16T15:21:21.290Z",
       "total": null,
       "subtotal": 32,
       "assessed": 3,
@@ -963,11 +980,11 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-18",
+        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-19",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T00:19:04.992Z",
-        "lastSuccessAt": "2026-12-16T00:19:04.992Z",
+        "lastAttemptAt": "2026-12-16T15:21:21.290Z",
+        "lastSuccessAt": "2026-12-16T15:21:21.290Z",
         "etag": null,
         "lastModified": null,
         "hash": "464be54ded7b96446ab288162070398ef35de9b4fe6ba7ff6ce76e6fbe524f5d",
@@ -1066,8 +1083,8 @@
         "kind": "regulator",
         "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
         "result": "success",
-        "lastAttemptAt": "2026-12-16T00:18:59.682Z",
-        "lastSuccessAt": "2026-12-16T00:18:58.537Z",
+        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
+        "lastSuccessAt": "2026-12-16T15:21:15.430Z",
         "error": null,
         "items": [
           {
@@ -1965,27 +1982,27 @@
     "sources": {
       "ir": {
         "result": "success",
-        "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T00:18:59.682Z",
-        "lastSuccessAt": "2026-12-16T00:18:59.682Z",
-        "snapshotHash": "3c8e1dfa539bdc8da89ed45b1fdafcca232fc566463149af44c23a0877128deb",
+        "dataResult": "changed",
+        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
+        "lastSuccessAt": "2026-12-16T15:21:16.875Z",
+        "snapshotHash": "0450ddc419fb53f09373bb3d59f61eec1e6c6572aae04c99aea9f390e5229ff3",
         "error": null,
         "coverage": "2025年以降の公開IR一覧。過去取得分も保持"
       },
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T00:18:59.682Z",
-        "lastSuccessAt": "2026-12-16T00:18:59.682Z",
+        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
+        "lastSuccessAt": "2026-12-16T15:21:16.875Z",
         "snapshotHash": "ba13f94f978bd1f9efa825e155affb209e45cf76e037bf65e16a5f9142c03bf8",
         "error": null,
-        "coverage": "20261213〜20261216（全ページ・過去取得分保持）"
+        "coverage": "20261215〜20261217（全ページ・過去取得分保持）"
       },
       "ctis": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T00:18:59.682Z",
-        "lastSuccessAt": "2026-12-16T00:18:58.537Z",
+        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
+        "lastSuccessAt": "2026-12-16T15:21:15.430Z",
         "snapshotHash": "707bd76dc68b646c498a725b77dd4ac31d02b3403b241a0ee3ca114e63a12d30",
         "error": null,
         "coverage": "既存のCTIS取得結果と照合。国・施設情報（同じ取得で通信を重複しない）"
@@ -1993,8 +2010,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T00:18:59.682Z",
-        "lastSuccessAt": "2026-12-16T00:18:59.682Z",
+        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
+        "lastSuccessAt": "2026-12-16T15:21:16.875Z",
         "snapshotHash": "8277944d9b8fdf525121f01d341e3d7daefc753412293152d425f66b52c07802",
         "error": null,
         "coverage": "スポンサー名CanBasの公開試験。FUJI-PanC01との対応は未確認"
@@ -2002,19 +2019,19 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-16T00:18:59.682Z",
+      "lastAttemptAt": "2026-12-16T15:21:16.875Z",
       "checks": {
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-14T20:45:28.101Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921320/00.pdf": "2026-12-13T19:00:56.634Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921320/00.pdf": "2026-12-16T15:21:16.875Z",
         "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-14T20:45:28.101Z",
         "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-12-16T00:18:59.682Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-16T00:18:59.682Z",
-        "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-12-13T19:00:56.634Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-12-14T20:45:28.101Z",
+        "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-12-16T15:21:16.875Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-12-16T15:21:16.875Z",
         "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-16T00:18:59.682Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-12-14T20:45:28.101Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-12-14T20:45:28.101Z",
-        "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-12-14T20:45:28.101Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-12-16T15:21:16.875Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-12-16T15:21:16.875Z",
+        "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-12-16T15:21:16.875Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-16T00:18:59.682Z",
         "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-16T00:18:59.682Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": "2026-12-16T00:18:59.682Z"

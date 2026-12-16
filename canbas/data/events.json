@@ -269,6 +269,17 @@
             }
           },
           {
+            "id": "pr_2930472",
+            "title": "会社プレゼンテーション資料2026年12月第2版",
+            "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2930472/00.pdf",
+            "category": "IR",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-16T16:20:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "press_2545416",
             "title": "第三者割当による行使価額修正条項付新株予約権の月間行使状況に関するお知らせ",
             "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2545416/00.pdf",
@@ -974,20 +985,20 @@
           }
         ]
       },
-      "hash": "3c8e1dfa539bdc8da89ed45b1fdafcca232fc566463149af44c23a0877128deb",
-      "observedAt": "2026-12-10T12:08:02.752Z",
+      "hash": "0450ddc419fb53f09373bb3d59f61eec1e6c6572aae04c99aea9f390e5229ff3",
+      "observedAt": "2026-12-16T15:21:16.875Z",
       "latestChanges": [
         {
-          "id": "8b34575b8e0ffd2ecf81be38",
+          "id": "035400d33a91e3906bacc390",
           "source": "ir",
-          "entityId": "pr_2927974",
-          "title": "CBP501欧州臨床第3相試験のインフォグラフィックス資料（試験内容編）を公表しました",
-          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf",
+          "entityId": "pr_2930472",
+          "title": "会社プレゼンテーション資料2026年12月第2版",
+          "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2930472/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-10T12:08:02.752Z"
+          "confirmedAt": "2026-12-16T15:21:16.875Z"
         }
       ]
     },
@@ -3100,6 +3111,18 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-10T12:08:02.752Z"
+    },
+    {
+      "id": "035400d33a91e3906bacc390",
+      "source": "ir",
+      "entityId": "pr_2930472",
+      "title": "会社プレゼンテーション資料2026年12月第2版",
+      "url": "https://ssl4.eir-parts.net/doc/4575/tdnet/2930472/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-16T15:21:16.875Z"
     }
   ],
   "automation": {
