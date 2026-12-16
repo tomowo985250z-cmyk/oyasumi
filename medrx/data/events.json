@@ -5,6 +5,26 @@
       "record": {
         "entries": [
           {
+            "id": "https://contents.xj-storage.jp/xcontents/AS98942/24e551af/7b24/4efc/b842/ea4a93233009/20240712074505379s.pdf",
+            "title": "License, Distribution and Supply Agreement with Terrain for “Bondlido™” in the US",
+            "url": "https://contents.xj-storage.jp/xcontents/AS98942/24e551af/7b24/4efc/b842/ea4a93233009/20240712074505379s.pdf",
+            "publishedAt": "2026-12-16T15:30:00+09:00",
+            "fields": {
+              "開示日時": "2026-12-16T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "https://contents.xj-storage.jp/xcontents/AS98942/4ead22d7/296c/4143/a066/4439889bb117/140120261216597702.pdf",
+            "title": "Terrainとの米国における“Bondlido”販売ライセンス契約締結のお知らせ",
+            "url": "https://contents.xj-storage.jp/xcontents/AS98942/4ead22d7/296c/4143/a066/4439889bb117/140120261216597702.pdf",
+            "publishedAt": "2026-12-16T15:30:00+09:00",
+            "fields": {
+              "開示日時": "2026-12-16T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "https://contents.xj-storage.jp/xcontents/AS98942/6fa31db2/4c01/48b4/9c38/b67519331ac7/140120261117582105.pdf",
             "title": "第三者割当により発行された第35回新株予約権(行使価額修正条項付)の行使完了及び月間行使状況に関するお知らせ",
             "url": "https://contents.xj-storage.jp/xcontents/AS98942/6fa31db2/4c01/48b4/9c38/b67519331ac7/140120261117582105.pdf",
@@ -695,16 +715,6 @@
             }
           },
           {
-            "id": "https://contents.xj-storage.jp/xcontents/AS98942/24e551af/7b24/4efc/b842/ea4a93233009/20240712074505379s.pdf",
-            "title": "Change of Proprietary Name for MRX-5LBT",
-            "url": "https://contents.xj-storage.jp/xcontents/AS98942/24e551af/7b24/4efc/b842/ea4a93233009/20240712074505379s.pdf",
-            "publishedAt": "2025-09-24T08:50:00+09:00",
-            "fields": {
-              "開示日時": "2025-09-24T08:50:00+09:00",
-              "本文確認": "未確認"
-            }
-          },
-          {
             "id": "https://contents.xj-storage.jp/xcontents/AS98942/fbf0cb3e/02c1/450c/b4ef/d7651b1b62f6/140120250921560507.pdf",
             "title": "MRX-5LBT 商標名変更のお知らせ",
             "url": "https://contents.xj-storage.jp/xcontents/AS98942/fbf0cb3e/02c1/450c/b4ef/d7651b1b62f6/140120250921560507.pdf",
@@ -976,8 +986,8 @@
           }
         ]
       },
-      "hash": "772ec64d7a48c1ed210730e7f409b3612904ffb52ceecc363bee4a9c45e0b84d",
-      "observedAt": "2026-12-16T01:37:27.591Z"
+      "hash": "48d59db3f3e1e6133d9b5566137c6ba5cecd8a912a454f69b713731e199744ac",
+      "observedAt": "2026-12-16T16:21:19.617Z"
     }
   },
   "documents": {
@@ -1197,6 +1207,13 @@
       "kind": "updated",
       "newURLs": [
         "https://contents.xj-storage.jp/xcontents/AS98942/b17a168c/3b08/432f/926b/6926f19295d7/140120250327502702.pdf"
+      ]
+    },
+    {
+      "at": "2026-12-16T16:21:19.617Z",
+      "kind": "updated",
+      "newURLs": [
+        "https://contents.xj-storage.jp/xcontents/AS98942/4ead22d7/296c/4143/a066/4439889bb117/140120261216597702.pdf"
       ]
     }
   ]
