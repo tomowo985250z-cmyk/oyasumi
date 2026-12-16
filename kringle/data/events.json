@@ -984,6 +984,17 @@
             }
           },
           {
+            "id": "pr_2929462",
+            "title": "2026年9月期 通期決算レポート更新のお知らせ",
+            "category": "決算・IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-15T11:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "press_2547631",
             "title": "第一種医薬品製造販売業許可取得のお知らせ",
             "category": "IR",
@@ -2426,32 +2437,20 @@
           }
         ]
       },
-      "hash": "ef304ecedb776987058ab73e08afeedb12afa2451eccb9f5059dbbc699729b58",
-      "observedAt": "2026-12-14T21:41:21.812Z",
+      "hash": "1921c750a272cbdac77670f6d5bf7936af95f85f6c3cc73778b5f13b2da9bae0",
+      "observedAt": "2026-12-16T00:47:32.651Z",
       "latestChanges": [
         {
-          "id": "bd068b461fe4385824ef22cd",
+          "id": "9f76eecbfba086e12e6cca6b",
           "source": "ir",
-          "entityId": "press_2928849",
-          "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf",
+          "entityId": "pr_2929462",
+          "title": "2026年9月期 通期決算レポート更新のお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-14T21:41:21.812Z"
-        },
-        {
-          "id": "d4a4573e800c60ac3d7cd0e8",
-          "source": "ir",
-          "entityId": "press_2928851",
-          "title": "Completion of Last Patient Out in Phase 3 Study of Oremepermin Alfa for the Treatment of Vocal Fold Scarring",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2928851/00.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-14T21:41:21.812Z"
+          "confirmedAt": "2026-12-16T00:47:32.651Z"
         }
       ]
     },
@@ -3466,6 +3465,18 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-14T21:41:21.812Z"
+    },
+    {
+      "id": "9f76eecbfba086e12e6cca6b",
+      "source": "ir",
+      "entityId": "pr_2929462",
+      "title": "2026年9月期 通期決算レポート更新のお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-16T00:47:32.651Z"
     }
   ],
   "automation": {
@@ -3520,6 +3531,19 @@
         "lastModified": "Sun, 13 Dec 2026 23:59:00 GMT",
         "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261213595707.pdf",
         "observedAt": "2026-12-14T21:41:21.812Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf",
+        "title": "2026年9月期 通期決算レポート更新のお知らせ",
+        "publishedAt": "2026-12-15",
+        "source": "ir",
+        "hash": "c98f42240ac0956015a508c3690fa90b1b74ac0d6f7be665ce9972fb78de6738",
+        "etag": null,
+        "lastModified": "Tue, 15 Dec 2026 02:03:02 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf",
+        "observedAt": "2026-12-16T00:47:32.651Z",
         "result": "pending",
         "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
       }
