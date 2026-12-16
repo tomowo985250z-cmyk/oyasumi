@@ -7,10 +7,10 @@
   "percent": 41,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-15",
+  "deltaDay": "2026-12-16",
   "updatedAt": "2026-12-16T01:08:07.305Z",
-  "lastCheckedAt": "2026-12-16T01:08:07.305Z",
-  "status": "updated",
+  "lastCheckedAt": "2026-12-16T15:57:37.792Z",
+  "status": "unchanged",
   "metrics": {
     "overseas": {
       "score": 0,
@@ -3224,7 +3224,8 @@
     "d29c1a8a6f44142a1af7093531b79b22ad0518b0ba50a7ec9ea36c5a0ad3a83e",
     "e242095ea81c57655d8e51bb37eb9f7655264055abcd4e1edde115da1312ba5b",
     "ebe64915b7b53935cc1614934345f972cfd8445550f1232a715528db0c45807c",
-    "fda49d48fc0067310cf858178235b83065050c37be55757d2acebf4b9631a0cd"
+    "fda49d48fc0067310cf858178235b83065050c37be55757d2acebf4b9631a0cd",
+    "48a362b3ca5a793e1edbfc230bd7c9c9c981e7390e783e4a82269c1c11b76def"
   ],
   "history": [
     {
@@ -3338,6 +3339,22 @@
     {
       "day": "2026-12-16",
       "at": "2026-12-16T01:08:07.305Z",
+      "total": null,
+      "subtotal": 33,
+      "assessed": 4,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 0,
+        "industry": 8,
+        "development": 8,
+        "partnership": null,
+        "novelty": 17
+      },
+      "percent": 41
+    },
+    {
+      "day": "2026-12-17",
+      "at": "2026-12-16T15:57:37.792Z",
       "total": null,
       "subtotal": 33,
       "assessed": 4,
@@ -5226,14 +5243,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-18",
+        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-19",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T01:08:07.305Z",
-        "lastSuccessAt": "2026-12-16T01:08:07.305Z",
+        "lastAttemptAt": "2026-12-16T15:57:37.792Z",
+        "lastSuccessAt": "2026-12-16T15:57:37.792Z",
         "etag": null,
         "lastModified": null,
-        "hash": "e5b3ed6c5f6c9baa6ec355ee33d6c930259725d2d8053083cc520e3c3ee2cca8",
+        "hash": "d59744ff4feae413a330aaaa0441a75fbec7982de3c4aa8ee0eb1cbce1fa7167",
         "items": [
           {
             "url": "https://doi.org/10.2514/6.2024-3231",
@@ -5329,8 +5346,8 @@
         "kind": "regulator",
         "url": "https://www.faa.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-16T01:08:05.879Z",
-        "lastSuccessAt": "2026-12-16T01:08:05.879Z",
+        "lastAttemptAt": "2026-12-16T15:57:36.155Z",
+        "lastSuccessAt": "2026-12-16T15:57:36.155Z",
         "error": null,
         "items": [
           {
@@ -8091,11 +8108,11 @@
       "ir": {
         "result": "success",
         "mode": "direct",
-        "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T01:08:05.879Z",
-        "lastSuccessAt": "2026-12-16T01:08:05.879Z",
-        "lastDirectSuccessAt": "2026-12-16T01:08:05.879Z",
-        "snapshotHash": "6c48182a0e17fb033a9322b4e2678f4958494d9bbf6e0468524744c7345dd94f",
+        "dataResult": "changed",
+        "lastAttemptAt": "2026-12-16T15:57:36.155Z",
+        "lastSuccessAt": "2026-12-16T15:57:36.155Z",
+        "lastDirectSuccessAt": "2026-12-16T15:57:36.155Z",
+        "snapshotHash": "c27ebaaf285055f8b1175b19aeeb26f186a71445396a3235125eed66857cd9b0",
         "error": null,
         "primaryError": null,
         "coverage": "公式RSSの最新一覧（過去取得分を保持）"
@@ -8103,11 +8120,11 @@
       "shareholders": {
         "result": "success",
         "mode": "direct",
-        "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T01:08:05.879Z",
-        "lastSuccessAt": "2026-12-16T01:08:05.879Z",
-        "lastDirectSuccessAt": "2026-12-16T01:08:05.879Z",
-        "snapshotHash": "dc10a7e2443012b1a76fc36fc44eb5a6125d59f4a20f4f73e767599095e2402c",
+        "dataResult": "changed",
+        "lastAttemptAt": "2026-12-16T15:57:36.155Z",
+        "lastSuccessAt": "2026-12-16T15:57:36.155Z",
+        "lastDirectSuccessAt": "2026-12-16T15:57:36.155Z",
+        "snapshotHash": "067538d978fb3d34320cd81d2bef5bad5739a68fb84c66aa72fb2f0856d4bfbc",
         "error": null,
         "primaryError": null,
         "coverage": "公式決算ページ掲載の株主資料リンク。本文・進捗率は確認後反映"
@@ -8116,7 +8133,7 @@
         "result": "failed",
         "mode": "issuer_mirror",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-16T01:08:05.879Z",
+        "lastAttemptAt": "2026-12-16T15:57:36.155Z",
         "lastSuccessAt": "2026-12-07T16:58:11.625Z",
         "lastDirectSuccessAt": null,
         "snapshotHash": "5df65916b50895cc37dcf82715a9fb550f61b95323363bbd619fdd0e24b4935a",
@@ -8128,9 +8145,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T01:08:05.879Z",
-        "lastSuccessAt": "2026-12-16T01:08:05.879Z",
-        "lastDirectSuccessAt": "2026-12-16T01:08:05.879Z",
+        "lastAttemptAt": "2026-12-16T15:57:36.155Z",
+        "lastSuccessAt": "2026-12-16T15:57:36.155Z",
+        "lastDirectSuccessAt": "2026-12-16T15:57:36.155Z",
         "snapshotHash": "163711affacc1b0082c614fc651e0b3eccd16323fef70a930e6954eac9f6fc0c",
         "error": null,
         "primaryError": null,
@@ -8139,13 +8156,14 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-16T01:08:05.879Z",
+      "lastAttemptAt": "2026-12-16T15:57:36.155Z",
       "checks": {
         "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z",
         "https://d1io3yog0oux5.cloudfront.net/_da64a6e9ee2702ceb539f731067e17d1/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-08T16:40:34.724Z",
         "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T14:44:04.867Z",
         "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-13T19:54:47.453Z",
-        "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-16T01:08:05.879Z"
+        "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-16T01:08:05.879Z",
+        "https://d1io3yog0oux5.cloudfront.net/_ad2bd4f50488de1ba0d40a371cbbb98b/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-16T15:57:36.155Z"
       },
       "error": null
     }
