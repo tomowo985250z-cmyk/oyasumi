@@ -4,10 +4,10 @@
     "ir": {
       "result": "success",
       "mode": "direct",
-      "dataResult": "changed",
-      "lastAttemptAt": "2026-12-14T22:32:44.870Z",
-      "lastSuccessAt": "2026-12-14T22:32:44.870Z",
-      "lastDirectSuccessAt": "2026-12-14T22:32:44.870Z",
+      "dataResult": "unchanged",
+      "lastAttemptAt": "2026-12-16T01:08:05.879Z",
+      "lastSuccessAt": "2026-12-16T01:08:05.879Z",
+      "lastDirectSuccessAt": "2026-12-16T01:08:05.879Z",
       "snapshotHash": "6c48182a0e17fb033a9322b4e2678f4958494d9bbf6e0468524744c7345dd94f",
       "error": null,
       "primaryError": null,
@@ -16,10 +16,10 @@
     "shareholders": {
       "result": "success",
       "mode": "direct",
-      "dataResult": "changed",
-      "lastAttemptAt": "2026-12-14T22:32:44.870Z",
-      "lastSuccessAt": "2026-12-14T22:32:44.870Z",
-      "lastDirectSuccessAt": "2026-12-14T22:32:44.870Z",
+      "dataResult": "unchanged",
+      "lastAttemptAt": "2026-12-16T01:08:05.879Z",
+      "lastSuccessAt": "2026-12-16T01:08:05.879Z",
+      "lastDirectSuccessAt": "2026-12-16T01:08:05.879Z",
       "snapshotHash": "dc10a7e2443012b1a76fc36fc44eb5a6125d59f4a20f4f73e767599095e2402c",
       "error": null,
       "primaryError": null,
@@ -29,7 +29,7 @@
       "result": "failed",
       "mode": "issuer_mirror",
       "dataResult": null,
-      "lastAttemptAt": "2026-12-14T22:32:44.870Z",
+      "lastAttemptAt": "2026-12-16T01:08:05.879Z",
       "lastSuccessAt": "2026-12-07T16:58:11.625Z",
       "lastDirectSuccessAt": null,
       "snapshotHash": "5df65916b50895cc37dcf82715a9fb550f61b95323363bbd619fdd0e24b4935a",
@@ -41,9 +41,9 @@
       "result": "success",
       "mode": "direct",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-14T22:32:44.870Z",
-      "lastSuccessAt": "2026-12-14T22:32:44.870Z",
-      "lastDirectSuccessAt": "2026-12-14T22:32:44.870Z",
+      "lastAttemptAt": "2026-12-16T01:08:05.879Z",
+      "lastSuccessAt": "2026-12-16T01:08:05.879Z",
+      "lastDirectSuccessAt": "2026-12-16T01:08:05.879Z",
       "snapshotHash": "163711affacc1b0082c614fc651e0b3eccd16323fef70a930e6954eac9f6fc0c",
       "error": null,
       "primaryError": null,
@@ -52,13 +52,13 @@
   },
   "automation": {
     "result": "success",
-    "lastAttemptAt": "2026-12-14T22:32:44.870Z",
+    "lastAttemptAt": "2026-12-16T01:08:05.879Z",
     "checks": {
       "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z",
       "https://d1io3yog0oux5.cloudfront.net/_da64a6e9ee2702ceb539f731067e17d1/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-08T16:40:34.724Z",
       "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T14:44:04.867Z",
       "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-13T19:54:47.453Z",
-      "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-14T22:32:44.870Z"
+      "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-16T01:08:05.879Z"
     },
     "error": null
   }
