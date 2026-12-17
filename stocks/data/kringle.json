@@ -8,9 +8,9 @@
   "provisional": true,
   "delta": null,
   "deltaDay": "2026-12-16",
-  "updatedAt": "2026-12-16T00:47:36.791Z",
-  "lastCheckedAt": "2026-12-16T15:39:49.355Z",
-  "status": "unchanged",
+  "updatedAt": "2026-12-17T11:16:26.357Z",
+  "lastCheckedAt": "2026-12-17T11:16:26.357Z",
+  "status": "updated",
   "metrics": {
     "overseas": {
       "score": 10,
@@ -98,6 +98,30 @@
           "sourceId": "google-company",
           "retrievalStatus": "success",
           "asOf": "2026-12-14T02:52:44.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yWUk0RF85cjBCSm1zMGRaREt0X3VnSl9oY3RJWjhsTE85S1R6dG9Lb3RiSjhoMVdfaXNGRDZZbDdkcjJaS1oxRXF1ajRrZXJPVWxmV2dZdDd3SDd5VjlqOVM4dUhXakc3NUg0eGZsTVhqTW91WXluaXNlLTBpdw?oc=5",
@@ -282,6 +306,30 @@
           "sourceId": "google-company",
           "retrievalStatus": "success",
           "asOf": "2026-12-14T02:52:44.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yWUk0RF85cjBCSm1zMGRaREt0X3VnSl9oY3RJWjhsTE85S1R6dG9Lb3RiSjhoMVdfaXNGRDZZbDdkcjJaS1oxRXF1ajRrZXJPVWxmV2dZdDd3SDd5VjlqOVM4dUhXakc3NUg0eGZsTVhqTW91WXluaXNlLTBpdw?oc=5",
@@ -475,6 +523,30 @@
           "asOf": "2026-12-14T02:52:44.000Z"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yWUk0RF85cjBCSm1zMGRaREt0X3VnSl9oY3RJWjhsTE85S1R6dG9Lb3RiSjhoMVdfaXNGRDZZbDdkcjJaS1oxRXF1ajRrZXJPVWxmV2dZdDd3SDd5VjlqOVM4dUhXakc3NUg0eGZsTVhqTW91WXluaXNlLTBpdw?oc=5",
           "title": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
           "original": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
@@ -666,6 +738,30 @@
           "asOf": "2026-12-14T02:52:44.000Z"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yWUk0RF85cjBCSm1zMGRaREt0X3VnSl9oY3RJWjhsTE85S1R6dG9Lb3RiSjhoMVdfaXNGRDZZbDdkcjJaS1oxRXF1ajRrZXJPVWxmV2dZdDd3SDd5VjlqOVM4dUhXakc3NUg0eGZsTVhqTW91WXluaXNlLTBpdw?oc=5",
           "title": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
           "original": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
@@ -768,33 +864,33 @@
         {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4884.T\",\"last\":639,\"first\":436,\"ma20\":603.25,\"avgVol\":414765,\"vol\":462805,\"points\":60}",
+          "original": "{\"ticker\":\"4884.T\",\"last\":694,\"first\":458,\"ma20\":613.05,\"avgVol\":436040,\"vol\":499420,\"points\":60}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-16T00:00:00.000Z",
+          "publishedAt": "2026-12-17T00:00:00.000Z",
           "market": {
-            "last": 639,
-            "first": 436,
-            "ma20": 603.25,
-            "avgVol": 414765,
-            "vol": 462805,
+            "last": 694,
+            "first": 458,
+            "ma20": 613.05,
+            "avgVol": 436040,
+            "vol": 499420,
             "points": 60
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-16T00:00:00.000Z"
+          "asOf": "2026-12-17T00:00:00.000Z"
         }
       ],
       "reason": "直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。",
       "status": "evaluated",
       "market": {
-        "last": 639,
-        "first": 436,
-        "ma20": 603.25,
-        "avgVol": 414765,
-        "vol": 462805,
+        "last": 694,
+        "first": 458,
+        "ma20": 613.05,
+        "avgVol": 436040,
+        "vol": 499420,
         "points": 60
       },
       "positiveScore": 16,
@@ -1050,7 +1146,9 @@
     "d00c701728b76faeefc85eac2ce963db47bff1bf226ff9672b9269df300a43c7",
     "e893d4831fefe6f6398abe0025f23a5fb6cc349e32d1090a82a53c1790f6cda2",
     "e928e101742a463fc743186cc6d96f225e90a02132e7b99859704697f1c44f7c",
-    "f2cb6428d73f710a6b1b69b52b64e942815146fa9f7473e0e3294fdcd9096263"
+    "f2cb6428d73f710a6b1b69b52b64e942815146fa9f7473e0e3294fdcd9096263",
+    "05bfbf0e9a7ecb62f9fdf5056f64d6d212fa07a9e09b112e2205e8dbd755fbe0",
+    "10976b33aa0480ccf477062bc8ce9273022283dcb802ff15d4ea2a9c5151980a"
   ],
   "history": [
     {
@@ -1180,6 +1278,22 @@
     {
       "day": "2026-12-17",
       "at": "2026-12-16T15:39:49.355Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-17",
+      "at": "2026-12-17T11:16:26.357Z",
       "total": null,
       "subtotal": 38,
       "assessed": 3,
@@ -1514,11 +1628,11 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T00:47:36.791Z",
-        "lastSuccessAt": "2026-12-16T00:47:36.791Z",
+        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
+        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
         "etag": null,
-        "lastModified": "Tue, 15 Dec 2026 17:17:00 GMT",
-        "hash": "270f83a276c1dd6aa1ba605e7eb7fa348c325ed7a36cf299cf8dd7183ffb356f",
+        "lastModified": "Wed, 16 Dec 2026 21:00:00 GMT",
+        "hash": "990e6b82d3e5c1117a70623db69ab2e7cbc4315829abcdfa5e4b44a39a8aa232",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1530,8 +1644,8 @@
         "url": "https://www.clarisbio.com/news/press-releases/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T00:47:36.791Z",
-        "lastSuccessAt": "2026-12-16T00:47:36.791Z",
+        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
+        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
         "etag": null,
         "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
         "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
@@ -1666,8 +1780,8 @@
         "kind": "regulator",
         "url": "https://clinicaltrials.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-16T15:39:45.915Z",
-        "lastSuccessAt": "2026-12-16T15:39:45.915Z",
+        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
+        "lastSuccessAt": "2026-12-17T11:16:22.134Z",
         "error": null,
         "items": [],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
@@ -1678,11 +1792,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Kringle+Pharma%22+OR+%22Kringle+Pharmaceuticals%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-16T00:47:36.791Z",
-        "lastSuccessAt": "2026-12-16T00:47:36.791Z",
+        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
+        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
         "etag": null,
         "lastModified": null,
-        "hash": "12e01de19a2237b8fa43c0719ed6eae551bb14bc7bfad56bf526c0100e4d7589",
+        "hash": "58da3ee5e5f7bfdd5b2a7a4f85e8959fed64277d880a3b299f12516a025e3ab9",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
@@ -1695,6 +1809,27 @@
             "foreign": true,
             "social": false,
             "publishedAt": "2026-12-14T02:52:44.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+            "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+            "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Tokyo Brief",
+            "publisherURL": "https://tokyobrief.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-10-19T07:00:00.000Z",
             "windowEligible": true,
             "syndicated": false,
             "verification": {
@@ -1768,7 +1903,7 @@
           }
         ],
         "details": {},
-        "matchCount": 4,
+        "matchCount": 5,
         "error": null,
         "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
         "group": "company",
@@ -1779,9 +1914,9 @@
           "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
           "locale": "en-US",
           "windowDays": 90,
-          "received": 1,
-          "accepted": 1,
-          "retained": 1,
+          "received": 2,
+          "accepted": 2,
+          "retained": 2,
           "excluded": {
             "unrelated": 0,
             "date": 0,
@@ -1797,11 +1932,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28HGF+OR+%22hepatocyte+growth+factor%22+OR+%22KP-100%22%29+%28Kringle+OR+Claris+OR+%22CSB-001%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-16T00:47:36.791Z",
-        "lastSuccessAt": "2026-12-16T00:47:36.791Z",
+        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
+        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
         "etag": null,
         "lastModified": null,
-        "hash": "411a181dfb2c49fcd432e8b9de9b3f28a679f156addad8e19224977780493d46",
+        "hash": "6b34d271d85bfa89b020cd39e4ee8811c4a038e4b50d0b45e1768b414c0c61d5",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1833,11 +1968,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Claris+Bio%22+OR+%22Claris+Biotherapeutics%22+OR+%22CSB-001%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-16T00:47:36.791Z",
-        "lastSuccessAt": "2026-12-16T00:47:36.791Z",
+        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
+        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
         "etag": null,
         "lastModified": null,
-        "hash": "4d3ff7e0c1ebb7f64c460cbbd5003b54242054e0c1ab670a0874ca1c21b26339",
+        "hash": "d92402f6aa40a571730c1a77309be70fee23c63e01162fdec132b4f3afd95c0f",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
@@ -1972,27 +2107,27 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T00:47:36.791Z",
-        "lastSuccessAt": "2026-12-16T00:47:36.791Z",
+        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
+        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
         "etag": null,
         "lastModified": null,
-        "hash": "7908089c27c14cf0b3d264e3cbb15cec10969dd2a5b3c0bc29a0ee658c81784a",
+        "hash": "0f72e7d3f3db2f0e5a888704537fca60a9a81f903675629652218c2e0e75b643",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
             "title": "無料市場データ（Yahoo Finance chart）",
-            "original": "{\"ticker\":\"4884.T\",\"last\":639,\"first\":436,\"ma20\":603.25,\"avgVol\":414765,\"vol\":462805,\"points\":60}",
+            "original": "{\"ticker\":\"4884.T\",\"last\":694,\"first\":458,\"ma20\":613.05,\"avgVol\":436040,\"vol\":499420,\"points\":60}",
             "page": "Yahoo Finance chart API",
             "publisher": "Yahoo Finance",
             "kind": "market",
             "foreign": false,
-            "publishedAt": "2026-12-16T00:00:00.000Z",
+            "publishedAt": "2026-12-17T00:00:00.000Z",
             "market": {
-              "last": 639,
-              "first": 436,
-              "ma20": 603.25,
-              "avgVol": 414765,
-              "vol": 462805,
+              "last": 694,
+              "first": 458,
+              "ma20": 613.05,
+              "avgVol": 436040,
+              "vol": 499420,
               "points": 60
             }
           }
@@ -2062,18 +2197,18 @@
       {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "title": "無料市場データ（Yahoo Finance chart）",
-        "original": "{\"ticker\":\"4884.T\",\"last\":639,\"first\":436,\"ma20\":603.25,\"avgVol\":414765,\"vol\":462805,\"points\":60}",
+        "original": "{\"ticker\":\"4884.T\",\"last\":694,\"first\":458,\"ma20\":613.05,\"avgVol\":436040,\"vol\":499420,\"points\":60}",
         "page": "Yahoo Finance chart API",
         "publisher": "Yahoo Finance",
         "kind": "market",
         "foreign": false,
-        "publishedAt": "2026-12-16T00:00:00.000Z",
+        "publishedAt": "2026-12-17T00:00:00.000Z",
         "market": {
-          "last": 639,
-          "first": 436,
-          "ma20": 603.25,
-          "avgVol": 414765,
-          "vol": 462805,
+          "last": 694,
+          "first": 458,
+          "ma20": 613.05,
+          "avgVol": 436040,
+          "vol": 499420,
           "points": 60
         },
         "sourceId": "market",
@@ -2090,6 +2225,29 @@
         "foreign": true,
         "social": false,
         "publishedAt": "2026-12-14T02:52:44.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+        "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+        "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Tokyo Brief",
+        "publisherURL": "https://tokyobrief.com/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-10-19T07:00:00.000Z",
         "windowEligible": true,
         "syndicated": false,
         "verification": {
@@ -2339,23 +2497,23 @@
         "evidence": {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4884.T\",\"last\":639,\"first\":436,\"ma20\":603.25,\"avgVol\":414765,\"vol\":462805,\"points\":60}",
+          "original": "{\"ticker\":\"4884.T\",\"last\":694,\"first\":458,\"ma20\":613.05,\"avgVol\":436040,\"vol\":499420,\"points\":60}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-16T00:00:00.000Z",
+          "publishedAt": "2026-12-17T00:00:00.000Z",
           "market": {
-            "last": 639,
-            "first": 436,
-            "ma20": 603.25,
-            "avgVol": 414765,
-            "vol": 462805,
+            "last": 694,
+            "first": 458,
+            "ma20": 613.05,
+            "avgVol": 436040,
+            "vol": 499420,
             "points": 60
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-16T00:00:00.000Z"
+          "asOf": "2026-12-17T00:00:00.000Z"
         }
       },
       {
@@ -2384,6 +2542,34 @@
           "sourceId": "google-company",
           "retrievalStatus": "success",
           "asOf": "2026-12-14T02:52:44.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
         }
       },
       {
@@ -2559,8 +2745,8 @@
       "ir": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T15:39:45.915Z",
-        "lastSuccessAt": "2026-12-16T15:39:45.915Z",
+        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
+        "lastSuccessAt": "2026-12-17T11:16:22.134Z",
         "snapshotHash": "1921c750a272cbdac77670f6d5bf7936af95f85f6c3cc73778b5f13b2da9bae0",
         "error": null,
         "coverage": "2025年以降の公式IR公開一覧"
@@ -2568,8 +2754,8 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T15:39:45.915Z",
-        "lastSuccessAt": "2026-12-16T15:39:45.915Z",
+        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
+        "lastSuccessAt": "2026-12-17T11:16:22.134Z",
         "snapshotHash": "f006c8fe10e097458a2f2637790c9a54b7932d500a3ad2eab1a6b780693848b1",
         "error": null,
         "coverage": "20261215〜20261217（全ページ確認・過去取得分を保持）"
@@ -2577,7 +2763,7 @@
       "jrct": {
         "result": "failed",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-16T15:39:45.915Z",
+        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
         "lastSuccessAt": "2026-12-04T05:35:50.166Z",
         "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
         "error": "公式情報源がHTTP 503を返しました。",
@@ -2586,8 +2772,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T15:39:45.915Z",
-        "lastSuccessAt": "2026-12-16T15:39:45.915Z",
+        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
+        "lastSuccessAt": "2026-12-17T11:16:22.134Z",
         "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
         "error": null,
         "coverage": "対象2試験の公開JSON"
@@ -2595,13 +2781,13 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-16T15:39:45.915Z",
+      "lastAttemptAt": "2026-12-17T11:16:22.134Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-16T15:39:45.915Z",
-        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-16T15:39:45.915Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-16T15:39:45.915Z",
-        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-16T15:39:45.915Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-16T15:39:45.915Z"
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-17T11:16:22.134Z",
+        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-17T11:16:22.134Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-17T11:16:22.134Z",
+        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-17T11:16:22.134Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-17T11:16:22.134Z"
       },
       "error": null
     }
