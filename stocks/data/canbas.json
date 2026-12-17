@@ -8,9 +8,9 @@
   "provisional": true,
   "delta": null,
   "deltaDay": "2026-12-16",
-  "updatedAt": "2026-12-16T00:19:04.992Z",
-  "lastCheckedAt": "2026-12-16T15:21:21.290Z",
-  "status": "unchanged",
+  "updatedAt": "2026-12-17T10:56:19.201Z",
+  "lastCheckedAt": "2026-12-17T10:56:19.201Z",
+  "status": "updated",
   "metrics": {
     "overseas": {
       "score": 11,
@@ -212,33 +212,33 @@
         {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4575.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4575.T\",\"last\":505,\"first\":719,\"ma20\":610.95,\"avgVol\":352716.6666666667,\"vol\":756025,\"points\":60}",
+          "original": "{\"ticker\":\"4575.T\",\"last\":535,\"first\":739,\"ma20\":604.25,\"avgVol\":358553.3333333333,\"vol\":767560,\"points\":60}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-16T00:00:00.000Z",
+          "publishedAt": "2026-12-17T00:00:00.000Z",
           "market": {
-            "last": 505,
-            "first": 719,
-            "ma20": 610.95,
-            "avgVol": 352716.6666666667,
-            "vol": 756025,
+            "last": 535,
+            "first": 739,
+            "ma20": 604.25,
+            "avgVol": 358553.3333333333,
+            "vol": 767560,
             "points": 60
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-16T00:00:00.000Z"
+          "asOf": "2026-12-17T00:00:00.000Z"
         }
       ],
       "reason": "直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。",
       "status": "evaluated",
       "market": {
-        "last": 505,
-        "first": 719,
-        "ma20": 610.95,
-        "avgVol": 352716.6666666667,
-        "vol": 756025,
+        "last": 535,
+        "first": 739,
+        "ma20": 604.25,
+        "avgVol": 358553.3333333333,
+        "vol": 767560,
         "points": 60
       },
       "positiveScore": 8,
@@ -381,7 +381,8 @@
     "d6c2f35d5f1957201c83671bebd3e52fece9c4c4d5e0f703cb7d54055f8692e3",
     "98ef36438af41195a193b5e12f547c151dace80be6372f6ac9c92e7f3876592b",
     "20b9b1c4129b3e32948b0f7b0fef305330638c87c3c6be55af431649fafbd017",
-    "6c8e4173924d24b92727013b947ca548357390e634261bae1a58a20dee96e388"
+    "6c8e4173924d24b92727013b947ca548357390e634261bae1a58a20dee96e388",
+    "2f3a8d053d1d9cade614188c94a2e8c097bf01ac8be3c8278034b8141c7ef1b7"
   ],
   "history": [
     {
@@ -511,6 +512,22 @@
     {
       "day": "2026-12-17",
       "at": "2026-12-16T15:21:21.290Z",
+      "total": null,
+      "subtotal": 32,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 11,
+        "industry": 13,
+        "development": 8,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 53
+    },
+    {
+      "day": "2026-12-17",
+      "at": "2026-12-17T10:56:19.201Z",
       "total": null,
       "subtotal": 32,
       "assessed": 3,
@@ -951,11 +968,11 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T00:19:04.992Z",
-        "lastSuccessAt": "2026-12-16T00:19:04.992Z",
+        "lastAttemptAt": "2026-12-17T10:56:19.201Z",
+        "lastSuccessAt": "2026-12-17T10:56:19.201Z",
         "etag": null,
-        "lastModified": "Tue, 15 Dec 2026 17:17:00 GMT",
-        "hash": "270f83a276c1dd6aa1ba605e7eb7fa348c325ed7a36cf299cf8dd7183ffb356f",
+        "lastModified": "Wed, 16 Dec 2026 21:00:00 GMT",
+        "hash": "990e6b82d3e5c1117a70623db69ab2e7cbc4315829abcdfa5e4b44a39a8aa232",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -967,11 +984,11 @@
         "url": "https://stemline.com/news-and-media/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T00:19:04.992Z",
-        "lastSuccessAt": "2026-12-16T00:19:04.992Z",
+        "lastAttemptAt": "2026-12-17T10:56:19.201Z",
+        "lastSuccessAt": "2026-12-17T10:56:19.201Z",
         "etag": null,
         "lastModified": null,
-        "hash": "3518768f087896145ad79e2a086f0062b3a28ab6b1ba3aa9e46af4ceede4ea79",
+        "hash": "648db34f00fa517da85f08a6e769786a7f1deffddd2e6e272830472a09541198",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1083,8 +1100,8 @@
         "kind": "regulator",
         "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
         "result": "success",
-        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
-        "lastSuccessAt": "2026-12-16T15:21:15.430Z",
+        "lastAttemptAt": "2026-12-17T10:56:15.157Z",
+        "lastSuccessAt": "2026-12-17T10:56:13.677Z",
         "error": null,
         "items": [
           {
@@ -1250,11 +1267,11 @@
         "url": "https://news.google.com/rss/search?q=%28CBP501+OR+%22CBP-501%22+OR+%22FUJI-PanC01%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-16T00:19:04.992Z",
-        "lastSuccessAt": "2026-12-16T00:19:04.992Z",
+        "lastAttemptAt": "2026-12-17T10:56:19.201Z",
+        "lastSuccessAt": "2026-12-17T10:56:19.201Z",
         "etag": null,
         "lastModified": null,
-        "hash": "b8a6a64ba49c3d21be787d5ddc8fd62f104a952e581aec53ae1b8df9273f274f",
+        "hash": "c84c3eea056867971a368fcc225eea4f9bf2ecfbabc25d83779cbcd1f631b01f",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
@@ -1308,11 +1325,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22CanBas%22+%28pharma+OR+oncology+OR+pancreatic+OR+CBP501%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-16T00:19:04.992Z",
-        "lastSuccessAt": "2026-12-16T00:19:04.992Z",
+        "lastAttemptAt": "2026-12-17T10:56:19.201Z",
+        "lastSuccessAt": "2026-12-17T10:56:19.201Z",
         "etag": null,
         "lastModified": null,
-        "hash": "7b1a1a4c64ad80577716d7119ec0523f05847846b2bc4efcc9d3a3ffa951784c",
+        "hash": "85549f22485a696d20fb75bdfae043b3c8baf007ed711d473d07deb2d93b7939",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
@@ -1366,11 +1383,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28CBP501+OR+%22FUJI-PanC01%22%29+%28CTIS+OR+trial+OR+essai+OR+Studie+OR+ensayo+OR+sperimentazione+OR+Europe%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-16T00:19:04.992Z",
-        "lastSuccessAt": "2026-12-16T00:19:04.992Z",
+        "lastAttemptAt": "2026-12-17T10:56:19.201Z",
+        "lastSuccessAt": "2026-12-17T10:56:19.201Z",
         "etag": null,
         "lastModified": null,
-        "hash": "306683d6a663520fabcee8b6aaf16783ad38a5880a8c10a6598cf7e0c42a56ef",
+        "hash": "09862260dbee51e69ae47f5ec41e9f249e88dd902c3a5827793ee8e576b0bc75",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1402,27 +1419,27 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4575.T?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T00:19:04.992Z",
-        "lastSuccessAt": "2026-12-16T00:19:04.992Z",
+        "lastAttemptAt": "2026-12-17T10:56:19.201Z",
+        "lastSuccessAt": "2026-12-17T10:56:19.201Z",
         "etag": null,
         "lastModified": null,
-        "hash": "1656133c00bc86275bf839804f99d50a8fc511012f6d587f1d14a61d8513ae25",
+        "hash": "85356c64bb7343142d1053edde4eb7ba3a3ba2cc4bef16b81e09cf3a280d953e",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/4575.T?range=3mo&interval=1d&events=history",
             "title": "無料市場データ（Yahoo Finance chart）",
-            "original": "{\"ticker\":\"4575.T\",\"last\":505,\"first\":719,\"ma20\":610.95,\"avgVol\":352716.6666666667,\"vol\":756025,\"points\":60}",
+            "original": "{\"ticker\":\"4575.T\",\"last\":535,\"first\":739,\"ma20\":604.25,\"avgVol\":358553.3333333333,\"vol\":767560,\"points\":60}",
             "page": "Yahoo Finance chart API",
             "publisher": "Yahoo Finance",
             "kind": "market",
             "foreign": false,
-            "publishedAt": "2026-12-16T00:00:00.000Z",
+            "publishedAt": "2026-12-17T00:00:00.000Z",
             "market": {
-              "last": 505,
-              "first": 719,
-              "ma20": 610.95,
-              "avgVol": 352716.6666666667,
-              "vol": 756025,
+              "last": 535,
+              "first": 739,
+              "ma20": 604.25,
+              "avgVol": 358553.3333333333,
+              "vol": 767560,
               "points": 60
             }
           }
@@ -1548,18 +1565,18 @@
       {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4575.T?range=3mo&interval=1d&events=history",
         "title": "無料市場データ（Yahoo Finance chart）",
-        "original": "{\"ticker\":\"4575.T\",\"last\":505,\"first\":719,\"ma20\":610.95,\"avgVol\":352716.6666666667,\"vol\":756025,\"points\":60}",
+        "original": "{\"ticker\":\"4575.T\",\"last\":535,\"first\":739,\"ma20\":604.25,\"avgVol\":358553.3333333333,\"vol\":767560,\"points\":60}",
         "page": "Yahoo Finance chart API",
         "publisher": "Yahoo Finance",
         "kind": "market",
         "foreign": false,
-        "publishedAt": "2026-12-16T00:00:00.000Z",
+        "publishedAt": "2026-12-17T00:00:00.000Z",
         "market": {
-          "last": 505,
-          "first": 719,
-          "ma20": 610.95,
-          "avgVol": 352716.6666666667,
-          "vol": 756025,
+          "last": 535,
+          "first": 739,
+          "ma20": 604.25,
+          "avgVol": 358553.3333333333,
+          "vol": 767560,
           "points": 60
         },
         "sourceId": "market",
@@ -1900,23 +1917,23 @@
         "evidence": {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4575.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4575.T\",\"last\":505,\"first\":719,\"ma20\":610.95,\"avgVol\":352716.6666666667,\"vol\":756025,\"points\":60}",
+          "original": "{\"ticker\":\"4575.T\",\"last\":535,\"first\":739,\"ma20\":604.25,\"avgVol\":358553.3333333333,\"vol\":767560,\"points\":60}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-16T00:00:00.000Z",
+          "publishedAt": "2026-12-17T00:00:00.000Z",
           "market": {
-            "last": 505,
-            "first": 719,
-            "ma20": 610.95,
-            "avgVol": 352716.6666666667,
-            "vol": 756025,
+            "last": 535,
+            "first": 739,
+            "ma20": 604.25,
+            "avgVol": 358553.3333333333,
+            "vol": 767560,
             "points": 60
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-16T00:00:00.000Z"
+          "asOf": "2026-12-17T00:00:00.000Z"
         }
       },
       {
@@ -1982,9 +1999,9 @@
     "sources": {
       "ir": {
         "result": "success",
-        "dataResult": "changed",
-        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
-        "lastSuccessAt": "2026-12-16T15:21:16.875Z",
+        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-17T10:56:15.157Z",
+        "lastSuccessAt": "2026-12-17T10:56:15.157Z",
         "snapshotHash": "0450ddc419fb53f09373bb3d59f61eec1e6c6572aae04c99aea9f390e5229ff3",
         "error": null,
         "coverage": "2025年以降の公開IR一覧。過去取得分も保持"
@@ -1992,8 +2009,8 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
-        "lastSuccessAt": "2026-12-16T15:21:16.875Z",
+        "lastAttemptAt": "2026-12-17T10:56:15.157Z",
+        "lastSuccessAt": "2026-12-17T10:56:15.157Z",
         "snapshotHash": "ba13f94f978bd1f9efa825e155affb209e45cf76e037bf65e16a5f9142c03bf8",
         "error": null,
         "coverage": "20261215〜20261217（全ページ・過去取得分保持）"
@@ -2001,8 +2018,8 @@
       "ctis": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
-        "lastSuccessAt": "2026-12-16T15:21:15.430Z",
+        "lastAttemptAt": "2026-12-17T10:56:15.157Z",
+        "lastSuccessAt": "2026-12-17T10:56:13.677Z",
         "snapshotHash": "707bd76dc68b646c498a725b77dd4ac31d02b3403b241a0ee3ca114e63a12d30",
         "error": null,
         "coverage": "既存のCTIS取得結果と照合。国・施設情報（同じ取得で通信を重複しない）"
@@ -2010,8 +2027,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-16T15:21:16.875Z",
-        "lastSuccessAt": "2026-12-16T15:21:16.875Z",
+        "lastAttemptAt": "2026-12-17T10:56:15.157Z",
+        "lastSuccessAt": "2026-12-17T10:56:15.157Z",
         "snapshotHash": "8277944d9b8fdf525121f01d341e3d7daefc753412293152d425f66b52c07802",
         "error": null,
         "coverage": "スポンサー名CanBasの公開試験。FUJI-PanC01との対応は未確認"
@@ -2019,22 +2036,22 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-16T15:21:16.875Z",
+      "lastAttemptAt": "2026-12-17T10:56:15.157Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-14T20:45:28.101Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-17T10:56:15.157Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921320/00.pdf": "2026-12-16T15:21:16.875Z",
-        "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-14T20:45:28.101Z",
+        "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-17T10:56:15.157Z",
         "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-12-16T00:18:59.682Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-16T00:18:59.682Z",
         "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-12-16T15:21:16.875Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-12-16T15:21:16.875Z",
-        "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-16T00:18:59.682Z",
+        "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-17T10:56:15.157Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-12-16T15:21:16.875Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-12-16T15:21:16.875Z",
         "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-12-16T15:21:16.875Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-16T00:18:59.682Z",
-        "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-16T00:18:59.682Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": "2026-12-16T00:18:59.682Z"
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-17T10:56:15.157Z",
+        "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-17T10:56:15.157Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": "2026-12-17T10:56:15.157Z"
       },
       "error": null
     }
