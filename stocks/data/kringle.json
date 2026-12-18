@@ -7,9 +7,9 @@
   "percent": 63,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-16",
-  "updatedAt": "2026-12-17T11:16:26.357Z",
-  "lastCheckedAt": "2026-12-17T11:16:26.357Z",
+  "deltaDay": "2026-12-17",
+  "updatedAt": "2026-12-18T10:49:47.578Z",
+  "lastCheckedAt": "2026-12-18T10:49:47.578Z",
   "status": "updated",
   "metrics": {
     "overseas": {
@@ -74,6 +74,30 @@
           "sourceId": "claris",
           "retrievalStatus": "success",
           "asOf": "2026-10-11"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
@@ -282,6 +306,30 @@
           "sourceId": "claris",
           "retrievalStatus": "success",
           "asOf": "2026-10-11"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
@@ -499,6 +547,30 @@
           "asOf": "2026-10-11"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
           "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
           "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
@@ -714,6 +786,30 @@
           "asOf": "2026-10-11"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
           "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
           "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
@@ -864,33 +960,33 @@
         {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4884.T\",\"last\":694,\"first\":458,\"ma20\":613.05,\"avgVol\":436040,\"vol\":499420,\"points\":60}",
+          "original": "{\"ticker\":\"4884.T\",\"last\":681,\"first\":487,\"ma20\":618.35,\"avgVol\":439435,\"vol\":500180,\"points\":60}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-17T00:00:00.000Z",
+          "publishedAt": "2026-12-18T00:00:00.000Z",
           "market": {
-            "last": 694,
-            "first": 458,
-            "ma20": 613.05,
-            "avgVol": 436040,
-            "vol": 499420,
+            "last": 681,
+            "first": 487,
+            "ma20": 618.35,
+            "avgVol": 439435,
+            "vol": 500180,
             "points": 60
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-17T00:00:00.000Z"
+          "asOf": "2026-12-18T00:00:00.000Z"
         }
       ],
       "reason": "直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。",
       "status": "evaluated",
       "market": {
-        "last": 694,
-        "first": 458,
-        "ma20": 613.05,
-        "avgVol": 436040,
-        "vol": 499420,
+        "last": 681,
+        "first": 487,
+        "ma20": 618.35,
+        "avgVol": 439435,
+        "vol": 500180,
         "points": 60
       },
       "positiveScore": 16,
@@ -1148,7 +1244,10 @@
     "e928e101742a463fc743186cc6d96f225e90a02132e7b99859704697f1c44f7c",
     "f2cb6428d73f710a6b1b69b52b64e942815146fa9f7473e0e3294fdcd9096263",
     "05bfbf0e9a7ecb62f9fdf5056f64d6d212fa07a9e09b112e2205e8dbd755fbe0",
-    "10976b33aa0480ccf477062bc8ce9273022283dcb802ff15d4ea2a9c5151980a"
+    "10976b33aa0480ccf477062bc8ce9273022283dcb802ff15d4ea2a9c5151980a",
+    "04d70e87240870657497ba07794f2923eec444e7195c9123705d0642afb9c6fe",
+    "1cb48bcd1530b374c084d9b2c0c123fa8faf8ae25c2f68d82baec77db91a51a1",
+    "560fbdec464314794cfc16729c4e5a9ce88d5603538954b08b7634592380d3b7"
   ],
   "history": [
     {
@@ -1294,6 +1393,22 @@
     {
       "day": "2026-12-17",
       "at": "2026-12-17T11:16:26.357Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-18",
+      "at": "2026-12-18T10:49:47.578Z",
       "total": null,
       "subtotal": 38,
       "assessed": 3,
@@ -1628,11 +1743,11 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
-        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
+        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
+        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
         "etag": null,
-        "lastModified": "Wed, 16 Dec 2026 21:00:00 GMT",
-        "hash": "990e6b82d3e5c1117a70623db69ab2e7cbc4315829abcdfa5e4b44a39a8aa232",
+        "lastModified": "Thu, 17 Dec 2026 17:13:00 GMT",
+        "hash": "6369b607aa79ea4c5fe692ee757d6885e79d38162846a3e00329ad434ef75f95",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1644,8 +1759,8 @@
         "url": "https://www.clarisbio.com/news/press-releases/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
-        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
+        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
+        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
         "etag": null,
         "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
         "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
@@ -1762,14 +1877,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-19",
+        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-20",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-16T15:39:49.355Z",
-        "lastSuccessAt": "2026-12-16T15:39:49.355Z",
+        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
+        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
         "etag": null,
         "lastModified": null,
-        "hash": "0984f4b823825453494f7c2b7a96ab6d26458277ec3e960217f043a9f5219f44",
+        "hash": "748154d1d46cc74057cfa48348078e56911a0d4c5fec503e07669e927fa433f4",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1780,8 +1895,8 @@
         "kind": "regulator",
         "url": "https://clinicaltrials.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
-        "lastSuccessAt": "2026-12-17T11:16:22.134Z",
+        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
+        "lastSuccessAt": "2026-12-18T10:49:41.670Z",
         "error": null,
         "items": [],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
@@ -1792,12 +1907,33 @@
         "url": "https://news.google.com/rss/search?q=%28%22Kringle+Pharma%22+OR+%22Kringle+Pharmaceuticals%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
-        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
+        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
+        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
         "etag": null,
         "lastModified": null,
-        "hash": "58da3ee5e5f7bfdd5b2a7a4f85e8959fed64277d880a3b299f12516a025e3ab9",
+        "hash": "59a3fa8b6429b24eaaede5a5fb00337c0d30c6d342e2bcc0b283b25b1882ea48",
         "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+            "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+            "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Yahoo Finance UK",
+            "publisherURL": "https://uk.finance.yahoo.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-16T15:29:03.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
           {
             "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
             "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
@@ -1903,7 +2039,7 @@
           }
         ],
         "details": {},
-        "matchCount": 5,
+        "matchCount": 6,
         "error": null,
         "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
         "group": "company",
@@ -1914,9 +2050,9 @@
           "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
           "locale": "en-US",
           "windowDays": 90,
-          "received": 2,
-          "accepted": 2,
-          "retained": 2,
+          "received": 3,
+          "accepted": 3,
+          "retained": 3,
           "excluded": {
             "unrelated": 0,
             "date": 0,
@@ -1932,11 +2068,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28HGF+OR+%22hepatocyte+growth+factor%22+OR+%22KP-100%22%29+%28Kringle+OR+Claris+OR+%22CSB-001%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
-        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
+        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
+        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
         "etag": null,
         "lastModified": null,
-        "hash": "6b34d271d85bfa89b020cd39e4ee8811c4a038e4b50d0b45e1768b414c0c61d5",
+        "hash": "e9bb7b9b49bd83cf86d7990e12be240d504598c15439637ba01128e7ebf5fbbf",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1968,11 +2104,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Claris+Bio%22+OR+%22Claris+Biotherapeutics%22+OR+%22CSB-001%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
-        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
+        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
+        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
         "etag": null,
         "lastModified": null,
-        "hash": "d92402f6aa40a571730c1a77309be70fee23c63e01162fdec132b4f3afd95c0f",
+        "hash": "ae8f85686432aa364c0e509878779b1413bcab3d65c94f3d6d8524b60ace7a22",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
@@ -2107,27 +2243,27 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-17T11:16:26.357Z",
-        "lastSuccessAt": "2026-12-17T11:16:26.357Z",
+        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
+        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
         "etag": null,
         "lastModified": null,
-        "hash": "0f72e7d3f3db2f0e5a888704537fca60a9a81f903675629652218c2e0e75b643",
+        "hash": "c01d630b5a906ca000563416ebeb4cc30fb5404cf6083cd2dba9a56607b461c8",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
             "title": "無料市場データ（Yahoo Finance chart）",
-            "original": "{\"ticker\":\"4884.T\",\"last\":694,\"first\":458,\"ma20\":613.05,\"avgVol\":436040,\"vol\":499420,\"points\":60}",
+            "original": "{\"ticker\":\"4884.T\",\"last\":681,\"first\":487,\"ma20\":618.35,\"avgVol\":439435,\"vol\":500180,\"points\":60}",
             "page": "Yahoo Finance chart API",
             "publisher": "Yahoo Finance",
             "kind": "market",
             "foreign": false,
-            "publishedAt": "2026-12-17T00:00:00.000Z",
+            "publishedAt": "2026-12-18T00:00:00.000Z",
             "market": {
-              "last": 694,
-              "first": 458,
-              "ma20": 613.05,
-              "avgVol": 436040,
-              "vol": 499420,
+              "last": 681,
+              "first": 487,
+              "ma20": 618.35,
+              "avgVol": 439435,
+              "vol": 500180,
               "points": 60
             }
           }
@@ -2197,21 +2333,44 @@
       {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "title": "無料市場データ（Yahoo Finance chart）",
-        "original": "{\"ticker\":\"4884.T\",\"last\":694,\"first\":458,\"ma20\":613.05,\"avgVol\":436040,\"vol\":499420,\"points\":60}",
+        "original": "{\"ticker\":\"4884.T\",\"last\":681,\"first\":487,\"ma20\":618.35,\"avgVol\":439435,\"vol\":500180,\"points\":60}",
         "page": "Yahoo Finance chart API",
         "publisher": "Yahoo Finance",
         "kind": "market",
         "foreign": false,
-        "publishedAt": "2026-12-17T00:00:00.000Z",
+        "publishedAt": "2026-12-18T00:00:00.000Z",
         "market": {
-          "last": 694,
-          "first": 458,
-          "ma20": 613.05,
-          "avgVol": 436040,
-          "vol": 499420,
+          "last": 681,
+          "first": 487,
+          "ma20": 618.35,
+          "avgVol": 439435,
+          "vol": 500180,
           "points": 60
         },
         "sourceId": "market",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+        "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+        "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Yahoo Finance UK",
+        "publisherURL": "https://uk.finance.yahoo.com/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-12-16T15:29:03.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-company",
         "retrievalStatus": "success"
       },
       {
@@ -2497,23 +2656,51 @@
         "evidence": {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4884.T\",\"last\":694,\"first\":458,\"ma20\":613.05,\"avgVol\":436040,\"vol\":499420,\"points\":60}",
+          "original": "{\"ticker\":\"4884.T\",\"last\":681,\"first\":487,\"ma20\":618.35,\"avgVol\":439435,\"vol\":500180,\"points\":60}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-17T00:00:00.000Z",
+          "publishedAt": "2026-12-18T00:00:00.000Z",
           "market": {
-            "last": 694,
-            "first": 458,
-            "ma20": 613.05,
-            "avgVol": 436040,
-            "vol": 499420,
+            "last": 681,
+            "first": 487,
+            "ma20": 618.35,
+            "avgVol": 439435,
+            "vol": 500180,
             "points": 60
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-17T00:00:00.000Z"
+          "asOf": "2026-12-18T00:00:00.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
         }
       },
       {
@@ -2744,26 +2931,26 @@
     "sources": {
       "ir": {
         "result": "success",
-        "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
-        "lastSuccessAt": "2026-12-17T11:16:22.134Z",
-        "snapshotHash": "1921c750a272cbdac77670f6d5bf7936af95f85f6c3cc73778b5f13b2da9bae0",
+        "dataResult": "changed",
+        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
+        "lastSuccessAt": "2026-12-18T10:49:41.670Z",
+        "snapshotHash": "56fc002193147729a261a21cd9fc95145b57a89e2952f60fac931469b1b8c4a3",
         "error": null,
         "coverage": "2025年以降の公式IR公開一覧"
       },
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
-        "lastSuccessAt": "2026-12-17T11:16:22.134Z",
+        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
+        "lastSuccessAt": "2026-12-18T10:49:41.670Z",
         "snapshotHash": "f006c8fe10e097458a2f2637790c9a54b7932d500a3ad2eab1a6b780693848b1",
         "error": null,
-        "coverage": "20261215〜20261217（全ページ確認・過去取得分を保持）"
+        "coverage": "20261216〜20261218（全ページ確認・過去取得分を保持）"
       },
       "jrct": {
         "result": "failed",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
+        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
         "lastSuccessAt": "2026-12-04T05:35:50.166Z",
         "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
         "error": "公式情報源がHTTP 503を返しました。",
@@ -2772,8 +2959,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-17T11:16:22.134Z",
-        "lastSuccessAt": "2026-12-17T11:16:22.134Z",
+        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
+        "lastSuccessAt": "2026-12-18T10:49:41.670Z",
         "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
         "error": null,
         "coverage": "対象2試験の公開JSON"
@@ -2781,13 +2968,13 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-17T11:16:22.134Z",
+      "lastAttemptAt": "2026-12-18T10:49:41.670Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-17T11:16:22.134Z",
-        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-17T11:16:22.134Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-17T11:16:22.134Z",
-        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-17T11:16:22.134Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-17T11:16:22.134Z"
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-18T10:49:41.670Z",
+        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-18T10:49:41.670Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-18T10:49:41.670Z",
+        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-18T10:49:41.670Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-18T10:49:41.670Z"
       },
       "error": null
     }

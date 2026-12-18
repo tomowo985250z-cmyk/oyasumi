@@ -2434,23 +2434,34 @@
               "開示日時": "2026-05-11T00:00:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "yuho_3019151",
+            "title": "2026年9月期 有価証券報告書",
+            "category": "決算・IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/yuho_pdf/S100ZP42/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-18T00:00:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "1921c750a272cbdac77670f6d5bf7936af95f85f6c3cc73778b5f13b2da9bae0",
-      "observedAt": "2026-12-16T00:47:32.651Z",
+      "hash": "56fc002193147729a261a21cd9fc95145b57a89e2952f60fac931469b1b8c4a3",
+      "observedAt": "2026-12-18T10:49:41.670Z",
       "latestChanges": [
         {
-          "id": "9f76eecbfba086e12e6cca6b",
+          "id": "6b8f8524a330e6e7671d4dc6",
           "source": "ir",
-          "entityId": "pr_2929462",
-          "title": "2026年9月期 通期決算レポート更新のお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf",
+          "entityId": "yuho_3019151",
+          "title": "2026年9月期 有価証券報告書",
+          "url": "https://ssl4.eir-parts.net/doc/4884/yuho_pdf/S100ZP42/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-16T00:47:32.651Z"
+          "confirmedAt": "2026-12-18T10:49:41.670Z"
         }
       ]
     },
@@ -3477,6 +3488,18 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-16T00:47:32.651Z"
+    },
+    {
+      "id": "6b8f8524a330e6e7671d4dc6",
+      "source": "ir",
+      "entityId": "yuho_3019151",
+      "title": "2026年9月期 有価証券報告書",
+      "url": "https://ssl4.eir-parts.net/doc/4884/yuho_pdf/S100ZP42/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-18T10:49:41.670Z"
     }
   ],
   "automation": {
