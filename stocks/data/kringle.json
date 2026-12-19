@@ -7,10 +7,10 @@
   "percent": 63,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-17",
+  "deltaDay": "2026-12-18",
   "updatedAt": "2026-12-18T10:49:47.578Z",
-  "lastCheckedAt": "2026-12-18T10:49:47.578Z",
-  "status": "updated",
+  "lastCheckedAt": "2026-12-19T10:20:45.767Z",
+  "status": "unchanged",
   "metrics": {
     "overseas": {
       "score": 10,
@@ -1421,6 +1421,22 @@
         "novelty": null
       },
       "percent": 63
+    },
+    {
+      "day": "2026-12-19",
+      "at": "2026-12-19T10:20:45.767Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
     }
   ],
   "assessmentRevisions": [
@@ -1743,11 +1759,11 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
-        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
+        "lastAttemptAt": "2026-12-19T10:20:45.767Z",
+        "lastSuccessAt": "2026-12-19T10:20:45.767Z",
         "etag": null,
-        "lastModified": "Thu, 17 Dec 2026 17:13:00 GMT",
-        "hash": "6369b607aa79ea4c5fe692ee757d6885e79d38162846a3e00329ad434ef75f95",
+        "lastModified": "Fri, 18 Dec 2026 16:53:00 GMT",
+        "hash": "0c0f8a50c36e21f9e994989edba93d2a501708621f328daa2c3e6077b3fa1877",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1759,8 +1775,8 @@
         "url": "https://www.clarisbio.com/news/press-releases/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
-        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
+        "lastAttemptAt": "2026-12-19T10:20:45.767Z",
+        "lastSuccessAt": "2026-12-19T10:20:45.767Z",
         "etag": null,
         "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
         "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
@@ -1877,14 +1893,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-20",
+        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-21",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
-        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
+        "lastAttemptAt": "2026-12-19T10:20:45.767Z",
+        "lastSuccessAt": "2026-12-19T10:20:45.767Z",
         "etag": null,
         "lastModified": null,
-        "hash": "748154d1d46cc74057cfa48348078e56911a0d4c5fec503e07669e927fa433f4",
+        "hash": "8ebc7892368cbd3cd5ea29119079b6658b1e54722f24c93b0155bfc964b93868",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1895,8 +1911,8 @@
         "kind": "regulator",
         "url": "https://clinicaltrials.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
-        "lastSuccessAt": "2026-12-18T10:49:41.670Z",
+        "lastAttemptAt": "2026-12-19T10:20:41.172Z",
+        "lastSuccessAt": "2026-12-19T10:20:41.172Z",
         "error": null,
         "items": [],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
@@ -1907,11 +1923,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Kringle+Pharma%22+OR+%22Kringle+Pharmaceuticals%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
-        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
+        "lastAttemptAt": "2026-12-19T10:20:45.767Z",
+        "lastSuccessAt": "2026-12-19T10:20:45.767Z",
         "etag": null,
         "lastModified": null,
-        "hash": "59a3fa8b6429b24eaaede5a5fb00337c0d30c6d342e2bcc0b283b25b1882ea48",
+        "hash": "e4d5175a239f406c075ed24a734a742e7f00ec505bf76c7f01e9a0ff2b6070e3",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
@@ -2068,11 +2084,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28HGF+OR+%22hepatocyte+growth+factor%22+OR+%22KP-100%22%29+%28Kringle+OR+Claris+OR+%22CSB-001%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
-        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
+        "lastAttemptAt": "2026-12-19T10:20:45.767Z",
+        "lastSuccessAt": "2026-12-19T10:20:45.767Z",
         "etag": null,
         "lastModified": null,
-        "hash": "e9bb7b9b49bd83cf86d7990e12be240d504598c15439637ba01128e7ebf5fbbf",
+        "hash": "2880e80e4f8b5c33e9e1cb428f25449dfa908e39bc7ba861f923a5ca8c5e071b",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -2104,11 +2120,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Claris+Bio%22+OR+%22Claris+Biotherapeutics%22+OR+%22CSB-001%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
-        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
+        "lastAttemptAt": "2026-12-19T10:20:45.767Z",
+        "lastSuccessAt": "2026-12-19T10:20:45.767Z",
         "etag": null,
         "lastModified": null,
-        "hash": "ae8f85686432aa364c0e509878779b1413bcab3d65c94f3d6d8524b60ace7a22",
+        "hash": "791ee10527f538b6e353662bd1815088417d1a5105f741f6a6ab0b18eac48bda",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
@@ -2243,11 +2259,11 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-18T10:49:47.578Z",
-        "lastSuccessAt": "2026-12-18T10:49:47.578Z",
+        "lastAttemptAt": "2026-12-19T10:20:45.767Z",
+        "lastSuccessAt": "2026-12-19T10:20:45.767Z",
         "etag": null,
         "lastModified": null,
-        "hash": "c01d630b5a906ca000563416ebeb4cc30fb5404cf6083cd2dba9a56607b461c8",
+        "hash": "2d6d7efd2c21fbbfd7b796028d7090b828b35426fe434234c812925b791d0ac4",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
@@ -2931,9 +2947,9 @@
     "sources": {
       "ir": {
         "result": "success",
-        "dataResult": "changed",
-        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
-        "lastSuccessAt": "2026-12-18T10:49:41.670Z",
+        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-19T10:20:41.172Z",
+        "lastSuccessAt": "2026-12-19T10:20:41.172Z",
         "snapshotHash": "56fc002193147729a261a21cd9fc95145b57a89e2952f60fac931469b1b8c4a3",
         "error": null,
         "coverage": "2025年以降の公式IR公開一覧"
@@ -2941,16 +2957,16 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
-        "lastSuccessAt": "2026-12-18T10:49:41.670Z",
+        "lastAttemptAt": "2026-12-19T10:20:41.172Z",
+        "lastSuccessAt": "2026-12-19T10:20:41.172Z",
         "snapshotHash": "f006c8fe10e097458a2f2637790c9a54b7932d500a3ad2eab1a6b780693848b1",
         "error": null,
-        "coverage": "20261216〜20261218（全ページ確認・過去取得分を保持）"
+        "coverage": "20261217〜20261219（全ページ確認・過去取得分を保持）"
       },
       "jrct": {
         "result": "failed",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
+        "lastAttemptAt": "2026-12-19T10:20:41.172Z",
         "lastSuccessAt": "2026-12-04T05:35:50.166Z",
         "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
         "error": "公式情報源がHTTP 503を返しました。",
@@ -2959,8 +2975,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-18T10:49:41.670Z",
-        "lastSuccessAt": "2026-12-18T10:49:41.670Z",
+        "lastAttemptAt": "2026-12-19T10:20:41.172Z",
+        "lastSuccessAt": "2026-12-19T10:20:41.172Z",
         "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
         "error": null,
         "coverage": "対象2試験の公開JSON"
@@ -2968,13 +2984,13 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-18T10:49:41.670Z",
+      "lastAttemptAt": "2026-12-19T10:20:41.172Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-18T10:49:41.670Z",
-        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-18T10:49:41.670Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-18T10:49:41.670Z",
-        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-18T10:49:41.670Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-18T10:49:41.670Z"
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-19T10:20:41.172Z",
+        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-19T10:20:41.172Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-19T10:20:41.172Z",
+        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-19T10:20:41.172Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-19T10:20:41.172Z"
       },
       "error": null
     }
