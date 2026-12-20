@@ -7,9 +7,9 @@
   "percent": 53,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-18",
+  "deltaDay": "2026-12-19",
   "updatedAt": "2026-12-18T10:30:17.386Z",
-  "lastCheckedAt": "2026-12-19T09:59:49.087Z",
+  "lastCheckedAt": "2026-12-20T10:05:10.753Z",
   "status": "unchanged",
   "metrics": {
     "overseas": {
@@ -573,6 +573,22 @@
         "novelty": null
       },
       "percent": 53
+    },
+    {
+      "day": "2026-12-20",
+      "at": "2026-12-20T10:05:10.753Z",
+      "total": null,
+      "subtotal": 32,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 11,
+        "industry": 13,
+        "development": 8,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 53
     }
   ],
   "assessmentRevisions": [
@@ -1001,8 +1017,8 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T09:59:49.087Z",
-        "lastSuccessAt": "2026-12-19T09:59:49.087Z",
+        "lastAttemptAt": "2026-12-20T10:05:10.753Z",
+        "lastSuccessAt": "2026-12-20T10:05:10.753Z",
         "etag": null,
         "lastModified": "Fri, 18 Dec 2026 16:53:00 GMT",
         "hash": "0c0f8a50c36e21f9e994989edba93d2a501708621f328daa2c3e6077b3fa1877",
@@ -1017,11 +1033,11 @@
         "url": "https://stemline.com/news-and-media/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T09:59:49.087Z",
-        "lastSuccessAt": "2026-12-19T09:59:49.087Z",
+        "lastAttemptAt": "2026-12-20T10:05:10.753Z",
+        "lastSuccessAt": "2026-12-20T10:05:10.753Z",
         "etag": null,
         "lastModified": null,
-        "hash": "84b414c4b636027f17d86319e9f77888694733a6bd470150cafd7284a5a46013",
+        "hash": "e79406c4190a00e3655f8a0e9de80e8a6a098a8d426a9a009412f948a7228e2d",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1030,11 +1046,11 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-21",
+        "url": "https://api.crossref.org/works?query.title=CBP501&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-22",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T09:59:49.087Z",
-        "lastSuccessAt": "2026-12-19T09:59:49.087Z",
+        "lastAttemptAt": "2026-12-20T10:05:10.753Z",
+        "lastSuccessAt": "2026-12-20T10:05:10.753Z",
         "etag": null,
         "lastModified": null,
         "hash": "464be54ded7b96446ab288162070398ef35de9b4fe6ba7ff6ce76e6fbe524f5d",
@@ -1133,8 +1149,8 @@
         "kind": "regulator",
         "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511500-16-01",
         "result": "success",
-        "lastAttemptAt": "2026-12-19T09:59:43.670Z",
-        "lastSuccessAt": "2026-12-19T09:59:42.285Z",
+        "lastAttemptAt": "2026-12-20T10:05:07.713Z",
+        "lastSuccessAt": "2026-12-20T10:05:05.959Z",
         "error": null,
         "items": [
           {
@@ -1300,11 +1316,11 @@
         "url": "https://news.google.com/rss/search?q=%28CBP501+OR+%22CBP-501%22+OR+%22FUJI-PanC01%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-19T09:59:49.087Z",
-        "lastSuccessAt": "2026-12-19T09:59:49.087Z",
+        "lastAttemptAt": "2026-12-20T10:05:10.753Z",
+        "lastSuccessAt": "2026-12-20T10:05:10.753Z",
         "etag": null,
         "lastModified": null,
-        "hash": "05b8a01e023aaf7975983ba5e049d12b869f407616f52fecdeddd712db5120e3",
+        "hash": "97baa5fcba32c311a313e3a247d8a5a31b03107b37cd056292289ae964c8a929",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
@@ -1358,11 +1374,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22CanBas%22+%28pharma+OR+oncology+OR+pancreatic+OR+CBP501%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-19T09:59:49.087Z",
-        "lastSuccessAt": "2026-12-19T09:59:49.087Z",
+        "lastAttemptAt": "2026-12-20T10:05:10.753Z",
+        "lastSuccessAt": "2026-12-20T10:05:10.753Z",
         "etag": null,
         "lastModified": null,
-        "hash": "869e4d5a3f2f27b92e279beac60f46cfe970926e4cf5ed4d7ac43e903bb6b1c4",
+        "hash": "4d55d63c9c3e892ac5db40cb912d90ebd1a701e8258efc400d751946eabf3254",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOEkyWnJ3QVVoRU5xWWFmOHhoaVMyVGdYdjItckh1RWE0aVpCazdNOEJmUWJQaTliUS1Vbmljc0FMLVhiRUFCYkpRaVNwb29MeGlScnFFbDU1bFhKbm5wWFlHUVJFUmdCb3lHVEJUYVZUUlZRTS15SXluZG54M0FXVjNHOEY2NEJSeHNMX0FtQQ?oc=5",
@@ -1416,11 +1432,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28CBP501+OR+%22FUJI-PanC01%22%29+%28CTIS+OR+trial+OR+essai+OR+Studie+OR+ensayo+OR+sperimentazione+OR+Europe%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-19T09:59:49.087Z",
-        "lastSuccessAt": "2026-12-19T09:59:49.087Z",
+        "lastAttemptAt": "2026-12-20T10:05:10.753Z",
+        "lastSuccessAt": "2026-12-20T10:05:10.753Z",
         "etag": null,
         "lastModified": null,
-        "hash": "e9e4ef9c2bf6729751ef8deb3759c8a8548fc1a13280b1ed2bf343b8840cc184",
+        "hash": "b792cfdf01c9e9ae0593ee38445c6e291d9aa8d45bb2d2bfa846507d9ae3c2ec",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1452,11 +1468,11 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4575.T?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T09:59:49.087Z",
-        "lastSuccessAt": "2026-12-19T09:59:49.087Z",
+        "lastAttemptAt": "2026-12-20T10:05:10.753Z",
+        "lastSuccessAt": "2026-12-20T10:05:10.753Z",
         "etag": null,
         "lastModified": null,
-        "hash": "6018328851745c48adbc4954e0f74441521dfc6b9dfe1af4d5ca7cf402aebf5e",
+        "hash": "851658f0aba5e052c310e4ff997fdf7049b54a226b5bdf10b9907114c4e65d9e",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/4575.T?range=3mo&interval=1d&events=history",
@@ -2033,8 +2049,8 @@
       "ir": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-19T09:59:43.670Z",
-        "lastSuccessAt": "2026-12-19T09:59:43.670Z",
+        "lastAttemptAt": "2026-12-20T10:05:07.713Z",
+        "lastSuccessAt": "2026-12-20T10:05:07.713Z",
         "snapshotHash": "0450ddc419fb53f09373bb3d59f61eec1e6c6572aae04c99aea9f390e5229ff3",
         "error": null,
         "coverage": "2025年以降の公開IR一覧。過去取得分も保持"
@@ -2042,17 +2058,17 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-19T09:59:43.670Z",
-        "lastSuccessAt": "2026-12-19T09:59:43.670Z",
+        "lastAttemptAt": "2026-12-20T10:05:07.713Z",
+        "lastSuccessAt": "2026-12-20T10:05:07.713Z",
         "snapshotHash": "ba13f94f978bd1f9efa825e155affb209e45cf76e037bf65e16a5f9142c03bf8",
         "error": null,
-        "coverage": "20261217〜20261219（全ページ・過去取得分保持）"
+        "coverage": "20261218〜20261220（全ページ・過去取得分保持）"
       },
       "ctis": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-19T09:59:43.670Z",
-        "lastSuccessAt": "2026-12-19T09:59:42.285Z",
+        "lastAttemptAt": "2026-12-20T10:05:07.713Z",
+        "lastSuccessAt": "2026-12-20T10:05:05.959Z",
         "snapshotHash": "707bd76dc68b646c498a725b77dd4ac31d02b3403b241a0ee3ca114e63a12d30",
         "error": null,
         "coverage": "既存のCTIS取得結果と照合。国・施設情報（同じ取得で通信を重複しない）"
@@ -2060,8 +2076,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-19T09:59:43.670Z",
-        "lastSuccessAt": "2026-12-19T09:59:43.670Z",
+        "lastAttemptAt": "2026-12-20T10:05:07.713Z",
+        "lastSuccessAt": "2026-12-20T10:05:07.713Z",
         "snapshotHash": "8277944d9b8fdf525121f01d341e3d7daefc753412293152d425f66b52c07802",
         "error": null,
         "coverage": "スポンサー名CanBasの公開試験。FUJI-PanC01との対応は未確認"
@@ -2069,19 +2085,19 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-19T09:59:43.670Z",
+      "lastAttemptAt": "2026-12-20T10:05:07.713Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-17T10:56:15.157Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-20T10:05:07.713Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921320/00.pdf": "2026-12-19T09:59:43.670Z",
-        "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-17T10:56:15.157Z",
+        "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-20T10:05:07.713Z",
         "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-12-18T10:30:12.311Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-18T10:30:12.311Z",
         "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-12-19T09:59:43.670Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-12-18T10:30:12.311Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-12-20T10:05:07.713Z",
         "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-19T09:59:43.670Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-12-18T10:30:12.311Z",
-        "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-12-18T10:30:12.311Z",
-        "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-12-18T10:30:12.311Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-12-20T10:05:07.713Z",
+        "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-12-20T10:05:07.713Z",
+        "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-12-20T10:05:07.713Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-19T09:59:43.670Z",
         "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-19T09:59:43.670Z",
         "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": "2026-12-19T09:59:43.670Z"
