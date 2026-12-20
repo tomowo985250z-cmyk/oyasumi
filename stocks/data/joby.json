@@ -7,9 +7,9 @@
   "percent": 46,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-18",
-  "updatedAt": "2026-12-19T10:44:54.228Z",
-  "lastCheckedAt": "2026-12-19T10:44:54.228Z",
+  "deltaDay": "2026-12-19",
+  "updatedAt": "2026-12-20T10:48:17.085Z",
+  "lastCheckedAt": "2026-12-20T10:48:17.085Z",
   "status": "updated",
   "metrics": {
     "overseas": {
@@ -223,6 +223,246 @@
           "asOf": "2026-11-05T08:00:00.000Z"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaXIwZ0Q4amh5VmNKOWtfVVhES0FHTzRwWWJfdWktRlg0djRzb18ycW51X3FmQm53aFkxNFh1YlJvQzVkUmhmRkQzVUI3WG0xWDAyQkpmQWJlRE5PcUNYTmVpQUJjZkhoU05DeTlSZ2ExNUJ6UFF1VFp3UC02SWdLYnB3NHJvaWk2Tk42STRnM21QUE5CUTlMeGp5aTRhM0g0WWs3OEZvbGs3UWoxMVJhcWZRTjZpbFVQUXo1LWxB0gHDAUFVX3lxTE1udXdaZlhtWEo2b3gtaWU4cTcyakwwN1lpYnNaZjhGd29nM3c0b0k5NGhLZTUxRHRLUDdzcEh2SGc2TmJEU1JLZng0ajVsSGx1V1lMbklGWWRiTExEV0pybUpyMzhmemVPYnZrZ2RLU0JVZ0dSc1VadXd6S3hPenNZMTFQSlg4M0lUNndxbUFxNW5TTGpQYTZTZEZCckJfdmpJMmUtM0M0NUs5V09BTXBZMUxMSHY4UUNEZDlNc0tjSjhuRQ?oc=5",
+          "title": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "original": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-20T04:44:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-20T04:44:45.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRm5qNlAtOVA0b1BxbllheElkTWxwQWQyOWhhNE04N08tbnRsN3MzU0UxUm92WXkzRV9lWVVqb1dpQ0M3ZmlyTnMzMzU5T0NEZHdFX0YwdUNlS2N3dllHUEZjOHJiQVZyRnJZdzZjckxxNEdwRlpjeXp4WXZaZ3hCMkNKNWFaNXlMaTdsWEJVdk1ja2h5WGhmaWY3UHpMV3FkSzhMNlIzTVhuS2pFVHZtRHpiTkNjZXkxQlJjRG1BeG01b2NKVDZkUkJETWg0THdnOUHSAdcBQVVfeXFMTkw1c0pDck45Q3h4T0J5U3RMRjNtOXplUnp5RC1Ic2U5bk55V2lEdWRSeHgtaWxrUnNpY2xndi1XbENEVFBzOE80YnUwaW8wVG5kSXZrcEdyb3NacVE2THZSclY0amdUV1B2a1NpdnJiSGVDQnF6VHBtVmdEQ3hQSGFMTVBlaFlBTVNENjdtTEZGb2VLSEs0QWdjVHNtQUhnczNDVm1SaEVxeXAzOUo4YW5IVnhySTNKTFFicHVJbzdtWEhKX2FXT3d3OUlNeXFDaXUyUGo0STg?oc=5",
+          "title": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "original": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Simply Wall St",
+          "publisherURL": "https://simplywall.st/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T01:11:50.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T01:11:50.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VRmRwRG9wbnZxWUVyc2VIVnZ6ejFXU0FzZzdfV09PeVJndnhwNmRHSC1YQnpxb08xcGF3cTFxMVRSWDhpQVpwLThlR2hpTURKTFM3elFlaWZzejhmeEtUMWZjanhxU2M2Vmg2enBlTXF1SVE?oc=5",
+          "title": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "original": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Avi-Go",
+          "publisherURL": "https://avi-go.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T20:50:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T20:50:45.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0FncmNrNHB4cTBpN2VqRV96dzN4eTgwb0p4VXJvc3UzQkFEZ0lXOUNJN3p6WmtjdVROQVowLTEwZzZoRFg4eTlYNVVsWm1IYmVVV1c3T09oOVc4bXNERFlqUTFNajU5SDlnQWROcWFhVjVsX0NDUnZta0paZHRhZW5qbUx1MFQzTzkwVg?oc=5",
+          "title": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "original": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "New Atlas",
+          "publisherURL": "https://newatlas.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T16:07:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T16:07:46.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZGozcVE0R3IwRndBbXBXaGNFcXhjeGdpYk95Y2xzZ3ZpRTBRRmJNYzlQTTdJV3AtdlpOVFU3VEdVU2REczBjbVRkczV1WGEtVXFBWDR2NWRDRGo3SW9BMWh4NUdhZkkzbENRbmViX0QzUEdjcUpLNDBISG5OUGI5VVlqTzh2dHRaUXFEZ01jcmNrSWNGSHVlVENGcEpqNkJLblU0QnNuYTlXX0hrd1hHNUJ6RFJCNU1xV21F?oc=5",
+          "title": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "original": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Aerospace Testing International",
+          "publisherURL": "https://www.aerospacetestinginternational.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T15:27:12.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T15:27:12.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPM2szb05pTk9NSDBxOEVvMXRoUnlGMWVsVFlaMDNhVUVYWW9zS3RKRGFfeWpqU3Q1ZmtHLUVILW9Zb0VNM202WTNWT280MVJ2UXFoU3piaUh3U2dFMFpaTkVfMFNQTWxzSzFBdnYxOWdxTzhwSTc3ZkxZdDVQVEpYV3BvWFZsaktEVXVJYnlyejZEaXhtNTNBUzJZNHU4b2UzZFRPNkl1YVVRa041WUY3Ni1tWnIxUWwwR010M1dpd9IBxAFBVV95cUxOSkdIV01VTUFfSEtCaFA3N2dYcmJDeVREY0NOOG1HdExWUENzLWw4OVoxajg0XzlTeTVzUm04N0lJMFpnYTJTbXZFRGtQWkI5ekNodDlleG5JcXNWOUpGV3dURGxHMjZONnY0a2dZQ2NMUThwMkRCR3NJQ3ptaFROYzBFcUtsdWZpLWpTR3M4QmsyREVzTjB4YVFkSUk2akJWQnJOcEhjWWZ1M0pnWFVGN1U3bnBVZGR5ZjFLTUh4NFdEYUgw?oc=5",
+          "title": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "original": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T20:29:43.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T20:29:43.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPd2Z2RTRrYk9HQXg5VkVZSi1jMGJ5NXBvT0pQQVpQdWd4TWVtYkxfMTNpQVVGNE0wclZpS1JpZHI2ZGxpY0d4bTR2WGhzalRrbHZ1NlJUcExZbGwxRGt3bkpvSGlMczdMV2t3VFJHVEd3OGYtbjhYVGs1eGI0YVp3aUk2QQ?oc=5",
+          "title": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "original": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "AUTOJOSH",
+          "publisherURL": "https://autojosh.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T14:07:40.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T14:07:40.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQczZ2Ymg3THptZmJzeXRQX2F4TmVScGpsY0dFNnVYU2dqdHNHaFVIQWN5M0ExZEFpb2hwcmhyazAxUk9MMk8wM0VpZXZmRjYzMnNVYU5pSE1SNVBXMi0zUFZPVkRSX0xDc1BrTk0zSGdqZ0Z0WkxwRnJtMExWNDJjcUw1ekM1eG8?oc=5",
+          "title": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "original": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "cedarnews.net",
+          "publisherURL": "https://cedarnews.net/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T09:41:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T09:41:46.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVkQ0d1N5cjA2UjNpaHRuZlhTUXlkRjdLSjZXV0hieFJiYmt5c0ZiUVhLYzh3X1ZZMmhXUjRxSVdsMEdUN0l0ZXRQX05uY3lKbEdpd1JEYjgwQTVKSUVwZXg5aTFJaWxGVVd3UHROYk83d3dwS3pDQlhDcTdIWnlsTXFfSHRjLUJGVm1kNnJpYzNicWxtZnJqVG1QUGgzYXhEYTViTGtmdy0wMFdZLTVIUVdwb0M3NEtpT0ZValhOUW42U09wcTBmb2ZTU2s1SU5kc1J0ZUx4QzRjWVVSOHc?oc=5",
+          "title": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "original": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Benzinga",
+          "publisherURL": "https://www.benzinga.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T23:25:05.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T23:25:05.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOFNxZUhfRFZuUmlHUFZuV1Q0dGYzZjhDU3lwYmxJbGVPa0JVbUM5Uk05MGhGcnNFS1BDWDJpOURzQzZueHZSa3hlZXdKai0xYnEtaDk5di1iRzItX01XczZ3TnBJUzNaa2VFRlJjSUluWmk1ZFFuQTBnbWg0b1V5bm5tWWVQNmoxMGwyUmNQSHh0b0Q0?oc=5",
+          "title": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "original": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T16:50:02.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T16:50:02.000Z"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUpOYjlCeTRlcUdfMnpHdWhfaGktRWJZNTZkWmhlemFXaTk2emNjUm5ja2xNSlRackJ1anNJMEZqaHA4MjB2X1ZDZC14Z0g5VkRhU1I4ZE53YkxwQ3JzclFmejR2OXBDby1pN3JlVjd2RlhuVTlCS0I1c21lQlV1Wg?oc=5",
           "title": "Joby Aviation gains 13% as peers rally (JOBY)",
           "original": "Joby Aviation gains 13% as peers rally (JOBY)",
@@ -343,40 +583,16 @@
           "asOf": "2026-12-14T21:44:50.000Z"
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVk8zdm9yQzUzS1NoNm5yVzQzaUVHQnFuZFZfRVVXODliYXR1RDZwTHdEZUVUa2lOcDZWcEZXTlY5VnpEczlyMW1WN0dFbHZzMUdfLUkxRlhZcXB0MVlCUTFrb2hEZEoydDRaODQ5ZVNtTzAxRktFdFJhRy1rVEp5TEozc0E3bXBzY1ZFMW5Yc3V4LXJFdzdUWXZpVGtTZUJVRzIwS2VjMVNCV0VaLW40N2dIYlVpZw?oc=5",
-          "title": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "original": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Aerospace America",
-          "publisherURL": "https://aerospaceamerica.aiaa.org/",
-          "kind": "media",
-          "foreign": true,
-          "social": false,
-          "publishedAt": "2026-12-14T16:52:15.000Z",
-          "windowEligible": true,
-          "syndicated": false,
-          "verification": {
-            "date": "RSS pubDate",
-            "relevance": "会社・製品の見出し照合",
-            "article": "not_fetched",
-            "origin": "RSS publisher"
-          },
-          "industry": false,
-          "sourceId": "google-company",
-          "retrievalStatus": "success",
-          "asOf": "2026-12-14T16:52:15.000Z"
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSzFsRlhyU3E0eUxEZGhKMjRzcXJQWW9HTlpjOFVhcmVxMlBQVmc5MWIydDR2V2ZNWjh3Wmg0MFYxTXBVNTh3ZXRWa1BpZEdXWkwxUkxQVUs3S3FEdG1UaUNJT09Id3BQaXVMT1dqaEdVNFNfMC1SVmNaYzdmNndqT2kzZ1pxZTNsdjMzQXVaRzRON1R1NXR1QV9B?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDd5VEVwM1l3Z3NKVndGUWlOVWZuWGJkX08yMkEtTE93X3lTdVhhWmZfaXRESVFoTDJpX1FyclV6dS1BVG1COXZOZ3E5WUREbUpNc1VDTWVlNnk4TUQxZnRLYzhpMk5jNjhMSUE0NHY5VTVwZWNMdzdwZnZfYkhuOHFVR1JQT0pVS1o0eFkzeVduMXlnekZmYnBKS1BNbnJxdEE?oc=5",
           "title": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "original": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Yahoo Finance",
-          "publisherURL": "https://finance.yahoo.com/",
+          "publisher": "TIKR.com",
+          "publisherURL": "https://www.tikr.com/",
           "kind": "media",
           "foreign": true,
           "social": false,
-          "publishedAt": "2026-12-18T20:58:48.000Z",
+          "publishedAt": "2026-12-18T23:15:00.000Z",
           "windowEligible": true,
           "syndicated": false,
           "verification": {
@@ -388,7 +604,7 @@
           "industry": false,
           "sourceId": "google-faa",
           "retrievalStatus": "success",
-          "asOf": "2026-12-18T20:58:48.000Z"
+          "asOf": "2026-12-18T23:15:00.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbGszenRBTlljV1ItcFhvX3gwbVJtbjU5Skt4N2prNzZfUHlBcGNONzZtWG1KOW9FOXA4cFJCemZoUUtWMVZtTkFGTzNmaUdOWGc4WU1fVTNRbEVqLWgzVjY0MUpVdUwwWWJrZXB3RThobmc0SkZJeWxvellLc1dsemlDeVZoc3B1UjFBSmNFNUExanc?oc=5",
@@ -628,6 +844,246 @@
           "asOf": "2026-11-05T08:00:00.000Z"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaXIwZ0Q4amh5VmNKOWtfVVhES0FHTzRwWWJfdWktRlg0djRzb18ycW51X3FmQm53aFkxNFh1YlJvQzVkUmhmRkQzVUI3WG0xWDAyQkpmQWJlRE5PcUNYTmVpQUJjZkhoU05DeTlSZ2ExNUJ6UFF1VFp3UC02SWdLYnB3NHJvaWk2Tk42STRnM21QUE5CUTlMeGp5aTRhM0g0WWs3OEZvbGs3UWoxMVJhcWZRTjZpbFVQUXo1LWxB0gHDAUFVX3lxTE1udXdaZlhtWEo2b3gtaWU4cTcyakwwN1lpYnNaZjhGd29nM3c0b0k5NGhLZTUxRHRLUDdzcEh2SGc2TmJEU1JLZng0ajVsSGx1V1lMbklGWWRiTExEV0pybUpyMzhmemVPYnZrZ2RLU0JVZ0dSc1VadXd6S3hPenNZMTFQSlg4M0lUNndxbUFxNW5TTGpQYTZTZEZCckJfdmpJMmUtM0M0NUs5V09BTXBZMUxMSHY4UUNEZDlNc0tjSjhuRQ?oc=5",
+          "title": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "original": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-20T04:44:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-20T04:44:45.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRm5qNlAtOVA0b1BxbllheElkTWxwQWQyOWhhNE04N08tbnRsN3MzU0UxUm92WXkzRV9lWVVqb1dpQ0M3ZmlyTnMzMzU5T0NEZHdFX0YwdUNlS2N3dllHUEZjOHJiQVZyRnJZdzZjckxxNEdwRlpjeXp4WXZaZ3hCMkNKNWFaNXlMaTdsWEJVdk1ja2h5WGhmaWY3UHpMV3FkSzhMNlIzTVhuS2pFVHZtRHpiTkNjZXkxQlJjRG1BeG01b2NKVDZkUkJETWg0THdnOUHSAdcBQVVfeXFMTkw1c0pDck45Q3h4T0J5U3RMRjNtOXplUnp5RC1Ic2U5bk55V2lEdWRSeHgtaWxrUnNpY2xndi1XbENEVFBzOE80YnUwaW8wVG5kSXZrcEdyb3NacVE2THZSclY0amdUV1B2a1NpdnJiSGVDQnF6VHBtVmdEQ3hQSGFMTVBlaFlBTVNENjdtTEZGb2VLSEs0QWdjVHNtQUhnczNDVm1SaEVxeXAzOUo4YW5IVnhySTNKTFFicHVJbzdtWEhKX2FXT3d3OUlNeXFDaXUyUGo0STg?oc=5",
+          "title": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "original": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Simply Wall St",
+          "publisherURL": "https://simplywall.st/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T01:11:50.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T01:11:50.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VRmRwRG9wbnZxWUVyc2VIVnZ6ejFXU0FzZzdfV09PeVJndnhwNmRHSC1YQnpxb08xcGF3cTFxMVRSWDhpQVpwLThlR2hpTURKTFM3elFlaWZzejhmeEtUMWZjanhxU2M2Vmg2enBlTXF1SVE?oc=5",
+          "title": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "original": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Avi-Go",
+          "publisherURL": "https://avi-go.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T20:50:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T20:50:45.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0FncmNrNHB4cTBpN2VqRV96dzN4eTgwb0p4VXJvc3UzQkFEZ0lXOUNJN3p6WmtjdVROQVowLTEwZzZoRFg4eTlYNVVsWm1IYmVVV1c3T09oOVc4bXNERFlqUTFNajU5SDlnQWROcWFhVjVsX0NDUnZta0paZHRhZW5qbUx1MFQzTzkwVg?oc=5",
+          "title": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "original": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "New Atlas",
+          "publisherURL": "https://newatlas.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T16:07:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T16:07:46.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZGozcVE0R3IwRndBbXBXaGNFcXhjeGdpYk95Y2xzZ3ZpRTBRRmJNYzlQTTdJV3AtdlpOVFU3VEdVU2REczBjbVRkczV1WGEtVXFBWDR2NWRDRGo3SW9BMWh4NUdhZkkzbENRbmViX0QzUEdjcUpLNDBISG5OUGI5VVlqTzh2dHRaUXFEZ01jcmNrSWNGSHVlVENGcEpqNkJLblU0QnNuYTlXX0hrd1hHNUJ6RFJCNU1xV21F?oc=5",
+          "title": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "original": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Aerospace Testing International",
+          "publisherURL": "https://www.aerospacetestinginternational.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T15:27:12.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T15:27:12.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPM2szb05pTk9NSDBxOEVvMXRoUnlGMWVsVFlaMDNhVUVYWW9zS3RKRGFfeWpqU3Q1ZmtHLUVILW9Zb0VNM202WTNWT280MVJ2UXFoU3piaUh3U2dFMFpaTkVfMFNQTWxzSzFBdnYxOWdxTzhwSTc3ZkxZdDVQVEpYV3BvWFZsaktEVXVJYnlyejZEaXhtNTNBUzJZNHU4b2UzZFRPNkl1YVVRa041WUY3Ni1tWnIxUWwwR010M1dpd9IBxAFBVV95cUxOSkdIV01VTUFfSEtCaFA3N2dYcmJDeVREY0NOOG1HdExWUENzLWw4OVoxajg0XzlTeTVzUm04N0lJMFpnYTJTbXZFRGtQWkI5ekNodDlleG5JcXNWOUpGV3dURGxHMjZONnY0a2dZQ2NMUThwMkRCR3NJQ3ptaFROYzBFcUtsdWZpLWpTR3M4QmsyREVzTjB4YVFkSUk2akJWQnJOcEhjWWZ1M0pnWFVGN1U3bnBVZGR5ZjFLTUh4NFdEYUgw?oc=5",
+          "title": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "original": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T20:29:43.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T20:29:43.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPd2Z2RTRrYk9HQXg5VkVZSi1jMGJ5NXBvT0pQQVpQdWd4TWVtYkxfMTNpQVVGNE0wclZpS1JpZHI2ZGxpY0d4bTR2WGhzalRrbHZ1NlJUcExZbGwxRGt3bkpvSGlMczdMV2t3VFJHVEd3OGYtbjhYVGs1eGI0YVp3aUk2QQ?oc=5",
+          "title": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "original": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "AUTOJOSH",
+          "publisherURL": "https://autojosh.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T14:07:40.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T14:07:40.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQczZ2Ymg3THptZmJzeXRQX2F4TmVScGpsY0dFNnVYU2dqdHNHaFVIQWN5M0ExZEFpb2hwcmhyazAxUk9MMk8wM0VpZXZmRjYzMnNVYU5pSE1SNVBXMi0zUFZPVkRSX0xDc1BrTk0zSGdqZ0Z0WkxwRnJtMExWNDJjcUw1ekM1eG8?oc=5",
+          "title": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "original": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "cedarnews.net",
+          "publisherURL": "https://cedarnews.net/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T09:41:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T09:41:46.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVkQ0d1N5cjA2UjNpaHRuZlhTUXlkRjdLSjZXV0hieFJiYmt5c0ZiUVhLYzh3X1ZZMmhXUjRxSVdsMEdUN0l0ZXRQX05uY3lKbEdpd1JEYjgwQTVKSUVwZXg5aTFJaWxGVVd3UHROYk83d3dwS3pDQlhDcTdIWnlsTXFfSHRjLUJGVm1kNnJpYzNicWxtZnJqVG1QUGgzYXhEYTViTGtmdy0wMFdZLTVIUVdwb0M3NEtpT0ZValhOUW42U09wcTBmb2ZTU2s1SU5kc1J0ZUx4QzRjWVVSOHc?oc=5",
+          "title": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "original": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Benzinga",
+          "publisherURL": "https://www.benzinga.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T23:25:05.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T23:25:05.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOFNxZUhfRFZuUmlHUFZuV1Q0dGYzZjhDU3lwYmxJbGVPa0JVbUM5Uk05MGhGcnNFS1BDWDJpOURzQzZueHZSa3hlZXdKai0xYnEtaDk5di1iRzItX01XczZ3TnBJUzNaa2VFRlJjSUluWmk1ZFFuQTBnbWg0b1V5bm5tWWVQNmoxMGwyUmNQSHh0b0Q0?oc=5",
+          "title": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "original": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T16:50:02.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T16:50:02.000Z"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUpOYjlCeTRlcUdfMnpHdWhfaGktRWJZNTZkWmhlemFXaTk2emNjUm5ja2xNSlRackJ1anNJMEZqaHA4MjB2X1ZDZC14Z0g5VkRhU1I4ZE53YkxwQ3JzclFmejR2OXBDby1pN3JlVjd2RlhuVTlCS0I1c21lQlV1Wg?oc=5",
           "title": "Joby Aviation gains 13% as peers rally (JOBY)",
           "original": "Joby Aviation gains 13% as peers rally (JOBY)",
@@ -748,40 +1204,16 @@
           "asOf": "2026-12-14T21:44:50.000Z"
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVk8zdm9yQzUzS1NoNm5yVzQzaUVHQnFuZFZfRVVXODliYXR1RDZwTHdEZUVUa2lOcDZWcEZXTlY5VnpEczlyMW1WN0dFbHZzMUdfLUkxRlhZcXB0MVlCUTFrb2hEZEoydDRaODQ5ZVNtTzAxRktFdFJhRy1rVEp5TEozc0E3bXBzY1ZFMW5Yc3V4LXJFdzdUWXZpVGtTZUJVRzIwS2VjMVNCV0VaLW40N2dIYlVpZw?oc=5",
-          "title": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "original": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Aerospace America",
-          "publisherURL": "https://aerospaceamerica.aiaa.org/",
-          "kind": "media",
-          "foreign": true,
-          "social": false,
-          "publishedAt": "2026-12-14T16:52:15.000Z",
-          "windowEligible": true,
-          "syndicated": false,
-          "verification": {
-            "date": "RSS pubDate",
-            "relevance": "会社・製品の見出し照合",
-            "article": "not_fetched",
-            "origin": "RSS publisher"
-          },
-          "industry": false,
-          "sourceId": "google-company",
-          "retrievalStatus": "success",
-          "asOf": "2026-12-14T16:52:15.000Z"
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSzFsRlhyU3E0eUxEZGhKMjRzcXJQWW9HTlpjOFVhcmVxMlBQVmc5MWIydDR2V2ZNWjh3Wmg0MFYxTXBVNTh3ZXRWa1BpZEdXWkwxUkxQVUs3S3FEdG1UaUNJT09Id3BQaXVMT1dqaEdVNFNfMC1SVmNaYzdmNndqT2kzZ1pxZTNsdjMzQXVaRzRON1R1NXR1QV9B?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDd5VEVwM1l3Z3NKVndGUWlOVWZuWGJkX08yMkEtTE93X3lTdVhhWmZfaXRESVFoTDJpX1FyclV6dS1BVG1COXZOZ3E5WUREbUpNc1VDTWVlNnk4TUQxZnRLYzhpMk5jNjhMSUE0NHY5VTVwZWNMdzdwZnZfYkhuOHFVR1JQT0pVS1o0eFkzeVduMXlnekZmYnBKS1BNbnJxdEE?oc=5",
           "title": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "original": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Yahoo Finance",
-          "publisherURL": "https://finance.yahoo.com/",
+          "publisher": "TIKR.com",
+          "publisherURL": "https://www.tikr.com/",
           "kind": "media",
           "foreign": true,
           "social": false,
-          "publishedAt": "2026-12-18T20:58:48.000Z",
+          "publishedAt": "2026-12-18T23:15:00.000Z",
           "windowEligible": true,
           "syndicated": false,
           "verification": {
@@ -793,7 +1225,7 @@
           "industry": false,
           "sourceId": "google-faa",
           "retrievalStatus": "success",
-          "asOf": "2026-12-18T20:58:48.000Z"
+          "asOf": "2026-12-18T23:15:00.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbGszenRBTlljV1ItcFhvX3gwbVJtbjU5Skt4N2prNzZfUHlBcGNONzZtWG1KOW9FOXA4cFJCemZoUUtWMVZtTkFGTzNmaUdOWGc4WU1fVTNRbEVqLWgzVjY0MUpVdUwwWWJrZXB3RThobmc0SkZJeWxvellLc1dsemlDeVZoc3B1UjFBSmNFNUExanc?oc=5",
@@ -1096,6 +1528,246 @@
           "asOf": "2026-11-05T08:00:00.000Z"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaXIwZ0Q4amh5VmNKOWtfVVhES0FHTzRwWWJfdWktRlg0djRzb18ycW51X3FmQm53aFkxNFh1YlJvQzVkUmhmRkQzVUI3WG0xWDAyQkpmQWJlRE5PcUNYTmVpQUJjZkhoU05DeTlSZ2ExNUJ6UFF1VFp3UC02SWdLYnB3NHJvaWk2Tk42STRnM21QUE5CUTlMeGp5aTRhM0g0WWs3OEZvbGs3UWoxMVJhcWZRTjZpbFVQUXo1LWxB0gHDAUFVX3lxTE1udXdaZlhtWEo2b3gtaWU4cTcyakwwN1lpYnNaZjhGd29nM3c0b0k5NGhLZTUxRHRLUDdzcEh2SGc2TmJEU1JLZng0ajVsSGx1V1lMbklGWWRiTExEV0pybUpyMzhmemVPYnZrZ2RLU0JVZ0dSc1VadXd6S3hPenNZMTFQSlg4M0lUNndxbUFxNW5TTGpQYTZTZEZCckJfdmpJMmUtM0M0NUs5V09BTXBZMUxMSHY4UUNEZDlNc0tjSjhuRQ?oc=5",
+          "title": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "original": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-20T04:44:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-20T04:44:45.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRm5qNlAtOVA0b1BxbllheElkTWxwQWQyOWhhNE04N08tbnRsN3MzU0UxUm92WXkzRV9lWVVqb1dpQ0M3ZmlyTnMzMzU5T0NEZHdFX0YwdUNlS2N3dllHUEZjOHJiQVZyRnJZdzZjckxxNEdwRlpjeXp4WXZaZ3hCMkNKNWFaNXlMaTdsWEJVdk1ja2h5WGhmaWY3UHpMV3FkSzhMNlIzTVhuS2pFVHZtRHpiTkNjZXkxQlJjRG1BeG01b2NKVDZkUkJETWg0THdnOUHSAdcBQVVfeXFMTkw1c0pDck45Q3h4T0J5U3RMRjNtOXplUnp5RC1Ic2U5bk55V2lEdWRSeHgtaWxrUnNpY2xndi1XbENEVFBzOE80YnUwaW8wVG5kSXZrcEdyb3NacVE2THZSclY0amdUV1B2a1NpdnJiSGVDQnF6VHBtVmdEQ3hQSGFMTVBlaFlBTVNENjdtTEZGb2VLSEs0QWdjVHNtQUhnczNDVm1SaEVxeXAzOUo4YW5IVnhySTNKTFFicHVJbzdtWEhKX2FXT3d3OUlNeXFDaXUyUGo0STg?oc=5",
+          "title": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "original": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Simply Wall St",
+          "publisherURL": "https://simplywall.st/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T01:11:50.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T01:11:50.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VRmRwRG9wbnZxWUVyc2VIVnZ6ejFXU0FzZzdfV09PeVJndnhwNmRHSC1YQnpxb08xcGF3cTFxMVRSWDhpQVpwLThlR2hpTURKTFM3elFlaWZzejhmeEtUMWZjanhxU2M2Vmg2enBlTXF1SVE?oc=5",
+          "title": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "original": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Avi-Go",
+          "publisherURL": "https://avi-go.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T20:50:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T20:50:45.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0FncmNrNHB4cTBpN2VqRV96dzN4eTgwb0p4VXJvc3UzQkFEZ0lXOUNJN3p6WmtjdVROQVowLTEwZzZoRFg4eTlYNVVsWm1IYmVVV1c3T09oOVc4bXNERFlqUTFNajU5SDlnQWROcWFhVjVsX0NDUnZta0paZHRhZW5qbUx1MFQzTzkwVg?oc=5",
+          "title": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "original": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "New Atlas",
+          "publisherURL": "https://newatlas.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T16:07:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T16:07:46.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZGozcVE0R3IwRndBbXBXaGNFcXhjeGdpYk95Y2xzZ3ZpRTBRRmJNYzlQTTdJV3AtdlpOVFU3VEdVU2REczBjbVRkczV1WGEtVXFBWDR2NWRDRGo3SW9BMWh4NUdhZkkzbENRbmViX0QzUEdjcUpLNDBISG5OUGI5VVlqTzh2dHRaUXFEZ01jcmNrSWNGSHVlVENGcEpqNkJLblU0QnNuYTlXX0hrd1hHNUJ6RFJCNU1xV21F?oc=5",
+          "title": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "original": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Aerospace Testing International",
+          "publisherURL": "https://www.aerospacetestinginternational.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T15:27:12.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T15:27:12.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPM2szb05pTk9NSDBxOEVvMXRoUnlGMWVsVFlaMDNhVUVYWW9zS3RKRGFfeWpqU3Q1ZmtHLUVILW9Zb0VNM202WTNWT280MVJ2UXFoU3piaUh3U2dFMFpaTkVfMFNQTWxzSzFBdnYxOWdxTzhwSTc3ZkxZdDVQVEpYV3BvWFZsaktEVXVJYnlyejZEaXhtNTNBUzJZNHU4b2UzZFRPNkl1YVVRa041WUY3Ni1tWnIxUWwwR010M1dpd9IBxAFBVV95cUxOSkdIV01VTUFfSEtCaFA3N2dYcmJDeVREY0NOOG1HdExWUENzLWw4OVoxajg0XzlTeTVzUm04N0lJMFpnYTJTbXZFRGtQWkI5ekNodDlleG5JcXNWOUpGV3dURGxHMjZONnY0a2dZQ2NMUThwMkRCR3NJQ3ptaFROYzBFcUtsdWZpLWpTR3M4QmsyREVzTjB4YVFkSUk2akJWQnJOcEhjWWZ1M0pnWFVGN1U3bnBVZGR5ZjFLTUh4NFdEYUgw?oc=5",
+          "title": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "original": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T20:29:43.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T20:29:43.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPd2Z2RTRrYk9HQXg5VkVZSi1jMGJ5NXBvT0pQQVpQdWd4TWVtYkxfMTNpQVVGNE0wclZpS1JpZHI2ZGxpY0d4bTR2WGhzalRrbHZ1NlJUcExZbGwxRGt3bkpvSGlMczdMV2t3VFJHVEd3OGYtbjhYVGs1eGI0YVp3aUk2QQ?oc=5",
+          "title": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "original": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "AUTOJOSH",
+          "publisherURL": "https://autojosh.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T14:07:40.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T14:07:40.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQczZ2Ymg3THptZmJzeXRQX2F4TmVScGpsY0dFNnVYU2dqdHNHaFVIQWN5M0ExZEFpb2hwcmhyazAxUk9MMk8wM0VpZXZmRjYzMnNVYU5pSE1SNVBXMi0zUFZPVkRSX0xDc1BrTk0zSGdqZ0Z0WkxwRnJtMExWNDJjcUw1ekM1eG8?oc=5",
+          "title": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "original": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "cedarnews.net",
+          "publisherURL": "https://cedarnews.net/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T09:41:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T09:41:46.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVkQ0d1N5cjA2UjNpaHRuZlhTUXlkRjdLSjZXV0hieFJiYmt5c0ZiUVhLYzh3X1ZZMmhXUjRxSVdsMEdUN0l0ZXRQX05uY3lKbEdpd1JEYjgwQTVKSUVwZXg5aTFJaWxGVVd3UHROYk83d3dwS3pDQlhDcTdIWnlsTXFfSHRjLUJGVm1kNnJpYzNicWxtZnJqVG1QUGgzYXhEYTViTGtmdy0wMFdZLTVIUVdwb0M3NEtpT0ZValhOUW42U09wcTBmb2ZTU2s1SU5kc1J0ZUx4QzRjWVVSOHc?oc=5",
+          "title": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "original": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Benzinga",
+          "publisherURL": "https://www.benzinga.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T23:25:05.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T23:25:05.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOFNxZUhfRFZuUmlHUFZuV1Q0dGYzZjhDU3lwYmxJbGVPa0JVbUM5Uk05MGhGcnNFS1BDWDJpOURzQzZueHZSa3hlZXdKai0xYnEtaDk5di1iRzItX01XczZ3TnBJUzNaa2VFRlJjSUluWmk1ZFFuQTBnbWg0b1V5bm5tWWVQNmoxMGwyUmNQSHh0b0Q0?oc=5",
+          "title": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "original": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T16:50:02.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T16:50:02.000Z"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUpOYjlCeTRlcUdfMnpHdWhfaGktRWJZNTZkWmhlemFXaTk2emNjUm5ja2xNSlRackJ1anNJMEZqaHA4MjB2X1ZDZC14Z0g5VkRhU1I4ZE53YkxwQ3JzclFmejR2OXBDby1pN3JlVjd2RlhuVTlCS0I1c21lQlV1Wg?oc=5",
           "title": "Joby Aviation gains 13% as peers rally (JOBY)",
           "original": "Joby Aviation gains 13% as peers rally (JOBY)",
@@ -1216,40 +1888,16 @@
           "asOf": "2026-12-14T21:44:50.000Z"
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVk8zdm9yQzUzS1NoNm5yVzQzaUVHQnFuZFZfRVVXODliYXR1RDZwTHdEZUVUa2lOcDZWcEZXTlY5VnpEczlyMW1WN0dFbHZzMUdfLUkxRlhZcXB0MVlCUTFrb2hEZEoydDRaODQ5ZVNtTzAxRktFdFJhRy1rVEp5TEozc0E3bXBzY1ZFMW5Yc3V4LXJFdzdUWXZpVGtTZUJVRzIwS2VjMVNCV0VaLW40N2dIYlVpZw?oc=5",
-          "title": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "original": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Aerospace America",
-          "publisherURL": "https://aerospaceamerica.aiaa.org/",
-          "kind": "media",
-          "foreign": true,
-          "social": false,
-          "publishedAt": "2026-12-14T16:52:15.000Z",
-          "windowEligible": true,
-          "syndicated": false,
-          "verification": {
-            "date": "RSS pubDate",
-            "relevance": "会社・製品の見出し照合",
-            "article": "not_fetched",
-            "origin": "RSS publisher"
-          },
-          "industry": false,
-          "sourceId": "google-company",
-          "retrievalStatus": "success",
-          "asOf": "2026-12-14T16:52:15.000Z"
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSzFsRlhyU3E0eUxEZGhKMjRzcXJQWW9HTlpjOFVhcmVxMlBQVmc5MWIydDR2V2ZNWjh3Wmg0MFYxTXBVNTh3ZXRWa1BpZEdXWkwxUkxQVUs3S3FEdG1UaUNJT09Id3BQaXVMT1dqaEdVNFNfMC1SVmNaYzdmNndqT2kzZ1pxZTNsdjMzQXVaRzRON1R1NXR1QV9B?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDd5VEVwM1l3Z3NKVndGUWlOVWZuWGJkX08yMkEtTE93X3lTdVhhWmZfaXRESVFoTDJpX1FyclV6dS1BVG1COXZOZ3E5WUREbUpNc1VDTWVlNnk4TUQxZnRLYzhpMk5jNjhMSUE0NHY5VTVwZWNMdzdwZnZfYkhuOHFVR1JQT0pVS1o0eFkzeVduMXlnekZmYnBKS1BNbnJxdEE?oc=5",
           "title": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "original": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Yahoo Finance",
-          "publisherURL": "https://finance.yahoo.com/",
+          "publisher": "TIKR.com",
+          "publisherURL": "https://www.tikr.com/",
           "kind": "media",
           "foreign": true,
           "social": false,
-          "publishedAt": "2026-12-18T20:58:48.000Z",
+          "publishedAt": "2026-12-18T23:15:00.000Z",
           "windowEligible": true,
           "syndicated": false,
           "verification": {
@@ -1261,7 +1909,7 @@
           "industry": false,
           "sourceId": "google-faa",
           "retrievalStatus": "success",
-          "asOf": "2026-12-18T20:58:48.000Z"
+          "asOf": "2026-12-18T23:15:00.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbGszenRBTlljV1ItcFhvX3gwbVJtbjU5Skt4N2prNzZfUHlBcGNONzZtWG1KOW9FOXA4cFJCemZoUUtWMVZtTkFGTzNmaUdOWGc4WU1fVTNRbEVqLWgzVjY0MUpVdUwwWWJrZXB3RThobmc0SkZJeWxvellLc1dsemlDeVZoc3B1UjFBSmNFNUExanc?oc=5",
@@ -1515,6 +2163,246 @@
           "asOf": "2026-11-05T08:00:00.000Z"
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaXIwZ0Q4amh5VmNKOWtfVVhES0FHTzRwWWJfdWktRlg0djRzb18ycW51X3FmQm53aFkxNFh1YlJvQzVkUmhmRkQzVUI3WG0xWDAyQkpmQWJlRE5PcUNYTmVpQUJjZkhoU05DeTlSZ2ExNUJ6UFF1VFp3UC02SWdLYnB3NHJvaWk2Tk42STRnM21QUE5CUTlMeGp5aTRhM0g0WWs3OEZvbGs3UWoxMVJhcWZRTjZpbFVQUXo1LWxB0gHDAUFVX3lxTE1udXdaZlhtWEo2b3gtaWU4cTcyakwwN1lpYnNaZjhGd29nM3c0b0k5NGhLZTUxRHRLUDdzcEh2SGc2TmJEU1JLZng0ajVsSGx1V1lMbklGWWRiTExEV0pybUpyMzhmemVPYnZrZ2RLU0JVZ0dSc1VadXd6S3hPenNZMTFQSlg4M0lUNndxbUFxNW5TTGpQYTZTZEZCckJfdmpJMmUtM0M0NUs5V09BTXBZMUxMSHY4UUNEZDlNc0tjSjhuRQ?oc=5",
+          "title": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "original": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-20T04:44:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-20T04:44:45.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRm5qNlAtOVA0b1BxbllheElkTWxwQWQyOWhhNE04N08tbnRsN3MzU0UxUm92WXkzRV9lWVVqb1dpQ0M3ZmlyTnMzMzU5T0NEZHdFX0YwdUNlS2N3dllHUEZjOHJiQVZyRnJZdzZjckxxNEdwRlpjeXp4WXZaZ3hCMkNKNWFaNXlMaTdsWEJVdk1ja2h5WGhmaWY3UHpMV3FkSzhMNlIzTVhuS2pFVHZtRHpiTkNjZXkxQlJjRG1BeG01b2NKVDZkUkJETWg0THdnOUHSAdcBQVVfeXFMTkw1c0pDck45Q3h4T0J5U3RMRjNtOXplUnp5RC1Ic2U5bk55V2lEdWRSeHgtaWxrUnNpY2xndi1XbENEVFBzOE80YnUwaW8wVG5kSXZrcEdyb3NacVE2THZSclY0amdUV1B2a1NpdnJiSGVDQnF6VHBtVmdEQ3hQSGFMTVBlaFlBTVNENjdtTEZGb2VLSEs0QWdjVHNtQUhnczNDVm1SaEVxeXAzOUo4YW5IVnhySTNKTFFicHVJbzdtWEhKX2FXT3d3OUlNeXFDaXUyUGo0STg?oc=5",
+          "title": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "original": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Simply Wall St",
+          "publisherURL": "https://simplywall.st/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T01:11:50.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T01:11:50.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VRmRwRG9wbnZxWUVyc2VIVnZ6ejFXU0FzZzdfV09PeVJndnhwNmRHSC1YQnpxb08xcGF3cTFxMVRSWDhpQVpwLThlR2hpTURKTFM3elFlaWZzejhmeEtUMWZjanhxU2M2Vmg2enBlTXF1SVE?oc=5",
+          "title": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "original": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Avi-Go",
+          "publisherURL": "https://avi-go.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T20:50:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T20:50:45.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0FncmNrNHB4cTBpN2VqRV96dzN4eTgwb0p4VXJvc3UzQkFEZ0lXOUNJN3p6WmtjdVROQVowLTEwZzZoRFg4eTlYNVVsWm1IYmVVV1c3T09oOVc4bXNERFlqUTFNajU5SDlnQWROcWFhVjVsX0NDUnZta0paZHRhZW5qbUx1MFQzTzkwVg?oc=5",
+          "title": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "original": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "New Atlas",
+          "publisherURL": "https://newatlas.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T16:07:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T16:07:46.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZGozcVE0R3IwRndBbXBXaGNFcXhjeGdpYk95Y2xzZ3ZpRTBRRmJNYzlQTTdJV3AtdlpOVFU3VEdVU2REczBjbVRkczV1WGEtVXFBWDR2NWRDRGo3SW9BMWh4NUdhZkkzbENRbmViX0QzUEdjcUpLNDBISG5OUGI5VVlqTzh2dHRaUXFEZ01jcmNrSWNGSHVlVENGcEpqNkJLblU0QnNuYTlXX0hrd1hHNUJ6RFJCNU1xV21F?oc=5",
+          "title": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "original": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Aerospace Testing International",
+          "publisherURL": "https://www.aerospacetestinginternational.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T15:27:12.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T15:27:12.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPM2szb05pTk9NSDBxOEVvMXRoUnlGMWVsVFlaMDNhVUVYWW9zS3RKRGFfeWpqU3Q1ZmtHLUVILW9Zb0VNM202WTNWT280MVJ2UXFoU3piaUh3U2dFMFpaTkVfMFNQTWxzSzFBdnYxOWdxTzhwSTc3ZkxZdDVQVEpYV3BvWFZsaktEVXVJYnlyejZEaXhtNTNBUzJZNHU4b2UzZFRPNkl1YVVRa041WUY3Ni1tWnIxUWwwR010M1dpd9IBxAFBVV95cUxOSkdIV01VTUFfSEtCaFA3N2dYcmJDeVREY0NOOG1HdExWUENzLWw4OVoxajg0XzlTeTVzUm04N0lJMFpnYTJTbXZFRGtQWkI5ekNodDlleG5JcXNWOUpGV3dURGxHMjZONnY0a2dZQ2NMUThwMkRCR3NJQ3ptaFROYzBFcUtsdWZpLWpTR3M4QmsyREVzTjB4YVFkSUk2akJWQnJOcEhjWWZ1M0pnWFVGN1U3bnBVZGR5ZjFLTUh4NFdEYUgw?oc=5",
+          "title": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "original": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T20:29:43.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T20:29:43.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPd2Z2RTRrYk9HQXg5VkVZSi1jMGJ5NXBvT0pQQVpQdWd4TWVtYkxfMTNpQVVGNE0wclZpS1JpZHI2ZGxpY0d4bTR2WGhzalRrbHZ1NlJUcExZbGwxRGt3bkpvSGlMczdMV2t3VFJHVEd3OGYtbjhYVGs1eGI0YVp3aUk2QQ?oc=5",
+          "title": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "original": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "AUTOJOSH",
+          "publisherURL": "https://autojosh.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T14:07:40.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T14:07:40.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQczZ2Ymg3THptZmJzeXRQX2F4TmVScGpsY0dFNnVYU2dqdHNHaFVIQWN5M0ExZEFpb2hwcmhyazAxUk9MMk8wM0VpZXZmRjYzMnNVYU5pSE1SNVBXMi0zUFZPVkRSX0xDc1BrTk0zSGdqZ0Z0WkxwRnJtMExWNDJjcUw1ekM1eG8?oc=5",
+          "title": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "original": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "cedarnews.net",
+          "publisherURL": "https://cedarnews.net/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T09:41:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T09:41:46.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVkQ0d1N5cjA2UjNpaHRuZlhTUXlkRjdLSjZXV0hieFJiYmt5c0ZiUVhLYzh3X1ZZMmhXUjRxSVdsMEdUN0l0ZXRQX05uY3lKbEdpd1JEYjgwQTVKSUVwZXg5aTFJaWxGVVd3UHROYk83d3dwS3pDQlhDcTdIWnlsTXFfSHRjLUJGVm1kNnJpYzNicWxtZnJqVG1QUGgzYXhEYTViTGtmdy0wMFdZLTVIUVdwb0M3NEtpT0ZValhOUW42U09wcTBmb2ZTU2s1SU5kc1J0ZUx4QzRjWVVSOHc?oc=5",
+          "title": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "original": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Benzinga",
+          "publisherURL": "https://www.benzinga.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T23:25:05.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T23:25:05.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOFNxZUhfRFZuUmlHUFZuV1Q0dGYzZjhDU3lwYmxJbGVPa0JVbUM5Uk05MGhGcnNFS1BDWDJpOURzQzZueHZSa3hlZXdKai0xYnEtaDk5di1iRzItX01XczZ3TnBJUzNaa2VFRlJjSUluWmk1ZFFuQTBnbWg0b1V5bm5tWWVQNmoxMGwyUmNQSHh0b0Q0?oc=5",
+          "title": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "original": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T16:50:02.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T16:50:02.000Z"
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUpOYjlCeTRlcUdfMnpHdWhfaGktRWJZNTZkWmhlemFXaTk2emNjUm5ja2xNSlRackJ1anNJMEZqaHA4MjB2X1ZDZC14Z0g5VkRhU1I4ZE53YkxwQ3JzclFmejR2OXBDby1pN3JlVjd2RlhuVTlCS0I1c21lQlV1Wg?oc=5",
           "title": "Joby Aviation gains 13% as peers rally (JOBY)",
           "original": "Joby Aviation gains 13% as peers rally (JOBY)",
@@ -1635,40 +2523,16 @@
           "asOf": "2026-12-14T21:44:50.000Z"
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVk8zdm9yQzUzS1NoNm5yVzQzaUVHQnFuZFZfRVVXODliYXR1RDZwTHdEZUVUa2lOcDZWcEZXTlY5VnpEczlyMW1WN0dFbHZzMUdfLUkxRlhZcXB0MVlCUTFrb2hEZEoydDRaODQ5ZVNtTzAxRktFdFJhRy1rVEp5TEozc0E3bXBzY1ZFMW5Yc3V4LXJFdzdUWXZpVGtTZUJVRzIwS2VjMVNCV0VaLW40N2dIYlVpZw?oc=5",
-          "title": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "original": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Aerospace America",
-          "publisherURL": "https://aerospaceamerica.aiaa.org/",
-          "kind": "media",
-          "foreign": true,
-          "social": false,
-          "publishedAt": "2026-12-14T16:52:15.000Z",
-          "windowEligible": true,
-          "syndicated": false,
-          "verification": {
-            "date": "RSS pubDate",
-            "relevance": "会社・製品の見出し照合",
-            "article": "not_fetched",
-            "origin": "RSS publisher"
-          },
-          "industry": false,
-          "sourceId": "google-company",
-          "retrievalStatus": "success",
-          "asOf": "2026-12-14T16:52:15.000Z"
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSzFsRlhyU3E0eUxEZGhKMjRzcXJQWW9HTlpjOFVhcmVxMlBQVmc5MWIydDR2V2ZNWjh3Wmg0MFYxTXBVNTh3ZXRWa1BpZEdXWkwxUkxQVUs3S3FEdG1UaUNJT09Id3BQaXVMT1dqaEdVNFNfMC1SVmNaYzdmNndqT2kzZ1pxZTNsdjMzQXVaRzRON1R1NXR1QV9B?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDd5VEVwM1l3Z3NKVndGUWlOVWZuWGJkX08yMkEtTE93X3lTdVhhWmZfaXRESVFoTDJpX1FyclV6dS1BVG1COXZOZ3E5WUREbUpNc1VDTWVlNnk4TUQxZnRLYzhpMk5jNjhMSUE0NHY5VTVwZWNMdzdwZnZfYkhuOHFVR1JQT0pVS1o0eFkzeVduMXlnekZmYnBKS1BNbnJxdEE?oc=5",
           "title": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "original": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Yahoo Finance",
-          "publisherURL": "https://finance.yahoo.com/",
+          "publisher": "TIKR.com",
+          "publisherURL": "https://www.tikr.com/",
           "kind": "media",
           "foreign": true,
           "social": false,
-          "publishedAt": "2026-12-18T20:58:48.000Z",
+          "publishedAt": "2026-12-18T23:15:00.000Z",
           "windowEligible": true,
           "syndicated": false,
           "verification": {
@@ -1680,7 +2544,7 @@
           "industry": false,
           "sourceId": "google-faa",
           "retrievalStatus": "success",
-          "asOf": "2026-12-18T20:58:48.000Z"
+          "asOf": "2026-12-18T23:15:00.000Z"
         },
         {
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbGszenRBTlljV1ItcFhvX3gwbVJtbjU5Skt4N2prNzZfUHlBcGNONzZtWG1KOW9FOXA4cFJCemZoUUtWMVZtTkFGTzNmaUdOWGc4WU1fVTNRbEVqLWgzVjY0MUpVdUwwWWJrZXB3RThobmc0SkZJeWxvellLc1dsemlDeVZoc3B1UjFBSmNFNUExanc?oc=5",
@@ -1997,7 +2861,12 @@
     "ee7f5f8d058b69ac056d7528b656c3fa67f493a6d21eac467777c1e89c0fd667",
     "00eef23ea7e44d2d94b91e7fab1d5377933a9712fc23080e483d8cf8ee79dfd1",
     "082764055578c7b5619682684fdea9a70269b598f4a5c30aab822074d2138031",
-    "ddc652e594dfce2dc51a9b94c95e6dc40d396206e59edd24ca7670a41b58f6c8"
+    "ddc652e594dfce2dc51a9b94c95e6dc40d396206e59edd24ca7670a41b58f6c8",
+    "479c72082909011aceb4b3dcc7747467ea8b9b540849e6d7ace87bdbbc3bf904",
+    "7cf606be80f9836e0e46867a093d562228d61b278ae1d30fde39e4c3d80320a7",
+    "af0fec7ba11d693af910ae9a8a17b56a0fd6004da218ca2291a70e3abb619b3c",
+    "b6edad63e01a608d5de2a27df6cc69a6bb053dec0cf52c4a0a592f4952ac148b",
+    "d798feb5933ade0356b5593e74b6ca4fff61472565ef2d5dc4b13876b00bd3ff"
   ],
   "history": [
     {
@@ -2175,6 +3044,22 @@
     {
       "day": "2026-12-19",
       "at": "2026-12-19T10:44:54.228Z",
+      "total": null,
+      "subtotal": 37,
+      "assessed": 4,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 0,
+        "industry": 8,
+        "development": 12,
+        "partnership": null,
+        "novelty": 17
+      },
+      "percent": 46
+    },
+    {
+      "day": "2026-12-20",
+      "at": "2026-12-20T10:48:17.085Z",
       "total": null,
       "subtotal": 37,
       "assessed": 4,
@@ -4050,11 +4935,11 @@
         "url": "https://global.toyota/en/newsroom/corporate/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "9fd936d4c366052609806c834bb45c0a90aaa94418d02630c9fd20f8303e28e9",
+        "hash": "a838cd25422ba46ba354486ae0b082d33ce7de842b7a914cd7d6c4a30a2d6704",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -4063,14 +4948,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-21",
+        "url": "https://api.crossref.org/works?query.title=%22Joby+Aviation%22&rows=12&filter=type%3Aproceedings-article%2Cfrom-pub-date%3A2026-09-22",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "2b5557d4ff69669551b510d13b76e49878ff8102f559d2add3519f2bba9d6ed2",
+        "hash": "d3f5eba539f9b0e8e41615b3a210c1956bfd8e825be1b176eee2899575f8cd1f",
         "items": [
           {
             "url": "https://doi.org/10.2514/6.2024-3231",
@@ -4119,11 +5004,11 @@
         "url": "https://www.ainonline.com/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "561d73d3900434220ba9d06585d5561945b49744edf26fef893873db28876e4b",
+        "hash": "9d73690f20e44da39c1618fc2d7f8200277a6dd2f9d2cface150723102adcdbd",
         "items": [
           {
             "url": "https://www.ainonline.com/aviation-news/futureflight/2026-12-14/joby-flies-first-evtol-route-between-dubai-vertiports",
@@ -4140,10 +5025,10 @@
         ],
         "details": {
           "https://www.ainonline.com/aviation-news/futureflight/2026-12-14/joby-flies-first-evtol-route-between-dubai-vertiports": {
-            "hash": "2a323cccde855c62d5c82d70bc95381f38760fec6f2d12486cd524878d130055",
+            "hash": "852af3b3aae75112113a2c4264c6b497797eff9322993ae925bc375f26092181",
             "etag": null,
             "lastModified": null,
-            "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+            "lastSuccessAt": "2026-12-20T10:48:17.085Z",
             "item": {
               "url": "https://www.ainonline.com/aviation-news/futureflight/2026-12-14/joby-flies-first-evtol-route-between-dubai-vertiports",
               "title": "Joby Flies First eVTOL Route between Dubai Vertiports 10-minute routes connect Dubai International Airport and Dubai Marina Airports December 14, 2026",
@@ -4166,8 +5051,8 @@
         "kind": "regulator",
         "url": "https://www.faa.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-19T10:44:53.042Z",
-        "lastSuccessAt": "2026-12-19T10:44:53.042Z",
+        "lastAttemptAt": "2026-12-20T10:48:15.819Z",
+        "lastSuccessAt": "2026-12-20T10:48:15.819Z",
         "error": null,
         "items": [
           {
@@ -4189,11 +5074,11 @@
         "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "dedb208791964442a4f02b086a083ded4efea1d5d9da472a0c87abce3d80cf92",
+        "hash": "eabf6bce860dd8ed09db12178905d356f76f0f53d2e4485553e542fe40af7a7c",
         "items": [
           {
             "url": "https://global.toyota/en/newsroom/corporate/44579871.html",
@@ -4217,11 +5102,11 @@
         "url": "https://news.google.com/rss/search?q=%28Joby+%28site%3Aflightglobal.com+OR+site%3Aaviationweek.com+OR+site%3Aainonline.com+OR+site%3Averticalmag.com%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "fc29a96916d0b6d69722125045906d1b751e7fff0f93a125cf626c4c15815ab2",
+        "hash": "3bd236478825cd1f142bdd16b2a7d0450a5416e605fc2f21bd87bb46cfe09059",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPLUxjZVJvMGJGMm9RWnR3MlZNR0ZNTHpyTmtPSzNhTnlNdVV5YVRnal9FWTNheF9vRzJfVUdwV0ZIMFN5Y0djblhadWtXTjFyWTdHTmpDbHo1X3V0dmZHRW1tVXMzdFVIYk9ZZktnVEFFNFpDY203Zy0yeTlJaEozd0pjVGlLWVIydU11N0hTcXh6WXNmTVBtRWZaQkQ1YkF3OUtLODFNaTVJYy10Y2dSV192YlY4b0tJYldWQ1FPTHlFdnVvYy1ab3RB?oc=5",
@@ -4420,14 +5305,56 @@
         "name": "Google News RSS・dubai",
         "kind": "media",
         "url": "https://news.google.com/rss/search?q=%28Joby+%28Dubai+OR+RTA+OR+%22Roads+and+Transport+Authority%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-        "result": "failed",
+        "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-18T11:16:49.467Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "0bf5c797ca990f6c76e57fad67a9e07f10c41eff63e34c892d839878a17f9f01",
+        "hash": "558ac3b942f767ffb50c1588435004df5059f3c1004587240b44801240779b6c",
         "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaXIwZ0Q4amh5VmNKOWtfVVhES0FHTzRwWWJfdWktRlg0djRzb18ycW51X3FmQm53aFkxNFh1YlJvQzVkUmhmRkQzVUI3WG0xWDAyQkpmQWJlRE5PcUNYTmVpQUJjZkhoU05DeTlSZ2ExNUJ6UFF1VFp3UC02SWdLYnB3NHJvaWk2Tk42STRnM21QUE5CUTlMeGp5aTRhM0g0WWs3OEZvbGs3UWoxMVJhcWZRTjZpbFVQUXo1LWxB0gHDAUFVX3lxTE1udXdaZlhtWEo2b3gtaWU4cTcyakwwN1lpYnNaZjhGd29nM3c0b0k5NGhLZTUxRHRLUDdzcEh2SGc2TmJEU1JLZng0ajVsSGx1V1lMbklGWWRiTExEV0pybUpyMzhmemVPYnZrZ2RLU0JVZ0dSc1VadXd6S3hPenNZMTFQSlg4M0lUNndxbUFxNW5TTGpQYTZTZEZCckJfdmpJMmUtM0M0NUs5V09BTXBZMUxMSHY4UUNEZDlNc0tjSjhuRQ?oc=5",
+            "title": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+            "original": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Inkorr",
+            "publisherURL": "https://inkorr.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-20T04:44:45.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRm5qNlAtOVA0b1BxbllheElkTWxwQWQyOWhhNE04N08tbnRsN3MzU0UxUm92WXkzRV9lWVVqb1dpQ0M3ZmlyTnMzMzU5T0NEZHdFX0YwdUNlS2N3dllHUEZjOHJiQVZyRnJZdzZjckxxNEdwRlpjeXp4WXZaZ3hCMkNKNWFaNXlMaTdsWEJVdk1ja2h5WGhmaWY3UHpMV3FkSzhMNlIzTVhuS2pFVHZtRHpiTkNjZXkxQlJjRG1BeG01b2NKVDZkUkJETWg0THdnOUHSAdcBQVVfeXFMTkw1c0pDck45Q3h4T0J5U3RMRjNtOXplUnp5RC1Ic2U5bk55V2lEdWRSeHgtaWxrUnNpY2xndi1XbENEVFBzOE80YnUwaW8wVG5kSXZrcEdyb3NacVE2THZSclY0amdUV1B2a1NpdnJiSGVDQnF6VHBtVmdEQ3hQSGFMTVBlaFlBTVNENjdtTEZGb2VLSEs0QWdjVHNtQUhnczNDVm1SaEVxeXAzOUo4YW5IVnhySTNKTFFicHVJbzdtWEhKX2FXT3d3OUlNeXFDaXUyUGo0STg?oc=5",
+            "title": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+            "original": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Simply Wall St",
+            "publisherURL": "https://simplywall.st/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-19T01:11:50.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
           {
             "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VRmRwRG9wbnZxWUVyc2VIVnZ6ejFXU0FzZzdfV09PeVJndnhwNmRHSC1YQnpxb08xcGF3cTFxMVRSWDhpQVpwLThlR2hpTURKTFM3elFlaWZzejhmeEtUMWZjanhxU2M2Vmg2enBlTXF1SVE?oc=5",
             "title": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
@@ -4553,59 +5480,30 @@
               "origin": "RSS publisher"
             },
             "industry": false
-          },
-          {
-            "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORWowQzl0ekxycHlkbGk1Q1JySWt3V0FWRE1vUWxUYVh1OGVKeW1iN3pLQTljb2Y0S25oU0FHdjNrY0hUaVBDNG9mRzNOaENxQ3g2TURnZG5fa1gwSmswRHh1alpYeUJmMHU4V0lXd1hNN1VFS19MQ1ZMdHFFSDZuUmd2a29WR3N1a2gxOUdhcEExNnhOZzBsQWRXWUFTcDZkVDlMM01Kb0pacXIxNlpvY2JrNlU3ZTBzRzNBRGJWNno2ZW9DRXN6ZnJMYXBubkpSOUHSAdcBQVVfeXFMUDdEM25XdWkwOGRRZVJTTHNEc0ZPU3p4SGQ1aFJwZXRQSmtuQ2lWLVEzaUtTRXo1VmZUMzJNdERnMWVOcFY5cUlsQlA4bktBdkc3bVBkU05SREhwenBETVEzaXl6MTdUWndaSTRHTEp6eUFsbVRrN3A4bmpaelJ2VXpySDNkSjFDTjhyN29vU2JhSW5iSGxhdnd0VUhaaVRvUkxlblpDd0xhdDJrTWF5Yk5LU2dqMTlSekRId3JYQU5fT1p6NTZTM2dpNUZwNlVkcjZmbHBrZGs?oc=5",
-            "title": "Joby Aviation (JOBY) Completes First Piloted Dubai Vertiport To Vertiport Flights",
-            "original": "Joby Aviation (JOBY) Completes First Piloted Dubai Vertiport To Vertiport Flights",
-            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-            "publisher": "Simply Wall St",
-            "publisherURL": "https://simplywall.st/",
-            "kind": "media",
-            "foreign": true,
-            "social": false,
-            "publishedAt": "2026-12-15T21:12:05.000Z",
-            "windowEligible": true,
-            "syndicated": false,
-            "verification": {
-              "date": "RSS pubDate",
-              "relevance": "会社・製品の見出し照合",
-              "article": "not_fetched",
-              "origin": "RSS publisher"
-            },
-            "industry": false
-          },
-          {
-            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9pM0lWWE1aRWxRbVYzRFp2a3RpUHFZQjRpQUlXMS1yZVFodlRGWFJ1OHpFbVRMMGVfTnNVT3Z0bTR2dDdRVVNaWjdJemM4SmVyQ2VuWnJLY1A3bEtsVERwUjFKZUZJT3A4dU5XaVlJbVFHZw?oc=5",
-            "title": "Joby Completes Electric Air Taxi Flights Between Dubai Vertiports",
-            "original": "Joby Completes Electric Air Taxi Flights Between Dubai Vertiports",
-            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-            "publisher": "Demokratis.co.id",
-            "publisherURL": "https://demokratis.co.id/",
-            "kind": "media",
-            "foreign": true,
-            "social": false,
-            "publishedAt": "2026-12-15T16:27:31.000Z",
-            "windowEligible": true,
-            "syndicated": false,
-            "verification": {
-              "date": "RSS pubDate",
-              "relevance": "会社・製品の見出し照合",
-              "article": "not_fetched",
-              "origin": "RSS publisher"
-            },
-            "industry": false
           }
         ],
         "details": {},
         "matchCount": 8,
-        "error": "公開情報 HTTP 429",
+        "error": null,
         "query": "Joby (Dubai OR RTA OR \"Roads and Transport Authority\") when:90d",
         "group": "partner",
         "searchCoverage": {
-          "status": "incomplete",
+          "status": "limited",
           "sufficient": false,
-          "reason": "取得失敗のため検索範囲を確認できません。"
+          "group": "partner",
+          "query": "Joby (Dubai OR RTA OR \"Roads and Transport Authority\") when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 57,
+          "accepted": 46,
+          "retained": 8,
+          "excluded": {
+            "unrelated": 11,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": true,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
         }
       },
       "google-company": {
@@ -4614,12 +5512,54 @@
         "url": "https://news.google.com/rss/search?q=%28%22Joby+Aviation%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "3e2f6a39ff3b123ce8a937221a6e851149fb0b4d3928edd2fd06e82ba12dd032",
+        "hash": "2f781c37e6477f14ca501df9e8228cabe4af66f230238b35ff30a82c1cffdd68",
         "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVkQ0d1N5cjA2UjNpaHRuZlhTUXlkRjdLSjZXV0hieFJiYmt5c0ZiUVhLYzh3X1ZZMmhXUjRxSVdsMEdUN0l0ZXRQX05uY3lKbEdpd1JEYjgwQTVKSUVwZXg5aTFJaWxGVVd3UHROYk83d3dwS3pDQlhDcTdIWnlsTXFfSHRjLUJGVm1kNnJpYzNicWxtZnJqVG1QUGgzYXhEYTViTGtmdy0wMFdZLTVIUVdwb0M3NEtpT0ZValhOUW42U09wcTBmb2ZTU2s1SU5kc1J0ZUx4QzRjWVVSOHc?oc=5",
+            "title": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+            "original": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Benzinga",
+            "publisherURL": "https://www.benzinga.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-19T23:25:05.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOFNxZUhfRFZuUmlHUFZuV1Q0dGYzZjhDU3lwYmxJbGVPa0JVbUM5Uk05MGhGcnNFS1BDWDJpOURzQzZueHZSa3hlZXdKai0xYnEtaDk5di1iRzItX01XczZ3TnBJUzNaa2VFRlJjSUluWmk1ZFFuQTBnbWg0b1V5bm5tWWVQNmoxMGwyUmNQSHh0b0Q0?oc=5",
+            "title": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+            "original": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Yahoo Finance",
+            "publisherURL": "https://finance.yahoo.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-19T16:50:02.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUpOYjlCeTRlcUdfMnpHdWhfaGktRWJZNTZkWmhlemFXaTk2emNjUm5ja2xNSlRackJ1anNJMEZqaHA4MjB2X1ZDZC14Z0g5VkRhU1I4ZE53YkxwQ3JzclFmejR2OXBDby1pN3JlVjd2RlhuVTlCS0I1c21lQlV1Wg?oc=5",
             "title": "Joby Aviation gains 13% as peers rally (JOBY)",
@@ -4745,48 +5685,6 @@
               "origin": "RSS publisher"
             },
             "industry": false
-          },
-          {
-            "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZXNoSWQ4a0hCUUI4b1RGSjhwZ28yaUVaTnNzT0lZZnBuM1E4em44S1pldWxJTnFVZWZNQmo3YXphUGFuM1FBYl9JbmZYdlBUY2l0ZXBRNmF3SnhxcFQ4QXNXN2x4RGhJb1MzNmdKQkZvTHFHbkJZX05aMGdUaTdxNklGOS00TTZXSG9LdWs3QjlzVUNoUWlFQ0Q4Y2M4TDNMeFJnZjg2aWJDMXFEdnVyWklER2Y1bDRJ?oc=5",
-            "title": "Joby Flies First eVTOL Route between Dubai Vertiports",
-            "original": "Joby Flies First eVTOL Route between Dubai Vertiports",
-            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-            "publisher": "Aviation International News",
-            "publisherURL": "https://www.ainonline.com/",
-            "kind": "media",
-            "foreign": true,
-            "social": false,
-            "publishedAt": "2026-12-14T19:05:40.000Z",
-            "windowEligible": true,
-            "syndicated": false,
-            "verification": {
-              "date": "RSS pubDate",
-              "relevance": "会社・製品の見出し照合",
-              "article": "not_fetched",
-              "origin": "RSS publisher"
-            },
-            "industry": false
-          },
-          {
-            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVk8zdm9yQzUzS1NoNm5yVzQzaUVHQnFuZFZfRVVXODliYXR1RDZwTHdEZUVUa2lOcDZWcEZXTlY5VnpEczlyMW1WN0dFbHZzMUdfLUkxRlhZcXB0MVlCUTFrb2hEZEoydDRaODQ5ZVNtTzAxRktFdFJhRy1rVEp5TEozc0E3bXBzY1ZFMW5Yc3V4LXJFdzdUWXZpVGtTZUJVRzIwS2VjMVNCV0VaLW40N2dIYlVpZw?oc=5",
-            "title": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-            "original": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-            "publisher": "Aerospace America",
-            "publisherURL": "https://aerospaceamerica.aiaa.org/",
-            "kind": "media",
-            "foreign": true,
-            "social": false,
-            "publishedAt": "2026-12-14T16:52:15.000Z",
-            "windowEligible": true,
-            "syndicated": false,
-            "verification": {
-              "date": "RSS pubDate",
-              "relevance": "会社・製品の見出し照合",
-              "article": "not_fetched",
-              "origin": "RSS publisher"
-            },
-            "industry": false
           }
         ],
         "details": {},
@@ -4802,10 +5700,10 @@
           "locale": "en-US",
           "windowDays": 90,
           "received": 100,
-          "accepted": 87,
+          "accepted": 88,
           "retained": 8,
           "excluded": {
-            "unrelated": 12,
+            "unrelated": 11,
             "date": 0,
             "source": 1
           },
@@ -4819,23 +5717,44 @@
         "url": "https://news.google.com/rss/search?q=%28Joby+%28FAA+OR+site%3Afaa.gov%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "ae6483841f9cc4f048e0efd95f0292410c30c27a4b113c1ad5fba94c521cad76",
+        "hash": "baf7f9b6bc6b954e23cda47fc9785298e175ff1b2fbe0f382b841f1a8031269c",
         "items": [
           {
-            "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSzFsRlhyU3E0eUxEZGhKMjRzcXJQWW9HTlpjOFVhcmVxMlBQVmc5MWIydDR2V2ZNWjh3Wmg0MFYxTXBVNTh3ZXRWa1BpZEdXWkwxUkxQVUs3S3FEdG1UaUNJT09Id3BQaXVMT1dqaEdVNFNfMC1SVmNaYzdmNndqT2kzZ1pxZTNsdjMzQXVaRzRON1R1NXR1QV9B?oc=5",
+            "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDd5VEVwM1l3Z3NKVndGUWlOVWZuWGJkX08yMkEtTE93X3lTdVhhWmZfaXRESVFoTDJpX1FyclV6dS1BVG1COXZOZ3E5WUREbUpNc1VDTWVlNnk4TUQxZnRLYzhpMk5jNjhMSUE0NHY5VTVwZWNMdzdwZnZfYkhuOHFVR1JQT0pVS1o0eFkzeVduMXlnekZmYnBKS1BNbnJxdEE?oc=5",
             "title": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
             "original": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
             "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-            "publisher": "Yahoo Finance",
-            "publisherURL": "https://finance.yahoo.com/",
+            "publisher": "TIKR.com",
+            "publisherURL": "https://www.tikr.com/",
             "kind": "media",
             "foreign": true,
             "social": false,
-            "publishedAt": "2026-12-18T20:58:48.000Z",
+            "publishedAt": "2026-12-18T23:15:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUpOYjlCeTRlcUdfMnpHdWhfaGktRWJZNTZkWmhlemFXaTk2emNjUm5ja2xNSlRackJ1anNJMEZqaHA4MjB2X1ZDZC14Z0g5VkRhU1I4ZE53YkxwQ3JzclFmejR2OXBDby1pN3JlVjd2RlhuVTlCS0I1c21lQlV1Wg?oc=5",
+            "title": "Joby Aviation gains 13% as peers rally (JOBY)",
+            "original": "Joby Aviation gains 13% as peers rally (JOBY)",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Seeking Alpha",
+            "publisherURL": "https://seekingalpha.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-18T21:31:36.000Z",
             "windowEligible": true,
             "syndicated": false,
             "verification": {
@@ -4971,27 +5890,6 @@
               "origin": "RSS publisher"
             },
             "industry": false
-          },
-          {
-            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRHI3S1BwREpNSHdJb0NFeWd2YS03Vmt1Y3NSbFlZQ2VCVGFxMEwyZDhPUjBldHc0TWdYMWN4eW53M25XellzbTgxWWJidlkxUzl0ZU53Nnd1cUw3b29CZEhQMDVfNDV1ZWt0X3A1aDhHNkpkWmlDNWNySzdBUVNZTTJVTjJYdU12YWZhNF9hdmRDcmo5RTRnZw?oc=5",
-            "title": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
-            "original": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
-            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-            "publisher": "Yahoo Finance",
-            "publisherURL": "https://finance.yahoo.com/",
-            "kind": "media",
-            "foreign": true,
-            "social": false,
-            "publishedAt": "2026-12-16T09:11:17.000Z",
-            "windowEligible": true,
-            "syndicated": false,
-            "verification": {
-              "date": "RSS pubDate",
-              "relevance": "会社・製品の見出し照合",
-              "article": "not_fetched",
-              "origin": "RSS publisher"
-            },
-            "industry": false
           }
         ],
         "details": {},
@@ -5007,11 +5905,11 @@
           "locale": "en-US",
           "windowDays": 90,
           "received": 100,
-          "accepted": 55,
+          "accepted": 56,
           "retained": 8,
           "excluded": {
             "unrelated": 44,
-            "date": 1,
+            "date": 0,
             "source": 0
           },
           "truncated": true,
@@ -5024,11 +5922,11 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/JOBY?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-19T10:44:54.228Z",
-        "lastSuccessAt": "2026-12-19T10:44:54.228Z",
+        "lastAttemptAt": "2026-12-20T10:48:17.085Z",
+        "lastSuccessAt": "2026-12-20T10:48:17.085Z",
         "etag": null,
         "lastModified": null,
-        "hash": "19b5fc90bfeb416c8cfbc8c7685bc9ae1697c32869dbd22227a9c1a236bbdc95",
+        "hash": "e063f9b6167c3e261726e7b2f7481948e423fdc949c907276c2f064a0fc3ca9d",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/JOBY?range=3mo&interval=1d&events=history",
@@ -5341,6 +6239,52 @@
         "retrievalStatus": "success"
       },
       {
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaXIwZ0Q4amh5VmNKOWtfVVhES0FHTzRwWWJfdWktRlg0djRzb18ycW51X3FmQm53aFkxNFh1YlJvQzVkUmhmRkQzVUI3WG0xWDAyQkpmQWJlRE5PcUNYTmVpQUJjZkhoU05DeTlSZ2ExNUJ6UFF1VFp3UC02SWdLYnB3NHJvaWk2Tk42STRnM21QUE5CUTlMeGp5aTRhM0g0WWs3OEZvbGs3UWoxMVJhcWZRTjZpbFVQUXo1LWxB0gHDAUFVX3lxTE1udXdaZlhtWEo2b3gtaWU4cTcyakwwN1lpYnNaZjhGd29nM3c0b0k5NGhLZTUxRHRLUDdzcEh2SGc2TmJEU1JLZng0ajVsSGx1V1lMbklGWWRiTExEV0pybUpyMzhmemVPYnZrZ2RLU0JVZ0dSc1VadXd6S3hPenNZMTFQSlg4M0lUNndxbUFxNW5TTGpQYTZTZEZCckJfdmpJMmUtM0M0NUs5V09BTXBZMUxMSHY4UUNEZDlNc0tjSjhuRQ?oc=5",
+        "title": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+        "original": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Inkorr",
+        "publisherURL": "https://inkorr.com/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-12-20T04:44:45.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-dubai",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRm5qNlAtOVA0b1BxbllheElkTWxwQWQyOWhhNE04N08tbnRsN3MzU0UxUm92WXkzRV9lWVVqb1dpQ0M3ZmlyTnMzMzU5T0NEZHdFX0YwdUNlS2N3dllHUEZjOHJiQVZyRnJZdzZjckxxNEdwRlpjeXp4WXZaZ3hCMkNKNWFaNXlMaTdsWEJVdk1ja2h5WGhmaWY3UHpMV3FkSzhMNlIzTVhuS2pFVHZtRHpiTkNjZXkxQlJjRG1BeG01b2NKVDZkUkJETWg0THdnOUHSAdcBQVVfeXFMTkw1c0pDck45Q3h4T0J5U3RMRjNtOXplUnp5RC1Ic2U5bk55V2lEdWRSeHgtaWxrUnNpY2xndi1XbENEVFBzOE80YnUwaW8wVG5kSXZrcEdyb3NacVE2THZSclY0amdUV1B2a1NpdnJiSGVDQnF6VHBtVmdEQ3hQSGFMTVBlaFlBTVNENjdtTEZGb2VLSEs0QWdjVHNtQUhnczNDVm1SaEVxeXAzOUo4YW5IVnhySTNKTFFicHVJbzdtWEhKX2FXT3d3OUlNeXFDaXUyUGo0STg?oc=5",
+        "title": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+        "original": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Simply Wall St",
+        "publisherURL": "https://simplywall.st/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-12-19T01:11:50.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-dubai",
+        "retrievalStatus": "success"
+      },
+      {
         "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VRmRwRG9wbnZxWUVyc2VIVnZ6ejFXU0FzZzdfV09PeVJndnhwNmRHSC1YQnpxb08xcGF3cTFxMVRSWDhpQVpwLThlR2hpTURKTFM3elFlaWZzejhmeEtUMWZjanhxU2M2Vmg2enBlTXF1SVE?oc=5",
         "title": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
         "original": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
@@ -5361,7 +6305,7 @@
         },
         "industry": false,
         "sourceId": "google-dubai",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
         "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0FncmNrNHB4cTBpN2VqRV96dzN4eTgwb0p4VXJvc3UzQkFEZ0lXOUNJN3p6WmtjdVROQVowLTEwZzZoRFg4eTlYNVVsWm1IYmVVV1c3T09oOVc4bXNERFlqUTFNajU5SDlnQWROcWFhVjVsX0NDUnZta0paZHRhZW5qbUx1MFQzTzkwVg?oc=5",
@@ -5384,7 +6328,7 @@
         },
         "industry": false,
         "sourceId": "google-dubai",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
         "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZGozcVE0R3IwRndBbXBXaGNFcXhjeGdpYk95Y2xzZ3ZpRTBRRmJNYzlQTTdJV3AtdlpOVFU3VEdVU2REczBjbVRkczV1WGEtVXFBWDR2NWRDRGo3SW9BMWh4NUdhZkkzbENRbmViX0QzUEdjcUpLNDBISG5OUGI5VVlqTzh2dHRaUXFEZ01jcmNrSWNGSHVlVENGcEpqNkJLblU0QnNuYTlXX0hrd1hHNUJ6RFJCNU1xV21F?oc=5",
@@ -5407,7 +6351,7 @@
         },
         "industry": false,
         "sourceId": "google-dubai",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
         "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPM2szb05pTk9NSDBxOEVvMXRoUnlGMWVsVFlaMDNhVUVYWW9zS3RKRGFfeWpqU3Q1ZmtHLUVILW9Zb0VNM202WTNWT280MVJ2UXFoU3piaUh3U2dFMFpaTkVfMFNQTWxzSzFBdnYxOWdxTzhwSTc3ZkxZdDVQVEpYV3BvWFZsaktEVXVJYnlyejZEaXhtNTNBUzJZNHU4b2UzZFRPNkl1YVVRa041WUY3Ni1tWnIxUWwwR010M1dpd9IBxAFBVV95cUxOSkdIV01VTUFfSEtCaFA3N2dYcmJDeVREY0NOOG1HdExWUENzLWw4OVoxajg0XzlTeTVzUm04N0lJMFpnYTJTbXZFRGtQWkI5ekNodDlleG5JcXNWOUpGV3dURGxHMjZONnY0a2dZQ2NMUThwMkRCR3NJQ3ptaFROYzBFcUtsdWZpLWpTR3M4QmsyREVzTjB4YVFkSUk2akJWQnJOcEhjWWZ1M0pnWFVGN1U3bnBVZGR5ZjFLTUh4NFdEYUgw?oc=5",
@@ -5430,7 +6374,7 @@
         },
         "industry": false,
         "sourceId": "google-dubai",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
         "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPd2Z2RTRrYk9HQXg5VkVZSi1jMGJ5NXBvT0pQQVpQdWd4TWVtYkxfMTNpQVVGNE0wclZpS1JpZHI2ZGxpY0d4bTR2WGhzalRrbHZ1NlJUcExZbGwxRGt3bkpvSGlMczdMV2t3VFJHVEd3OGYtbjhYVGs1eGI0YVp3aUk2QQ?oc=5",
@@ -5453,7 +6397,7 @@
         },
         "industry": false,
         "sourceId": "google-dubai",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
         "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQczZ2Ymg3THptZmJzeXRQX2F4TmVScGpsY0dFNnVYU2dqdHNHaFVIQWN5M0ExZEFpb2hwcmhyazAxUk9MMk8wM0VpZXZmRjYzMnNVYU5pSE1SNVBXMi0zUFZPVkRSX0xDc1BrTk0zSGdqZ0Z0WkxwRnJtMExWNDJjcUw1ekM1eG8?oc=5",
@@ -5476,19 +6420,19 @@
         },
         "industry": false,
         "sourceId": "google-dubai",
-        "retrievalStatus": "failed"
+        "retrievalStatus": "success"
       },
       {
-        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORWowQzl0ekxycHlkbGk1Q1JySWt3V0FWRE1vUWxUYVh1OGVKeW1iN3pLQTljb2Y0S25oU0FHdjNrY0hUaVBDNG9mRzNOaENxQ3g2TURnZG5fa1gwSmswRHh1alpYeUJmMHU4V0lXd1hNN1VFS19MQ1ZMdHFFSDZuUmd2a29WR3N1a2gxOUdhcEExNnhOZzBsQWRXWUFTcDZkVDlMM01Kb0pacXIxNlpvY2JrNlU3ZTBzRzNBRGJWNno2ZW9DRXN6ZnJMYXBubkpSOUHSAdcBQVVfeXFMUDdEM25XdWkwOGRRZVJTTHNEc0ZPU3p4SGQ1aFJwZXRQSmtuQ2lWLVEzaUtTRXo1VmZUMzJNdERnMWVOcFY5cUlsQlA4bktBdkc3bVBkU05SREhwenBETVEzaXl6MTdUWndaSTRHTEp6eUFsbVRrN3A4bmpaelJ2VXpySDNkSjFDTjhyN29vU2JhSW5iSGxhdnd0VUhaaVRvUkxlblpDd0xhdDJrTWF5Yk5LU2dqMTlSekRId3JYQU5fT1p6NTZTM2dpNUZwNlVkcjZmbHBrZGs?oc=5",
-        "title": "Joby Aviation (JOBY) Completes First Piloted Dubai Vertiport To Vertiport Flights",
-        "original": "Joby Aviation (JOBY) Completes First Piloted Dubai Vertiport To Vertiport Flights",
+        "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVkQ0d1N5cjA2UjNpaHRuZlhTUXlkRjdLSjZXV0hieFJiYmt5c0ZiUVhLYzh3X1ZZMmhXUjRxSVdsMEdUN0l0ZXRQX05uY3lKbEdpd1JEYjgwQTVKSUVwZXg5aTFJaWxGVVd3UHROYk83d3dwS3pDQlhDcTdIWnlsTXFfSHRjLUJGVm1kNnJpYzNicWxtZnJqVG1QUGgzYXhEYTViTGtmdy0wMFdZLTVIUVdwb0M3NEtpT0ZValhOUW42U09wcTBmb2ZTU2s1SU5kc1J0ZUx4QzRjWVVSOHc?oc=5",
+        "title": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+        "original": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
         "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-        "publisher": "Simply Wall St",
-        "publisherURL": "https://simplywall.st/",
+        "publisher": "Benzinga",
+        "publisherURL": "https://www.benzinga.com/",
         "kind": "media",
         "foreign": true,
         "social": false,
-        "publishedAt": "2026-12-15T21:12:05.000Z",
+        "publishedAt": "2026-12-19T23:25:05.000Z",
         "windowEligible": true,
         "syndicated": false,
         "verification": {
@@ -5498,20 +6442,20 @@
           "origin": "RSS publisher"
         },
         "industry": false,
-        "sourceId": "google-dubai",
-        "retrievalStatus": "failed"
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
       },
       {
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9pM0lWWE1aRWxRbVYzRFp2a3RpUHFZQjRpQUlXMS1yZVFodlRGWFJ1OHpFbVRMMGVfTnNVT3Z0bTR2dDdRVVNaWjdJemM4SmVyQ2VuWnJLY1A3bEtsVERwUjFKZUZJT3A4dU5XaVlJbVFHZw?oc=5",
-        "title": "Joby Completes Electric Air Taxi Flights Between Dubai Vertiports",
-        "original": "Joby Completes Electric Air Taxi Flights Between Dubai Vertiports",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOFNxZUhfRFZuUmlHUFZuV1Q0dGYzZjhDU3lwYmxJbGVPa0JVbUM5Uk05MGhGcnNFS1BDWDJpOURzQzZueHZSa3hlZXdKai0xYnEtaDk5di1iRzItX01XczZ3TnBJUzNaa2VFRlJjSUluWmk1ZFFuQTBnbWg0b1V5bm5tWWVQNmoxMGwyUmNQSHh0b0Q0?oc=5",
+        "title": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+        "original": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
         "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-        "publisher": "Demokratis.co.id",
-        "publisherURL": "https://demokratis.co.id/",
+        "publisher": "Yahoo Finance",
+        "publisherURL": "https://finance.yahoo.com/",
         "kind": "media",
         "foreign": true,
         "social": false,
-        "publishedAt": "2026-12-15T16:27:31.000Z",
+        "publishedAt": "2026-12-19T16:50:02.000Z",
         "windowEligible": true,
         "syndicated": false,
         "verification": {
@@ -5521,8 +6465,8 @@
           "origin": "RSS publisher"
         },
         "industry": false,
-        "sourceId": "google-dubai",
-        "retrievalStatus": "failed"
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
       },
       {
         "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUpOYjlCeTRlcUdfMnpHdWhfaGktRWJZNTZkWmhlemFXaTk2emNjUm5ja2xNSlRackJ1anNJMEZqaHA4MjB2X1ZDZC14Z0g5VkRhU1I4ZE53YkxwQ3JzclFmejR2OXBDby1pN3JlVjd2RlhuVTlCS0I1c21lQlV1Wg?oc=5",
@@ -5640,39 +6584,16 @@
         "retrievalStatus": "success"
       },
       {
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVk8zdm9yQzUzS1NoNm5yVzQzaUVHQnFuZFZfRVVXODliYXR1RDZwTHdEZUVUa2lOcDZWcEZXTlY5VnpEczlyMW1WN0dFbHZzMUdfLUkxRlhZcXB0MVlCUTFrb2hEZEoydDRaODQ5ZVNtTzAxRktFdFJhRy1rVEp5TEozc0E3bXBzY1ZFMW5Yc3V4LXJFdzdUWXZpVGtTZUJVRzIwS2VjMVNCV0VaLW40N2dIYlVpZw?oc=5",
-        "title": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-        "original": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-        "publisher": "Aerospace America",
-        "publisherURL": "https://aerospaceamerica.aiaa.org/",
-        "kind": "media",
-        "foreign": true,
-        "social": false,
-        "publishedAt": "2026-12-14T16:52:15.000Z",
-        "windowEligible": true,
-        "syndicated": false,
-        "verification": {
-          "date": "RSS pubDate",
-          "relevance": "会社・製品の見出し照合",
-          "article": "not_fetched",
-          "origin": "RSS publisher"
-        },
-        "industry": false,
-        "sourceId": "google-company",
-        "retrievalStatus": "success"
-      },
-      {
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSzFsRlhyU3E0eUxEZGhKMjRzcXJQWW9HTlpjOFVhcmVxMlBQVmc5MWIydDR2V2ZNWjh3Wmg0MFYxTXBVNTh3ZXRWa1BpZEdXWkwxUkxQVUs3S3FEdG1UaUNJT09Id3BQaXVMT1dqaEdVNFNfMC1SVmNaYzdmNndqT2kzZ1pxZTNsdjMzQXVaRzRON1R1NXR1QV9B?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDd5VEVwM1l3Z3NKVndGUWlOVWZuWGJkX08yMkEtTE93X3lTdVhhWmZfaXRESVFoTDJpX1FyclV6dS1BVG1COXZOZ3E5WUREbUpNc1VDTWVlNnk4TUQxZnRLYzhpMk5jNjhMSUE0NHY5VTVwZWNMdzdwZnZfYkhuOHFVR1JQT0pVS1o0eFkzeVduMXlnekZmYnBKS1BNbnJxdEE?oc=5",
         "title": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
         "original": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
         "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-        "publisher": "Yahoo Finance",
-        "publisherURL": "https://finance.yahoo.com/",
+        "publisher": "TIKR.com",
+        "publisherURL": "https://www.tikr.com/",
         "kind": "media",
         "foreign": true,
         "social": false,
-        "publishedAt": "2026-12-18T20:58:48.000Z",
+        "publishedAt": "2026-12-18T23:15:00.000Z",
         "windowEligible": true,
         "syndicated": false,
         "verification": {
@@ -6154,6 +7075,286 @@
         "category": "overseas",
         "independentOfficial": true,
         "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaXIwZ0Q4amh5VmNKOWtfVVhES0FHTzRwWWJfdWktRlg0djRzb18ycW51X3FmQm53aFkxNFh1YlJvQzVkUmhmRkQzVUI3WG0xWDAyQkpmQWJlRE5PcUNYTmVpQUJjZkhoU05DeTlSZ2ExNUJ6UFF1VFp3UC02SWdLYnB3NHJvaWk2Tk42STRnM21QUE5CUTlMeGp5aTRhM0g0WWs3OEZvbGs3UWoxMVJhcWZRTjZpbFVQUXo1LWxB0gHDAUFVX3lxTE1udXdaZlhtWEo2b3gtaWU4cTcyakwwN1lpYnNaZjhGd29nM3c0b0k5NGhLZTUxRHRLUDdzcEh2SGc2TmJEU1JLZng0ajVsSGx1V1lMbklGWWRiTExEV0pybUpyMzhmemVPYnZrZ2RLU0JVZ0dSc1VadXd6S3hPenNZMTFQSlg4M0lUNndxbUFxNW5TTGpQYTZTZEZCckJfdmpJMmUtM0M0NUs5V09BTXBZMUxMSHY4UUNEZDlNc0tjSjhuRQ?oc=5",
+          "title": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "original": "Dubai Sees Joby Aviation’s First Electric Air Taxi Flights Ahead of 2027 Launch",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-20T04:44:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-20T04:44:45.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRm5qNlAtOVA0b1BxbllheElkTWxwQWQyOWhhNE04N08tbnRsN3MzU0UxUm92WXkzRV9lWVVqb1dpQ0M3ZmlyTnMzMzU5T0NEZHdFX0YwdUNlS2N3dllHUEZjOHJiQVZyRnJZdzZjckxxNEdwRlpjeXp4WXZaZ3hCMkNKNWFaNXlMaTdsWEJVdk1ja2h5WGhmaWY3UHpMV3FkSzhMNlIzTVhuS2pFVHZtRHpiTkNjZXkxQlJjRG1BeG01b2NKVDZkUkJETWg0THdnOUHSAdcBQVVfeXFMTkw1c0pDck45Q3h4T0J5U3RMRjNtOXplUnp5RC1Ic2U5bk55V2lEdWRSeHgtaWxrUnNpY2xndi1XbENEVFBzOE80YnUwaW8wVG5kSXZrcEdyb3NacVE2THZSclY0amdUV1B2a1NpdnJiSGVDQnF6VHBtVmdEQ3hQSGFMTVBlaFlBTVNENjdtTEZGb2VLSEs0QWdjVHNtQUhnczNDVm1SaEVxeXAzOUo4YW5IVnhySTNKTFFicHVJbzdtWEhKX2FXT3d3OUlNeXFDaXUyUGo0STg?oc=5",
+          "title": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "original": "Why Joby Aviation Stock Is In Focus After First Dubai Air Taxi Flights",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Simply Wall St",
+          "publisherURL": "https://simplywall.st/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T01:11:50.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T01:11:50.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VRmRwRG9wbnZxWUVyc2VIVnZ6ejFXU0FzZzdfV09PeVJndnhwNmRHSC1YQnpxb08xcGF3cTFxMVRSWDhpQVpwLThlR2hpTURKTFM3elFlaWZzejhmeEtUMWZjanhxU2M2Vmg2enBlTXF1SVE?oc=5",
+          "title": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "original": "Joby flies first Dubai vertiport-to-vertiport air taxi trips, targeting 10-minute airport-to-Marina journey",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Avi-Go",
+          "publisherURL": "https://avi-go.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T20:50:45.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T20:50:45.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0FncmNrNHB4cTBpN2VqRV96dzN4eTgwb0p4VXJvc3UzQkFEZ0lXOUNJN3p6WmtjdVROQVowLTEwZzZoRFg4eTlYNVVsWm1IYmVVV1c3T09oOVc4bXNERFlqUTFNajU5SDlnQWROcWFhVjVsX0NDUnZta0paZHRhZW5qbUx1MFQzTzkwVg?oc=5",
+          "title": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "original": "Joby air taxi cuts a 45-min Dubai airport run down to 10 minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "New Atlas",
+          "publisherURL": "https://newatlas.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T16:07:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T16:07:46.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZGozcVE0R3IwRndBbXBXaGNFcXhjeGdpYk95Y2xzZ3ZpRTBRRmJNYzlQTTdJV3AtdlpOVFU3VEdVU2REczBjbVRkczV1WGEtVXFBWDR2NWRDRGo3SW9BMWh4NUdhZkkzbENRbmViX0QzUEdjcUpLNDBISG5OUGI5VVlqTzh2dHRaUXFEZ01jcmNrSWNGSHVlVENGcEpqNkJLblU0QnNuYTlXX0hrd1hHNUJ6RFJCNU1xV21F?oc=5",
+          "title": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "original": "Joby eVTOL completes first flights between two Dubai vertiports",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Aerospace Testing International",
+          "publisherURL": "https://www.aerospacetestinginternational.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-17T15:27:12.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-17T15:27:12.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPM2szb05pTk9NSDBxOEVvMXRoUnlGMWVsVFlaMDNhVUVYWW9zS3RKRGFfeWpqU3Q1ZmtHLUVILW9Zb0VNM202WTNWT280MVJ2UXFoU3piaUh3U2dFMFpaTkVfMFNQTWxzSzFBdnYxOWdxTzhwSTc3ZkxZdDVQVEpYV3BvWFZsaktEVXVJYnlyejZEaXhtNTNBUzJZNHU4b2UzZFRPNkl1YVVRa041WUY3Ni1tWnIxUWwwR010M1dpd9IBxAFBVV95cUxOSkdIV01VTUFfSEtCaFA3N2dYcmJDeVREY0NOOG1HdExWUENzLWw4OVoxajg0XzlTeTVzUm04N0lJMFpnYTJTbXZFRGtQWkI5ekNodDlleG5JcXNWOUpGV3dURGxHMjZONnY0a2dZQ2NMUThwMkRCR3NJQ3ptaFROYzBFcUtsdWZpLWpTR3M4QmsyREVzTjB4YVFkSUk2akJWQnJOcEhjWWZ1M0pnWFVGN1U3bnBVZGR5ZjFLTUh4NFdEYUgw?oc=5",
+          "title": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "original": "Joby Aviation Launches Dubai’s First Electric Air Taxi Service with Four Vertiport Network",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Inkorr",
+          "publisherURL": "https://inkorr.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T20:29:43.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T20:29:43.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPd2Z2RTRrYk9HQXg5VkVZSi1jMGJ5NXBvT0pQQVpQdWd4TWVtYkxfMTNpQVVGNE0wclZpS1JpZHI2ZGxpY0d4bTR2WGhzalRrbHZ1NlJUcExZbGwxRGt3bkpvSGlMczdMV2t3VFJHVEd3OGYtbjhYVGs1eGI0YVp3aUk2QQ?oc=5",
+          "title": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "original": "Toyota-Backed Joby Completes First Air Taxi Flight In Dubai, Cuts 45-Minute Drive To 10 Minutes",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "AUTOJOSH",
+          "publisherURL": "https://autojosh.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T14:07:40.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T14:07:40.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQczZ2Ymg3THptZmJzeXRQX2F4TmVScGpsY0dFNnVYU2dqdHNHaFVIQWN5M0ExZEFpb2hwcmhyazAxUk9MMk8wM0VpZXZmRjYzMnNVYU5pSE1SNVBXMi0zUFZPVkRSX0xDc1BrTk0zSGdqZ0Z0WkxwRnJtMExWNDJjcUw1ekM1eG8?oc=5",
+          "title": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "original": "Joby Aviation (JOBY) Dubai Air Taxi Debut Puts A Pricey Narrative In Focus",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "cedarnews.net",
+          "publisherURL": "https://cedarnews.net/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T09:41:46.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-dubai",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T09:41:46.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVkQ0d1N5cjA2UjNpaHRuZlhTUXlkRjdLSjZXV0hieFJiYmt5c0ZiUVhLYzh3X1ZZMmhXUjRxSVdsMEdUN0l0ZXRQX05uY3lKbEdpd1JEYjgwQTVKSUVwZXg5aTFJaWxGVVd3UHROYk83d3dwS3pDQlhDcTdIWnlsTXFfSHRjLUJGVm1kNnJpYzNicWxtZnJqVG1QUGgzYXhEYTViTGtmdy0wMFdZLTVIUVdwb0M3NEtpT0ZValhOUW42U09wcTBmb2ZTU2s1SU5kc1J0ZUx4QzRjWVVSOHc?oc=5",
+          "title": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "original": "Archer and Joby Aviation Had a Brutal 2026, and 2027 Looks Critical for Flying Car Stocks",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Benzinga",
+          "publisherURL": "https://www.benzinga.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T23:25:05.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T23:25:05.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOFNxZUhfRFZuUmlHUFZuV1Q0dGYzZjhDU3lwYmxJbGVPa0JVbUM5Uk05MGhGcnNFS1BDWDJpOURzQzZueHZSa3hlZXdKai0xYnEtaDk5di1iRzItX01XczZ3TnBJUzNaa2VFRlJjSUluWmk1ZFFuQTBnbWg0b1V5bm5tWWVQNmoxMGwyUmNQSHh0b0Q0?oc=5",
+          "title": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "original": "Joby Aviation Has $2.2 Billion in Cash and a Stock Price Under $4. Is It the Safest Bet in Flying Taxis?",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-19T16:50:02.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-19T16:50:02.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaUpOYjlCeTRlcUdfMnpHdWhfaGktRWJZNTZkWmhlemFXaTk2emNjUm5ja2xNSlRackJ1anNJMEZqaHA4MjB2X1ZDZC14Z0g5VkRhU1I4ZE53YkxwQ3JzclFmejR2OXBDby1pN3JlVjd2RlhuVTlCS0I1c21lQlV1Wg?oc=5",
           "title": "Joby Aviation gains 13% as peers rally (JOBY)",
           "original": "Joby Aviation gains 13% as peers rally (JOBY)",
@@ -6294,44 +7495,16 @@
         "category": "overseas",
         "independentOfficial": true,
         "evidence": {
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVk8zdm9yQzUzS1NoNm5yVzQzaUVHQnFuZFZfRVVXODliYXR1RDZwTHdEZUVUa2lOcDZWcEZXTlY5VnpEczlyMW1WN0dFbHZzMUdfLUkxRlhZcXB0MVlCUTFrb2hEZEoydDRaODQ5ZVNtTzAxRktFdFJhRy1rVEp5TEozc0E3bXBzY1ZFMW5Yc3V4LXJFdzdUWXZpVGtTZUJVRzIwS2VjMVNCV0VaLW40N2dIYlVpZw?oc=5",
-          "title": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "original": "Joby marks first flight between Dubai vertiports as it eyes passenger operations",
-          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Aerospace America",
-          "publisherURL": "https://aerospaceamerica.aiaa.org/",
-          "kind": "media",
-          "foreign": true,
-          "social": false,
-          "publishedAt": "2026-12-14T16:52:15.000Z",
-          "windowEligible": true,
-          "syndicated": false,
-          "verification": {
-            "date": "RSS pubDate",
-            "relevance": "会社・製品の見出し照合",
-            "article": "not_fetched",
-            "origin": "RSS publisher"
-          },
-          "industry": false,
-          "sourceId": "google-company",
-          "retrievalStatus": "success",
-          "asOf": "2026-12-14T16:52:15.000Z"
-        }
-      },
-      {
-        "category": "overseas",
-        "independentOfficial": true,
-        "evidence": {
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSzFsRlhyU3E0eUxEZGhKMjRzcXJQWW9HTlpjOFVhcmVxMlBQVmc5MWIydDR2V2ZNWjh3Wmg0MFYxTXBVNTh3ZXRWa1BpZEdXWkwxUkxQVUs3S3FEdG1UaUNJT09Id3BQaXVMT1dqaEdVNFNfMC1SVmNaYzdmNndqT2kzZ1pxZTNsdjMzQXVaRzRON1R1NXR1QV9B?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDd5VEVwM1l3Z3NKVndGUWlOVWZuWGJkX08yMkEtTE93X3lTdVhhWmZfaXRESVFoTDJpX1FyclV6dS1BVG1COXZOZ3E5WUREbUpNc1VDTWVlNnk4TUQxZnRLYzhpMk5jNjhMSUE0NHY5VTVwZWNMdzdwZnZfYkhuOHFVR1JQT0pVS1o0eFkzeVduMXlnekZmYnBKS1BNbnJxdEE?oc=5",
           "title": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "original": "Joby Aviation Soars 13%, Archer Up 9% as Air-Taxi Stocks Rebound From Selloff",
           "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
-          "publisher": "Yahoo Finance",
-          "publisherURL": "https://finance.yahoo.com/",
+          "publisher": "TIKR.com",
+          "publisherURL": "https://www.tikr.com/",
           "kind": "media",
           "foreign": true,
           "social": false,
-          "publishedAt": "2026-12-18T20:58:48.000Z",
+          "publishedAt": "2026-12-18T23:15:00.000Z",
           "windowEligible": true,
           "syndicated": false,
           "verification": {
@@ -6343,7 +7516,7 @@
           "industry": false,
           "sourceId": "google-faa",
           "retrievalStatus": "success",
-          "asOf": "2026-12-18T20:58:48.000Z"
+          "asOf": "2026-12-18T23:15:00.000Z"
         }
       },
       {
@@ -6404,7 +7577,7 @@
       }
     ],
     "searchCoverage": {
-      "status": "incomplete",
+      "status": "limited",
       "sufficient": false,
       "expectedGroups": [
         "company",
@@ -6415,15 +7588,13 @@
       ],
       "completedGroups": [
         "industry",
+        "partner",
         "company",
         "regulator"
       ],
-      "failedGroups": [
-        "partner"
-      ],
+      "failedGroups": [],
       "missingGroups": [
         "products",
-        "partner",
         "social"
       ],
       "domains": {
@@ -6442,9 +7613,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-19T10:44:53.042Z",
-        "lastSuccessAt": "2026-12-19T10:44:53.042Z",
-        "lastDirectSuccessAt": "2026-12-19T10:44:53.042Z",
+        "lastAttemptAt": "2026-12-20T10:48:15.819Z",
+        "lastSuccessAt": "2026-12-20T10:48:15.819Z",
+        "lastDirectSuccessAt": "2026-12-20T10:48:15.819Z",
         "snapshotHash": "c27ebaaf285055f8b1175b19aeeb26f186a71445396a3235125eed66857cd9b0",
         "error": null,
         "primaryError": null,
@@ -6454,9 +7625,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-19T10:44:53.042Z",
-        "lastSuccessAt": "2026-12-19T10:44:53.042Z",
-        "lastDirectSuccessAt": "2026-12-19T10:44:53.042Z",
+        "lastAttemptAt": "2026-12-20T10:48:15.819Z",
+        "lastSuccessAt": "2026-12-20T10:48:15.819Z",
+        "lastDirectSuccessAt": "2026-12-20T10:48:15.819Z",
         "snapshotHash": "067538d978fb3d34320cd81d2bef5bad5739a68fb84c66aa72fb2f0856d4bfbc",
         "error": null,
         "primaryError": null,
@@ -6466,7 +7637,7 @@
         "result": "failed",
         "mode": "issuer_mirror",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-19T10:44:53.042Z",
+        "lastAttemptAt": "2026-12-20T10:48:15.819Z",
         "lastSuccessAt": "2026-12-07T16:58:11.625Z",
         "lastDirectSuccessAt": null,
         "snapshotHash": "5df65916b50895cc37dcf82715a9fb550f61b95323363bbd619fdd0e24b4935a",
@@ -6478,9 +7649,9 @@
         "result": "success",
         "mode": "direct",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-19T10:44:53.042Z",
-        "lastSuccessAt": "2026-12-19T10:44:53.042Z",
-        "lastDirectSuccessAt": "2026-12-19T10:44:53.042Z",
+        "lastAttemptAt": "2026-12-20T10:48:15.819Z",
+        "lastSuccessAt": "2026-12-20T10:48:15.819Z",
+        "lastDirectSuccessAt": "2026-12-20T10:48:15.819Z",
         "snapshotHash": "163711affacc1b0082c614fc651e0b3eccd16323fef70a930e6954eac9f6fc0c",
         "error": null,
         "primaryError": null,
@@ -6489,14 +7660,14 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-19T10:44:53.042Z",
+      "lastAttemptAt": "2026-12-20T10:48:15.819Z",
       "checks": {
         "https://d1io3yog0oux5.cloudfront.net/_980d8bfcc1656117460efb6ab040a346/jobyaviation/db/1110/9894/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-07T16:58:11.625Z",
         "https://d1io3yog0oux5.cloudfront.net/_da64a6e9ee2702ceb539f731067e17d1/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-08T16:40:34.724Z",
         "https://d1io3yog0oux5.cloudfront.net/_e35011a92fdc202541b963f06d734f9e/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-09T14:44:04.867Z",
         "https://d1io3yog0oux5.cloudfront.net/_b5123a8a430a81522ce78ad3a0cbece9/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-13T19:54:47.453Z",
         "https://d1io3yog0oux5.cloudfront.net/_b14eea3b636fc6da29be68c346b80ecc/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-16T01:08:05.879Z",
-        "https://d1io3yog0oux5.cloudfront.net/_ad2bd4f50488de1ba0d40a371cbbb98b/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-19T10:44:53.042Z"
+        "https://d1io3yog0oux5.cloudfront.net/_ad2bd4f50488de1ba0d40a371cbbb98b/jobyaviation/db/1181/11592/shareholder_letter/Joby_Aviation_2026-Q3-Ltr_to_Shareholders_FINAL110426.pdf": "2026-12-20T10:48:15.819Z"
       },
       "error": null
     }
