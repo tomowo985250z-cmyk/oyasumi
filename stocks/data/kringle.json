@@ -7,10 +7,10 @@
   "percent": 63,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-19",
-  "updatedAt": "2026-12-18T10:49:47.578Z",
-  "lastCheckedAt": "2026-12-20T10:26:13.573Z",
-  "status": "unchanged",
+  "deltaDay": "2026-12-20",
+  "updatedAt": "2026-12-21T12:22:55.983Z",
+  "lastCheckedAt": "2026-12-21T12:22:55.983Z",
+  "status": "updated",
   "metrics": {
     "overseas": {
       "score": 10,
@@ -960,33 +960,33 @@
         {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4884.T\",\"last\":681,\"first\":487,\"ma20\":618.35,\"avgVol\":439435,\"vol\":500180,\"points\":60}",
+          "original": "{\"ticker\":\"4884.T\",\"last\":637,\"first\":511,\"ma20\":623.15,\"avgVol\":447888.3333333333,\"vol\":509925,\"points\":60}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-18T00:00:00.000Z",
+          "publishedAt": "2026-12-21T00:00:00.000Z",
           "market": {
-            "last": 681,
-            "first": 487,
-            "ma20": 618.35,
-            "avgVol": 439435,
-            "vol": 500180,
+            "last": 637,
+            "first": 511,
+            "ma20": 623.15,
+            "avgVol": 447888.3333333333,
+            "vol": 509925,
             "points": 60
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-18T00:00:00.000Z"
+          "asOf": "2026-12-21T00:00:00.000Z"
         }
       ],
       "reason": "直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。",
       "status": "evaluated",
       "market": {
-        "last": 681,
-        "first": 487,
-        "ma20": 618.35,
-        "avgVol": 439435,
-        "vol": 500180,
+        "last": 637,
+        "first": 511,
+        "ma20": 623.15,
+        "avgVol": 447888.3333333333,
+        "vol": 509925,
         "points": 60
       },
       "positiveScore": 16,
@@ -1247,7 +1247,8 @@
     "10976b33aa0480ccf477062bc8ce9273022283dcb802ff15d4ea2a9c5151980a",
     "04d70e87240870657497ba07794f2923eec444e7195c9123705d0642afb9c6fe",
     "1cb48bcd1530b374c084d9b2c0c123fa8faf8ae25c2f68d82baec77db91a51a1",
-    "560fbdec464314794cfc16729c4e5a9ce88d5603538954b08b7634592380d3b7"
+    "560fbdec464314794cfc16729c4e5a9ce88d5603538954b08b7634592380d3b7",
+    "5310df1b79344daad6e95ca38eca868c538f14320d68366729ff4b260c52ca57"
   ],
   "history": [
     {
@@ -1441,6 +1442,22 @@
     {
       "day": "2026-12-20",
       "at": "2026-12-20T10:26:13.573Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-21",
+      "at": "2026-12-21T12:22:55.983Z",
       "total": null,
       "subtotal": 38,
       "assessed": 3,
@@ -1775,8 +1792,8 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-20T10:26:13.573Z",
-        "lastSuccessAt": "2026-12-20T10:26:13.573Z",
+        "lastAttemptAt": "2026-12-21T12:22:55.983Z",
+        "lastSuccessAt": "2026-12-21T12:22:55.983Z",
         "etag": null,
         "lastModified": "Fri, 18 Dec 2026 16:53:00 GMT",
         "hash": "0c0f8a50c36e21f9e994989edba93d2a501708621f328daa2c3e6077b3fa1877",
@@ -1791,8 +1808,8 @@
         "url": "https://www.clarisbio.com/news/press-releases/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-20T10:26:13.573Z",
-        "lastSuccessAt": "2026-12-20T10:26:13.573Z",
+        "lastAttemptAt": "2026-12-21T12:22:55.983Z",
+        "lastSuccessAt": "2026-12-21T12:22:55.983Z",
         "etag": null,
         "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
         "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
@@ -1909,14 +1926,14 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-22",
+        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-23",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-20T10:26:13.573Z",
-        "lastSuccessAt": "2026-12-20T10:26:13.573Z",
+        "lastAttemptAt": "2026-12-21T12:22:55.983Z",
+        "lastSuccessAt": "2026-12-21T12:22:55.983Z",
         "etag": null,
         "lastModified": null,
-        "hash": "4c14a17af0df4cd39f8dc5deb68fcc22366204a3c87228510fd4a4ce3956cee1",
+        "hash": "f97cacedbe2ec26a007aec90cb790f318a338a61626e37139fae0f6d3a229086",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1927,8 +1944,8 @@
         "kind": "regulator",
         "url": "https://clinicaltrials.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-20T10:26:08.424Z",
-        "lastSuccessAt": "2026-12-20T10:26:08.424Z",
+        "lastAttemptAt": "2026-12-21T12:22:52.933Z",
+        "lastSuccessAt": "2026-12-21T12:22:52.933Z",
         "error": null,
         "items": [],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
@@ -1939,11 +1956,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Kringle+Pharma%22+OR+%22Kringle+Pharmaceuticals%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-20T10:26:13.573Z",
-        "lastSuccessAt": "2026-12-20T10:26:13.573Z",
+        "lastAttemptAt": "2026-12-21T12:22:55.983Z",
+        "lastSuccessAt": "2026-12-21T12:22:55.983Z",
         "etag": null,
         "lastModified": null,
-        "hash": "fd386117b8c7fd40f7af0a3336c7514cdbd36c07ce54a2625fe9525220496fab",
+        "hash": "31d8e444a6aff1bad082220acf9af2eb010964fbec0e6d475fe73b75c55401e8",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
@@ -2100,11 +2117,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28HGF+OR+%22hepatocyte+growth+factor%22+OR+%22KP-100%22%29+%28Kringle+OR+Claris+OR+%22CSB-001%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-20T10:26:13.573Z",
-        "lastSuccessAt": "2026-12-20T10:26:13.573Z",
+        "lastAttemptAt": "2026-12-21T12:22:55.983Z",
+        "lastSuccessAt": "2026-12-21T12:22:55.983Z",
         "etag": null,
         "lastModified": null,
-        "hash": "ad893b4ed40c27bad4405aeee5cfa8bfd22e88fc0ab7702a2ad4fb0b7836498b",
+        "hash": "ef2c4c78c12e3ed5328394544030278b23afe949e554d6b58c8d5782a9d0a8a7",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -2136,11 +2153,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Claris+Bio%22+OR+%22Claris+Biotherapeutics%22+OR+%22CSB-001%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-20T10:26:13.573Z",
-        "lastSuccessAt": "2026-12-20T10:26:13.573Z",
+        "lastAttemptAt": "2026-12-21T12:22:55.983Z",
+        "lastSuccessAt": "2026-12-21T12:22:55.983Z",
         "etag": null,
         "lastModified": null,
-        "hash": "70383a9e1faa9970a2cf589423aaa8c9f0ff323a0f794c4893b3e71b4a429c46",
+        "hash": "012e7d8ddc54e37c9409d58c7a90e2313b849e9bf97b805a7065c22d252dcecc",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
@@ -2171,7 +2188,8 @@
             "publisherURL": "https://www.visionmonday.com/",
             "kind": "media",
             "foreign": true,
-            "publishedAt": "2026-12-01T05:21:00.000Z",
+            "social": false,
+            "publishedAt": "2026-12-01T08:00:00.000Z",
             "windowEligible": true,
             "syndicated": false,
             "verification": {
@@ -2257,11 +2275,11 @@
           "query": "\"Claris Bio\" OR \"Claris Biotherapeutics\" OR \"CSB-001\" when:90d",
           "locale": "en-US",
           "windowDays": 90,
-          "received": 2,
-          "accepted": 2,
-          "retained": 2,
+          "received": 4,
+          "accepted": 3,
+          "retained": 3,
           "excluded": {
-            "unrelated": 0,
+            "unrelated": 1,
             "date": 0,
             "source": 0
           },
@@ -2275,27 +2293,27 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-20T10:26:13.573Z",
-        "lastSuccessAt": "2026-12-20T10:26:13.573Z",
+        "lastAttemptAt": "2026-12-21T12:22:55.983Z",
+        "lastSuccessAt": "2026-12-21T12:22:55.983Z",
         "etag": null,
         "lastModified": null,
-        "hash": "468288ea55e1690cf6958936ccc6c303c71c279b9cf352e782974ca0aab05eeb",
+        "hash": "325dfdf99816ea2d808ae54c0f1dc0a984ea35542a6b9d63bb283f504164c5b7",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
             "title": "無料市場データ（Yahoo Finance chart）",
-            "original": "{\"ticker\":\"4884.T\",\"last\":681,\"first\":487,\"ma20\":618.35,\"avgVol\":439435,\"vol\":500180,\"points\":60}",
+            "original": "{\"ticker\":\"4884.T\",\"last\":637,\"first\":511,\"ma20\":623.15,\"avgVol\":447888.3333333333,\"vol\":509925,\"points\":60}",
             "page": "Yahoo Finance chart API",
             "publisher": "Yahoo Finance",
             "kind": "market",
             "foreign": false,
-            "publishedAt": "2026-12-18T00:00:00.000Z",
+            "publishedAt": "2026-12-21T00:00:00.000Z",
             "market": {
-              "last": 681,
-              "first": 487,
-              "ma20": 618.35,
-              "avgVol": 439435,
-              "vol": 500180,
+              "last": 637,
+              "first": 511,
+              "ma20": 623.15,
+              "avgVol": 447888.3333333333,
+              "vol": 509925,
               "points": 60
             }
           }
@@ -2365,18 +2383,18 @@
       {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "title": "無料市場データ（Yahoo Finance chart）",
-        "original": "{\"ticker\":\"4884.T\",\"last\":681,\"first\":487,\"ma20\":618.35,\"avgVol\":439435,\"vol\":500180,\"points\":60}",
+        "original": "{\"ticker\":\"4884.T\",\"last\":637,\"first\":511,\"ma20\":623.15,\"avgVol\":447888.3333333333,\"vol\":509925,\"points\":60}",
         "page": "Yahoo Finance chart API",
         "publisher": "Yahoo Finance",
         "kind": "market",
         "foreign": false,
-        "publishedAt": "2026-12-18T00:00:00.000Z",
+        "publishedAt": "2026-12-21T00:00:00.000Z",
         "market": {
-          "last": 681,
-          "first": 487,
-          "ma20": 618.35,
-          "avgVol": 439435,
-          "vol": 500180,
+          "last": 637,
+          "first": 511,
+          "ma20": 623.15,
+          "avgVol": 447888.3333333333,
+          "vol": 509925,
           "points": 60
         },
         "sourceId": "market",
@@ -2688,23 +2706,23 @@
         "evidence": {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4884.T\",\"last\":681,\"first\":487,\"ma20\":618.35,\"avgVol\":439435,\"vol\":500180,\"points\":60}",
+          "original": "{\"ticker\":\"4884.T\",\"last\":637,\"first\":511,\"ma20\":623.15,\"avgVol\":447888.3333333333,\"vol\":509925,\"points\":60}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-18T00:00:00.000Z",
+          "publishedAt": "2026-12-21T00:00:00.000Z",
           "market": {
-            "last": 681,
-            "first": 487,
-            "ma20": 618.35,
-            "avgVol": 439435,
-            "vol": 500180,
+            "last": 637,
+            "first": 511,
+            "ma20": 623.15,
+            "avgVol": 447888.3333333333,
+            "vol": 509925,
             "points": 60
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-18T00:00:00.000Z"
+          "asOf": "2026-12-21T00:00:00.000Z"
         }
       },
       {
@@ -2964,8 +2982,8 @@
       "ir": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-20T10:26:08.424Z",
-        "lastSuccessAt": "2026-12-20T10:26:08.424Z",
+        "lastAttemptAt": "2026-12-21T12:22:52.933Z",
+        "lastSuccessAt": "2026-12-21T12:22:52.933Z",
         "snapshotHash": "56fc002193147729a261a21cd9fc95145b57a89e2952f60fac931469b1b8c4a3",
         "error": null,
         "coverage": "2025年以降の公式IR公開一覧"
@@ -2973,16 +2991,16 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-20T10:26:08.424Z",
-        "lastSuccessAt": "2026-12-20T10:26:08.424Z",
+        "lastAttemptAt": "2026-12-21T12:22:52.933Z",
+        "lastSuccessAt": "2026-12-21T12:22:52.933Z",
         "snapshotHash": "f006c8fe10e097458a2f2637790c9a54b7932d500a3ad2eab1a6b780693848b1",
         "error": null,
-        "coverage": "20261218〜20261220（全ページ確認・過去取得分を保持）"
+        "coverage": "20261219〜20261221（全ページ確認・過去取得分を保持）"
       },
       "jrct": {
         "result": "failed",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-20T10:26:08.424Z",
+        "lastAttemptAt": "2026-12-21T12:22:52.933Z",
         "lastSuccessAt": "2026-12-04T05:35:50.166Z",
         "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
         "error": "公式情報源がHTTP 503を返しました。",
@@ -2991,8 +3009,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-20T10:26:08.424Z",
-        "lastSuccessAt": "2026-12-20T10:26:08.424Z",
+        "lastAttemptAt": "2026-12-21T12:22:52.933Z",
+        "lastSuccessAt": "2026-12-21T12:22:52.933Z",
         "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
         "error": null,
         "coverage": "対象2試験の公開JSON"
@@ -3000,13 +3018,13 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-20T10:26:08.424Z",
+      "lastAttemptAt": "2026-12-21T12:22:52.933Z",
       "checks": {
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-20T10:26:08.424Z",
-        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-20T10:26:08.424Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-20T10:26:08.424Z",
-        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-20T10:26:08.424Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-20T10:26:08.424Z"
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-21T12:22:52.933Z",
+        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-21T12:22:52.933Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-21T12:22:52.933Z",
+        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-21T12:22:52.933Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-21T12:22:52.933Z"
       },
       "error": null
     }
