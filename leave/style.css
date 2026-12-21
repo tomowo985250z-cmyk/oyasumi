@@ -1,4 +1,4 @@
-:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; scroll-padding-top: calc(190px + env(safe-area-inset-top, 0px)); }
 * { box-sizing: border-box; }
 body { margin: 0; background: #f5f7fb; color: #172033; }
 .wrap { width: min(680px, 100%); margin: 0 auto; padding: 16px 12px 40px; }
@@ -6,15 +6,15 @@ body { margin: 0; background: #f5f7fb; color: #172033; }
 .result[data-balance="yellow"] { background: #fff5cc; border-color: #d9a400; }
 .result[data-balance="red"] { background: #fee4e2; border-color: #d92d20; }
 .eyebrow { margin: 0; font-size: 1rem; font-weight: 700; }
-h1 { margin: 8px 0 2px; color: #18833b; font-size: clamp(2.2rem, 10vw, 4rem); line-height: 1.1; }
+h1 { margin: 8px 0 2px; color: #18833b; font-size: clamp(2.5rem, 11vw, 4.5rem); line-height: 1.1; }
 .result[data-balance="yellow"] h1 { color: #8a6d00; }
 .result[data-balance="red"] h1 { color: #b42318; }
 #remaining-minutes { display: none; margin: 0; font-size: 1rem; }
 .warning { margin: 14px 0 0; padding: 10px; border-radius: 10px; background: #ffe4e1; color: #b42318; font-weight: 700; }
 fieldset { margin: 14px 0 0; padding: 16px; border: 1px solid #c8d3e5; border-radius: 14px; background: #fff; }
 legend { padding: 0 8px; font-size: 1.25rem; font-weight: 700; }
-label { display: flex; align-items: center; gap: 8px; min-height: 60px; font-size: 1.2rem; font-weight: 600; }
-input { width: 8rem; min-height: 52px; margin-left: auto; padding: 10px; border: 2px solid #4d8edb; border-radius: 9px; background: #eef6ff; color: #172033; font-size: 1.25rem; scroll-margin-top: calc(145px + env(safe-area-inset-top, 0px)); }
+label { display: flex; align-items: center; gap: 8px; min-height: 64px; font-size: 1.25rem; font-weight: 600; }
+input { width: 8rem; min-height: 58px; margin-left: auto; padding: 10px; border: 2px solid #4d8edb; border-radius: 9px; background: #eef6ff; color: #172033; font-size: 1.4rem; text-align: center; scroll-margin-top: calc(190px + env(safe-area-inset-top, 0px)); }
 .duration-fields { display: flex; align-items: center; gap: 5px; width: auto; margin-left: auto; }
 .duration-fields input { width: 4rem; margin-left: 0; padding: 8px 4px; }
 .duration-fields > span { width: auto; }
@@ -22,5 +22,22 @@ input:not(:placeholder-shown) { background: #eef6ff; }
 input:invalid { border-color: #d92d20; }
 label span { width: 2.5rem; color: #475467; }
 .note { color: #667085; font-size: .9rem; }
-button { width: 100%; min-height: 52px; margin-top: 12px; padding: 13px; border: 1px solid #98a2b3; border-radius: 10px; background: #fff; color: #344054; font-size: 1.1rem; font-weight: 600; }
+button { width: 100%; min-height: 58px; margin-top: 12px; padding: 14px; border: 1px solid #98a2b3; border-radius: 10px; background: #fff; color: #344054; font-size: 1.2rem; font-weight: 600; }
+#leave-form[data-carryover-hidden="true"] #usage-section label { min-height: 72px; font-size: 1.35rem; }
+#leave-form[data-carryover-hidden="true"] #usage-section input[type="number"] { width: 10rem; min-height: 60px; font-size: 1.45rem; }
+#leave-form[data-carryover-hidden="true"] #usage-section .duration-fields input { width: 4rem; }
 @media (max-width: 420px) { .wrap { padding: 12px 10px 28px; } fieldset { padding: 12px; } label { font-size: 1.1rem; } input { width: 7rem; } .duration-fields { gap: 3px; } .duration-fields input { width: 3.2rem; padding: 8px 3px; } }
+@media (max-width: 420px) { #leave-form[data-carryover-hidden="true"] #usage-section label { font-size: 1.2rem; } #leave-form[data-carryover-hidden="true"] #usage-section input[type="number"] { width: 8rem; min-height: 58px; font-size: 1.3rem; } #leave-form[data-carryover-hidden="true"] #usage-section .duration-fields input { width: 3.8rem; } }
+@media (max-width: 420px) {
+  :root { scroll-padding-top: calc(174px + env(safe-area-inset-top, 0px)); }
+  .result { padding: 14px 10px; }
+  h1 { font-size: clamp(2.35rem, 10vw, 3rem); }
+  .eyebrow { font-size: 1.05rem; }
+  label { font-size: 1.15rem; }
+  input { scroll-margin-top: calc(174px + env(safe-area-inset-top, 0px)); }
+  .duration-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  .duration-fields { gap: 2px; }
+  .duration-fields input { width: 3.4rem; min-height: 56px; padding: 8px 2px; font-size: 1.25rem; }
+  #leave-form[data-carryover-hidden="true"] #usage-section .duration-fields input { width: 3.4rem; }
+  .note { font-size: 1rem; line-height: 1.5; }
+}

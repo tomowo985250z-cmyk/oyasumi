@@ -17,13 +17,15 @@
     </section>
 
     <form id="leave-form" novalidate>
-      <fieldset>
+      <fieldset id="carryover-section">
         <legend>繰越</legend>
         <label>残日数 <input id="initial-days" type="number" min="0" step="1" inputmode="numeric"> <span>日</span></label>
         <label>残時間 <input id="initial-hours" type="number" min="0" step="1" inputmode="numeric"> <span>時間</span></label>
         <label>残分 <input id="initial-minutes" type="number" min="0" max="59" step="15" inputmode="numeric"> <span>分</span></label>
+        <button type="button" id="confirm-carryover">繰越を保存</button>
       </fieldset>
-      <fieldset>
+      <button type="button" id="edit-carryover" hidden>繰越を編集</button>
+      <fieldset id="usage-section">
         <legend>取得</legend>
         <label>使用日数 <input id="used-days" type="number" min="0" step="1" inputmode="numeric"> <span>日</span></label>
         <label>AM半休 <input id="am-half" type="number" min="0" step="1" inputmode="numeric"> <span>回</span></label>

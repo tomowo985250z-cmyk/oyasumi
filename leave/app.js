@@ -4,7 +4,9 @@
   const form = document.querySelector('#leave-form'), remaining = document.querySelector('#remaining'), result = document.querySelector('.result');
   const detail = document.querySelector('#remaining-minutes'), warning = document.querySelector('#warning');
   const usedHoursInput = document.querySelector('#used-hours-input'), usedMinutesInput = document.querySelector('#used-minutes-input');
+  const carryoverSection = document.querySelector('#carryover-section'), editCarryover = document.querySelector('#edit-carryover'), confirmCarryover = document.querySelector('#confirm-carryover');
   const fields = Object.fromEntries(ids.map(id => [id, document.querySelector('#' + id)]));
+  let carryoverConfigured = false, editingCarryover = true;
   const value = id => fields[id].value === '' ? null : Number(fields[id].value);
   const blank = id => fields[id].value === '';
   const read = id => value(id) ?? 0;
@@ -36,11 +38,19 @@
     if (!invalid) result.dataset.balance = left < 30 * DAY ? 'green' : left < 40 * DAY ? 'yellow' : 'red';
     warning.hidden = !invalid && left >= 0;
     warning.textContent = invalid ? '入力値を確認してください（時間休・残分は15分単位）' : left < 0 ? `残数を ${Math.abs(left).toLocaleString()} 分超えています` : '';
-    if (!invalid) {
+    if (!invalid && !editingCarryover) {
       const savedBalance = Object.fromEntries(ids.map(id => [id, fields[id].value]));
       savedBalance.remainingMinutes = left;
+      savedBalance.carryoverSet = carryoverConfigured;
       localStorage.setItem(KEY, JSON.stringify(savedBalance));
     }
+  }
+  function showCarryoverEditor(editing) {
+    editingCarryover = editing;
+    carryoverSection.hidden = !editing;
+    editCarryover.hidden = editing || !carryoverConfigured;
+    confirmCarryover.textContent = carryoverConfigured ? '繰越を確定' : '繰越を保存';
+    form.dataset.carryoverHidden = String(!editing);
   }
   const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
   function setInitialBalance(total) {
@@ -53,19 +63,37 @@
     usedMinutesInput.value = '';
   }
   if (saved) {
-    if (Number.isInteger(saved.remainingMinutes) && saved.remainingMinutes >= 0) setInitialBalance(saved.remainingMinutes);
+    if (Number.isInteger(saved.remainingMinutes) && saved.remainingMinutes >= 0) {
+      carryoverConfigured = typeof saved.carryoverSet === 'boolean' ? saved.carryoverSet : ['initial-days', 'initial-hours', 'initial-minutes'].some(id => typeof saved[id] === 'string' && saved[id] !== '');
+      setInitialBalance(saved.remainingMinutes);
+    }
     else {
       ids.forEach(id => { if (typeof saved[id] === 'string') fields[id].value = saved[id]; });
       showUsedDuration();
       if (ids.every(valid)) {
         const initial = read('initial-days') * DAY + read('initial-hours') * 60 + read('initial-minutes');
         const used = read('used-days') * DAY + read('am-half') * AM + read('pm-half') * PM + read('used-minutes');
-        setInitialBalance(initial - used);
+        carryoverConfigured = ['initial-days', 'initial-hours', 'initial-minutes'].some(id => fields[id].value !== '');
+        setInitialBalance(carryoverConfigured ? initial - used : 0);
       }
     }
   }
   showUsedDuration();
+  showCarryoverEditor(!carryoverConfigured);
   form.addEventListener('input', event => { if (event.target === usedHoursInput || event.target === usedMinutesInput) syncUsedDuration(); calculate(); });
+  editCarryover.addEventListener('click', () => {
+    const latest = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (Number.isInteger(latest?.remainingMinutes) && latest.remainingMinutes >= 0) setInitialBalance(latest.remainingMinutes);
+    showCarryoverEditor(true);
+    calculate();
+  });
+  confirmCarryover.addEventListener('click', () => {
+    calculate();
+    if (ids.some(id => !valid(id)) || !['initial-days', 'initial-hours', 'initial-minutes'].some(id => fields[id].value !== '')) return;
+    carryoverConfigured = true;
+    showCarryoverEditor(false);
+    calculate();
+  });
   document.querySelector('#reset').addEventListener('click', () => { if (!confirm('入力内容をリセットしますか？')) return; form.reset(); localStorage.removeItem(KEY); calculate(); });
   calculate();
 })();
