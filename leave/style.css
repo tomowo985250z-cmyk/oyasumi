@@ -7,6 +7,7 @@ body { margin: 0; background: #f5f7fb; color: #172033; }
 .result[data-balance="red"] { background: #fee4e2; border-color: #d92d20; }
 .eyebrow { margin: 0; font-size: 1rem; font-weight: 700; }
 h1 { margin: 8px 0 2px; color: #18833b; font-size: clamp(2.5rem, 11vw, 4.5rem); line-height: 1.1; }
+.result h1 { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .result[data-balance="yellow"] h1 { color: #8a6d00; }
 .result[data-balance="red"] h1 { color: #b42318; }
 #remaining-minutes { display: none; margin: 0; font-size: 1rem; }
