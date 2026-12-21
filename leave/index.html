@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>年次休暇計算機</title>
-  <link rel="stylesheet" href="style.css?v=usage-height-68-20261222">
+  <link rel="stylesheet" href="style.css?v=usage-feedback-20261222">
 </head>
 <body>
   <main class="wrap">
@@ -24,9 +24,9 @@
         <label class="wheel-field"><span>残分</span><input id="initial-minutes" type="number" min="0" max="45" step="15" inputmode="numeric" aria-label="繰越 残分"><span>分</span></label>
         <button type="button" id="confirm-carryover">繰越を保存</button>
       </fieldset>
-      <button type="button" id="edit-carryover" class="pre-balance" hidden><span>取得前残数</span><strong id="pre-usage-balance">—</strong></button>
+      <button type="button" id="edit-carryover" class="pre-balance" hidden><span>取得前残数</span><strong id="pre-usage-balance">—</strong><small>タップして編集</small></button>
       <fieldset id="usage-section">
-        <legend>取得</legend>
+        <legend>取得 <output id="usage-summary" aria-live="polite">今回の取得：0日 0時間 0分</output></legend>
         <div class="usage-wheel-grid">
           <label class="wheel-field"><span>使用日数</span><select id="used-days"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select><span>日</span></label>
           <label class="wheel-field"><span>AM半休</span><select id="am-half"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span>回</span></label>
@@ -38,9 +38,9 @@
         </div>
         <input id="used-minutes" type="hidden">
       </fieldset>
-      <button type="button" id="save-changes">変更を保存</button>
+      <button type="button" id="save-changes" aria-live="polite">変更を保存</button>
     </form>
   </main>
-  <script src="app.js"></script>
+  <script src="app.js?v=usage-feedback-20261222"></script>
 </body>
 </html>

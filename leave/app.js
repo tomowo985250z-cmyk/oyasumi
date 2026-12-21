@@ -5,6 +5,13 @@
   const viewport = window.visualViewport, root = document.documentElement;
   const detail = document.querySelector('#remaining-minutes'), warning = document.querySelector('#warning');
   const preUsageBalance = document.querySelector('#pre-usage-balance');
+  const usageSummary = document.querySelector('#usage-summary'), saveChanges = document.querySelector('#save-changes');
+  let saveMessageTimer;
+  function showSavedMessage() {
+    clearTimeout(saveMessageTimer);
+    saveChanges.textContent = '保存しました';
+    saveMessageTimer = setTimeout(() => { saveChanges.textContent = '変更を保存'; }, 2000);
+  }
   const usedHoursInput = document.querySelector('#used-hours-input'), usedMinutesInput = document.querySelector('#used-minutes-input');
   const carryoverSection = document.querySelector('#carryover-section'), editCarryover = document.querySelector('#edit-carryover'), confirmCarryover = document.querySelector('#confirm-carryover');
   const fields = Object.fromEntries(ids.map(id => [id, document.querySelector('#' + id)]));
@@ -54,6 +61,8 @@
     const invalid = ids.some(id => !valid(id));
     const initial = read('initial-days') * DAY + read('initial-hours') * 60 + read('initial-minutes');
     const used = read('used-days') * DAY + read('am-half') * AM + read('pm-half') * PM + read('used-minutes');
+    usageSummary.textContent = `今回の取得：${format(used)}`;
+    saveChanges.dataset.hasUsage = ['used-days', 'am-half', 'pm-half'].some(id => !blank(id)) || usedHoursInput.value !== '' || usedMinutesInput.value !== '';
     const left = initial - used;
     const any = ids.some(id => !blank(id));
     preUsageBalance.textContent = format(initial);
@@ -125,12 +134,14 @@
     showCarryoverEditor(false);
     saveBalance(left);
     calculate();
+    showSavedMessage();
   });
-  document.querySelector('#save-changes').addEventListener('click', () => {
+  saveChanges.addEventListener('click', () => {
     const left = calculate();
     if (!carryoverConfigured || ids.some(id => !valid(id))) return;
     saveBalance(left);
     calculate();
+    showSavedMessage();
   });
   calculate();
 })();
