@@ -61,7 +61,8 @@
     const invalid = ids.some(id => !valid(id));
     const initial = read('initial-days') * DAY + read('initial-hours') * 60 + read('initial-minutes');
     const used = read('used-days') * DAY + read('am-half') * AM + read('pm-half') * PM + read('used-minutes');
-    usageSummary.textContent = `今回の取得：${format(used)}`;
+    usageSummary.firstElementChild.textContent = `今回の取得：${format(used).replaceAll(' ', '')}`;
+    usageSummary.lastElementChild.textContent = `（${Math.floor(used / DAY)}日${(used % DAY) / 60}時間）`;
     saveChanges.dataset.hasUsage = ['used-days', 'am-half', 'pm-half'].some(id => !blank(id)) || usedHoursInput.value !== '' || usedMinutesInput.value !== '';
     const left = initial - used;
     const any = ids.some(id => !blank(id));

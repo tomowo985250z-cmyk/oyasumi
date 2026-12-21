@@ -38,7 +38,9 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 #usage-section .wheel-field > span:first-child { grid-column: auto; justify-self: start; }
 #usage-section select { appearance: none; -webkit-appearance: none; width: 100%; height: 68%; min-height: calc(1em + 4px); padding: 0 4px; margin: 0; font-size: 1.6rem; }
 #usage-section select, #carryover-section input { font-weight: 800; text-align: center; text-align-last: center; }
-#usage-summary { display: inline-block; width: 18em; margin-left: 8px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+#usage-section legend { display: flex; align-items: center; gap: 8px; width: 100%; }
+#usage-summary { display: grid; flex: 1; min-width: 0; font-size: clamp(.8rem, 4vw, 1.35rem); line-height: 1.15; font-weight: 800; white-space: nowrap; }
+#usage-summary span:last-child { text-align: right; }
 #save-changes { background: #e4e7ec; border-color: #98a2b3; color: #475467; }
 #save-changes[data-has-usage="true"] { background: #1570ef; border-color: #1570ef; color: #fff; }
 button { width: 100%; min-height: 58px; margin: 0; padding: 14px; border: 1px solid #98a2b3; border-radius: 10px; background: #fff; color: #344054; font-size: 1.2rem; font-weight: 600; }
