@@ -8,17 +8,43 @@
   const usedHoursInput = document.querySelector('#used-hours-input'), usedMinutesInput = document.querySelector('#used-minutes-input');
   const carryoverSection = document.querySelector('#carryover-section'), editCarryover = document.querySelector('#edit-carryover'), confirmCarryover = document.querySelector('#confirm-carryover');
   const fields = Object.fromEntries(ids.map(id => [id, document.querySelector('#' + id)]));
-  let carryoverConfigured = false;
-  const syncResultPosition = () => {
-    root.style.setProperty('--result-height', `${result.getBoundingClientRect().height}px`);
-    root.style.setProperty('--viewport-top', `${viewport?.offsetTop || 0}px`);
+  const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  const addOptions = (select, maximum) => {
+    const placeholder = select.querySelector('option[value=""]');
+    select.replaceChildren(placeholder);
+    for (let n = 0; n <= maximum; n++) {
+      const option = document.createElement('option');
+      option.value = String(n);
+      option.textContent = String(n);
+      select.append(option);
+    }
   };
-  syncResultPosition();
-  new ResizeObserver(syncResultPosition).observe(result);
-  viewport?.addEventListener('scroll', syncResultPosition);
-  viewport?.addEventListener('resize', syncResultPosition);
+  const savedDays = Math.max(Number(saved?.['initial-days']) || 0, Number.isInteger(saved?.remainingMinutes) ? Math.ceil(saved.remainingMinutes / DAY) : 0);
+  addOptions(fields['initial-days'], Math.max(60, savedDays));
+  addOptions(fields['initial-hours'], Math.max(23, Number(saved?.['initial-hours']) || 0));
+  let carryoverConfigured = false;
+  const syncResultHeight = () => {
+    root.style.setProperty('--result-height', `${result.getBoundingClientRect().height}px`);
+  };
+  let viewportTop = '', viewportFrame = 0;
+  const syncViewportPosition = () => {
+    const nextTop = `${viewport?.offsetTop || 0}px`;
+    if (nextTop !== viewportTop) {
+      result.style.setProperty('--viewport-top', nextTop);
+      viewportTop = nextTop;
+    }
+  };
+  const queueViewportPosition = () => {
+    if (viewportFrame) return;
+    viewportFrame = requestAnimationFrame(() => { viewportFrame = 0; syncViewportPosition(); });
+  };
+  syncResultHeight();
+  syncViewportPosition();
+  new ResizeObserver(syncResultHeight).observe(result);
+  viewport?.addEventListener('scroll', queueViewportPosition, { passive: true });
+  viewport?.addEventListener('resize', () => { syncResultHeight(); queueViewportPosition(); }, { passive: true });
   const value = id => fields[id].value === '' ? null : Number(fields[id].value);
-  const blank = id => fields[id].value === '';
+  const blank = id => fields[id].value === '' || (['used-days', 'am-half', 'pm-half', 'used-minutes'].includes(id) && Number(fields[id].value) === 0);
   const read = id => value(id) ?? 0;
   const valid = id => {
     const v = value(id);
@@ -29,11 +55,11 @@
   const format = minutes => { const sign = minutes < 0 ? '-' : ''; const n = Math.abs(minutes); const days = Math.floor(n / DAY); const rest = n % DAY; return sign + days + '日 ' + Math.floor(rest / 60) + '時間 ' + (rest % 60) + '分'; };
   function showUsedDuration() {
     const total = value('used-minutes');
-    usedHoursInput.value = total === null ? '' : String(Math.floor(total / 60));
-    usedMinutesInput.value = total === null ? '' : String(total % 60);
+    usedHoursInput.value = total === null ? '0' : String(Math.floor(total / 60));
+    usedMinutesInput.value = total === null ? '0' : String(total % 60);
   }
   function syncUsedDuration() {
-    if (usedHoursInput.value === '' && usedMinutesInput.value === '') fields['used-minutes'].value = '';
+    if (Number(usedHoursInput.value) === 0 && Number(usedMinutesInput.value) === 0) fields['used-minutes'].value = '';
     else fields['used-minutes'].value = String((Number(usedHoursInput.value) || 0) * 60 + (Number(usedMinutesInput.value) || 0));
   }
   function calculate() {
@@ -56,15 +82,15 @@
     editCarryover.hidden = editing || !carryoverConfigured;
     form.dataset.carryoverHidden = String(!editing);
   }
-  const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
   function setInitialBalance(total) {
     const days = Math.floor(total / DAY), rest = total % DAY;
     fields['initial-days'].value = String(days);
     fields['initial-hours'].value = String(Math.floor(rest / 60));
     fields['initial-minutes'].value = String(rest % 60);
-    ['used-days', 'am-half', 'pm-half', 'used-minutes'].forEach(id => { fields[id].value = ''; });
-    usedHoursInput.value = '';
-    usedMinutesInput.value = '';
+    ['used-days', 'am-half', 'pm-half'].forEach(id => { fields[id].value = '0'; });
+    fields['used-minutes'].value = '';
+    usedHoursInput.value = '0';
+    usedMinutesInput.value = '0';
   }
   function saveBalance(total) {
     setInitialBalance(total);
@@ -91,7 +117,7 @@
   }
   showUsedDuration();
   showCarryoverEditor(!carryoverConfigured);
-  form.addEventListener('input', event => { if (event.target === usedHoursInput || event.target === usedMinutesInput) syncUsedDuration(); calculate(); });
+  form.addEventListener('change', event => { if (event.target === usedHoursInput || event.target === usedMinutesInput) syncUsedDuration(); calculate(); });
   editCarryover.addEventListener('click', () => {
     const latest = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (Number.isInteger(latest?.remainingMinutes) && latest.remainingMinutes >= 0) setInitialBalance(latest.remainingMinutes);
