@@ -24,7 +24,7 @@
         <label>残分 <input id="initial-minutes" type="number" min="0" max="59" step="15" inputmode="numeric"> <span>分</span></label>
         <button type="button" id="confirm-carryover">繰越を保存</button>
       </fieldset>
-      <button type="button" id="edit-carryover" hidden>繰越を編集</button>
+      <button type="button" id="edit-carryover" class="pre-balance" hidden><span>取得前残数</span><strong id="pre-usage-balance">—</strong></button>
       <fieldset id="usage-section">
         <legend>取得</legend>
         <label>使用日数 <input id="used-days" type="number" min="0" step="1" inputmode="numeric"> <span>日</span></label>
@@ -33,8 +33,7 @@
         <label class="duration-row">使用時間 <span class="duration-fields"><input id="used-hours-input" type="number" min="0" step="1" inputmode="numeric" aria-label="使用時間（時間）"><span>時間</span><input id="used-minutes-input" type="number" min="0" max="45" step="15" inputmode="numeric" aria-label="使用時間（分）"><span>分</span></span></label>
         <input id="used-minutes" type="hidden">
       </fieldset>
-      <p class="note">1日＝465分 / AM半休＝225分 / PM半休＝240分 / 時間休＝15分単位</p>
-      <button type="button" id="reset">入力をリセット</button>
+      <button type="button" id="save-changes">変更を保存</button>
     </form>
   </main>
   <script src="app.js"></script>

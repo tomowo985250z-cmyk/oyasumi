@@ -2,11 +2,21 @@
   const DAY = 465, AM = 225, PM = 240, KEY = 'oyasumi:leave-calculator:v1';
   const ids = ['initial-days', 'initial-hours', 'initial-minutes', 'used-days', 'am-half', 'pm-half', 'used-minutes'];
   const form = document.querySelector('#leave-form'), remaining = document.querySelector('#remaining'), result = document.querySelector('.result');
+  const viewport = window.visualViewport, root = document.documentElement;
   const detail = document.querySelector('#remaining-minutes'), warning = document.querySelector('#warning');
+  const preUsageBalance = document.querySelector('#pre-usage-balance');
   const usedHoursInput = document.querySelector('#used-hours-input'), usedMinutesInput = document.querySelector('#used-minutes-input');
   const carryoverSection = document.querySelector('#carryover-section'), editCarryover = document.querySelector('#edit-carryover'), confirmCarryover = document.querySelector('#confirm-carryover');
   const fields = Object.fromEntries(ids.map(id => [id, document.querySelector('#' + id)]));
-  let carryoverConfigured = false, editingCarryover = true;
+  let carryoverConfigured = false;
+  const syncResultPosition = () => {
+    root.style.setProperty('--result-height', `${result.getBoundingClientRect().height}px`);
+    root.style.setProperty('--viewport-top', `${viewport?.offsetTop || 0}px`);
+  };
+  syncResultPosition();
+  new ResizeObserver(syncResultPosition).observe(result);
+  viewport?.addEventListener('scroll', syncResultPosition);
+  viewport?.addEventListener('resize', syncResultPosition);
   const value = id => fields[id].value === '' ? null : Number(fields[id].value);
   const blank = id => fields[id].value === '';
   const read = id => value(id) ?? 0;
@@ -33,23 +43,17 @@
     const used = read('used-days') * DAY + read('am-half') * AM + read('pm-half') * PM + read('used-minutes');
     const left = initial - used;
     const any = ids.some(id => !blank(id));
-    if (!any) { remaining.textContent = '—'; detail.textContent = '入力すると残数を計算します'; warning.hidden = true; result.dataset.balance = 'green'; return; }
+    preUsageBalance.textContent = format(initial);
+    if (!any) { remaining.textContent = '—'; detail.textContent = '入力すると残数を計算します'; warning.hidden = true; result.dataset.balance = 'green'; return left; }
     remaining.textContent = format(left); detail.textContent = `残り ${format(left)}`;
     if (!invalid) result.dataset.balance = left < 30 * DAY ? 'green' : left < 40 * DAY ? 'yellow' : 'red';
     warning.hidden = !invalid && left >= 0;
     warning.textContent = invalid ? '入力値を確認してください（時間休・残分は15分単位）' : left < 0 ? `残数を ${Math.abs(left).toLocaleString()} 分超えています` : '';
-    if (!invalid && !editingCarryover) {
-      const savedBalance = Object.fromEntries(ids.map(id => [id, fields[id].value]));
-      savedBalance.remainingMinutes = left;
-      savedBalance.carryoverSet = carryoverConfigured;
-      localStorage.setItem(KEY, JSON.stringify(savedBalance));
-    }
+    return left;
   }
   function showCarryoverEditor(editing) {
-    editingCarryover = editing;
     carryoverSection.hidden = !editing;
     editCarryover.hidden = editing || !carryoverConfigured;
-    confirmCarryover.textContent = carryoverConfigured ? '繰越を確定' : '繰越を保存';
     form.dataset.carryoverHidden = String(!editing);
   }
   const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -61,6 +65,13 @@
     ['used-days', 'am-half', 'pm-half', 'used-minutes'].forEach(id => { fields[id].value = ''; });
     usedHoursInput.value = '';
     usedMinutesInput.value = '';
+  }
+  function saveBalance(total) {
+    setInitialBalance(total);
+    const savedBalance = Object.fromEntries(ids.map(id => [id, fields[id].value]));
+    savedBalance.remainingMinutes = total;
+    savedBalance.carryoverSet = carryoverConfigured;
+    localStorage.setItem(KEY, JSON.stringify(savedBalance));
   }
   if (saved) {
     if (Number.isInteger(saved.remainingMinutes) && saved.remainingMinutes >= 0) {
@@ -88,12 +99,18 @@
     calculate();
   });
   confirmCarryover.addEventListener('click', () => {
-    calculate();
+    const left = calculate();
     if (ids.some(id => !valid(id)) || !['initial-days', 'initial-hours', 'initial-minutes'].some(id => fields[id].value !== '')) return;
     carryoverConfigured = true;
     showCarryoverEditor(false);
+    saveBalance(left);
     calculate();
   });
-  document.querySelector('#reset').addEventListener('click', () => { if (!confirm('入力内容をリセットしますか？')) return; form.reset(); localStorage.removeItem(KEY); calculate(); });
+  document.querySelector('#save-changes').addEventListener('click', () => {
+    const left = calculate();
+    if (!carryoverConfigured || ids.some(id => !valid(id))) return;
+    saveBalance(left);
+    calculate();
+  });
   calculate();
 })();
