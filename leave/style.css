@@ -30,8 +30,10 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 #carryover-section .wheel-field input { width: 100%; max-width: none; margin-left: 0; font-size: 1.6rem; }
 #carryover-section .wheel-field > span:last-child { width: auto; text-align: left; }
 #usage-section { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 6px 12px; }
-.usage-wheel-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, minmax(0, 1fr)); flex: 1; min-height: 0; gap: 4px; }
-.duration-wheel-fields { display: contents; }
+.usage-wheel-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(4, minmax(0, 1fr)); flex: 1; min-height: 0; gap: 4px; }
+.duration-wheel-fields { display: grid; grid-template-columns: 5em minmax(0, 1fr) 2em minmax(0, 1fr) 2em; align-items: center; min-height: 0; gap: 6px; font-size: 1.25rem; }
+#usage-section .duration-wheel-fields .wheel-field { display: contents; }
+.duration-wheel-fields .wheel-field:last-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #usage-section .wheel-field { grid-template-columns: 5em minmax(0, 1fr) 2em; min-height: 0; gap: 6px; font-size: 1.25rem; text-align: left; }
 #usage-section .wheel-field > span:first-child { grid-column: auto; justify-self: start; }
 #usage-section select { appearance: none; -webkit-appearance: none; width: 100%; height: 100%; min-height: 0; padding: 0 4px; margin: 0; font-size: 1.6rem; }
@@ -54,8 +56,8 @@ button { width: 100%; min-height: 58px; margin: 0; padding: 14px; border: 1px so
   .wheel-field { font-size: .85rem; }
   input, select { min-height: 42px; padding: 6px 3px; font-size: 1.25rem; }
   .usage-wheel-grid { gap: 3px; }
-  #usage-section .wheel-field { font-size: 1rem; }
-  #usage-section select { font-size: 1.35rem; }
+  #usage-section .wheel-field, .duration-wheel-fields { font-size: 1.1rem; }
+  #usage-section select { font-size: 1.5rem; }
   button { min-height: 48px; padding: 8px; font-size: 1.05rem; }
   .pre-balance { min-height: 64px; }
   .pre-balance strong { font-size: clamp(1.65rem, 7vw, 2.2rem); }
@@ -64,6 +66,6 @@ button { width: 100%; min-height: 58px; margin: 0; padding: 14px; border: 1px so
   #usage-section { padding: 0 8px; }
   #usage-section legend { font-size: .95rem; line-height: 1; }
   .usage-wheel-grid { gap: 2px; }
-  #usage-section .wheel-field { font-size: .95rem; }
-  #usage-section select { font-size: 1.1rem; }
+  #usage-section .wheel-field, .duration-wheel-fields { font-size: 1rem; }
+  #usage-section select { font-size: 1.35rem; }
 }
