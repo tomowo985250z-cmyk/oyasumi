@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>年次休暇計算機</title>
-  <link rel="stylesheet" href="style.css?v=usage-decimal-20261222">
+  <link rel="stylesheet" href="style.css?v=history-fiscal-20261222">
 </head>
 <body>
   <main class="wrap">
     <section class="result" aria-live="polite">
       <p class="eyebrow">年次休暇の残数</p>
+      <button type="button" id="open-history" class="view-link">履歴 ›</button>
       <h1 id="remaining">—</h1>
       <p id="remaining-minutes">入力すると残数を計算します</p>
       <p id="warning" class="warning" role="alert" hidden></p>
@@ -41,6 +42,43 @@
       <button type="button" id="save-changes" aria-live="polite">変更を保存</button>
     </form>
   </main>
-  <script src="app.js?v=usage-decimal-20261222"></script>
+  <section id="history-view" aria-label="取得履歴" hidden>
+    <header><button type="button" id="back-calculator">‹ 計算画面</button><h2>取得履歴</h2></header>
+    <div class="history-filters"><label>年度<select id="history-year"></select></label><label>月<select id="history-month"><option value="">すべて</option><option value="04">4月</option><option value="05">5月</option><option value="06">6月</option><option value="07">7月</option><option value="08">8月</option><option value="09">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option><option value="01">1月</option><option value="02">2月</option><option value="03">3月</option></select></label></div>
+    <div id="history-list" tabindex="0"></div>
+  </section>
+  <dialog id="record-dialog" aria-labelledby="record-title">
+    <form id="record-form">
+      <h2 id="record-title">取得日を選択</h2>
+      <p id="record-total"></p><p class="dialog-note">入力した取得量を選択日全体に配分します。休日はチェックを外してください。</p>
+      <div class="date-range"><label>開始日<input id="record-start" type="date" required></label><label>終了日<input id="record-end" type="date" required></label></div>
+      <div id="record-dates" class="dialog-list"></div>
+      <p id="record-error" class="dialog-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit" id="commit-record">記録して保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="adjust-dialog" aria-labelledby="adjust-title">
+    <form id="adjust-form">
+      <h2 id="adjust-title">残数調整</h2>
+      <label>変更日<input id="adjust-date" type="date" required></label>
+      <div class="adjust-parts"><label>日数<input id="adjust-days" type="number" min="0" step="1" inputmode="numeric" required></label><label>時間<input id="adjust-hours" type="number" min="0" step="1" inputmode="numeric" required></label><label>分<input id="adjust-minutes" type="number" min="0" max="45" step="15" inputmode="numeric" required></label></div>
+      <label>変更理由<select id="adjust-reason"><option>年次付与</option><option>繰越</option><option>訂正</option></select></label>
+      <p id="adjust-error" class="dialog-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">調整して保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="entry-dialog" aria-labelledby="entry-title">
+    <form id="entry-form">
+      <h2 id="entry-title">取得記録の編集</h2>
+      <label>取得日<input id="entry-date" type="date" required></label>
+      <div id="entry-parts"></div><p id="entry-total"></p>
+      <p id="entry-error" class="dialog-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">変更を保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form id="delete-form"><h2 id="delete-title">記録の削除</h2><p id="delete-description"></p><p>この記録を削除し、年度繰越上限を含めて残数を再計算します。</p><p id="delete-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">削除する</button></div></form>
+  </dialog>
+  <script src="app.js?v=history-fiscal-20261222"></script>
 </body>
 </html>

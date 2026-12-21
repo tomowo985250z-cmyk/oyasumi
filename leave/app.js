@@ -17,6 +17,7 @@
   const fields = Object.fromEntries(ids.map(id => [id, document.querySelector('#' + id)]));
   const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
   let carryoverConfigured = false;
+  let ledger, ready = false, pendingRecord = null, pendingAdjustment = null, pendingEntry = null, pendingDelete = null;
   const syncResultHeight = () => {
     root.style.setProperty('--result-height', `${result.getBoundingClientRect().height}px`);
   };
@@ -42,7 +43,7 @@
   const read = id => value(id) ?? 0;
   const valid = id => {
     const v = value(id);
-    const basic = v === null || (Number.isFinite(v) && v >= 0 && Number.isInteger(v) && (id === 'initial-minutes' ? v <= 45 && v % 15 === 0 : id === 'used-minutes' ? v % 15 === 0 : true));
+    const basic = v === null || (Number.isFinite(v) && (v >= 0 || (id === 'initial-days' && carryoverConfigured && carryoverSection.hidden)) && Number.isInteger(v) && (id === 'initial-minutes' ? v <= 45 && v % 15 === 0 : id === 'used-minutes' ? v % 15 === 0 : true));
     const durationParts = [usedHoursInput.value, usedMinutesInput.value].every((part, index) => part === '' || (Number.isFinite(Number(part)) && Number.isInteger(Number(part)) && Number(part) >= 0 && (index === 0 || (Number(part) <= 45 && Number(part) % 15 === 0))));
     return basic && (id !== 'used-minutes' || durationParts);
   };
@@ -79,25 +80,19 @@
     editCarryover.hidden = editing || !carryoverConfigured;
     form.dataset.carryoverHidden = String(!editing);
   }
-  function setInitialBalance(total) {
+  function setInitialBalance(total, clearUsage = true) {
     const days = Math.floor(total / DAY), rest = total % DAY;
     fields['initial-days'].value = String(days);
     fields['initial-hours'].value = String(Math.floor(rest / 60));
     fields['initial-minutes'].value = String(rest % 60);
+    if (!clearUsage) return;
     ['used-days', 'am-half', 'pm-half'].forEach(id => { fields[id].value = ''; });
     fields['used-minutes'].value = '';
     usedHoursInput.value = '';
     usedMinutesInput.value = '';
   }
-  function saveBalance(total) {
-    setInitialBalance(total);
-    const savedBalance = Object.fromEntries(ids.map(id => [id, fields[id].value]));
-    savedBalance.remainingMinutes = total;
-    savedBalance.carryoverSet = carryoverConfigured;
-    localStorage.setItem(KEY, JSON.stringify(savedBalance));
-  }
   if (saved) {
-    if (Number.isInteger(saved.remainingMinutes) && saved.remainingMinutes >= 0) {
+    if (Number.isInteger(saved.remainingMinutes) && (saved.remainingMinutes >= 0 || saved.ledger?.version === 1)) {
       carryoverConfigured = typeof saved.carryoverSet === 'boolean' ? saved.carryoverSet : ['initial-days', 'initial-hours', 'initial-minutes'].some(id => typeof saved[id] === 'string' && saved[id] !== '');
       setInitialBalance(saved.remainingMinutes);
     }
@@ -123,26 +118,329 @@
     calculate();
   });
   editCarryover.addEventListener('click', () => {
-    const latest = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (Number.isInteger(latest?.remainingMinutes) && latest.remainingMinutes >= 0) setInitialBalance(latest.remainingMinutes);
-    showCarryoverEditor(true);
-    calculate();
+    if (ready) openAdjustment();
   });
   confirmCarryover.addEventListener('click', () => {
-    const left = calculate();
-    if (ids.some(id => !valid(id)) || !['initial-days', 'initial-hours', 'initial-minutes'].some(id => fields[id].value !== '')) return;
-    carryoverConfigured = true;
-    showCarryoverEditor(false);
-    saveBalance(left);
-    calculate();
-    showSavedMessage();
+    if (!ready || ids.some(id => !valid(id)) || !['initial-days', 'initial-hours', 'initial-minutes'].some(id => fields[id].value !== '')) return;
+    openAdjustment(null, read('initial-days') * DAY + read('initial-hours') * 60 + read('initial-minutes'));
   });
   saveChanges.addEventListener('click', () => {
-    const left = calculate();
-    if (!carryoverConfigured || ids.some(id => !valid(id))) return;
-    saveBalance(left);
     calculate();
-    showSavedMessage();
+    if (!ready || !carryoverConfigured || ids.some(id => !valid(id)) || pendingRecord) return;
+    const parts = ['used-days', 'am-half', 'pm-half'].map(id => fields[id].value).concat(usedHoursInput.value, usedMinutesInput.value);
+    const minutes = partsMinutes(parts);
+    if (!minutes) return;
+    pendingRecord = { id: crypto.randomUUID(), revision: ledger.revision, parts, minutes };
+    el('record-start').value = el('record-end').value = today();
+    el('record-total').textContent = `取得量の合計：${format(minutes)}`;
+    el('record-error').textContent = '';
+    renderDates();
+    el('record-dialog').showModal();
   });
-  calculate();
+
+  const el = id => document.getElementById(id);
+  const localDate = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const today = () => localDate(new Date());
+  const fiscalYear = date => Number(date.slice(0, 4)) - (date.slice(5, 7) < '04' ? 1 : 0);
+  const dateValid = date => /^\d{4}-\d{2}-\d{2}$/.test(date) && localDate(new Date(date + 'T12:00:00')) === date;
+  const partsMinutes = parts => (+parts[0] || 0) * DAY + (+parts[1] || 0) * AM + (+parts[2] || 0) * PM + (+parts[3] || 0) * 60 + (+parts[4] || 0);
+  const normalParts = minutes => [String(Math.floor(minutes / DAY)), '', '', String(Math.floor((minutes % DAY) / 60)), String((minutes % DAY) % 60)];
+  const emptyParts = parts => parts.map(part => part === '0' ? '' : part);
+  const readStorage = () => JSON.parse(localStorage.getItem(KEY) || 'null');
+  const locked = task => navigator.locks ? navigator.locks.request(KEY + ':ledger', task) : Promise.resolve().then(task);
+  function loadLedger(data) {
+    if (data?.ledger?.version === 1) return structuredClone(data.ledger);
+    const configured = typeof data?.carryoverSet === 'boolean' ? data.carryoverSet : ['initial-days', 'initial-hours', 'initial-minutes'].some(id => typeof data?.[id] === 'string' && data[id] !== '');
+    const base = Number.isInteger(data?.remainingMinutes) ? data.remainingMinutes : (Number(data?.['initial-days']) || 0) * DAY + (Number(data?.['initial-hours']) || 0) * 60 + (Number(data?.['initial-minutes']) || 0) - (Number(data?.['used-days']) || 0) * DAY - (Number(data?.['am-half']) || 0) * AM - (Number(data?.['pm-half']) || 0) * PM - (Number(data?.['used-minutes']) || 0);
+    return { version: 1, revision: 0, sequence: 0, configured, baseMinutes: configured ? base : 0, startYear: fiscalYear(today()), records: [] };
+  }
+  function ensureFiscalYears(book) {
+    if (!book.configured) return false;
+    let changed = false;
+    for (const record of book.records) if (record.kind !== 'annual') book.startYear = Math.min(book.startYear, fiscalYear(record.date));
+    for (let year = book.startYear + 1; year <= fiscalYear(today()); year++) {
+      if (book.records.some(record => record.id === `fiscal-${year}`)) continue;
+      book.records.push({ id: `fiscal-${year}`, kind: 'annual', date: `${year}-04-01`, reason: '年度繰越調整', sequence: 0 });
+      changed = true;
+    }
+    return changed;
+  }
+  function replay(book) {
+    let balance = book.baseMinutes;
+    book.records.sort((a, b) => a.date.localeCompare(b.date) || (a.kind === 'annual' ? 0 : 1) - (b.kind === 'annual' ? 0 : 1) || a.sequence - b.sequence);
+    for (const record of book.records) {
+      record.before = balance;
+      if (record.kind === 'annual') record.delta = Math.min(balance, 30 * DAY) - balance;
+      else if (record.kind === 'usage') record.delta = -record.minutes;
+      balance += record.delta;
+      record.after = balance;
+    }
+    return balance;
+  }
+  function persist(book, data) {
+    const balance = replay(book), rest = balance - Math.floor(balance / DAY) * DAY;
+    book.revision++;
+    const snapshot = { ...data, 'initial-days': String(Math.floor(balance / DAY)), 'initial-hours': String(Math.floor(rest / 60)), 'initial-minutes': String(rest % 60), 'used-days': '', 'am-half': '', 'pm-half': '', 'used-minutes': '', remainingMinutes: balance, carryoverSet: book.configured, ledger: book };
+    localStorage.setItem(KEY, JSON.stringify(snapshot));
+    return balance;
+  }
+  function adopt(book, clearUsage = false) {
+    ledger = book;
+    carryoverConfigured = book.configured;
+    if (carryoverConfigured) setInitialBalance(replay(book), clearUsage);
+    showCarryoverEditor(!carryoverConfigured);
+    calculate();
+    renderHistory();
+  }
+  async function transaction(revision, mutate, clearUsage = false) {
+    return locked(() => {
+      const data = readStorage(), book = loadLedger(data);
+      if (book.revision !== revision) throw new Error('残数が別の操作で更新されました。閉じてから、もう一度入力してください。');
+      ensureFiscalYears(book);
+      replay(book);
+      mutate(book);
+      ensureFiscalYears(book);
+      persist(book, data);
+      adopt(book, clearUsage);
+    });
+  }
+  async function refresh() {
+    try {
+      await locked(() => {
+        const data = readStorage(), book = loadLedger(data);
+        const changed = ensureFiscalYears(book);
+        if (!data?.ledger || changed) persist(book, data);
+        if (!ledger || book.revision !== ledger.revision) adopt(book);
+        ready = true;
+      });
+    } catch (error) { warning.hidden = false; warning.textContent = '保存データを更新できませんでした：' + error.message; }
+  }
+  function insertRecord(book, record) {
+    if (book.records.some(item => item.id === record.id)) throw new Error('この記録は保存済みです。');
+    book.records.push({ ...record, sequence: ++book.sequence });
+  }
+  async function submitDialog(event, errorId, action) {
+    event.preventDefault();
+    const button = event.submitter || event.target.querySelector('[type="submit"]');
+    if (button.disabled) return;
+    button.disabled = true;
+    el(errorId).textContent = '';
+    try { await action(); } catch (error) { el(errorId).textContent = error.message; }
+    finally { button.disabled = false; }
+  }
+  function selectedDates() { return [...el('record-dates').querySelectorAll('input:checked')].map(input => input.value); }
+  function renderDates() {
+    const list = el('record-dates'), start = el('record-start').value, end = el('record-end').value;
+    list.replaceChildren();
+    if (!dateValid(start) || !dateValid(end) || end < start) { el('record-error').textContent = '開始日と終了日を確認してください。'; return; }
+    const date = new Date(start + 'T12:00:00');
+    for (let count = 0; localDate(date) <= end; count++, date.setDate(date.getDate() + 1)) {
+      if (count >= 366) { list.replaceChildren(); el('record-error').textContent = '日付の範囲は366日以内で選択してください。'; return; }
+      const label = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span'), amount = document.createElement('strong');
+      input.type = 'checkbox'; input.value = localDate(date); input.checked = true;
+      text.textContent = `${input.value}（${['日', '月', '火', '水', '木', '金', '土'][date.getDay()]}）`;
+      label.append(input, text, amount); list.append(label);
+    }
+    updateAllocation();
+  }
+  function updateAllocation() {
+    if (!pendingRecord) return;
+    const dates = selectedDates(), units = pendingRecord.minutes / 15;
+    el('record-error').textContent = !dates.length ? '取得日を1日以上選択してください。' : dates.length > units ? '取得量に対して日付が多すぎます。日付を減らしてください。' : '';
+    let index = 0;
+    for (const label of el('record-dates').children) {
+      const selected = label.querySelector('input').checked;
+      const minutes = selected && dates.length ? (Math.floor(units / dates.length) + (index++ < units % dates.length ? 1 : 0)) * 15 : 0;
+      label.querySelector('strong').textContent = selected ? format(minutes) : '除外';
+    }
+  }
+  el('record-start').addEventListener('change', renderDates);
+  el('record-end').addEventListener('change', renderDates);
+  el('record-dates').addEventListener('change', updateAllocation);
+  el('record-form').addEventListener('submit', event => submitDialog(event, 'record-error', async () => {
+    if (!pendingRecord) return;
+    const context = pendingRecord, dates = selectedDates(), units = context.minutes / 15;
+    if (!dates.length || dates.length > units) throw new Error('取得日と各日の取得量を確認してください。');
+    await transaction(context.revision, book => {
+      if (pendingRecord !== context) throw new Error('保存をキャンセルしました。');
+      dates.forEach((date, index) => {
+        const minutes = (Math.floor(units / dates.length) + (index < units % dates.length ? 1 : 0)) * 15;
+        insertRecord(book, { id: `${context.id}-${index}`, group: context.id, kind: 'usage', date, minutes, parts: dates.length === 1 ? context.parts : emptyParts(normalParts(minutes)) });
+      });
+    }, true);
+    pendingRecord = null;
+    el('record-dialog').close(); showSavedMessage();
+  }));
+  function openAdjustment(record = null, initial = replay(ledger)) {
+    pendingAdjustment = { id: record?.id || crypto.randomUUID(), revision: ledger.revision, editing: !!record };
+    const total = record ? record.after : initial;
+    el('adjust-date').value = record?.date || today();
+    el('adjust-days').value = Math.max(0, Math.floor(total / DAY));
+    el('adjust-hours').value = Math.max(0, Math.floor((total % DAY) / 60));
+    el('adjust-minutes').value = Math.max(0, (total % DAY) % 60);
+    el('adjust-reason').value = record?.reason || (carryoverConfigured ? '訂正' : '繰越');
+    el('adjust-error').textContent = '';
+    el('adjust-dialog').showModal();
+  }
+  el('adjust-form').addEventListener('submit', event => submitDialog(event, 'adjust-error', async () => {
+    if (!pendingAdjustment) return;
+    const context = pendingAdjustment, date = el('adjust-date').value, parts = ['days', 'hours', 'minutes'].map(part => Number(el('adjust-' + part).value));
+    if (!dateValid(date) || parts.some(n => !Number.isInteger(n) || n < 0) || parts[2] > 45 || parts[2] % 15) throw new Error('日付と残数を確認してください。分は15分単位で入力してください。');
+    const after = parts[0] * DAY + parts[1] * 60 + parts[2], reason = el('adjust-reason').value;
+    if (!['年次付与', '繰越', '訂正'].includes(reason)) throw new Error('変更理由を選択してください。');
+    await transaction(context.revision, book => {
+      if (pendingAdjustment !== context) throw new Error('保存をキャンセルしました。');
+      let record = book.records.find(item => item.id === context.id);
+      if (context.editing && record?.kind !== 'adjustment') throw new Error('記録が見つかりません。');
+      if (!record) { insertRecord(book, { id: context.id, kind: 'adjustment', date, delta: 0, reason }); record = book.records.find(item => item.id === context.id); }
+      record.date = date; record.reason = reason; record.delta = 0;
+      book.configured = true;
+      ensureFiscalYears(book); replay(book);
+      record.delta = after - record.before;
+    });
+    pendingAdjustment = null;
+    el('adjust-dialog').close(); showSavedMessage();
+  }));
+  const partIds = ['used-days', 'am-half', 'pm-half', 'used-hours-input', 'used-minutes-input'];
+  partIds.forEach((id, index) => {
+    const label = document.createElement('label'), select = document.createElement('select');
+    label.append(document.createTextNode(['使用日数', 'AM半休', 'PM半休', '使用時間', '使用分'][index]));
+    select.id = `entry-part-${index}`; select.innerHTML = el(id).innerHTML; label.append(select); el('entry-parts').append(label);
+  });
+  function openEntry(record) {
+    pendingEntry = { id: record.id, revision: ledger.revision };
+    el('entry-date').value = record.date;
+    const parts = record.parts || emptyParts(normalParts(record.minutes));
+    parts.forEach((part, index) => { const select = el(`entry-part-${index}`); if (part && ![...select.options].some(option => option.value === part)) select.add(new Option(part, part)); select.value = part; });
+    el('entry-total').textContent = format(record.minutes); el('entry-error').textContent = '';
+    el('entry-dialog').showModal();
+  }
+  el('entry-parts').addEventListener('change', () => { el('entry-total').textContent = format(partsMinutes(partIds.map((id, index) => el(`entry-part-${index}`).value))); });
+  el('entry-form').addEventListener('submit', event => submitDialog(event, 'entry-error', async () => {
+    if (!pendingEntry) return;
+    const context = pendingEntry, date = el('entry-date').value, parts = partIds.map((id, index) => el(`entry-part-${index}`).value), minutes = partsMinutes(parts);
+    if (!dateValid(date) || !Number.isInteger(minutes) || minutes <= 0 || minutes % 15) throw new Error('取得日と取得量を確認してください。');
+    await transaction(context.revision, book => {
+      if (pendingEntry !== context) throw new Error('保存をキャンセルしました。');
+      const record = book.records.find(item => item.id === context.id && item.kind === 'usage');
+      if (!record) throw new Error('記録が見つかりません。');
+      Object.assign(record, { date, parts, minutes });
+    });
+    pendingEntry = null; el('entry-dialog').close(); showSavedMessage();
+  }));
+  el('delete-form').addEventListener('submit', event => submitDialog(event, 'delete-error', async () => {
+    if (!pendingDelete) return;
+    const context = pendingDelete;
+    await transaction(context.revision, book => {
+      if (pendingDelete !== context) throw new Error('削除をキャンセルしました。');
+      const index = book.records.findIndex(record => record.id === context.id && record.kind !== 'annual');
+      if (index < 0) throw new Error('記録が見つかりません。');
+      book.records.splice(index, 1);
+    });
+    pendingDelete = null; el('delete-dialog').close();
+  }));
+  document.querySelectorAll('dialog').forEach(dialog => {
+    const clearPending = () => {
+      if (dialog.id === 'record-dialog') pendingRecord = null;
+      if (dialog.id === 'adjust-dialog') pendingAdjustment = null;
+      if (dialog.id === 'entry-dialog') pendingEntry = null;
+      if (dialog.id === 'delete-dialog') pendingDelete = null;
+    };
+    dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => { clearPending(); dialog.close(); }));
+    dialog.addEventListener('cancel', clearPending);
+    dialog.addEventListener('close', () => { if (!dialog.open) clearPending(); });
+  });
+  function renderHistory() {
+    if (!ledger) return;
+    const yearSelect = el('history-year'), selected = yearSelect.value || String(fiscalYear(today()));
+    const years = [...new Set([fiscalYear(today()), ledger.startYear, ...ledger.records.map(record => fiscalYear(record.date))])].sort((a, b) => b - a);
+    yearSelect.replaceChildren(...years.map(year => new Option(`${year}年度`, String(year))));
+    yearSelect.value = years.includes(Number(selected)) ? selected : String(years[0]);
+    const records = ledger.records.filter(record => fiscalYear(record.date) === Number(yearSelect.value) && (!el('history-month').value || record.date.slice(5, 7) === el('history-month').value));
+    const list = el('history-list'); list.replaceChildren();
+    if (!records.length) { const p = document.createElement('p'); p.textContent = 'この期間の履歴はありません。'; list.append(p); return; }
+    const months = new Map();
+    for (const record of records) {
+      const month = record.date.slice(0, 7);
+      if (!months.has(month)) months.set(month, []);
+      months.get(month).push(record);
+    }
+    for (const [month, monthlyRecords] of months) {
+      const heading = document.createElement('h3'); heading.textContent = month.replace('-', '年') + '月'; list.append(heading);
+      const groups = new Map();
+      for (const record of monthlyRecords) {
+        const key = record.kind === 'usage' ? record.group || record.id : record.id;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(record);
+      }
+      for (const records of groups.values()) {
+        let container = list;
+        if (records.length > 1) {
+          const details = document.createElement('details'), summary = document.createElement('summary');
+          summary.textContent = `連続取得 ${records[0].date}～${records.at(-1).date}・${records.length}日・${format(records.reduce((total, record) => total + record.minutes, 0))}`;
+          details.append(summary); list.append(details); container = details;
+        }
+        for (const record of records) {
+          const article = document.createElement('article'), heading = document.createElement('strong'), description = document.createElement('p');
+          heading.textContent = `${record.date}　${record.kind === 'usage' ? '取得：' + format(record.minutes) : record.kind === 'annual' ? '年度繰越調整' : '残数調整（' + record.reason + '）'}`;
+          description.textContent = `${format(record.before)} → ${format(record.after)}（${record.delta >= 0 ? '+' : '−'}${format(Math.abs(record.delta))}）`;
+          article.append(heading, description);
+          if (record.kind !== 'annual') {
+            const actions = document.createElement('div'); actions.className = 'history-actions';
+            for (const action of ['edit', 'delete']) { const button = document.createElement('button'); button.type = 'button'; button.dataset.action = action; button.dataset.id = record.id; button.textContent = action === 'edit' ? '編集' : '削除'; actions.append(button); }
+            article.append(actions);
+          }
+          container.append(article);
+        }
+      }
+    }
+  }
+  el('history-list').addEventListener('click', event => {
+    const button = event.target.closest('button[data-id]');
+    if (!button) return;
+    const record = ledger.records.find(record => record.id === button.dataset.id);
+    if (!record || record.kind === 'annual') return;
+    if (button.dataset.action === 'edit') record.kind === 'usage' ? openEntry(record) : openAdjustment(record);
+    else {
+      pendingDelete = { id: record.id, revision: ledger.revision };
+      el('delete-description').textContent = `${record.date} ${record.kind === 'usage' ? '取得 ' + format(record.minutes) : '残数調整（' + record.reason + '）'}`;
+      el('delete-error').textContent = ''; el('delete-dialog').showModal();
+    }
+  });
+  el('history-year').addEventListener('change', renderHistory);
+  el('history-month').addEventListener('change', renderHistory);
+  function showHistory(show) {
+    if (!ready || document.querySelector('dialog[open]')) return;
+    document.querySelector('.wrap').hidden = show; el('history-view').hidden = !show;
+    if (show) { renderHistory(); refresh(); }
+    else { syncResultHeight(); calculate(); }
+  }
+  el('open-history').addEventListener('click', () => showHistory(true));
+  el('back-calculator').addEventListener('click', () => showHistory(false));
+  let gesture = null, wheelBusy = false;
+  document.addEventListener('focusin', event => { if (event.target instanceof HTMLSelectElement) wheelBusy = true; });
+  document.addEventListener('change', () => { wheelBusy = false; });
+  document.addEventListener('pointerdown', event => {
+    gesture = null;
+    if (event.target.closest('input, select, label, button, dialog')) return;
+    wheelBusy = false;
+    if (!document.querySelector('dialog[open]')) gesture = { x: event.clientX, y: event.clientY };
+  }, { passive: true });
+  document.addEventListener('pointerup', event => {
+    if (!gesture || wheelBusy || document.querySelector('dialog[open]')) return;
+    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y; gesture = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0 && el('history-view').hidden) showHistory(true);
+    else if (dx > 0 && !el('history-view').hidden) showHistory(false);
+  }, { passive: true });
+  document.addEventListener('pointercancel', () => { gesture = null; });
+  window.addEventListener('storage', event => { if (event.key === KEY) refresh(); });
+  window.addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  function scheduleRollover() {
+    const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    setTimeout(() => { refresh(); scheduleRollover(); }, next - now + 100);
+  }
+  scheduleRollover();
+  refresh();
 })();
