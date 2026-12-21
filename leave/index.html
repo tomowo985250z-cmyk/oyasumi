@@ -18,17 +18,18 @@
 
     <form id="leave-form" novalidate>
       <fieldset>
-        <legend>初期残数</legend>
+        <legend>繰越</legend>
         <label>残日数 <input id="initial-days" type="number" min="0" step="1" inputmode="numeric"> <span>日</span></label>
         <label>残時間 <input id="initial-hours" type="number" min="0" step="1" inputmode="numeric"> <span>時間</span></label>
         <label>残分 <input id="initial-minutes" type="number" min="0" max="59" step="15" inputmode="numeric"> <span>分</span></label>
       </fieldset>
       <fieldset>
-        <legend>使用量</legend>
+        <legend>取得</legend>
         <label>使用日数 <input id="used-days" type="number" min="0" step="1" inputmode="numeric"> <span>日</span></label>
         <label>AM半休 <input id="am-half" type="number" min="0" step="1" inputmode="numeric"> <span>回</span></label>
         <label>PM半休 <input id="pm-half" type="number" min="0" step="1" inputmode="numeric"> <span>回</span></label>
-        <label>使用時間 <input id="used-minutes" type="number" min="0" step="15" inputmode="numeric"> <span>分</span></label>
+        <label class="duration-row">使用時間 <span class="duration-fields"><input id="used-hours-input" type="number" min="0" step="1" inputmode="numeric" aria-label="使用時間（時間）"><span>時間</span><input id="used-minutes-input" type="number" min="0" max="45" step="15" inputmode="numeric" aria-label="使用時間（分）"><span>分</span></span></label>
+        <input id="used-minutes" type="hidden">
       </fieldset>
       <p class="note">1日＝465分 / AM半休＝225分 / PM半休＝240分 / 時間休＝15分単位</p>
       <button type="button" id="reset">入力をリセット</button>
