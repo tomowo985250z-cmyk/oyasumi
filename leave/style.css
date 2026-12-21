@@ -2,10 +2,10 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #f5f7fb; color: #172033; }
 .wrap { width: min(680px, 100%); margin: 0 auto; padding: 20px 16px 40px; }
-.result { background: #e5f6e9; border: 2px solid #45a65b; border-radius: 18px; padding: 22px 20px; text-align: center; }
+.result { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: #e5f6e9; border: 2px solid #45a65b; border-radius: 18px; padding: 22px 20px; text-align: center; }
 .eyebrow { margin: 0; font-size: 1rem; font-weight: 700; }
 h1 { margin: 8px 0 2px; color: #18833b; font-size: clamp(2.2rem, 10vw, 4rem); line-height: 1.1; }
-#remaining-minutes { margin: 0; font-size: 1rem; }
+#remaining-minutes { display: none; margin: 0; font-size: 1rem; }
 .warning { margin: 14px 0 0; padding: 10px; border-radius: 10px; background: #ffe4e1; color: #b42318; font-weight: 700; }
 fieldset { margin: 16px 0 0; padding: 14px; border: 1px solid #c8d3e5; border-radius: 14px; background: #fff; }
 legend { padding: 0 8px; font-size: 1.15rem; font-weight: 700; }
