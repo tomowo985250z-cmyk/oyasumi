@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const KEY = 'oyasumi:calendar:v1', COLORS = ['#194c67', '#454950', '#1700ff', '#37aaf0', '#ff0808', '#f47e58', '#911b94', '#d975dc', '#589f24', '#00c88b'];
+  const eventColor = index => `var(--event-${index}, ${COLORS[index]})`;
   const $ = id => document.getElementById(id), calendar = $('calendar'), weeks = $('weeks');
   const localDate = d => `${String(d.getFullYear()).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const dateOf = s => new Date(s + 'T12:00:00'), addDays = (s, n) => { const d = dateOf(s); d.setDate(d.getDate() + n); return localDate(d); };
@@ -61,7 +62,7 @@
     for (const button of document.querySelectorAll('[data-setting]')) { const key = button.dataset.setting, n = state.settings[key] + Number(button.dataset.step); button.disabled = n < (key === 'eventCount' ? 1 : 9) || n > 20; }
   }
   function eventButton(event) {
-    const button = document.createElement('button'), text = document.createElement('span'); button.type = 'button'; button.className = 'event' + (event.done ? ' done' : ''); button.dataset.id = event.id; button.dataset.selected = String(event.id === selectedId); button.style.setProperty('--event-color', COLORS[event.color]); button.setAttribute('aria-label', `${event.title} ${event.start}〜${event.end}${event.done ? ' 完了済み' : ''}`); text.textContent = event.title; button.append(text); return button;
+    const button = document.createElement('button'), text = document.createElement('span'); button.type = 'button'; button.className = 'event' + (event.done ? ' done' : ''); button.dataset.id = event.id; button.dataset.selected = String(event.id === selectedId); button.style.setProperty('--event-color', eventColor(event.color)); button.setAttribute('aria-label', `${event.title} ${event.start}〜${event.end}${event.done ? ' 完了済み' : ''}`); text.textContent = event.title; button.append(text); return button;
   }
   function makeWeek(start) {
     const week = document.createElement('section'), days = document.createElement('div'), layer = document.createElement('div'); week.className = 'week'; week.dataset.start = start; days.className = 'days'; layer.className = 'week-events';
@@ -81,7 +82,7 @@
     if (extra) week.style.height = 25 + row * state.settings.eventCount + 84 + extra + 'px';
     hidden.forEach((events, i) => { if (!events.length) return; const button = document.createElement('button'); button.type = 'button'; button.className = 'more'; button.dataset.more = dates[i]; button.textContent = `＋${events.length}`; button.style.cssText = `left:${i * 100 / 7}%;width:${100 / 7}%;top:${25 + row * state.settings.eventCount}px`; week.append(button); });
     const middle = dates.find(date => date.slice(8) === '15');
-    if (middle) { const mark = document.createElement('span'); mark.className = 'month-mark'; mark.textContent = Number(middle.slice(5, 7)); mark.style.top = 25 + used * row + extra + 7 + 'px'; mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
+    if (middle) { const mark = document.createElement('span'); mark.className = 'month-mark'; mark.textContent = Number(middle.slice(5, 7)); mark.style.top = 25 + used * row + extra + 'px'; mark.style.left = dates.indexOf(middle) * 100 / 7 + '%'; mark.style.setProperty('--month-space', row * (state.settings.eventCount - used) + 84 + 'px'); mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
     return week;
   }
   function visibleWeek() {
@@ -96,7 +97,7 @@
     if (date) { const same = weeks.querySelector(`[data-start="${date}"]`); if (same) calendar.scrollTop += same.getBoundingClientRect().top - top; }
     updateActions(); updateMonth();
   }
-  function updateMonth() { const week = visibleWeek(); if (!week) return; const date = addDays(week.dataset.start, 3); const title = `${Number(date.slice(0, 4))}年${Number(date.slice(5, 7))}月`; if ($('month-title').textContent !== title) $('month-title').textContent = title; }
+  function updateMonth() { const week = visibleWeek(); if (!week) return; const date = selectedDate === today() && selectedDate >= week.dataset.start && selectedDate <= addDays(week.dataset.start, 6) ? selectedDate : addDays(week.dataset.start, 3); const title = `${Number(date.slice(0, 4))}年${Number(date.slice(5, 7))}月`; if ($('month-title').textContent !== title) $('month-title').textContent = title; }
   function extend() {
     const height = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--week-height')), anchor = visibleWeek(), top = anchor?.getBoundingClientRect().top;
     if (calendar.scrollTop < height * 5 && firstWeek > '1901-01-01') { const fragment = document.createDocumentFragment(); firstWeek = addDays(firstWeek, -26 * 7); for (let i = 0; i < 26; i++) fragment.append(makeWeek(addDays(firstWeek, i * 7))); weeks.prepend(fragment); weekCount += 26; if (weekCount > 131) { for (let i = 0; i < 26; i++) weeks.lastElementChild.remove(); weekCount -= 26; } }
@@ -119,8 +120,13 @@
     draft = event ? { ...event } : { id: crypto.randomUUID(), title: '', start: range?.start || selectedDate || today(), end: range?.end || selectedDate || today(), color: 0, done: false, createdAt: Date.now() };
     $('editor-title').textContent = event ? '編集' : '追加'; $('event-title').value = draft.title; $('event-period').textContent = draft.start === draft.end ? draft.start : `${draft.start} 〜 ${draft.end}`; $('editor-error').textContent = ''; renderColors(); $('editor').showModal();
   }
-  function renderColors() { $('colors').replaceChildren(...COLORS.map((color, index) => { const button = document.createElement('button'); button.type = 'button'; button.dataset.color = index; button.style.setProperty('--event-color', color); button.textContent = draft.color === index ? '✓' : ''; button.setAttribute('aria-label', `背景色 ${index + 1}`); button.setAttribute('aria-pressed', String(draft.color === index)); return button; })); }
+  function renderColors() { $('colors').replaceChildren(...COLORS.map((color, index) => { const button = document.createElement('button'); button.type = 'button'; button.dataset.color = index; button.style.setProperty('--event-color', eventColor(index)); button.textContent = draft.color === index ? '✓' : ''; button.setAttribute('aria-label', `背景色 ${index + 1}`); button.setAttribute('aria-pressed', String(draft.color === index)); return button; })); }
   $('colors').addEventListener('click', event => { const button = event.target.closest('[data-color]'); if (button) { draft.color = Number(button.dataset.color); renderColors(); } });
+  $('go-today').addEventListener('click', () => {
+    finishDrag(true); selectedDate = today(); selectedId = ''; const start = monday(selectedDate);
+    if (!weeks.querySelector(`[data-start="${start}"]`)) { firstWeek = addDays(start, -26 * 7); weekCount = 79; }
+    render(false); calendar.scrollTop = weeks.querySelector(`[data-start="${start}"]`).offsetTop; updateMonth();
+  });
   $('add').addEventListener('click', () => openEditor());
   $('paste').addEventListener('click', () => {
     if (!clipboard || !validDate(selectedDate)) return;
@@ -149,7 +155,7 @@
       const first = week.dataset.start; if (first > end || addDays(first, 6) < start) continue;
       const from = Math.max(0, diff(start, first)) + 1, to = Math.min(6, diff(end, first)) + 2, layer = week.querySelector('.week-events'), bars = [...layer.querySelectorAll('.event')].filter(bar => !record || bar.dataset.id !== record.id);
       let lane = 1; while (lane < state.settings.eventCount && bars.some(bar => +bar.style.gridRowStart === lane && +bar.style.gridColumnStart < to && +bar.style.gridColumnEnd > from)) lane++;
-      const band = document.createElement('div'), text = document.createElement('span'); band.className = 'event range-preview' + (record?.done ? ' done' : ''); band.style.gridColumn = `${from} / ${to}`; band.style.gridRow = lane; band.style.setProperty('--event-color', COLORS[record?.color ?? 0]); band.dataset.selected = String(!!record); text.textContent = record?.title || ''; band.append(text); band.setAttribute('aria-hidden', 'true'); layer.append(band); week.dataset.creating = 'true';
+      const band = document.createElement('div'), text = document.createElement('span'); band.className = 'event range-preview' + (record?.done ? ' done' : ''); band.style.gridColumn = `${from} / ${to}`; band.style.gridRow = lane; band.style.setProperty('--event-color', eventColor(record?.color ?? 0)); band.dataset.selected = String(!!record); text.textContent = record?.title || ''; band.append(text); band.setAttribute('aria-hidden', 'true'); layer.append(band); week.dataset.creating = 'true';
     }
   }
   function beginGesture(target, x, y, pointer) {
@@ -158,7 +164,7 @@
   }
   function startDrag() {
     if (!gesture || drag) return; const record = gesture.create ? { start: gesture.date, end: gesture.date, color: 0, title: '' } : state.events.find(e => e.id === gesture.id); if (!record) return;
-    const preview = document.createElement('div'); preview.className = 'event drag-preview' + (record.done ? ' done' : ''); preview.hidden = gesture.create || gesture.selected; preview.style.setProperty('--event-color', COLORS[record.color]); const title = document.createElement('span'); title.textContent = record.title; preview.append(title); if (gesture.rect) { preview.style.width = gesture.rect.width + 'px'; preview.style.height = gesture.rect.height + 'px'; } document.body.append(preview);
+    const preview = document.createElement('div'); preview.className = 'event drag-preview' + (record.done ? ' done' : ''); preview.hidden = gesture.create || gesture.selected; preview.style.setProperty('--event-color', eventColor(record.color)); const title = document.createElement('span'); title.textContent = record.title; preview.append(title); if (gesture.rect) { preview.style.width = gesture.rect.width + 'px'; preview.style.height = gesture.rect.height + 'px'; } document.body.append(preview);
     drag = { ...gesture, record, preview, start: record.start, end: record.end, target: '', anchor: gesture.create ? gesture.date : gesture.date === record.start && record.start !== record.end ? record.end : record.start };
     document.body.classList.add('dragging'); for (const bar of weeks.querySelectorAll('.event')) if (bar.dataset.id === record.id) { bar.classList.add('drag-source'); if (gesture.selected) bar.classList.add('resizing'); } moveDrag(gesture.lastX, gesture.lastY); autoScroll();
   }
