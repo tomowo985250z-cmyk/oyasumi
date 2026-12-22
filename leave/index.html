@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>年次休暇計算機</title>
-  <link rel="stylesheet" href="style.css?v=half-toggle-20261222">
+  <link rel="stylesheet" href="style.css?v=comp-leave-20261222">
 </head>
 <body>
   <main class="wrap">
     <section class="result" aria-live="polite">
       <p class="eyebrow">年次休暇の残数</p>
+      <button type="button" id="open-comp" class="view-link mode-link">代休</button>
       <button type="button" id="open-history" class="view-link">履歴 ›</button>
       <h1 id="remaining">—</h1>
       <p id="remaining-minutes">入力すると残数を計算します</p>
@@ -40,6 +41,27 @@
         <input id="used-minutes" type="hidden">
       </fieldset>
       <button type="button" id="save-changes" aria-live="polite">変更を保存</button>
+    </form>
+  </main>
+  <main id="comp-view" class="wrap" hidden>
+    <section id="comp-result" class="result" aria-live="polite">
+      <p class="eyebrow">代休の残数</p>
+      <button type="button" id="open-annual" class="view-link mode-link">年休</button>
+      <button type="button" id="comp-history" class="view-link">履歴 ›</button>
+      <h1 id="comp-remaining">0日</h1>
+    </section>
+    <form id="comp-form">
+      <button type="button" id="comp-edit-balance" class="pre-balance"><span>取得前残数</span><strong id="comp-before">0日</strong><small>タップして編集</small></button>
+      <fieldset id="comp-usage-section">
+        <legend>取得 <output id="comp-summary" aria-live="polite">今回の取得：0日</output></legend>
+        <div class="usage-wheel-grid">
+          <label class="wheel-field"><span>使用日数</span><select id="comp-days"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select><span>日</span></label>
+          <label class="wheel-field"><span>AM半休</span><button type="button" id="comp-am" class="half-toggle" value="" aria-label="代休AM半休" aria-pressed="false"></button></label>
+          <label class="wheel-field"><span>PM半休</span><button type="button" id="comp-pm" class="half-toggle" value="" aria-label="代休PM半休" aria-pressed="false"></button></label>
+        </div>
+        <p id="comp-warning" class="dialog-error" role="alert"></p>
+      </fieldset>
+      <div class="comp-buttons"><button type="button" id="comp-accrue">代休発生</button><button type="button" id="comp-save">変更を保存</button></div>
     </form>
   </main>
   <section id="history-view" aria-label="取得履歴" hidden>
@@ -82,16 +104,32 @@
   <dialog id="delete-dialog" aria-labelledby="delete-title">
     <form id="delete-form"><h2 id="delete-title">記録の削除</h2><p id="delete-description"></p><p>この記録を削除し、年度繰越上限を含めて残数を再計算します。</p><p id="delete-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">削除する</button></div></form>
   </dialog>
+  <dialog id="comp-dialog" aria-labelledby="comp-title">
+    <form id="comp-record-form">
+      <h2 id="comp-title"></h2>
+      <div id="comp-date-range" class="date-range"><label>開始日<input id="comp-start" type="text" readonly aria-haspopup="dialog"></label><label>終了日<input id="comp-end" type="text" readonly aria-haspopup="dialog"></label></div>
+      <button type="button" id="comp-pick-dates">カレンダーで勤務日を選択・解除</button>
+      <div id="comp-bulk"><label>勤務内容<textarea id="comp-bulk-content" rows="2"></textarea></label><label>発生理由<input id="comp-bulk-reason" type="text"></label><button type="button" id="comp-apply-bulk">全勤務日に反映</button></div>
+      <div id="comp-adjust-fields"><label>変更日<input id="comp-adjust-date" type="text" readonly aria-haspopup="dialog"></label><div class="adjust-parts"><label>日数<input id="comp-adjust-days" type="number" min="0" step="1" inputmode="numeric"></label><label>半休数<input id="comp-adjust-halves" type="number" min="0" step="1" inputmode="numeric"></label></div><label>変更理由<input id="comp-adjust-reason" type="text"></label></div>
+      <div id="comp-edit-fields"><label>日付<input id="comp-edit-date" type="text" readonly aria-haspopup="dialog"></label><label>区分<select id="comp-edit-units"></select></label><label>勤務内容<textarea id="comp-edit-content" rows="2"></textarea></label><label>理由<input id="comp-edit-reason" type="text"></label></div>
+      <button type="button" id="comp-manage-candidates">勤務内容・発生理由の候補を管理</button>
+      <div id="comp-selected"></div>
+      <p id="comp-preview" aria-live="polite"></p><p id="comp-error" class="dialog-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit" id="comp-commit">記録して保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="comp-delete-dialog" aria-labelledby="comp-delete-title"><form id="comp-delete-form"><h2 id="comp-delete-title">代休記録の削除</h2><p id="comp-delete-description"></p><p>この記録を削除し、代休残数を再計算します。</p><p id="comp-delete-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">削除する</button></div></form></dialog>
+  <dialog id="comp-candidates-dialog" aria-labelledby="comp-candidates-title"><h2 id="comp-candidates-title">入力候補の管理</h2><label>種類<select id="comp-candidate-kind"><option value="content">勤務内容</option><option value="reason">発生理由</option></select></label><div id="comp-candidate-list"></div><p id="comp-candidate-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>閉じる</button></div></dialog>
   <dialog id="calendar-dialog" aria-labelledby="calendar-title">
     <h2 id="calendar-title">取得カレンダー</h2>
     <div class="calendar-nav"><button type="button" id="calendar-prev" aria-label="前の月">‹</button><select id="calendar-year" aria-label="年"></select><select id="calendar-month" aria-label="月"></select><button type="button" id="calendar-next" aria-label="次の月">›</button></div>
-    <p class="calendar-legend"><span>取得済み</span><span>取得予定</span><span>選択中</span></p>
+    <p class="calendar-legend"><span>取得済み</span><span>取得予定</span><span>選択中</span><span class="cal-annual">年休</span><span class="cal-comp">代休</span><span class="cal-accrual">代休発生</span></p>
     <div class="calendar-week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
     <div id="calendar-grid" class="calendar-grid" aria-label="日付を選択"></div>
     <div id="calendar-details" aria-live="polite"></div>
     <p id="calendar-error" class="dialog-error" role="alert"></p>
     <div class="dialog-actions"><button type="button" data-close>閉じる</button><button type="button" id="calendar-apply">この日を選択</button></div>
   </dialog>
-  <script src="app.js?v=half-toggle-20261222"></script>
+  <script src="app.js?v=comp-leave-20261222"></script>
 </body>
 </html>
