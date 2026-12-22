@@ -228,7 +228,50 @@
     try { await action(); } catch (error) { el(errorId).textContent = error.message; }
     finally { button.disabled = false; }
   }
+  const holidayYears = new Map();
+  function holidays(year) {
+    if (holidayYears.has(year)) return holidayYears.get(year);
+    // 内閣府「国民の祝日」: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+    const days = new Set(), add = (month, day) => days.add(localDate(new Date(year, month - 1, day, 12)));
+    const monday = (month, nth) => 1 + (8 - new Date(year, month - 1, 1).getDay()) % 7 + (nth - 1) * 7;
+    // 春分・秋分の暦日近似（1948～2150年）。将来の法改正・臨時祝日は別途更新する。
+    const equinox = autumn => Math.floor((year < 1980 ? (autumn ? 23.2588 : 20.8357) : year < 2100 ? (autumn ? 23.2488 : 20.8431) : (autumn ? 24.2488 : 21.8510)) + .242194 * (year - 1980) - (year < 1980 ? Math.trunc((year - 1983) / 4) : Math.floor((year - 1980) / 4)));
+    if (year >= 1949) { add(1, 1); add(1, year >= 2000 ? monday(1, 2) : 15); add(3, equinox(false)); add(4, 29); add(5, 3); add(5, 5); }
+    if (year >= 1948) { add(9, equinox(true)); add(11, 3); add(11, 23); }
+    if (year >= 1967) add(2, 11);
+    if (year >= 1966) { add(9, year >= 2003 ? monday(9, 3) : 15); add(10, year >= 2000 ? monday(10, 2) : 10); }
+    if (year >= 1989 && year <= 2018) add(12, 23);
+    if (year >= 2020) add(2, 23);
+    if (year >= 1996) add(7, year >= 2003 ? monday(7, 3) : 20);
+    if (year >= 2007) add(5, 4);
+    if (year >= 2016) add(8, 11);
+    for (const [y, month, day] of [[1959, 4, 10], [1989, 2, 24], [1990, 11, 12], [1993, 6, 9], [2019, 5, 1], [2019, 10, 22]]) if (year === y) add(month, day);
+    if (year === 2020 || year === 2021) {
+      for (const month of [7, 8, 10]) for (const date of days) if (Number(date.slice(5, 7)) === month) days.delete(date);
+      add(7, year === 2020 ? 23 : 22); add(7, year === 2020 ? 24 : 23); add(8, year === 2020 ? 10 : 8);
+    }
+    const national = new Set(days);
+    if (year >= 1986) {
+      for (const date of national) {
+        const next = new Date(date + 'T12:00:00'); next.setDate(next.getDate() + 1);
+        const between = localDate(next); next.setDate(next.getDate() + 1);
+        if (national.has(localDate(next)) && (year >= 2007 || new Date(between + 'T12:00:00').getDay() !== 0)) days.add(between);
+      }
+    }
+    for (const date of national) {
+      const next = new Date(date + 'T12:00:00');
+      if (date < '1973-04-12' || next.getDay() !== 0) continue;
+      do { next.setDate(next.getDate() + 1); } while (year >= 2007 && national.has(localDate(next)));
+      days.add(localDate(next));
+    }
+    holidayYears.set(year, days);
+    return days;
+  }
   function selectedDates() { return [...el('record-dates').querySelectorAll('input:checked')].map(input => input.value); }
+  function dateSelectionError(dates) {
+    const days = Number(pendingRecord.parts[0]);
+    return !dates.length ? '取得日を1日以上選択してください。' : days > 0 && dates.length !== days ? `選択日数（${dates.length}日）を使用日数（${days}日）に合わせてください。` : dates.length > pendingRecord.minutes / 15 ? '取得量に対して日付が多すぎます。日付を減らしてください。' : '';
+  }
   function renderDates() {
     const list = el('record-dates'), start = el('record-start').value, end = el('record-end').value;
     list.replaceChildren();
@@ -237,7 +280,10 @@
     for (let count = 0; localDate(date) <= end; count++, date.setDate(date.getDate() + 1)) {
       if (count >= 366) { list.replaceChildren(); el('record-error').textContent = '日付の範囲は366日以内で選択してください。'; return; }
       const label = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span'), amount = document.createElement('strong');
-      input.type = 'checkbox'; input.value = localDate(date); input.checked = true;
+      const holiday = holidays(date.getFullYear()).has(localDate(date)), weekday = date.getDay();
+      input.type = 'checkbox'; input.value = localDate(date); input.checked = weekday !== 0 && weekday !== 6 && !holiday;
+      if (holiday || weekday === 0) label.className = 'date-holiday';
+      else if (weekday === 6) label.className = 'date-saturday';
       text.textContent = `${input.value}（${['日', '月', '火', '水', '木', '金', '土'][date.getDay()]}）`;
       label.append(input, text, amount); list.append(label);
     }
@@ -246,7 +292,8 @@
   function updateAllocation() {
     if (!pendingRecord) return;
     const dates = selectedDates(), units = pendingRecord.minutes / 15;
-    el('record-error').textContent = !dates.length ? '取得日を1日以上選択してください。' : dates.length > units ? '取得量に対して日付が多すぎます。日付を減らしてください。' : '';
+    el('record-total').textContent = `合計：${format(pendingRecord.minutes)} ／ 選択：${dates.length}日`;
+    el('record-error').textContent = dateSelectionError(dates);
     let index = 0;
     for (const label of el('record-dates').children) {
       const selected = label.querySelector('input').checked;
@@ -260,7 +307,8 @@
   el('record-form').addEventListener('submit', event => submitDialog(event, 'record-error', async () => {
     if (!pendingRecord) return;
     const context = pendingRecord, dates = selectedDates(), units = context.minutes / 15;
-    if (!dates.length || dates.length > units) throw new Error('取得日と各日の取得量を確認してください。');
+    const error = dateSelectionError(dates);
+    if (error) throw new Error(error);
     await transaction(context.revision, book => {
       if (pendingRecord !== context) throw new Error('保存をキャンセルしました。');
       dates.forEach((date, index) => {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>年次休暇計算機</title>
-  <link rel="stylesheet" href="style.css?v=history-fiscal-20261222">
+  <link rel="stylesheet" href="style.css?v=holiday-dates-20261222">
 </head>
 <body>
   <main class="wrap">
@@ -50,7 +50,7 @@
   <dialog id="record-dialog" aria-labelledby="record-title">
     <form id="record-form">
       <h2 id="record-title">取得日を選択</h2>
-      <p id="record-total"></p><p class="dialog-note">入力した取得量を選択日全体に配分します。休日はチェックを外してください。</p>
+      <p id="record-total"></p><p class="dialog-note">土日祝は自動で除外します。チェックで選択・解除できます。使用日数と選択日数を合わせてください。取得量は選択日全体に配分します。</p>
       <div class="date-range"><label>開始日<input id="record-start" type="date" required></label><label>終了日<input id="record-end" type="date" required></label></div>
       <div id="record-dates" class="dialog-list"></div>
       <p id="record-error" class="dialog-error" role="alert"></p>
@@ -79,6 +79,6 @@
   <dialog id="delete-dialog" aria-labelledby="delete-title">
     <form id="delete-form"><h2 id="delete-title">記録の削除</h2><p id="delete-description"></p><p>この記録を削除し、年度繰越上限を含めて残数を再計算します。</p><p id="delete-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">削除する</button></div></form>
   </dialog>
-  <script src="app.js?v=history-fiscal-20261222"></script>
+  <script src="app.js?v=holiday-dates-20261222"></script>
 </body>
 </html>

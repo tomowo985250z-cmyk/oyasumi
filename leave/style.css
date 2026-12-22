@@ -103,6 +103,8 @@ dialog input, dialog select { width: 100%; min-width: 0; min-height: 42px; paddi
 .dialog-list { min-width: 0; max-height: min(35dvh, 280px); overflow-y: auto; overscroll-behavior: contain; }
 .dialog-list label { grid-template-columns: 24px minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px; padding: 6px 0; font-size: .75rem; }
 .dialog-list input[type="checkbox"] { width: 24px; height: 24px; min-height: 24px; padding: 0; margin: 0; }
+.dialog-list .date-saturday > span { color: #175cd3; }
+.dialog-list .date-holiday > span { color: #b42318; }
 .dialog-note { color: #475467; font-size: .8rem; }
 .dialog-error { min-height: 1.2em; color: #b42318; font-size: .85rem; }
 .dialog-actions button { flex: 1; min-width: 0; min-height: 44px; padding: 8px; font-size: 1rem; }
