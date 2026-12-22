@@ -995,6 +995,17 @@
             }
           },
           {
+            "id": "pr_2932628",
+            "title": "線維性疾患に対するHGF（肝細胞増殖因子）を用いた新規治療剤に関する特許の優先権主張出願のお知らせ",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932628/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-22T16:40:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "press_2547631",
             "title": "第一種医薬品製造販売業許可取得のお知らせ",
             "category": "IR",
@@ -2448,20 +2459,20 @@
           }
         ]
       },
-      "hash": "56fc002193147729a261a21cd9fc95145b57a89e2952f60fac931469b1b8c4a3",
-      "observedAt": "2026-12-18T10:49:41.670Z",
+      "hash": "adf6403f3230029012659120ce9bae95075430732152a0612c73d461c0a2e3ea",
+      "observedAt": "2026-12-22T12:08:38.097Z",
       "latestChanges": [
         {
-          "id": "6b8f8524a330e6e7671d4dc6",
+          "id": "8d4834e29e490250faa84355",
           "source": "ir",
-          "entityId": "yuho_3019151",
-          "title": "2026年9月期 有価証券報告書",
-          "url": "https://ssl4.eir-parts.net/doc/4884/yuho_pdf/S100ZP42/00.pdf",
+          "entityId": "pr_2932628",
+          "title": "線維性疾患に対するHGF（肝細胞増殖因子）を用いた新規治療剤に関する特許の優先権主張出願のお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932628/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-18T10:49:41.670Z"
+          "confirmedAt": "2026-12-22T12:08:38.097Z"
         }
       ]
     },
@@ -3500,6 +3511,18 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-18T10:49:41.670Z"
+    },
+    {
+      "id": "8d4834e29e490250faa84355",
+      "source": "ir",
+      "entityId": "pr_2932628",
+      "title": "線維性疾患に対するHGF（肝細胞増殖因子）を用いた新規治療剤に関する特許の優先権主張出願のお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932628/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-22T12:08:38.097Z"
     }
   ],
   "automation": {
