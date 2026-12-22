@@ -82,10 +82,9 @@ body.dragging { -webkit-user-select: none; user-select: none; }
 :root[data-theme="dark"] { color-scheme: dark; --nav: #202c28; --blue: #8db9ff; --surface: #202c28; --panel: #293d35; --text: #f1f3f2; --muted: #bec9c3; --line: #52635b; --boundary: #9aafa4; --today: #665b24; --selected: #65726a; --month: #98a89e; --saturday: #9dbce1; --sunday: #efa4a0; --sat-bg: #22312d; --sun-bg: #302b2a; --selected-event: #64766b; --done-text: #e1e8e4; }
 html[data-theme="dark"], [data-theme="dark"] body { background: #293d35; }
 .day[aria-current="date"] > span { font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
-#event-summary { flex: 0 0 100%; max-height: min(30dvh, 240px); overflow-y: auto; padding: 6px 9px; overflow-wrap: anywhere; }
-#selected-title, #selected-period { display: block; white-space: pre-wrap; }
-#selected-title { font-size: 15px; line-height: 1.4; }
-#selected-period { margin-top: 3px; font-size: 12px; color: var(--muted); }
+#event-summary { flex: 0 0 100%; max-height: min(30dvh, 240px); overflow: hidden; padding: 10px 12px; overflow-wrap: anywhere; }
+#selected-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-wrap; }
+#selected-title { font-size: 20px; line-height: 1.35; font-weight: 800; max-height: 2.7em; }
 .appearance-options { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface); }
 .appearance-options button { flex: 1; min-height: 44px; border: 0; border-radius: 11px; color: var(--text); background: none; font-weight: 700; }
 .appearance-options button[aria-pressed="true"] { background: var(--nav); color: white; }

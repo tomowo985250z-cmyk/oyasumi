@@ -105,7 +105,7 @@
     if (anchor?.isConnected) calendar.scrollTop += anchor.getBoundingClientRect().top - top;
   }
   calendar.addEventListener('scroll', () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; if (!drag) extend(); updateMonth(); }); }, { passive: true });
-  function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('selected-period').textContent = event ? `${event.start} ~ ${event.end}` : ''; $('add').hidden = !!event; $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; }
+  function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('add').hidden = !!event; $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; }
   function selectEvent(id) { const event = state.events.find(e => e.id === id); if (!event) return; selectedId = id; selectedDate = event.start; render(); }
   weeks.addEventListener('click', event => {
     if (performance.now() < suppressClickUntil) return;
