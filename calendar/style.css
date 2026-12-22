@@ -1,4 +1,4 @@
-:root { --surface: #fff; --panel: #f2f2f7; --text: #111; --muted: #565b61; --line: #b4b8ba; --boundary: #73797c; --today: #ffed91; --selected: #d3d5d6; --month: #959b9e; --saturday: #1689ce; --sunday: #d93627; --sat-bg: #f9fdff; --sun-bg: #fffafa; --selected-event: #777f83; --done-text: #394047; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light; --nav: #102f40; --blue: #007aff; --header-height: calc(70px + env(safe-area-inset-top, 0px)); --event-font: 11px; --row-height: 27px; --date-height: 25px; --week-height: 270px; }
+:root { --surface: #fff; --panel: #f2f2f7; --text: #111; --muted: #565b61; --line: #b4b8ba; --boundary: #73797c; --today: #ffed91; --selected: #d3d5d6; --month: #959b9e; --saturday: #1689ce; --sunday: #d93627; --sat-bg: #f9fdff; --sun-bg: #fffafa; --selected-event: #777f83; --done-text: #394047; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light; --nav: #102f40; --blue: #007aff; --header-height: calc(70px + env(safe-area-inset-top, 0px)); --event-font: 11px; --row-height: 27px; --date-height: 29px; --week-height: 270px; }
 * { box-sizing: border-box; }
 html, body { height: 100%; width: 100%; margin: 0; overflow: hidden; background: var(--surface); color: var(--text); }
 button, textarea, input { font: inherit; }
@@ -112,3 +112,7 @@ html[data-theme="dark"], [data-theme="dark"] body { background: #293d35; }
 
 #go-today { left: 10px; right: auto; }
 :root[data-theme="dark"] { --event-0: #3d586e; --event-1: #555d65; --event-2: #486f9c; --event-3: #397f8c; --event-4: #a34f50; --event-5: #a16847; --event-6: #79558d; --event-7: #a06485; --event-8: #52783f; --event-9: #387d66; }
+
+#cancel-copy { position: fixed; left: 128px; bottom: calc(31px + env(safe-area-inset-bottom, 0px)); z-index: 12; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--text); font-size: 23px; line-height: 1; }
+#cancel-copy::after { content: ""; position: absolute; inset: -4px; }
+@media (min-width: 800px) { #cancel-copy { left: calc((100vw - 750px) / 2 + 128px); } }
