@@ -678,15 +678,15 @@
   function compOpen(kind, record = null) {
     if (compDraft || document.querySelector('dialog[open]')) return;
     compBook = readComp(); compRender();
-    compDraft = { id: crypto.randomUUID(), revision: compBook.revision, kind, recordId: record?.id, selected: new Map(), allocation: kind === 'usage' ? compAllocation() : [] };
+    compDraft = { id: crypto.randomUUID(), revision: compBook.revision, kind, recordId: record?.id, selected: new Map(), cache: new Map(), overrides: new Set(), defaultContent: '', allocation: kind === 'usage' ? compAllocation() : [] };
+    el('comp-dialog').dataset.kind = kind;
     el('comp-title').textContent = ({ accrual: '代休発生', usage: '代休取得日を選択', adjustment: '代休残数調整', edit: '代休記録の編集' })[kind];
     el('comp-date-range').hidden = kind !== 'usage'; el('comp-pick-dates').hidden = !['accrual', 'usage'].includes(kind);
     el('comp-bulk').hidden = kind !== 'accrual'; el('comp-adjust-fields').hidden = kind !== 'adjustment'; el('comp-edit-fields').hidden = kind !== 'edit';
     el('comp-selected').hidden = !['accrual', 'usage'].includes(kind);
     el('comp-manage-candidates').hidden = !(kind === 'accrual' || (kind === 'edit' && record.kind === 'accrual'));
     el('comp-pick-dates').textContent = kind === 'usage' ? 'カレンダーで取得日を選択・解除' : 'カレンダーで勤務日を選択・解除';
-    el('comp-bulk-content').value = el('comp-bulk-reason').value = '';
-    if (kind === 'accrual') compDraft.selected.set(japanToday(), { units: 2, content: '', reason: '' });
+    el('comp-bulk-content').value = '';
     if (kind === 'usage') { el('comp-start').value = japanToday(); compUpdateEnd(); }
     if (kind === 'adjustment') {
       const balance = record ? record.after : compReplay(compBook);
@@ -697,7 +697,8 @@
     if (kind === 'edit') {
       compDraft.recordKind = record.kind;
       el('comp-edit-date').value = record.date; el('comp-edit-content').value = record.content || ''; el('comp-edit-reason').value = record.reason || '';
-      el('comp-edit-content').parentElement.hidden = record.kind !== 'accrual';
+      el('comp-edit-content').closest('label').hidden = record.kind !== 'accrual';
+      el('comp-edit-reason').closest('label').hidden = record.kind === 'accrual';
       const options = record.kind === 'accrual' ? [['2', '1日勤務'], ['1', '半日勤務']] : [['full', '1日'], ['am', 'AM半休'], ['pm', 'PM半休']];
       el('comp-edit-units').replaceChildren(...options.map(([value, text]) => new Option(text, value)));
       el('comp-edit-units').value = record.kind === 'accrual' ? String(record.units) : record.slot;
@@ -735,11 +736,17 @@
       const fieldset = document.createElement('fieldset'), heading = document.createElement('legend'); heading.textContent = shortDate(day.date, true); fieldset.append(heading);
       if (compDraft.kind === 'accrual') {
         const select = document.createElement('select'); select.setAttribute('aria-label', `${day.date} 勤務区分`); select.replaceChildren(new Option('1日勤務', '2'), new Option('半日勤務', '1')); select.value = String(day.units);
+        select.dataset.filled = 'true';
         const label = document.createElement('label'); label.append('勤務区分', select); fieldset.append(label);
         select.addEventListener('change', () => { compDraft.selected.get(day.date).units = Number(select.value); compPreview(); });
-        for (const [key, text] of [['content', '勤務内容'], ['reason', '発生理由']]) {
+        for (const [key, text] of [['content', '勤務内容']]) {
           const label = document.createElement('label'), input = document.createElement('input'); input.type = 'text'; input.value = day[key] || ''; label.append(text, input); fieldset.append(label);
-          input.addEventListener('input', () => { compDraft.selected.get(day.date)[key] = input.value; });
+          input.dataset.day = day.date;
+          input.addEventListener('input', () => {
+            compDraft.selected.get(day.date)[key] = input.value;
+            if (input.parentElement.querySelector('select').value === '__common__') compDraft.overrides.delete(day.date);
+            else compDraft.overrides.add(day.date);
+          });
           compCandidateWheel(input, key);
         }
       } else { const text = document.createElement('p'); text.textContent = day.units ? `${compFormat(day.units)}${day.units === 1 ? day.slot === 'am' ? '（AM半休）' : '（PM半休）' : ''}` : '配分なし'; fieldset.append(text); }
@@ -747,9 +754,10 @@
     }
     compPreview();
   }
-  el('comp-apply-bulk').addEventListener('click', () => {
+  el('comp-bulk-content').addEventListener('input', () => {
     if (compDraft?.kind !== 'accrual') return;
-    for (const day of compDraft.selected.values()) { day.content = el('comp-bulk-content').value; day.reason = el('comp-bulk-reason').value; }
+    compDraft.defaultContent = el('comp-bulk-content').value;
+    for (const [date, day] of [...compDraft.selected, ...compDraft.cache]) if (!compDraft.overrides.has(date)) day.content = compDraft.defaultContent;
     compRenderSelected();
   });
   function compUsageError(book, days, excluding = '') {
@@ -765,7 +773,10 @@
       units = days.reduce((sum, day) => sum + day.units, 0);
       if (!days.length) error = '勤務日を1日以上選択してください。';
       else if (days.some(day => compBook.records.some(record => record.kind === 'accrual' && record.date === day.date))) error = '登録済みの勤務日があります。履歴から編集してください。';
-      el('comp-preview').textContent = `勤務${days.length}日｜代休発生合計：${compFormat(units)}｜加算後残数：${compFormat(balance + units)}`;
+      el('comp-preview').replaceChildren(...[['選択日数', `${days.length}日`], ['発生合計', compFormat(units)], ['加算後残数', compFormat(balance + units)]].map(([title, value]) => {
+        const metric = document.createElement('span'), label = document.createElement('small'), amount = document.createElement('strong');
+        label.textContent = title; amount.textContent = value; metric.append(label, amount); return metric;
+      }));
     } else if (kind === 'usage') {
       units = compDraft.allocation.reduce((sum, day) => sum + day.units, 0);
       if (!dateValid(el('comp-start').value) || !dateValid(el('comp-end').value) || el('comp-start').value > el('comp-end').value) error = '開始日・終了日を確認してください。';
@@ -809,7 +820,7 @@
         if (!dateValid(date) || ![1, 2].includes(units)) throw new Error('日付・勤務区分を確認してください。');
         if (record.kind === 'accrual' && book.records.some(item => item.id !== record.id && item.kind === 'accrual' && item.date === date)) throw new Error('この勤務日は登録済みです。');
         if (record.kind === 'usage') { const error = compUsageError(book, [{ date, units, slot: selected }], record.id); if (error) throw new Error(error); }
-        Object.assign(record, { date, units, reason: el('comp-edit-reason').value, content: el('comp-edit-content').value });
+        Object.assign(record, { date, units, reason: record.kind === 'accrual' ? record.reason : el('comp-edit-reason').value, content: el('comp-edit-content').value });
         if (record.kind === 'usage') record.slot = selected;
         else compRememberCandidates(book, record);
       }
@@ -869,7 +880,7 @@
   const candidateKey = value => value.trim().normalize('NFKC');
   function compRememberCandidates(book, day) {
     book.candidates ||= { content: [], reason: [] };
-    for (const type of ['content', 'reason']) {
+    for (const type of ['content']) {
       const value = (day[type] || '').trim(); if (!value) continue;
       const list = book.candidates[type] ||= [];
       let candidate = list.find(item => candidateKey(item.value) === candidateKey(value));
@@ -881,30 +892,34 @@
     let wrapper = input.parentElement;
     if (!wrapper.classList.contains('candidate-input')) {
       wrapper = document.createElement('div'); wrapper.className = 'candidate-input'; input.replaceWith(wrapper); wrapper.append(input);
-      const select = document.createElement('select'); select.className = 'candidate-wheel'; select.setAttribute('aria-label', type === 'content' ? '勤務内容の候補' : '発生理由の候補'); wrapper.prepend(select);
+      const select = document.createElement('select'); select.className = 'candidate-wheel'; select.setAttribute('aria-label', '勤務内容の候補'); wrapper.prepend(select);
       input.dataset.candidateKind = type;
       select.addEventListener('change', () => {
         const candidate = (compBook.candidates?.[type] || []).find(item => item.id === select.value);
-        input.hidden = select.value !== '__new__'; input.value = candidate?.value || '';
+        input.hidden = select.value !== '__new__'; input.value = select.value === '__common__' ? compDraft.defaultContent : candidate?.value || '';
         input.dispatchEvent(new Event('input', { bubbles: true }));
+        select.dataset.filled = input.dataset.filled = String(!!input.value.trim());
         if (!input.hidden) input.focus();
       });
     }
     const select = wrapper.querySelector('select'), list = [...(compBook.candidates?.[type] || [])].sort((a, b) => b.lastUsed - a.lastUsed);
-    select.replaceChildren(new Option('選択してください', ''), ...list.map(item => new Option(item.value, item.id)), new Option('新規入力', '__new__'));
+    select.replaceChildren(new Option('選択してください', ''), ...list.map(item => new Option(item.value, item.id)), new Option('新規登録', '__new__'));
+    if (input.dataset.day) select.prepend(new Option(`共通：${compDraft.defaultContent || '未選択'}`, '__common__'));
     const candidate = list.find(item => candidateKey(item.value) === candidateKey(input.value));
-    select.value = candidate?.id || (input.value ? '__new__' : ''); select.hidden = !list.length;
-    input.hidden = !!list.length && select.value !== '__new__';
+    select.value = input.dataset.day && !compDraft.overrides.has(input.dataset.day) ? '__common__' : candidate?.id || (input.value ? '__new__' : '');
+    input.hidden = select.value !== '__new__';
+    select.dataset.filled = input.dataset.filled = String(!!input.value.trim());
+    if (!input.dataset.candidateBound) { input.dataset.candidateBound = 'true'; input.addEventListener('input', () => { select.dataset.filled = input.dataset.filled = String(!!input.value.trim()); }); }
   }
   function compRefreshCandidateWheels() {
     for (const input of el('comp-dialog').querySelectorAll('[data-candidate-kind]')) compCandidateWheel(input, input.dataset.candidateKind);
   }
-  for (const [id, type] of [['comp-bulk-content', 'content'], ['comp-bulk-reason', 'reason'], ['comp-edit-content', 'content'], ['comp-edit-reason', 'reason']]) compCandidateWheel(el(id), type);
+  for (const id of ['comp-bulk-content', 'comp-edit-content']) compCandidateWheel(el(id), 'content');
   el('comp-manage-candidates').addEventListener('click', () => {
     compCandidateContext = { revision: compBook.revision }; el('comp-candidate-error').textContent = ''; compRenderCandidates(); el('comp-candidates-dialog').showModal();
   });
   function compRenderCandidates() {
-    const type = el('comp-candidate-kind').value, list = el('comp-candidate-list'); list.replaceChildren();
+    const type = 'content', list = el('comp-candidate-list'); list.replaceChildren();
     for (const candidate of [...(compBook.candidates?.[type] || [])].sort((a, b) => b.lastUsed - a.lastUsed)) {
       const row = document.createElement('div'), input = document.createElement('input'), actions = document.createElement('div'); row.dataset.candidateId = candidate.id; input.type = 'text'; input.value = candidate.value; input.setAttribute('aria-label', '候補の内容'); actions.className = 'history-actions';
       for (const action of ['edit', 'delete']) { const button = document.createElement('button'); button.type = 'button'; button.dataset.candidateAction = action; button.textContent = action === 'edit' ? '変更を保存' : '削除'; actions.append(button); }
@@ -912,10 +927,9 @@
     }
     if (!list.children.length) { const p = document.createElement('p'); p.textContent = '登録済み候補はありません。'; list.append(p); }
   }
-  el('comp-candidate-kind').addEventListener('change', compRenderCandidates);
   el('comp-candidate-list').addEventListener('click', async event => {
     const button = event.target.closest('[data-candidate-action]'); if (!button || button.disabled || !compCandidateContext) return;
-    const context = compCandidateContext, row = button.closest('[data-candidate-id]'), type = el('comp-candidate-kind').value, value = row.querySelector('input').value.trim();
+    const context = compCandidateContext, row = button.closest('[data-candidate-id]'), type = 'content', value = row.querySelector('input').value.trim();
     const buttons = [...el('comp-candidate-list').querySelectorAll('button')]; buttons.forEach(button => { button.disabled = true; });
     el('comp-candidate-error').textContent = '';
     try {
@@ -969,7 +983,7 @@
       if (compRanges.some(range => key >= range[0] && key <= range.at(-1))) button.classList.add('range-comp');
       if (dates.length > 1 && key >= dates[0] && key <= dates.at(-1)) button.classList.add('range-selected');
       if (records.length) button.dataset.status = key <= currentDay ? 'past' : 'future';
-      button.dataset.selected = String(draft.has(key) || !!compDay); button.setAttribute('aria-pressed', String(key === calendarDate));
+      button.dataset.selected = String(draft.has(key) || !!compDay); button.setAttribute('aria-pressed', String(calendarTarget === 'comp-dates' ? compDraft.selected.has(key) : key === calendarDate));
       if (key === currentDay) button.setAttribute('aria-current', 'date');
       number.textContent = String(date.getDate());
       const badge = (text, className) => { const line = document.createElement('span'); line.className = className; line.textContent = text; amount.append(line); };
@@ -1017,8 +1031,8 @@
     if (calendarTarget.startsWith('comp-')) {
       if (el('calendar-apply').disabled || !compDraft) return;
       if (calendarTarget === 'comp-dates') {
-        if (compDraft.selected.has(calendarDate)) compDraft.selected.delete(calendarDate);
-        else compDraft.selected.set(calendarDate, compDraft.kind === 'accrual' ? { units: 2, content: el('comp-bulk-content').value, reason: el('comp-bulk-reason').value } : {});
+        if (compDraft.selected.has(calendarDate)) { compDraft.cache.set(calendarDate, compDraft.selected.get(calendarDate)); compDraft.selected.delete(calendarDate); }
+        else compDraft.selected.set(calendarDate, compDraft.cache.get(calendarDate) || (compDraft.kind === 'accrual' ? { units: 2, content: compDraft.defaultContent, reason: '' } : {}));
         compRenderSelected(); renderCalendar();
       } else { const input = el(calendarTarget); input.value = calendarDate; input.dispatchEvent(new Event('change', { bubbles: true })); calendar.close(); }
       return;
