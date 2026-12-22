@@ -147,6 +147,20 @@
   const el = id => document.getElementById(id);
   const localDate = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const today = () => localDate(new Date());
+  const japanDateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const japanToday = () => japanDateFormat.format(new Date());
+  const shortDate = (date, year = false) => `${year ? date.slice(0, 4) + '年' : ''}${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日(${['日', '月', '火', '水', '木', '金', '土'][new Date(date + 'T12:00:00').getDay()]})`;
+  function shortAmount(minutes, records = []) {
+    const parts = records.length === 1 ? records[0].parts : null;
+    if (parts && !+parts[0] && !+parts[3] && !+parts[4]) {
+      if (+parts[1] === 1 && !+parts[2] && minutes === AM) return 'AM半休';
+      if (+parts[2] === 1 && !+parts[1] && minutes === PM) return 'PM半休';
+    }
+    const days = Math.floor(minutes / DAY), rest = minutes % DAY;
+    return (days ? `${days}日` : '') + (rest ? `${rest / 60}時間` : '') || '0日';
+  }
+  const calendar = el('calendar-dialog');
+  let calendarTarget = '', calendarDate = '', calendarYear = 0, calendarMonth = 0;
   const fiscalYear = date => Number(date.slice(0, 4)) - (date.slice(5, 7) < '04' ? 1 : 0);
   const dateValid = date => /^\d{4}-\d{2}-\d{2}$/.test(date) && localDate(new Date(date + 'T12:00:00')) === date;
   const partsMinutes = parts => (+parts[0] || 0) * DAY + (+parts[1] || 0) * AM + (+parts[2] || 0) * PM + (+parts[3] || 0) * 60 + (+parts[4] || 0);
@@ -155,25 +169,32 @@
   const readStorage = () => JSON.parse(localStorage.getItem(KEY) || 'null');
   const locked = task => navigator.locks ? navigator.locks.request(KEY + ':ledger', task) : Promise.resolve().then(task);
   function loadLedger(data) {
-    if (data?.ledger?.version === 1) return structuredClone(data.ledger);
     const configured = typeof data?.carryoverSet === 'boolean' ? data.carryoverSet : ['initial-days', 'initial-hours', 'initial-minutes'].some(id => typeof data?.[id] === 'string' && data[id] !== '');
     const base = Number.isInteger(data?.remainingMinutes) ? data.remainingMinutes : (Number(data?.['initial-days']) || 0) * DAY + (Number(data?.['initial-hours']) || 0) * 60 + (Number(data?.['initial-minutes']) || 0) - (Number(data?.['used-days']) || 0) * DAY - (Number(data?.['am-half']) || 0) * AM - (Number(data?.['pm-half']) || 0) * PM - (Number(data?.['used-minutes']) || 0);
-    return { version: 1, revision: 0, sequence: 0, configured, baseMinutes: configured ? base : 0, startYear: fiscalYear(today()), records: [] };
+    const book = data?.ledger?.version === 1 ? structuredClone(data.ledger) : { version: 1, revision: 0, sequence: 0, configured, baseMinutes: configured ? base : 0, startYear: fiscalYear(today()), records: [] };
+    if (book.orderVersion !== 1) {
+      // 既存の計算順を一度だけ固定し、移行時の残数を維持する。過去の記録日時は捏造しない。
+      book.records.sort((a, b) => a.date.localeCompare(b.date) || (a.kind === 'annual' ? 0 : 1) - (b.kind === 'annual' ? 0 : 1) || a.sequence - b.sequence);
+      book.records.forEach((record, index) => { record.orderId = index + 1; record.recordedAt ??= null; });
+      book.sequence = Math.max(book.sequence, book.records.length);
+      book.lastFiscalYear = Math.max(book.startYear, ...book.records.filter(record => record.kind === 'annual').map(record => Number(record.date.slice(0, 4))));
+      book.orderVersion = 1;
+    }
+    return book;
   }
   function ensureFiscalYears(book) {
     if (!book.configured) return false;
     let changed = false;
-    for (const record of book.records) if (record.kind !== 'annual') book.startYear = Math.min(book.startYear, fiscalYear(record.date));
-    for (let year = book.startYear + 1; year <= fiscalYear(today()); year++) {
-      if (book.records.some(record => record.id === `fiscal-${year}`)) continue;
-      book.records.push({ id: `fiscal-${year}`, kind: 'annual', date: `${year}-04-01`, reason: '年度繰越調整', sequence: 0 });
+    for (let year = book.lastFiscalYear + 1; year <= fiscalYear(today()); year++) {
+      if (!book.records.some(record => record.id === `fiscal-${year}`)) insertRecord(book, { id: `fiscal-${year}`, kind: 'annual', date: `${year}-04-01`, reason: '年度繰越調整' });
+      book.lastFiscalYear = year;
       changed = true;
     }
     return changed;
   }
   function replay(book) {
     let balance = book.baseMinutes;
-    book.records.sort((a, b) => a.date.localeCompare(b.date) || (a.kind === 'annual' ? 0 : 1) - (b.kind === 'annual' ? 0 : 1) || a.sequence - b.sequence);
+    book.records.sort((a, b) => a.orderId - b.orderId);
     for (const record of book.records) {
       record.before = balance;
       if (record.kind === 'annual') record.delta = Math.min(balance, 30 * DAY) - balance;
@@ -197,6 +218,7 @@
     showCarryoverEditor(!carryoverConfigured);
     calculate();
     renderHistory();
+    if (calendar.open) renderCalendar();
   }
   async function transaction(revision, mutate, clearUsage = false) {
     return locked(() => {
@@ -215,15 +237,17 @@
       await locked(() => {
         const data = readStorage(), book = loadLedger(data);
         const changed = ensureFiscalYears(book);
-        if (!data?.ledger || changed) persist(book, data);
+        if (!data?.ledger || data.ledger.orderVersion !== 1 || changed) persist(book, data);
         if (!ledger || book.revision !== ledger.revision) adopt(book);
         ready = true;
       });
+      if (calendar.open) renderCalendar();
     } catch (error) { warning.hidden = false; warning.textContent = '保存データを更新できませんでした：' + error.message; }
   }
   function insertRecord(book, record) {
     if (book.records.some(item => item.id === record.id)) throw new Error('この記録は保存済みです。');
-    book.records.push({ ...record, sequence: ++book.sequence });
+    const orderId = ++book.sequence;
+    book.records.push({ ...record, sequence: orderId, orderId, recordedAt: new Date().toISOString() });
   }
   async function submitDialog(event, errorId, action) {
     event.preventDefault();
@@ -318,13 +342,14 @@
     return '';
   }
   function dateSelectionError(dates, allocation) {
+    if (!dateValid(el('record-start').value) || !dateValid(el('record-end').value) || el('record-end').value < el('record-start').value) return '開始日と終了日を確認してください。';
     if (!dates.length) return '取得日を1日以上選択してください。';
     if (dates.length !== allocation.length) return `選択日数（${dates.length}日）を必要日数（${allocation.length}日）に合わせてください。`;
     if (allocation.some(day => !Number.isInteger(day.minutes) || day.minutes <= 0 || day.minutes > DAY || day.minutes % 15) || allocation.reduce((total, day) => total + day.minutes, 0) !== pendingRecord.minutes) return '日別の取得量と合計を確認してください。';
     const time = (+pendingRecord.parts[3] || 0) * 60 + (+pendingRecord.parts[4] || 0);
     if (+pendingRecord.parts[0] && time && el('time-position').value === 'both' && !(+el('first-time').value > 0 && +el('first-time').value < time)) return '初日と最終日に15分以上ずつ振り分けてください。';
     if (!continuousDates(dates)) return '平日を飛ばす取得は、別の取得記録として保存してください。';
-    return dailyUsageError([...ledger.records, ...dates.map((date, index) => ({ ...allocation[index], kind: 'usage', date }))], dates);
+    return dailyUsageError([...ledger.records, ...dates.map((date, index) => ({ ...allocation[index], kind: 'usage', date }))], dates) || (ledger.records.some(record => record.kind === 'usage' && dates.includes(record.date)) ? '取得済み・取得予定の日付が重複しています。履歴から既存記録を編集してください。' : '');
   }
   function renderDates() {
     const list = el('record-dates'), start = el('record-start').value, end = el('record-end').value;
@@ -357,6 +382,7 @@
       const day = selected ? allocation[index++] : null;
       label.querySelector('strong').textContent = selected ? (day ? format(day.minutes) : '配分なし') : '除外';
     }
+    if (calendar.open) renderCalendar();
   }
   function updateEndDate() {
     const start = el('record-start').value;
@@ -384,6 +410,7 @@
     if (error) throw new Error(error);
     await transaction(context.revision, book => {
       if (pendingRecord !== context) throw new Error('保存をキャンセルしました。');
+      if (book.records.some(record => record.kind === 'usage' && dates.includes(record.date))) throw new Error('取得日が既存記録と重複しています。履歴から編集してください。');
       dates.forEach((date, index) => {
         insertRecord(book, { id: `${context.id}-${index}`, group: context.id, kind: 'usage', date, ...allocation[index] });
       });
@@ -483,40 +510,44 @@
     dialog.addEventListener('cancel', clearPending);
     dialog.addEventListener('close', () => { if (!dialog.open) clearPending(); });
   });
+  const recordedDateFormat = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const recordLabel = record => `記録 #${record.orderId}｜${record.recordedAt ? recordedDateFormat.format(new Date(record.recordedAt)) : '日時不明（既存記録）'}`;
   function renderHistory() {
     if (!ledger) return;
-    const yearSelect = el('history-year'), selected = yearSelect.value || String(fiscalYear(today()));
+    const yearSelect = el('history-year'), selected = yearSelect.value;
     const years = [...new Set([fiscalYear(today()), ledger.startYear, ...ledger.records.map(record => fiscalYear(record.date))])].sort((a, b) => b - a);
-    yearSelect.replaceChildren(...years.map(year => new Option(`${year}年度`, String(year))));
-    yearSelect.value = years.includes(Number(selected)) ? selected : String(years[0]);
-    const records = ledger.records.filter(record => fiscalYear(record.date) === Number(yearSelect.value) && (!el('history-month').value || record.date.slice(5, 7) === el('history-month').value));
+    yearSelect.replaceChildren(new Option('すべて', ''), ...years.map(year => new Option(`${year}年度`, String(year))));
+    yearSelect.value = selected === '' || years.includes(Number(selected)) ? selected : '';
+    const records = ledger.records.filter(record => (!yearSelect.value || fiscalYear(record.date) === Number(yearSelect.value)) && (!el('history-month').value || record.date.slice(5, 7) === el('history-month').value));
     const list = el('history-list'); list.replaceChildren();
     if (!records.length) { const p = document.createElement('p'); p.textContent = 'この期間の履歴はありません。'; list.append(p); return; }
-    const months = new Map(), groups = new Map();
+    const groups = [];
     for (const record of records) {
-      const key = record.kind === 'usage' ? record.group || record.id : record.id;
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(record);
+      const previous = groups.at(-1);
+      if (record.kind === 'usage' && record.group && previous?.[0].kind === 'usage' && previous[0].group === record.group) previous.push(record);
+      else groups.push([record]);
     }
-    for (const group of groups.values()) {
-      const month = group[0].date.slice(0, 7);
-      if (!months.has(month)) months.set(month, []);
-      months.get(month).push(group);
-    }
-    for (const [month, monthlyRecords] of months) {
-      const heading = document.createElement('h3'); heading.textContent = month.replace('-', '年') + '月'; list.append(heading);
-      for (const records of monthlyRecords) {
+    let previousMonth = '';
+    for (const records of groups) {
+        const month = records[0].date.slice(0, 7);
+        if (month !== previousMonth) { const heading = document.createElement('h3'); heading.textContent = month.replace('-', '年') + '月'; list.append(heading); previousMonth = month; }
         let container = list;
         if (records.length > 1) {
           const details = document.createElement('details'), summary = document.createElement('summary');
-          summary.textContent = `連続取得 ${records[0].date}～${records.at(-1).date}・${records.length}日・${format(records.reduce((total, record) => total + record.minutes, 0))}`;
+          const period = document.createElement('span'), total = document.createElement('small');
+          const dates = records.map(record => record.date).sort(), meta = document.createElement('small'); meta.className = 'record-meta';
+          const crossYear = dates[0].slice(0, 4) !== dates.at(-1).slice(0, 4);
+          period.textContent = `${shortDate(dates[0], crossYear)} ～ ${shortDate(dates.at(-1), crossYear)}`;
+          total.textContent = `取得${records.length}日間｜合計${shortAmount(records.reduce((sum, record) => sum + record.minutes, 0))}`;
+          meta.textContent = recordLabel(records[0]); summary.append(period, total, meta);
           details.append(summary); list.append(details); container = details;
         }
         for (const record of records) {
           const article = document.createElement('article'), heading = document.createElement('strong'), description = document.createElement('p');
-          heading.textContent = `${record.date}　${record.kind === 'usage' ? '取得：' + format(record.minutes) : record.kind === 'annual' ? '年度繰越調整' : '残数調整（' + record.reason + '）'}`;
+          heading.textContent = `${record.kind === 'usage' ? '取得日' : '変更日'}：${shortDate(record.date, true)}　${record.kind === 'usage' ? '取得：' + format(record.minutes) : record.kind === 'annual' ? '年度繰越調整' : '残数調整（' + record.reason + '）'}`;
           description.textContent = `${format(record.before)} → ${format(record.after)}（${record.delta >= 0 ? '+' : '−'}${format(Math.abs(record.delta))}）`;
-          article.append(heading, description);
+          const meta = document.createElement('p'); meta.className = 'record-meta'; meta.textContent = recordLabel(record);
+          article.dataset.orderId = record.orderId; article.append(heading, meta, description);
           if (record.kind !== 'annual') {
             const actions = document.createElement('div'); actions.className = 'history-actions';
             for (const action of ['edit', 'delete']) { const button = document.createElement('button'); button.type = 'button'; button.dataset.action = action; button.dataset.id = record.id; button.textContent = action === 'edit' ? '編集' : '削除'; actions.append(button); }
@@ -524,7 +555,6 @@
           }
           container.append(article);
         }
-      }
     }
   }
   el('history-list').addEventListener('click', event => {
@@ -541,6 +571,84 @@
   });
   el('history-year').addEventListener('change', renderHistory);
   el('history-month').addEventListener('change', renderHistory);
+  function openCalendar(target) {
+    calendarTarget = target;
+    calendarDate = target === 'browse' ? japanToday() : target === 'record-dates' ? el('record-start').value : el(target).value;
+    if (!dateValid(calendarDate)) calendarDate = japanToday();
+    calendarYear = Number(calendarDate.slice(0, 4)); calendarMonth = Number(calendarDate.slice(5, 7));
+    renderCalendar(); calendar.showModal();
+  }
+  function renderCalendar() {
+    const currentDay = japanToday(), grid = el('calendar-grid'), usage = ledger.records.filter(record => record.kind === 'usage');
+    el('calendar-title').textContent = ({ 'record-start': '開始日を選択', 'record-end': '終了日を選択', 'record-dates': '取得日を選択・解除', 'entry-date': '取得日を選択', 'adjust-date': '変更日を選択' })[calendarTarget] || '取得カレンダー';
+    el('calendar-year').replaceChildren(...Array.from({ length: 101 }, (_, index) => calendarYear - 50 + index).filter(year => year >= 1 && year <= 9999).map(year => new Option(`${year}年`, String(year))));
+    el('calendar-year').value = String(calendarYear);
+    if (!el('calendar-month').options.length) el('calendar-month').replaceChildren(...Array.from({ length: 12 }, (_, index) => new Option(`${index + 1}月`, String(index + 1))));
+    el('calendar-month').value = String(calendarMonth);
+    const dates = pendingRecord && el('record-dialog').open ? selectedDates() : [], allocation = pendingRecord ? recordAllocation() : [];
+    const draft = new Map(dates.map((date, index) => [date, allocation[index]]));
+    const groups = new Map();
+    for (const record of usage) { const key = record.group || record.id; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(record.date); }
+    const ranges = [...groups.values()].filter(dates => dates.length > 1 && continuousDates(dates)).map(dates => [...dates].sort());
+    grid.replaceChildren();
+    const first = new Date(calendarYear, calendarMonth - 1, 1, 12);
+    for (let index = 0; index < first.getDay(); index++) grid.append(document.createElement('span'));
+    for (const date = new Date(first); date.getMonth() === calendarMonth - 1; date.setDate(date.getDate() + 1)) {
+      const key = localDate(date), records = usage.filter(record => record.date === key), day = draft.get(key);
+      const button = document.createElement('button'), number = document.createElement('span'), amount = document.createElement('small');
+      button.type = 'button'; button.className = 'calendar-day'; button.dataset.date = key;
+      button.dataset.holiday = String(date.getDay() === 0 || holidays(calendarYear).has(key));
+      button.dataset.saturday = String(date.getDay() === 6 && button.dataset.holiday !== 'true');
+      if (ranges.some(range => key >= range[0] && key <= range.at(-1))) button.classList.add(key <= currentDay ? 'range-past' : 'range-future');
+      if (dates.length > 1 && key >= dates[0] && key <= dates.at(-1)) button.classList.add('range-selected');
+      if (records.length) button.dataset.status = key <= currentDay ? 'past' : 'future';
+      button.dataset.selected = String(draft.has(key)); button.setAttribute('aria-pressed', String(key === calendarDate));
+      if (key === currentDay) button.setAttribute('aria-current', 'date');
+      number.textContent = String(date.getDate());
+      amount.textContent = records.length ? shortAmount(records.reduce((sum, record) => sum + record.minutes, 0), records) : day ? shortAmount(day.minutes, [day]) : '';
+      button.setAttribute('aria-label', `${shortDate(key, true)} ${amount.textContent}${records.length ? key <= currentDay ? ' 取得済み' : ' 取得予定' : ''}${draft.has(key) ? ' 選択中' : ''}`);
+      button.append(number, amount); grid.append(button);
+    }
+    const details = el('calendar-details'), records = usage.filter(record => record.date === calendarDate), heading = document.createElement('h3');
+    heading.textContent = shortDate(calendarDate, true); details.replaceChildren(heading);
+    const addLine = text => { const p = document.createElement('p'); p.textContent = text; details.append(p); };
+    if (records.length) {
+      addLine(`${calendarDate <= currentDay ? '取得済み' : '取得予定'}：${shortAmount(records.reduce((sum, record) => sum + record.minutes, 0))}（${records.length}件）`);
+      for (const record of records) addLine(`${shortAmount(record.minutes, [record])} ／ ${format(record.minutes)}`);
+    } else addLine('取得記録はありません。');
+    if (draft.get(calendarDate)) addLine(`今回の選択：${shortAmount(draft.get(calendarDate).minutes, [draft.get(calendarDate)])}`);
+    const apply = el('calendar-apply'); apply.hidden = calendarTarget === 'browse'; apply.disabled = false;
+    el('calendar-error').textContent = '';
+    if (calendarTarget === 'record-dates') {
+      const input = [...el('record-dates').querySelectorAll('input')].find(input => input.value === calendarDate);
+      apply.textContent = input?.checked ? '取得対象から解除' : '取得対象に追加'; apply.disabled = !input || (!input.checked && records.length > 0);
+      if (!input) el('calendar-error').textContent = '開始日・終了日の範囲内で選択してください。';
+      else if (!input.checked && records.length) el('calendar-error').textContent = '既存の取得記録と重複します。履歴から編集してください。';
+    } else {
+      apply.textContent = calendarTarget === 'record-start' ? '開始日に設定' : calendarTarget === 'record-end' ? '終了日に設定' : 'この日を選択';
+      if (calendarTarget === 'record-end' && calendarDate < el('record-start').value) { apply.disabled = true; el('calendar-error').textContent = '開始日以降を選択してください。'; }
+    }
+  }
+  for (const id of ['record-start', 'record-end', 'entry-date', 'adjust-date']) el(id).addEventListener('click', () => openCalendar(id));
+  el('select-calendar-dates').addEventListener('click', () => openCalendar('record-dates'));
+  el('history-calendar').addEventListener('click', () => openCalendar('browse'));
+  el('calendar-grid').addEventListener('click', event => { const button = event.target.closest('button[data-date]'); if (button) { calendarDate = button.dataset.date; renderCalendar(); } });
+  el('calendar-apply').addEventListener('click', () => {
+    if (calendarTarget === 'record-dates') {
+      const input = [...el('record-dates').querySelectorAll('input')].find(input => input.value === calendarDate);
+      if (input && !el('calendar-apply').disabled) { input.click(); renderCalendar(); }
+    } else if (calendarTarget !== 'browse') {
+      const input = el(calendarTarget); input.value = calendarDate; input.dispatchEvent(new Event('change', { bubbles: true })); calendar.close();
+    }
+  });
+  function moveCalendar(offset) {
+    const date = new Date(calendarYear, calendarMonth - 1 + offset, 1, 12);
+    if (date.getFullYear() < 1 || date.getFullYear() > 9999) return;
+    calendarYear = date.getFullYear(); calendarMonth = date.getMonth() + 1; renderCalendar();
+  }
+  el('calendar-prev').addEventListener('click', () => moveCalendar(-1)); el('calendar-next').addEventListener('click', () => moveCalendar(1));
+  el('calendar-year').addEventListener('change', event => { calendarYear = Number(event.target.value); renderCalendar(); });
+  el('calendar-month').addEventListener('change', event => { calendarMonth = Number(event.target.value); renderCalendar(); });
   function showHistory(show) {
     if (!ready || document.querySelector('dialog[open]')) return;
     document.querySelector('.wrap').hidden = show; el('history-view').hidden = !show;
@@ -571,7 +679,8 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   function scheduleRollover() {
     const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    setTimeout(() => { refresh(); scheduleRollover(); }, next - now + 100);
+    const japanMidnight = Date.parse(japanToday() + 'T00:00:00+09:00') + 86400000;
+    setTimeout(() => { refresh(); scheduleRollover(); }, Math.min(next - now, japanMidnight - now) + 100);
   }
   scheduleRollover();
   refresh();

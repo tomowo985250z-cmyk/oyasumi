@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>年次休暇計算機</title>
-  <link rel="stylesheet" href="style.css?v=daily-allocation-20261222">
+  <link rel="stylesheet" href="style.css?v=record-order-calendar-20261222">
 </head>
 <body>
   <main class="wrap">
@@ -43,7 +43,7 @@
     </form>
   </main>
   <section id="history-view" aria-label="取得履歴" hidden>
-    <header><button type="button" id="back-calculator">‹ 計算画面</button><h2>取得履歴</h2></header>
+    <header><button type="button" id="back-calculator">‹ 計算画面</button><h2>取得履歴</h2><button type="button" id="history-calendar">カレンダー</button></header>
     <div class="history-filters"><label>年度<select id="history-year"></select></label><label>月<select id="history-month"><option value="">すべて</option><option value="04">4月</option><option value="05">5月</option><option value="06">6月</option><option value="07">7月</option><option value="08">8月</option><option value="09">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option><option value="01">1月</option><option value="02">2月</option><option value="03">3月</option></select></label></div>
     <div id="history-list" tabindex="0"></div>
   </section>
@@ -53,7 +53,8 @@
       <p id="record-total"></p><p class="dialog-note">土日祝は自動で除外します。チェックで選択・解除できます。必要日数に合わせ、連続する取得日を選んでください。</p>
       <label id="time-placement" hidden>時間休の振り分け<select id="time-position"><option value="first">初日</option><option value="last" selected>最終日</option><option value="both">初日と最終日の両方</option></select></label>
       <div id="time-split" hidden><label>初日の時間<select id="first-time"></select></label><p id="last-time"></p></div>
-      <div class="date-range"><label>開始日<input id="record-start" type="date" required></label><label>終了日<input id="record-end" type="date" required></label></div>
+      <div class="date-range"><label>開始日<input id="record-start" type="text" readonly aria-haspopup="dialog" required></label><label>終了日<input id="record-end" type="text" readonly aria-haspopup="dialog" required></label></div>
+      <button type="button" id="select-calendar-dates">カレンダーで取得日を選択・解除</button>
       <div id="record-dates" class="dialog-list"></div>
       <p id="record-error" class="dialog-error" role="alert"></p>
       <div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit" id="commit-record">記録して保存</button></div>
@@ -62,7 +63,7 @@
   <dialog id="adjust-dialog" aria-labelledby="adjust-title">
     <form id="adjust-form">
       <h2 id="adjust-title">残数調整</h2>
-      <label>変更日<input id="adjust-date" type="date" required></label>
+      <label>変更日<input id="adjust-date" type="text" readonly aria-haspopup="dialog" required></label>
       <div class="adjust-parts"><label>日数<input id="adjust-days" type="number" min="0" step="1" inputmode="numeric" required></label><label>時間<input id="adjust-hours" type="number" min="0" step="1" inputmode="numeric" required></label><label>分<input id="adjust-minutes" type="number" min="0" max="45" step="15" inputmode="numeric" required></label></div>
       <label>変更理由<select id="adjust-reason"><option>年次付与</option><option>繰越</option><option>訂正</option></select></label>
       <p id="adjust-error" class="dialog-error" role="alert"></p>
@@ -72,7 +73,7 @@
   <dialog id="entry-dialog" aria-labelledby="entry-title">
     <form id="entry-form">
       <h2 id="entry-title">取得記録の編集</h2>
-      <label>取得日<input id="entry-date" type="date" required></label>
+      <label>取得日<input id="entry-date" type="text" readonly aria-haspopup="dialog" required></label>
       <div id="entry-parts"></div><p id="entry-total"></p>
       <p id="entry-error" class="dialog-error" role="alert"></p>
       <div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">変更を保存</button></div>
@@ -81,6 +82,16 @@
   <dialog id="delete-dialog" aria-labelledby="delete-title">
     <form id="delete-form"><h2 id="delete-title">記録の削除</h2><p id="delete-description"></p><p>この記録を削除し、年度繰越上限を含めて残数を再計算します。</p><p id="delete-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">削除する</button></div></form>
   </dialog>
-  <script src="app.js?v=daily-allocation-20261222"></script>
+  <dialog id="calendar-dialog" aria-labelledby="calendar-title">
+    <h2 id="calendar-title">取得カレンダー</h2>
+    <div class="calendar-nav"><button type="button" id="calendar-prev" aria-label="前の月">‹</button><select id="calendar-year" aria-label="年"></select><select id="calendar-month" aria-label="月"></select><button type="button" id="calendar-next" aria-label="次の月">›</button></div>
+    <p class="calendar-legend"><span>取得済み</span><span>取得予定</span><span>選択中</span></p>
+    <div class="calendar-week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+    <div id="calendar-grid" class="calendar-grid" aria-label="日付を選択"></div>
+    <div id="calendar-details" aria-live="polite"></div>
+    <p id="calendar-error" class="dialog-error" role="alert"></p>
+    <div class="dialog-actions"><button type="button" data-close>閉じる</button><button type="button" id="calendar-apply">この日を選択</button></div>
+  </dialog>
+  <script src="app.js?v=record-order-calendar-20261222"></script>
 </body>
 </html>
