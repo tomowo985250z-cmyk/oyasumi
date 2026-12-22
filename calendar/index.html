@@ -10,17 +10,18 @@
   <title>グリッドカレンダー</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="style.css?v=prototype-20261222">
+  <link rel="stylesheet" href="style.css?v=range-paste-20261222">
 </head>
 <body>
   <header id="header"><div class="heading"><h1 id="month-title"></h1><button id="open-settings" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a6 6 0 0 0-7 7L2 18a3 3 0 0 0 4 4l5-5a6 6 0 0 0 7-7l-4 4-4-4 4-4Z"/></svg></button></div><div class="weekdays" aria-hidden="true"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div></header>
   <main id="calendar" aria-label="月曜始まりのカレンダー" tabindex="0"><div id="weeks"></div></main>
   <button id="add" aria-label="予定を追加"><b>＋</b><span>追加</span></button>
+  <button id="paste" hidden disabled>貼付</button>
   <nav id="event-actions" aria-label="予定の操作" hidden><button data-action="edit">編集</button><button data-action="done">完了</button><button data-action="copy">コピー</button><button data-action="delete">削除</button><button data-action="close" aria-label="選択を解除">×</button></nav>
   <dialog id="editor" aria-labelledby="editor-title"><form id="event-form"><div class="editor-heading"><button type="button" data-close>キャンセル</button><h2 id="editor-title">追加</h2><button type="submit">保存</button></div><label class="sr-only" for="event-title">タイトル</label><textarea id="event-title" rows="2" maxlength="300" placeholder="タイトル" required></textarea><p id="event-period"></p><div id="colors" aria-label="背景色"></div><p id="editor-error" role="alert"></p></form></dialog>
   <dialog id="overflow" aria-labelledby="overflow-title"><div class="editor-heading"><h2 id="overflow-title"></h2><button type="button" data-close>閉じる</button></div><div id="overflow-events"></div></dialog>
   <section id="settings" aria-label="設定" hidden><header class="heading"><button id="back">戻る</button><h2>設定</h2></header><div class="settings-body"><h3>1日のイベント数</h3><div class="setting-row"><output id="event-count">7</output><div class="stepper"><button data-setting="eventCount" data-step="-1" aria-label="イベント数を減らす">−</button><button data-setting="eventCount" data-step="1" aria-label="イベント数を増やす">＋</button></div></div><h3>予定の文字サイズ</h3><div class="setting-row"><output id="font-size">11px</output><div class="stepper"><button data-setting="fontSize" data-step="-1" aria-label="文字を小さく">−</button><button data-setting="fontSize" data-step="1" aria-label="文字を大きく">＋</button></div></div><div class="backup-actions"><button id="backup">JSONバックアップ</button><label class="file-button">JSONから復元<input id="restore" type="file" accept="application/json,.json"></label></div><p id="settings-status" role="status"></p></div></section>
   <p id="message" role="status" hidden></p>
-  <script src="app.js?v=prototype-20261222"></script>
+  <script src="app.js?v=range-paste-20261222"></script>
 </body>
 </html>

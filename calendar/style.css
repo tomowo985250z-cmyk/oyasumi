@@ -33,9 +33,14 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 .event.done { background: color-mix(in srgb, var(--event-color) 30%, white); text-decoration: line-through; }
 .event[data-selected="true"] { background: #999; outline: 2px solid #d8eeee; outline-offset: -1px; }
 .event.drag-source { opacity: .3; }
+.event.resizing { visibility: hidden; }
+.range-preview { pointer-events: none; border: 2px solid #d8eeee; }
+.week[data-creating] .month-mark { visibility: hidden; }
+.day { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .month-mark { position: absolute; left: 0; right: 0; height: 44px; line-height: 44px; text-align: center; font-size: 42px; font-weight: 800; color: #c4c4c4; pointer-events: none; }
 .more { position: absolute; height: 22px; padding: 0; border: 0; background: none; color: #356a8a; font-size: 12px; font-weight: 700; }
-#add { position: fixed; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 12; width: 56px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: #6b9cff; box-shadow: 0 2px 3px #0004; color: white; font-size: 13px; font-weight: 700; }
+#add, #paste { position: fixed; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 12; width: 56px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: #6b9cff; box-shadow: 0 2px 3px #0004; color: white; font-size: 13px; font-weight: 700; }
+#paste { left: 16px; right: auto; font-size: 17px; }
 #add b { font-size: 32px; line-height: 30px; }
 #event-actions { position: fixed; inset: auto 0 0; z-index: 15; display: flex; justify-content: space-around; padding: 4px 5px calc(4px + env(safe-area-inset-bottom, 0px)); background: #f7f7f7; border-top: 1px solid #ccc; }
 #event-actions button { min-height: 44px; min-width: 44px; padding: 4px; border: 0; background: none; font-size: 18px; font-weight: 700; color: #6493f2; }
@@ -46,6 +51,7 @@ dialog::backdrop { background: #0002; }
 .editor-heading { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: 1px solid #ccc; padding: 0 10px; }
 .editor-heading h2 { font-size: 18px; color: #45484d; }
 .editor-heading button { min-height: 44px; padding: 4px 6px; border: 0; color: var(--blue); background: none; font-size: 16px; font-weight: 700; }
+#editor [data-close]:focus-visible { outline: none; }
 #event-title { display: block; width: 100%; min-height: 64px; margin: 0; padding: 10px; resize: vertical; border: 0; border-radius: 0; background: white; color: #222; font-size: 18px; }
 #event-title::placeholder { color: #bfc0c4; }
 #event-period { margin: 0; padding: 3px 10px; color: #666; font-size: 12px; }
@@ -73,4 +79,4 @@ dialog::backdrop { background: #0002; }
 .drag-preview small { display: block; padding-top: 3px; font-size: 11px; }
 body.dragging { -webkit-user-select: none; user-select: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (min-width: 800px) { #calendar, #header, #event-actions { width: 750px; left: 50%; right: auto; transform: translateX(-50%); } #add { right: calc((100vw - 750px) / 2 + 16px); } }
+@media (min-width: 800px) { #calendar, #header, #event-actions { width: 750px; left: 50%; right: auto; transform: translateX(-50%); } #add { right: calc((100vw - 750px) / 2 + 16px); } #paste { left: calc((100vw - 750px) / 2 + 16px); } }
