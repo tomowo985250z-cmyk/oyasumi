@@ -1,6 +1,6 @@
-const CACHE = 'oyasumi-calendar-range-paste-20261222';
-const ASSETS = ['./', './index.html', './style.css?v=range-paste-20261222', './app.js?v=range-paste-20261222', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
-self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())); });
+const CACHE = 'oyasumi-calendar-night-ui-20261223';
+const ASSETS = ['./', './index.html', './style.css?v=night-ui-20261223', './app.js?v=night-ui-20261223', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', event => { self.skipWaiting(); event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('oyasumi-calendar-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
