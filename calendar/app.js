@@ -2,7 +2,7 @@
   'use strict';
   const KEY = 'oyasumi:calendar:v1', COLORS = ['#194c67', '#454950', '#1700ff', '#37aaf0', '#ff0808', '#f47e58', '#911b94', '#d975dc', '#589f24', '#00c88b'];
   const eventColor = index => `var(--event-${index}, ${COLORS[index]})`;
-  function paintEvent(element, index) { element.style.setProperty('--event-color', eventColor(index)); element.style.setProperty('--event-text', `var(--event-text-${index}, white)`); }
+  function paintEvent(element, index) { element.style.setProperty('--event-color', eventColor(index)); }
   const $ = id => document.getElementById(id), calendar = $('calendar'), weeks = $('weeks'), weekdays = document.querySelector('.weekdays');
   const localDate = d => `${String(d.getFullYear()).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const dateOf = s => new Date(s + 'T12:00:00'), addDays = (s, n) => { const d = dateOf(s); d.setDate(d.getDate() + n); return localDate(d); };
@@ -148,10 +148,11 @@
   $('event-form').addEventListener('submit', event => { event.preventDefault(); if (!draft) return; const title = $('event-title').value.trim(); if (!title) { $('editor-error').textContent = 'タイトルを入力してください。'; return; } const next = structuredClone(state), index = next.events.findIndex(e => e.id === draft.id), record = { ...draft, title }; if (index < 0) next.events.push(record); else next.events[index] = record; if (!commit(next)) return; selectedId = ''; draft = null; $('editor').close(); render(); });
   $('editor').addEventListener('close', () => { draft = null; clearRangePreview(); });
   $('event-actions').addEventListener('click', event => { const action = event.target.closest('[data-action]')?.dataset.action, record = state.events.find(e => e.id === selectedId); if (!action || !record) return; if (action === 'edit') openEditor(record); else if (action === 'copy') { clipboard = structuredClone(record); selectedId = ''; selectedDate = ''; render(); } else if (action === 'close') { selectedId = ''; render(); } else if (action === 'done') { const next = structuredClone(state); next.events.find(e => e.id === selectedId).done = !record.done; if (commit(next)) render(); } else if (action === 'delete' && confirm('この予定を削除しますか？')) { const next = structuredClone(state); next.events = next.events.filter(e => e.id !== selectedId); if (commit(next)) { selectedId = ''; render(); } } });
-  $('open-settings').addEventListener('click', () => { cancelGesture(); $('settings').hidden = false; $('settings-status').textContent = ''; });
+  $('open-settings').addEventListener('click', () => { cancelGesture(); $('settings').hidden = false; settingsStatus(''); });
   $('back').addEventListener('click', () => { $('settings').hidden = true; });
   for (const button of document.querySelectorAll('[data-setting]')) button.addEventListener('click', () => { const next = structuredClone(state), key = button.dataset.setting, value = next.settings[key] + Number(button.dataset.step); if (value < (key === 'eventCount' ? 1 : 9) || value > 20) return; const anchor = visibleWeek(), snapshot = anchor && { date: anchor.dataset.start, top: anchor.getBoundingClientRect().top }; next.settings[key] = value; if (commit(next)) { applySettings(); render(true, snapshot); } });
   const BACKUP_KEY = 'oyasumi:calendar:lastBackup';
+  function settingsStatus(text, success = false) { $('settings-status').textContent = text; $('settings-status').classList.toggle('success', success); }
   function showBackupTime() {
     let at; try { at = localStorage.getItem(BACKUP_KEY); } catch {}
     $('last-backup').textContent = '最終バックアップ：' + (at && Number.isFinite(Date.parse(at)) ? new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', dateStyle: 'medium', timeStyle: 'medium', hourCycle: 'h23' }).format(new Date(at)) : '未作成');
@@ -160,29 +161,29 @@
   function downloadBackup(file) { const url = URL.createObjectURL(file), link = document.createElement('a'); link.href = url; link.download = file.name; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
   showBackupTime();
   $('backup').addEventListener('click', async () => {
-    if ($('backup').disabled) return; $('backup').disabled = true; $('settings-status').textContent = '';
+    if ($('backup').disabled) return; $('backup').disabled = true; settingsStatus('');
     try {
       const now = new Date(), at = now.toISOString(), stamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(now).replace(/\D/g, '');
       const file = new File([JSON.stringify({ ...state, backedUpAt: at }, null, 2)], `calendar-${stamp.slice(0, 8)}-${stamp.slice(8)}.json`, { type: 'application/json' });
       let shared = false;
       try { if (navigator.share && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }); shared = true; } }
-      catch (error) { if (error.name === 'AbortError') { $('settings-status').textContent = 'バックアップをキャンセルしました。'; return; } }
+      catch (error) { if (error.name === 'AbortError') { settingsStatus('バックアップをキャンセルしました。'); return; } }
       if (!shared) downloadBackup(file);
-      rememberBackup(at); $('settings-status').textContent = shared ? 'バックアップを共有しました。' : 'バックアップをダウンロードしました。';
-    } catch { $('settings-status').textContent = 'バックアップを作成できませんでした。'; }
+      rememberBackup(at); settingsStatus('バックアップファイルを作成しました', true);
+    } catch { settingsStatus('バックアップを作成できませんでした。'); }
     finally { $('backup').disabled = false; }
   });
   $('restore').addEventListener('change', async event => {
-    const file = event.target.files[0]; if (!file || event.target.disabled) return; event.target.disabled = true; $('settings-status').textContent = '';
+    const file = event.target.files[0]; if (!file || event.target.disabled) return; event.target.disabled = true; settingsStatus('');
     try {
-      if (file.size > 10000000) throw new Error('ファイルが大きすぎます。');
+      if (file.size > 64 * 1024 * 1024) throw new Error('ファイルが大きすぎます。');
       const data = JSON.parse(await file.text()), next = validate(data);
       if (!confirm(`予定${next.events.length}件と設定を復元します。現在の予定${state.events.length}件・設定を上書きしますか？`)) return;
-      if (!commit(next)) { $('settings-status').textContent = '復元できませんでした。元のデータを保持しています。'; return; }
+      if (!commit(next)) { settingsStatus('復元できませんでした。元のデータを保持しています。'); return; }
       selectedId = ''; selectedDate = ''; clipboard = null; applySettings(); render();
       if (typeof data.backedUpAt === 'string' && Number.isFinite(Date.parse(data.backedUpAt))) rememberBackup(data.backedUpAt);
-      $('settings-status').textContent = '復元しました。';
-    } catch (error) { $('settings-status').textContent = error instanceof SyntaxError ? 'JSONファイルの形式を確認してください。' : error.message; }
+      settingsStatus('復元が完了しました', true);
+    } catch (error) { settingsStatus(error instanceof SyntaxError ? 'JSONファイルの形式を確認してください。' : error.message); }
     finally { event.target.value = ''; event.target.disabled = false; }
   });
   function hitDate(x, y) { const week = document.elementFromPoint(x, y)?.closest('.week'); if (!week) return null; const r = week.getBoundingClientRect(), column = Math.max(0, Math.min(6, Math.floor((x - r.left) / (r.width / 7)))); return addDays(week.dataset.start, column); }

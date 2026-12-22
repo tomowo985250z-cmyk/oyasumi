@@ -27,9 +27,9 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 .day[aria-current="date"] { background: var(--today); }
 body:not(.dragging) .day[aria-pressed="true"], .day[data-drop="true"] { background: var(--selected); }
 .week-events { position: absolute; top: var(--date-height); left: 0; right: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--row-height); pointer-events: none; }
-.event { pointer-events: auto; min-width: 0; height: calc(var(--row-height) - 2px); margin: 0 1px; padding: 1px; border: 1px solid #ffffff80; border-radius: 3px; background: var(--event-color); color: var(--event-text, white); text-align: left; font-size: var(--event-font); line-height: 1.2; font-weight: 700; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.event { pointer-events: auto; min-width: 0; height: calc(var(--row-height) - 2px); margin: 0 1px; padding: 1px; border: 1px solid #ffffff80; border-radius: 3px; background: var(--event-color); color: #FFFFFF; text-align: left; font-size: var(--event-font); line-height: 1.2; font-weight: 700; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .event > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; white-space: pre-wrap; }
-.event.done { background: color-mix(in srgb, var(--event-color) 30%, var(--surface)); color: var(--done-text); text-decoration: line-through; }
+.event.done { background: color-mix(in srgb, var(--event-color) 30%, var(--surface)); text-decoration: line-through; }
 .event[data-selected="true"] { background: var(--selected-event); outline: 2px solid #d8eeee; outline-offset: -1px; }
 .event.drag-source { opacity: .3; }
 .event.resizing { visibility: hidden; }
@@ -55,7 +55,7 @@ dialog::backdrop { background: #0002; }
 #event-title::placeholder { color: #bfc0c4; }
 #event-period { margin: 0; padding: 3px 10px; color: var(--muted); font-size: 12px; }
 #colors { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; padding: 12px 5px; }
-#colors button { position: relative; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: var(--event-color); color: var(--event-text, white); font-size: 20px; font-weight: 800; }
+#colors button { position: relative; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: var(--event-color); color: #FFFFFF; font-size: 20px; font-weight: 800; }
 #colors button::after { content: ""; position: absolute; inset: -7px 0; }
 #editor-error { margin: 0; padding: 0 10px; color: #b42318; font-size: 13px; }
 #overflow-events { display: grid; gap: 6px; padding: 10px; }
@@ -110,7 +110,7 @@ html[data-theme="dark"], [data-theme="dark"] body { background: #293d35; }
 [data-theme="dark"] #editor-error, [data-theme="dark"] #message { color: #ffb5a8; }
 
 #go-today { left: 10px; right: auto; }
-:root[data-theme="dark"] { --event-0: #355675; --event-text-0: #fff; --event-1: #899baf; --event-text-1: #000; --event-2: #3976c6; --event-text-2: #fff; --event-3: #20a7d4; --event-text-3: #000; --event-4: #f52232; --event-text-4: #000; --event-5: #e8954d; --event-text-5: #000; --event-6: #9853b6; --event-text-6: #fff; --event-7: #d478b5; --event-text-7: #000; --event-8: #489c55; --event-text-8: #000; --event-9: #36b88d; --event-text-9: #000; }
+:root[data-theme="dark"] { --event-0: #355675; --event-1: #899baf; --event-2: #3976c6; --event-3: #20a7d4; --event-4: #f52232; --event-5: #e8954d; --event-6: #9853b6; --event-7: #d478b5; --event-8: #489c55; --event-9: #36b88d; }
 
 #cancel-copy { position: fixed; left: 128px; bottom: calc(31px + env(safe-area-inset-bottom, 0px)); z-index: 12; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--text); font-size: 23px; line-height: 1; }
 #cancel-copy::after { content: ""; position: absolute; inset: -4px; }
@@ -118,4 +118,5 @@ html[data-theme="dark"], [data-theme="dark"] body { background: #293d35; }
 
 .backup-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
-[data-theme="dark"] .event[data-selected="true"] { color: white; }
+
+#settings-status.success { font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--text); }
