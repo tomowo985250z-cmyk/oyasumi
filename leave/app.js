@@ -134,7 +134,7 @@
     el('record-start').value = el('record-end').value = today();
     el('record-total').textContent = `取得量の合計：${format(minutes)}`;
     el('record-error').textContent = '';
-    renderDates();
+    updateEndDate();
     el('record-dialog').showModal();
   });
 
@@ -301,7 +301,21 @@
       label.querySelector('strong').textContent = selected ? format(minutes) : '除外';
     }
   }
-  el('record-start').addEventListener('change', renderDates);
+  function updateEndDate() {
+    const start = el('record-start').value;
+    el('record-end').min = dateValid(start) ? start : '';
+    if (pendingRecord && dateValid(start)) {
+      const date = new Date(start + 'T12:00:00');
+      let days = Number(pendingRecord.parts[0]) || 1;
+      while (true) {
+        if (date.getDay() !== 0 && date.getDay() !== 6 && !holidays(date.getFullYear()).has(localDate(date)) && --days === 0) break;
+        date.setDate(date.getDate() + 1);
+      }
+      el('record-end').value = localDate(date);
+    }
+    renderDates();
+  }
+  el('record-start').addEventListener('change', updateEndDate);
   el('record-end').addEventListener('change', renderDates);
   el('record-dates').addEventListener('change', updateAllocation);
   el('record-form').addEventListener('submit', event => submitDialog(event, 'record-error', async () => {
