@@ -888,8 +888,8 @@
     for (const type of ['content']) {
       const value = (day[type] || '').trim(); if (!value) continue;
       const list = book.candidates[type] ||= [];
-      let candidate = list.find(item => candidateKey(item.value) === candidateKey(value));
-      if (!candidate) { candidate = { id: crypto.randomUUID(), value }; list.push(candidate); }
+      const candidate = list.find(item => candidateKey(item.value) === candidateKey(value));
+      if (!candidate) continue;
       candidate.lastUsed = book.candidateSequence = Math.max(book.candidateSequence || 0, ...list.map(item => item.lastUsed || 0)) + 1;
       if (book.candidateOrder) book.candidateOrder = [candidate.id, ...book.candidateOrder.filter(id => id !== candidate.id)];
     }
@@ -923,12 +923,15 @@
     for (const input of el('comp-dialog').querySelectorAll('[data-candidate-kind]')) compCandidateWheel(input, input.dataset.candidateKind);
   }
   function compCandidatesChanged(previous) {
-    if (compDraft && el('comp-dialog').open) {
-      for (const input of el('comp-dialog').querySelectorAll('[data-candidate-kind]')) {
-        const old = previous.find(item => candidateKey(item.value) === candidateKey(input.value));
+    if (compDraft?.kind === 'accrual' && el('comp-dialog').open) {
+      const updatedValue = value => {
+        const old = previous.find(item => candidateKey(item.value) === candidateKey(value || ''));
         const updated = old && compBook.candidates?.content?.find(item => item.id === old.id);
-        if (old && (updated || compDraft.kind === 'accrual') && (updated?.value || '') !== input.value) { input.value = updated?.value || ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
-      }
+        return old ? updated?.value || '' : value;
+      };
+      compDraft.defaultContent = el('comp-bulk-content').value = updatedValue(compDraft.defaultContent);
+      for (const day of new Set([...compDraft.selected.values(), ...compDraft.cache.values()])) day.content = updatedValue(day.content);
+      compRenderSelected();
     }
     compRefreshCandidateWheels();
   }
