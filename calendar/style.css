@@ -9,6 +9,7 @@ button:focus-visible, .file-button:focus-within { outline: 2px solid var(--blue)
 #header { position: fixed; inset: 0 0 auto; z-index: 10; padding-top: env(safe-area-inset-top, 0px); background: var(--nav); color: white; }
 .heading { position: relative; height: 46px; display: flex; align-items: center; justify-content: center; background: var(--nav); color: white; }
 h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
+#month-title { max-width: calc(100% - 120px); white-space: nowrap; overflow: hidden; }
 .heading button { position: absolute; right: 10px; width: 44px; height: 44px; padding: 6px; border: 0; background: none; color: white; }
 .heading svg { width: 30px; height: 30px; fill: currentColor; }
 .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); height: 24px; background: var(--surface); color: var(--muted); border-bottom: 2px solid var(--boundary); text-align: center; font-size: 16px; font-weight: 700; }
@@ -53,7 +54,7 @@ dialog::backdrop { background: #0002; }
 #editor [data-close]:focus-visible { outline: none; }
 #event-title { display: block; width: 100%; min-height: 64px; margin: 0; padding: 10px; resize: vertical; border: 0; border-radius: 0; background: var(--surface); color: var(--text); font-size: 18px; }
 #event-title::placeholder { color: #bfc0c4; }
-#event-period { margin: 0; padding: 3px 10px; color: var(--muted); font-size: 12px; }
+#event-period { margin: 0; padding: 10px; color: var(--text); font-size: 18px; line-height: 1.4; font-weight: 700; text-align: center; white-space: pre-line; }
 #colors { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; padding: 12px 5px; }
 #colors button { position: relative; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: var(--event-color); color: #FFFFFF; font-size: 20px; font-weight: 800; }
 #colors button::after { content: ""; position: absolute; inset: -7px 0; }

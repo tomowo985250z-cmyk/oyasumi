@@ -98,13 +98,15 @@
     if (date) { const same = weeks.querySelector(`[data-start="${date}"]`); if (same) calendar.scrollTop += same.getBoundingClientRect().top - top; }
     updateActions(); updateMonth();
   }
+  const fullDate = date => `${Number(date.slice(0, 4))}年${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`;
   function updateMonth() {
     const list = weeks.children; if (!list.length) return;
     const reference = calendar.scrollTop + weekdays.getBoundingClientRect().bottom - calendar.getBoundingClientRect().top;
     let low = 0, high = list.length - 1;
     while (low < high) { const mid = (low + high + 1) >> 1; if (list[mid].offsetTop <= reference) low = mid; else high = mid - 1; }
     // 月初の境界線は1日を含む週の上端。週末の日付から、その線が示す年月を取得する。
-    const date = addDays(list[low].dataset.start, 6), title = `${Number(date.slice(0, 4))}年${Number(date.slice(5, 7))}月`;
+    const activeDate = drag?.target || selectedDate;
+    const date = addDays(list[low].dataset.start, 6), title = validDate(activeDate) ? fullDate(activeDate) : `${Number(date.slice(0, 4))}年${Number(date.slice(5, 7))}月`;
     if ($('month-title').textContent !== title) $('month-title').textContent = title;
   }
   function extend() {
@@ -121,13 +123,13 @@
     const bar = event.target.closest('.event'), more = event.target.closest('[data-more]'), day = event.target.closest('[data-date]');
     if (bar) selectEvent(bar.dataset.id);
     else if (more) { const date = more.dataset.more; $('overflow-title').textContent = date; $('overflow-events').replaceChildren(...state.events.filter(e => e.start <= date && e.end >= date).map(eventButton)); $('overflow').showModal(); }
-    else if (day) { selectedDate = day.dataset.date; selectedId = ''; render(); }
+    else if (day) { selectedDate = selectedDate === day.dataset.date && !selectedId ? '' : day.dataset.date; selectedId = ''; render(); }
   });
   $('overflow-events').addEventListener('click', event => { const bar = event.target.closest('.event'); if (bar) { $('overflow').close(); selectEvent(bar.dataset.id); } });
   for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
   function openEditor(event = null, range = null) {
     draft = event ? { ...event } : { id: crypto.randomUUID(), title: '', start: range?.start || selectedDate || today(), end: range?.end || selectedDate || today(), color: 0, done: false, createdAt: Date.now() };
-    $('editor-title').textContent = event ? '編集' : '追加'; $('event-title').value = draft.title; $('event-period').textContent = draft.start === draft.end ? draft.start : `${draft.start} 〜 ${draft.end}`; $('editor-error').textContent = ''; renderColors(); $('editor').showModal();
+    $('editor-title').textContent = event ? '編集' : '追加'; $('event-title').value = draft.title; $('event-period').textContent = draft.start === draft.end ? fullDate(draft.start) : `${fullDate(draft.start)} 〜\n${fullDate(draft.end)}`; $('editor-error').textContent = ''; renderColors(); $('editor').showModal();
   }
   function renderColors() { $('colors').replaceChildren(...COLORS.map((color, index) => { const button = document.createElement('button'); button.type = 'button'; button.dataset.color = index; paintEvent(button, index); button.textContent = draft.color === index ? '✓' : ''; button.setAttribute('aria-label', `背景色 ${index + 1}`); button.setAttribute('aria-pressed', String(draft.color === index)); return button; })); }
   $('colors').addEventListener('click', event => { const button = event.target.closest('[data-color]'); if (button) { draft.color = Number(button.dataset.color); renderColors(); } });
@@ -147,7 +149,7 @@
   });
   $('event-form').addEventListener('submit', event => { event.preventDefault(); if (!draft) return; const title = $('event-title').value.trim(); if (!title) { $('editor-error').textContent = 'タイトルを入力してください。'; return; } const next = structuredClone(state), index = next.events.findIndex(e => e.id === draft.id), record = { ...draft, title }; if (index < 0) next.events.push(record); else next.events[index] = record; if (!commit(next)) return; selectedId = ''; draft = null; $('editor').close(); render(); });
   $('editor').addEventListener('close', () => { draft = null; clearRangePreview(); });
-  $('event-actions').addEventListener('click', event => { const action = event.target.closest('[data-action]')?.dataset.action, record = state.events.find(e => e.id === selectedId); if (!action || !record) return; if (action === 'edit') openEditor(record); else if (action === 'copy') { clipboard = structuredClone(record); selectedId = ''; selectedDate = ''; render(); } else if (action === 'close') { selectedId = ''; render(); } else if (action === 'done') { const next = structuredClone(state); next.events.find(e => e.id === selectedId).done = !record.done; if (commit(next)) render(); } else if (action === 'delete' && confirm('この予定を削除しますか？')) { const next = structuredClone(state); next.events = next.events.filter(e => e.id !== selectedId); if (commit(next)) { selectedId = ''; render(); } } });
+  $('event-actions').addEventListener('click', event => { const action = event.target.closest('[data-action]')?.dataset.action, record = state.events.find(e => e.id === selectedId); if (!action || !record) return; if (action === 'edit') openEditor(record); else if (action === 'copy') { clipboard = structuredClone(record); selectedId = ''; selectedDate = ''; render(); } else if (action === 'close') { selectedId = ''; selectedDate = ''; render(); } else if (action === 'done') { const next = structuredClone(state); next.events.find(e => e.id === selectedId).done = !record.done; if (commit(next)) render(); } else if (action === 'delete' && confirm('この予定を削除しますか？')) { const next = structuredClone(state); next.events = next.events.filter(e => e.id !== selectedId); if (commit(next)) { selectedId = ''; render(); } } });
   $('open-settings').addEventListener('click', () => { cancelGesture(); $('settings').hidden = false; settingsStatus(''); });
   $('back').addEventListener('click', () => { $('settings').hidden = true; });
   for (const button of document.querySelectorAll('[data-setting]')) button.addEventListener('click', () => { const next = structuredClone(state), key = button.dataset.setting, value = next.settings[key] + Number(button.dataset.step); if (value < (key === 'eventCount' ? 1 : 9) || value > 20) return; const anchor = visibleWeek(), snapshot = anchor && { date: anchor.dataset.start, top: anchor.getBoundingClientRect().top }; next.settings[key] = value; if (commit(next)) { applySettings(); render(true, snapshot); } });
@@ -209,7 +211,7 @@
     document.body.classList.add('dragging'); for (const bar of weeks.querySelectorAll('.event')) if (bar.dataset.id === record.id) { bar.classList.add('drag-source'); if (gesture.selected) bar.classList.add('resizing'); } moveDrag(gesture.lastX, gesture.lastY); autoScroll();
   }
   function moveDrag(x, y) {
-    if (!drag) return; drag.lastX = x; drag.lastY = y; if (!drag.preview.hidden) drag.preview.style.transform = `translate3d(${x - (drag.x - drag.rect.left) - 1}px, ${y - (drag.y - drag.rect.top) - 4}px, 0)`; const target = hitDate(x, y); if (target === drag.target) return; if (drag.dropCell) delete drag.dropCell.dataset.drop; drag.dropCell = target ? weeks.querySelector(`.day[data-date="${target}"]`) : null; if (drag.dropCell) drag.dropCell.dataset.drop = 'true'; drag.target = target; if (!target) return;
+    if (!drag) return; drag.lastX = x; drag.lastY = y; if (!drag.preview.hidden) drag.preview.style.transform = `translate3d(${x - (drag.x - drag.rect.left) - 1}px, ${y - (drag.y - drag.rect.top) - 4}px, 0)`; const target = hitDate(x, y); if (target === drag.target) return; if (drag.dropCell) delete drag.dropCell.dataset.drop; drag.dropCell = target ? weeks.querySelector(`.day[data-date="${target}"]`) : null; if (drag.dropCell) drag.dropCell.dataset.drop = 'true'; drag.target = target; updateMonth(); if (!target) return;
     if (drag.selected && drag.record.start !== drag.record.end) {
       if (drag.anchor === drag.record.end) { drag.start = target < drag.record.end ? target : drag.record.end; drag.end = drag.record.end; }
       else { drag.start = drag.record.start; drag.end = target > drag.record.start ? target : drag.record.start; }
