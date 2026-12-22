@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>年次休暇計算機</title>
-  <link rel="stylesheet" href="style.css?v=comp-accrual-20261222">
+  <link rel="stylesheet" href="style.css?v=calendar-selection-20261222">
 </head>
 <body>
   <main class="wrap">
@@ -109,7 +109,7 @@
       <h2 id="comp-title"></h2>
       <div id="comp-date-range" class="date-range"><label>開始日<input id="comp-start" type="text" readonly aria-haspopup="dialog"></label><label>終了日<input id="comp-end" type="text" readonly aria-haspopup="dialog"></label></div>
       <button type="button" id="comp-pick-dates">カレンダーで勤務日を選択・解除</button>
-      <div id="comp-bulk"><div class="comp-content-heading"><span>勤務内容（共通）</span><button type="button" id="comp-manage-candidates">候補管理</button></div><input id="comp-bulk-content" type="text" aria-label="共通の勤務内容"></div>
+      <div id="comp-bulk"><div class="comp-content-heading"><span>勤務内容</span><button type="button" id="comp-manage-candidates">候補管理</button></div><input id="comp-bulk-content" type="text" aria-label="勤務内容"></div>
       <div id="comp-adjust-fields"><label>変更日<input id="comp-adjust-date" type="text" readonly aria-haspopup="dialog"></label><div class="adjust-parts"><label>日数<input id="comp-adjust-days" type="number" min="0" step="1" inputmode="numeric"></label><label>半休数<input id="comp-adjust-halves" type="number" min="0" step="1" inputmode="numeric"></label></div><label>変更理由<input id="comp-adjust-reason" type="text"></label></div>
       <div id="comp-edit-fields"><label>日付<input id="comp-edit-date" type="text" readonly aria-haspopup="dialog"></label><label>区分<select id="comp-edit-units"></select></label><label>勤務内容<textarea id="comp-edit-content" rows="2"></textarea></label><label>理由<input id="comp-edit-reason" type="text"></label></div>
       <div id="comp-selected"></div>
@@ -117,17 +117,20 @@
     </form>
   </dialog>
   <dialog id="comp-delete-dialog" aria-labelledby="comp-delete-title"><form id="comp-delete-form"><h2 id="comp-delete-title">代休記録の削除</h2><p id="comp-delete-description"></p><p>この記録を削除し、代休残数を再計算します。</p><p id="comp-delete-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>キャンセル</button><button type="submit">削除する</button></div></form></dialog>
-  <dialog id="comp-candidates-dialog" aria-labelledby="comp-candidates-title"><h2 id="comp-candidates-title">勤務内容の候補管理</h2><div id="comp-candidate-list"></div><p id="comp-candidate-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>閉じる</button></div></dialog>
+  <dialog id="comp-candidates-dialog" aria-labelledby="comp-candidates-title"><h2 id="comp-candidates-title">勤務内容の候補管理</h2><form id="comp-candidate-add-form"><label>新規登録（1行に1件）<textarea id="comp-candidate-new" rows="2"></textarea></label><button type="submit">候補を追加</button></form><div id="comp-candidate-list"></div><p id="comp-candidate-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close>閉じる</button></div></dialog>
   <dialog id="calendar-dialog" aria-labelledby="calendar-title">
     <h2 id="calendar-title">取得カレンダー</h2>
     <div class="calendar-nav"><button type="button" id="calendar-prev" aria-label="前の月">‹</button><select id="calendar-year" aria-label="年"></select><select id="calendar-month" aria-label="月"></select><button type="button" id="calendar-next" aria-label="次の月">›</button></div>
     <p class="calendar-legend"><span>取得済み</span><span>取得予定</span><span>選択中</span><span class="cal-annual">年休</span><span class="cal-comp">代休</span><span class="cal-accrual">代休発生</span></p>
+    <div id="calendar-content">
     <div class="calendar-week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
     <div id="calendar-grid" class="calendar-grid" aria-label="日付を選択"></div>
     <div id="calendar-details" aria-live="polite"></div>
-    <p id="calendar-error" class="dialog-error" role="alert"></p>
+    </div>
+    <div id="calendar-footer"><p id="calendar-selection-count" aria-live="polite"></p><p id="calendar-error" class="dialog-error" role="alert"></p>
     <div class="dialog-actions"><button type="button" data-close>閉じる</button><button type="button" id="calendar-apply">この日を選択</button></div>
+    </div>
   </dialog>
-  <script src="app.js?v=comp-accrual-20261222"></script>
+  <script src="app.js?v=calendar-selection-20261222"></script>
 </body>
 </html>
