@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>年次休暇計算機</title>
-  <link rel="stylesheet" href="style.css?v=tap-controls-20261222">
+  <link rel="stylesheet" href="style.css?v=half-toggle-20261222">
 </head>
 <body>
   <main class="wrap">
@@ -30,8 +30,8 @@
         <legend>取得 <output id="usage-summary" aria-live="polite"><span>今回の取得：0日0時間0分</span><span>（0日0時間）</span></output></legend>
         <div class="usage-wheel-grid">
           <label class="wheel-field"><span>使用日数</span><select id="used-days"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select><span>日</span></label>
-          <label class="wheel-field"><span>AM半休</span><select id="am-half"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span>回</span></label>
-          <label class="wheel-field"><span>PM半休</span><select id="pm-half"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span>回</span></label>
+          <label class="wheel-field"><span>AM半休</span><button type="button" id="am-half" class="half-toggle" value="" aria-label="AM半休" aria-pressed="false"></button></label>
+          <label class="wheel-field"><span>PM半休</span><button type="button" id="pm-half" class="half-toggle" value="" aria-label="PM半休" aria-pressed="false"></button></label>
           <div class="duration-wheel-fields">
             <label class="wheel-field"><span>使用時間</span><select id="used-hours-input"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><span>時間</span></label>
             <label class="wheel-field"><span>使用分</span><select id="used-minutes-input"><option value=""></option><option value="0">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option></select><span>分</span></label>
@@ -92,6 +92,6 @@
     <p id="calendar-error" class="dialog-error" role="alert"></p>
     <div class="dialog-actions"><button type="button" data-close>閉じる</button><button type="button" id="calendar-apply">この日を選択</button></div>
   </dialog>
-  <script src="app.js?v=tap-controls-20261222"></script>
+  <script src="app.js?v=half-toggle-20261222"></script>
 </body>
 </html>

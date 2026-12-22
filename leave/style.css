@@ -21,6 +21,8 @@ label { display: flex; align-items: center; gap: 8px; min-height: 64px; font-siz
 .wheel-field > span:first-child { grid-column: 1 / -1; color: #475467; white-space: nowrap; }
 .wheel-field > span:last-child { width: auto; color: #475467; }
 input, select { width: min(100%, 8rem); min-width: 0; min-height: 58px; margin-left: auto; padding: 10px; border: 2px solid #4d8edb; border-radius: 9px; background: #eef6ff; color: #172033; font-size: 1.4rem; font-weight: 600; text-align: center; text-align-last: center; }
+.half-toggle { display: flex; align-items: center; justify-content: center; line-height: 1; border: 2px solid #4d8edb; background: #eef6ff; color: #172033; }
+#usage-section [data-filled="true"] { background: #175cd3; border-color: #175cd3; color: #fff; font-weight: 800; }
 input[type="number"] { appearance: textfield; }
 input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { margin: 0; appearance: none; }
 .wheel-field input, .wheel-field select { width: min(100%, 8rem); }
@@ -36,8 +38,8 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 .duration-wheel-fields .wheel-field:last-child > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #usage-section .wheel-field { grid-template-columns: 5em minmax(0, 1fr) 2em; min-height: 0; gap: 6px; font-size: 1.25rem; text-align: left; }
 #usage-section .wheel-field > span:first-child { grid-column: auto; justify-self: start; }
-#usage-section select { appearance: none; -webkit-appearance: none; width: 100%; height: 68%; min-height: calc(1em + 4px); padding: 0 4px; margin: 0; font-size: 1.6rem; }
-#usage-section select, #carryover-section input { font-weight: 800; text-align: center; text-align-last: center; }
+#usage-section select, #usage-section .half-toggle { appearance: none; -webkit-appearance: none; width: 100%; height: 68%; min-height: calc(1em + 4px); padding: 0 4px; margin: 0; font-size: 1.6rem; }
+#usage-section select, #usage-section .half-toggle, #carryover-section input { font-weight: 800; text-align: center; text-align-last: center; }
 #usage-section legend { display: flex; align-items: center; gap: 8px; width: 100%; }
 #usage-summary { display: grid; flex: 1; min-width: 0; font-size: clamp(.8rem, 4vw, 1.35rem); line-height: 1.15; font-weight: 800; white-space: nowrap; }
 #usage-summary span:last-child { text-align: right; }
@@ -64,7 +66,7 @@ button { width: 100%; min-height: 58px; margin: 0; padding: 14px; border: 1px so
   input, select { min-height: 42px; padding: 6px 3px; font-size: 1.25rem; }
   .usage-wheel-grid { gap: 3px; }
   #usage-section .wheel-field, .duration-wheel-fields { font-size: 1.1rem; }
-  #usage-section select { font-size: 1.5rem; }
+  #usage-section select, #usage-section .half-toggle { font-size: 1.5rem; }
   button { min-height: 48px; padding: 8px; font-size: 1.05rem; }
   .pre-balance { min-height: 64px; }
   .pre-balance strong { font-size: clamp(1.65rem, 7vw, 2.2rem); }
@@ -74,7 +76,7 @@ button { width: 100%; min-height: 58px; margin: 0; padding: 14px; border: 1px so
   #usage-section legend { font-size: .95rem; line-height: 1; }
   .usage-wheel-grid { gap: 2px; }
   #usage-section .wheel-field, .duration-wheel-fields { font-size: 1rem; }
-  #usage-section select { font-size: 1.35rem; }
+  #usage-section select, #usage-section .half-toggle { font-size: 1.35rem; }
 }
 .wrap, #history-view, #history-list { touch-action: pan-y; }
 .view-link { position: absolute; top: 5px; right: 8px; width: auto; min-width: 64px; min-height: 44px; padding: 6px 10px; border: 0; background: #1570ef; color: #fff; font-size: 1rem; }

@@ -70,6 +70,14 @@
     usageSummary.firstElementChild.textContent = `今回の取得：${format(used).replaceAll(' ', '')}`;
     usageSummary.lastElementChild.textContent = `（${Math.floor(used / DAY)}日${(used % DAY) / 60}時間）`;
     saveChanges.dataset.hasUsage = ['used-days', 'am-half', 'pm-half'].some(id => !blank(id)) || usedHoursInput.value !== '' || usedMinutesInput.value !== '';
+    ['used-days', 'am-half', 'pm-half', 'used-hours-input', 'used-minutes-input'].forEach(id => {
+      const field = document.getElementById(id), filled = Number(field.value) > 0;
+      field.dataset.filled = String(filled);
+      if (field.classList.contains('half-toggle')) {
+        field.textContent = filled ? '\u25cb' : '';
+        field.setAttribute('aria-pressed', String(filled));
+      }
+    });
     const left = initial - used;
     const any = ids.some(id => !blank(id));
     preUsageBalance.textContent = format(initial);
@@ -121,6 +129,12 @@
     if (!(event.target instanceof HTMLSelectElement)) return;
     if (event.target === usedHoursInput || event.target === usedMinutesInput) syncUsedDuration();
     calculate();
+  });
+  ['am-half', 'pm-half'].forEach(id => {
+    fields[id].addEventListener('click', () => {
+      fields[id].value = read(id) ? '' : '1';
+      calculate();
+    });
   });
   editCarryover.addEventListener('click', () => {
     if (ready) openAdjustment();
@@ -459,7 +473,10 @@
   partIds.forEach((id, index) => {
     const label = document.createElement('label'), select = document.createElement('select');
     label.append(document.createTextNode(['使用日数', 'AM半休', 'PM半休', '使用時間', '使用分'][index]));
-    select.id = `entry-part-${index}`; select.innerHTML = el(id).innerHTML; label.append(select); el('entry-parts').append(label);
+    select.id = `entry-part-${index}`;
+    if (index === 1 || index === 2) select.replaceChildren(new Option('', ''), ...Array.from({ length: 5 }, (_, i) => new Option(String(i + 1))));
+    else select.innerHTML = el(id).innerHTML;
+    label.append(select); el('entry-parts').append(label);
   });
   function openEntry(record) {
     pendingEntry = { id: record.id, revision: ledger.revision };
