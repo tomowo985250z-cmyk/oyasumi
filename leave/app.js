@@ -131,6 +131,12 @@
     const minutes = partsMinutes(parts);
     if (!minutes) return;
     pendingRecord = { id: crypto.randomUUID(), revision: ledger.revision, parts, minutes };
+    el('time-position').value = 'last';
+    const time = (+parts[3] || 0) * 60 + (+parts[4] || 0);
+    el('time-placement').hidden = !(+parts[0] && time);
+    el('time-position').querySelector('[value="both"]').disabled = time < 30;
+    el('first-time').replaceChildren(...Array.from({ length: Math.max(0, time / 15 - 1) }, (_, index) => new Option(`${Math.floor((index + 1) * 15 / 60)}時間${(index + 1) * 15 % 60}分`, String((index + 1) * 15))));
+    el('first-time').value = String(Math.floor(time / 30) * 15);
     el('record-start').value = el('record-end').value = today();
     el('record-total').textContent = `取得量の合計：${format(minutes)}`;
     el('record-error').textContent = '';
@@ -268,9 +274,57 @@
     return days;
   }
   function selectedDates() { return [...el('record-dates').querySelectorAll('input:checked')].map(input => input.value); }
-  function dateSelectionError(dates) {
-    const days = Number(pendingRecord.parts[0]);
-    return !dates.length ? '取得日を1日以上選択してください。' : days > 0 && dates.length !== days ? `選択日数（${dates.length}日）を使用日数（${days}日）に合わせてください。` : dates.length > pendingRecord.minutes / 15 ? '取得量に対して日付が多すぎます。日付を減らしてください。' : '';
+  const workingDay = date => date.getDay() !== 0 && date.getDay() !== 6 && !holidays(date.getFullYear()).has(localDate(date));
+  function dailyAllocation(parts, position, firstTime) {
+    const [days, am, pm, hours, minutes] = parts.map(part => Number(part) || 0), time = hours * 60 + minutes;
+    const halves = Array.from({ length: Math.max(am, pm) }, (_, index) => [0, index < am ? 1 : 0, index < pm ? 1 : 0, 0, 0]);
+    const addTime = (slots, amount) => {
+      for (let index = 0; amount > 0; index++) {
+        if (!slots[index]) slots.push([0, 0, 0, 0, 0]);
+        const taken = Math.min(DAY - partsMinutes(slots[index]), amount), total = slots[index][3] * 60 + slots[index][4] + taken;
+        slots[index][3] = Math.floor(total / 60); slots[index][4] = total % 60; amount -= taken;
+      }
+      return slots;
+    };
+    const full = Array.from({ length: days }, () => [1, 0, 0, 0, 0]);
+    let slots;
+    const timeLast = (slots, first = false) => slots.sort((a, b) => (Number(!!(a[3] || a[4])) - Number(!!(b[3] || b[4]))) * (first ? -1 : 1));
+    if (days && time && position === 'both') slots = [...addTime([], firstTime), ...full, ...timeLast(addTime(halves, time - firstTime))];
+    else {
+      const partial = addTime(halves, time);
+      if (days && time) timeLast(partial, position === 'first');
+      slots = days && time && position === 'first' ? [...partial, ...full] : [...full, ...partial];
+    }
+    return slots.map(parts => ({ parts: emptyParts(parts.map(String)), minutes: partsMinutes(parts) }));
+  }
+  function recordAllocation() {
+    return dailyAllocation(pendingRecord.parts, el('time-position').value, Number(el('first-time').value));
+  }
+  function continuousDates(dates) {
+    const selected = new Set(dates), sorted = [...selected].sort();
+    if (selected.size !== dates.length) return false;
+    if (!sorted.length) return true;
+    for (const date = new Date(sorted[0] + 'T12:00:00'); localDate(date) <= sorted.at(-1); date.setDate(date.getDate() + 1)) {
+      if (workingDay(date) && !selected.has(localDate(date))) return false;
+    }
+    return true;
+  }
+  function dailyUsageError(records, dates) {
+    for (const date of dates) {
+      const daily = records.filter(record => record.kind === 'usage' && record.date === date);
+      if (daily.reduce((total, record) => total + record.minutes, 0) > DAY) return `${date}の取得量が1日465分を超えています。`;
+      if ([1, 2].some(index => daily.reduce((total, record) => total + (+record.parts?.[index] || 0), 0) > 1)) return `${date}の同じ半休区分は1回までです。`;
+    }
+    return '';
+  }
+  function dateSelectionError(dates, allocation) {
+    if (!dates.length) return '取得日を1日以上選択してください。';
+    if (dates.length !== allocation.length) return `選択日数（${dates.length}日）を必要日数（${allocation.length}日）に合わせてください。`;
+    if (allocation.some(day => !Number.isInteger(day.minutes) || day.minutes <= 0 || day.minutes > DAY || day.minutes % 15) || allocation.reduce((total, day) => total + day.minutes, 0) !== pendingRecord.minutes) return '日別の取得量と合計を確認してください。';
+    const time = (+pendingRecord.parts[3] || 0) * 60 + (+pendingRecord.parts[4] || 0);
+    if (+pendingRecord.parts[0] && time && el('time-position').value === 'both' && !(+el('first-time').value > 0 && +el('first-time').value < time)) return '初日と最終日に15分以上ずつ振り分けてください。';
+    if (!continuousDates(dates)) return '平日を飛ばす取得は、別の取得記録として保存してください。';
+    return dailyUsageError([...ledger.records, ...dates.map((date, index) => ({ ...allocation[index], kind: 'usage', date }))], dates);
   }
   function renderDates() {
     const list = el('record-dates'), start = el('record-start').value, end = el('record-end').value;
@@ -281,7 +335,7 @@
       if (count >= 366) { list.replaceChildren(); el('record-error').textContent = '日付の範囲は366日以内で選択してください。'; return; }
       const label = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span'), amount = document.createElement('strong');
       const holiday = holidays(date.getFullYear()).has(localDate(date)), weekday = date.getDay();
-      input.type = 'checkbox'; input.value = localDate(date); input.checked = weekday !== 0 && weekday !== 6 && !holiday;
+      input.type = 'checkbox'; input.value = localDate(date); input.checked = workingDay(date);
       if (holiday || weekday === 0) label.className = 'date-holiday';
       else if (weekday === 6) label.className = 'date-saturday';
       text.textContent = `${input.value}（${['日', '月', '火', '水', '木', '金', '土'][date.getDay()]}）`;
@@ -291,14 +345,17 @@
   }
   function updateAllocation() {
     if (!pendingRecord) return;
-    const dates = selectedDates(), units = pendingRecord.minutes / 15;
-    el('record-total').textContent = `合計：${format(pendingRecord.minutes)} ／ 選択：${dates.length}日`;
-    el('record-error').textContent = dateSelectionError(dates);
+    const dates = selectedDates(), allocation = recordAllocation();
+    el('time-split').hidden = el('time-placement').hidden || el('time-position').value !== 'both';
+    const time = (+pendingRecord.parts[3] || 0) * 60 + (+pendingRecord.parts[4] || 0) - Number(el('first-time').value);
+    el('last-time').textContent = `最終日：${Math.floor(time / 60)}時間${time % 60}分`;
+    el('record-total').textContent = `合計：${format(pendingRecord.minutes)} ／ 必要：${allocation.length}日・選択：${dates.length}日`;
+    el('record-error').textContent = dateSelectionError(dates, allocation);
     let index = 0;
     for (const label of el('record-dates').children) {
       const selected = label.querySelector('input').checked;
-      const minutes = selected && dates.length ? (Math.floor(units / dates.length) + (index++ < units % dates.length ? 1 : 0)) * 15 : 0;
-      label.querySelector('strong').textContent = selected ? format(minutes) : '除外';
+      const day = selected ? allocation[index++] : null;
+      label.querySelector('strong').textContent = selected ? (day ? format(day.minutes) : '配分なし') : '除外';
     }
   }
   function updateEndDate() {
@@ -306,9 +363,9 @@
     el('record-end').min = dateValid(start) ? start : '';
     if (pendingRecord && dateValid(start)) {
       const date = new Date(start + 'T12:00:00');
-      let days = Number(pendingRecord.parts[0]) || 1;
+      let days = recordAllocation().length;
       while (true) {
-        if (date.getDay() !== 0 && date.getDay() !== 6 && !holidays(date.getFullYear()).has(localDate(date)) && --days === 0) break;
+        if (workingDay(date) && --days === 0) break;
         date.setDate(date.getDate() + 1);
       }
       el('record-end').value = localDate(date);
@@ -316,19 +373,22 @@
     renderDates();
   }
   el('record-start').addEventListener('change', updateEndDate);
+  el('time-position').addEventListener('change', updateEndDate);
+  el('first-time').addEventListener('change', updateEndDate);
   el('record-end').addEventListener('change', renderDates);
   el('record-dates').addEventListener('change', updateAllocation);
   el('record-form').addEventListener('submit', event => submitDialog(event, 'record-error', async () => {
     if (!pendingRecord) return;
-    const context = pendingRecord, dates = selectedDates(), units = context.minutes / 15;
-    const error = dateSelectionError(dates);
+    const context = pendingRecord, dates = selectedDates(), allocation = recordAllocation();
+    const error = dateSelectionError(dates, allocation);
     if (error) throw new Error(error);
     await transaction(context.revision, book => {
       if (pendingRecord !== context) throw new Error('保存をキャンセルしました。');
       dates.forEach((date, index) => {
-        const minutes = (Math.floor(units / dates.length) + (index < units % dates.length ? 1 : 0)) * 15;
-        insertRecord(book, { id: `${context.id}-${index}`, group: context.id, kind: 'usage', date, minutes, parts: dates.length === 1 ? context.parts : emptyParts(normalParts(minutes)) });
+        insertRecord(book, { id: `${context.id}-${index}`, group: context.id, kind: 'usage', date, ...allocation[index] });
       });
+      const error = dailyUsageError(book.records, dates);
+      if (error) throw new Error(error);
     }, true);
     pendingRecord = null;
     el('record-dialog').close(); showSavedMessage();
@@ -381,12 +441,15 @@
   el('entry-form').addEventListener('submit', event => submitDialog(event, 'entry-error', async () => {
     if (!pendingEntry) return;
     const context = pendingEntry, date = el('entry-date').value, parts = partIds.map((id, index) => el(`entry-part-${index}`).value), minutes = partsMinutes(parts);
-    if (!dateValid(date) || !Number.isInteger(minutes) || minutes <= 0 || minutes % 15) throw new Error('取得日と取得量を確認してください。');
+    if (!dateValid(date) || !Number.isInteger(minutes) || minutes <= 0 || minutes > DAY || minutes % 15 || +parts[1] > 1 || +parts[2] > 1) throw new Error('取得日と取得量を確認してください。1日465分以内・同じ半休区分は1回までです。');
     await transaction(context.revision, book => {
       if (pendingEntry !== context) throw new Error('保存をキャンセルしました。');
       const record = book.records.find(item => item.id === context.id && item.kind === 'usage');
       if (!record) throw new Error('記録が見つかりません。');
       Object.assign(record, { date, parts, minutes });
+      const error = dailyUsageError(book.records, [date]);
+      if (error) throw new Error(error);
+      if (record.group && !continuousDates(book.records.filter(item => item.kind === 'usage' && item.group === record.group).map(item => item.date))) throw new Error('平日を飛ばす取得は、別の取得記録として保存してください。');
     });
     pendingEntry = null; el('entry-dialog').close(); showSavedMessage();
   }));
@@ -397,7 +460,15 @@
       if (pendingDelete !== context) throw new Error('削除をキャンセルしました。');
       const index = book.records.findIndex(record => record.id === context.id && record.kind !== 'annual');
       if (index < 0) throw new Error('記録が見つかりません。');
-      book.records.splice(index, 1);
+      const [removed] = book.records.splice(index, 1);
+      if (removed.group) {
+        const siblings = book.records.filter(record => record.kind === 'usage' && record.group === removed.group).sort((a, b) => a.date.localeCompare(b.date));
+        let previous = null, group = removed.group;
+        for (const record of siblings) {
+          if (previous && !continuousDates([previous, record.date])) group = crypto.randomUUID();
+          record.group = group; previous = record.date;
+        }
+      }
     });
     pendingDelete = null; el('delete-dialog').close();
   }));
@@ -421,21 +492,20 @@
     const records = ledger.records.filter(record => fiscalYear(record.date) === Number(yearSelect.value) && (!el('history-month').value || record.date.slice(5, 7) === el('history-month').value));
     const list = el('history-list'); list.replaceChildren();
     if (!records.length) { const p = document.createElement('p'); p.textContent = 'この期間の履歴はありません。'; list.append(p); return; }
-    const months = new Map();
+    const months = new Map(), groups = new Map();
     for (const record of records) {
-      const month = record.date.slice(0, 7);
+      const key = record.kind === 'usage' ? record.group || record.id : record.id;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(record);
+    }
+    for (const group of groups.values()) {
+      const month = group[0].date.slice(0, 7);
       if (!months.has(month)) months.set(month, []);
-      months.get(month).push(record);
+      months.get(month).push(group);
     }
     for (const [month, monthlyRecords] of months) {
       const heading = document.createElement('h3'); heading.textContent = month.replace('-', '年') + '月'; list.append(heading);
-      const groups = new Map();
-      for (const record of monthlyRecords) {
-        const key = record.kind === 'usage' ? record.group || record.id : record.id;
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(record);
-      }
-      for (const records of groups.values()) {
+      for (const records of monthlyRecords) {
         let container = list;
         if (records.length > 1) {
           const details = document.createElement('details'), summary = document.createElement('summary');

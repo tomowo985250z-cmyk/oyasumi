@@ -106,6 +106,8 @@ dialog input, dialog select { width: 100%; min-width: 0; min-height: 42px; paddi
 .dialog-list .date-saturday > span { color: #175cd3; }
 .dialog-list .date-holiday > span { color: #b42318; }
 .dialog-note { color: #475467; font-size: .8rem; }
+#time-placement, #time-split label { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+#time-split p { margin-top: 4px; }
 .dialog-error { min-height: 1.2em; color: #b42318; font-size: .85rem; }
 .dialog-actions button { flex: 1; min-width: 0; min-height: 44px; padding: 8px; font-size: 1rem; }
 .dialog-actions { position: sticky; bottom: 0; padding-top: 6px; background: #fff; }
