@@ -5,12 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>年次休暇計算機</title>
-  <link rel="stylesheet" href="style.css?v=calendar-selection-20261222-2">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (() => {
+      let appearance = 'auto';
+      try { const saved = localStorage.getItem('oyasumi:leave-appearance:v1'); if (['auto', 'light', 'dark'].includes(saved)) appearance = saved; } catch {}
+      const root = document.documentElement, dark = appearance === 'dark' || (appearance === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.appearance = appearance; root.dataset.theme = dark ? 'dark' : 'light';
+      root.style.colorScheme = root.dataset.theme; root.style.backgroundColor = dark ? '#293D35' : '#f5f7fb';
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=appearance-20261222">
 </head>
 <body>
   <main class="wrap">
     <section class="result" aria-live="polite">
-      <p class="eyebrow">年次休暇の残数</p>
+      <p class="eyebrow">年次休暇の残数<button type="button" class="appearance-toggle" aria-label="外観設定" aria-haspopup="dialog">⚙</button></p>
       <button type="button" id="open-comp" class="view-link mode-link">代休</button>
       <button type="button" id="open-history" class="view-link">履歴 ›</button>
       <h1 id="remaining">—</h1>
@@ -45,7 +55,7 @@
   </main>
   <main id="comp-view" class="wrap" hidden>
     <section id="comp-result" class="result" aria-live="polite">
-      <p class="eyebrow">代休の残数</p>
+      <p class="eyebrow">代休の残数<button type="button" class="appearance-toggle" aria-label="外観設定" aria-haspopup="dialog">⚙</button></p>
       <button type="button" id="open-annual" class="view-link mode-link">年休</button>
       <button type="button" id="comp-history" class="view-link">履歴 ›</button>
       <h1 id="comp-remaining">0日</h1>
@@ -131,6 +141,7 @@
     <div class="dialog-actions"><button type="button" data-close>閉じる</button><button type="button" id="calendar-apply">この日を選択</button></div>
     </div>
   </dialog>
-  <script src="app.js?v=calendar-selection-20261222-2"></script>
+  <dialog id="appearance-dialog" aria-labelledby="appearance-title"><h2 id="appearance-title">外観設定</h2><div class="appearance-options"><button type="button" data-appearance="auto">自動</button><button type="button" data-appearance="light">ライト</button><button type="button" data-appearance="dark">ダーク</button></div><div class="dialog-actions"><button type="button" data-close>閉じる</button></div></dialog>
+  <script src="app.js?v=appearance-20261222"></script>
 </body>
 </html>

@@ -3,6 +3,22 @@
   const ids = ['initial-days', 'initial-hours', 'initial-minutes', 'used-days', 'am-half', 'pm-half', 'used-minutes'];
   const form = document.querySelector('#leave-form'), remaining = document.querySelector('#remaining'), result = document.querySelector('.result');
   const viewport = window.visualViewport, root = document.documentElement;
+  const appearanceKey = 'oyasumi:leave-appearance:v1', appearanceMedia = matchMedia('(prefers-color-scheme: dark)');
+  function applyAppearance() {
+    const appearance = root.dataset.appearance || 'auto';
+    root.dataset.theme = appearance === 'dark' || (appearance === 'auto' && appearanceMedia.matches) ? 'dark' : 'light';
+    root.style.colorScheme = root.dataset.theme; root.style.backgroundColor = '';
+    for (const button of document.querySelectorAll('#appearance-dialog [data-appearance]')) button.setAttribute('aria-pressed', String(button.dataset.appearance === appearance));
+  }
+  for (const button of document.querySelectorAll('.appearance-toggle')) button.addEventListener('click', () => { applyAppearance(); document.querySelector('#appearance-dialog').showModal(); });
+  for (const button of document.querySelectorAll('#appearance-dialog [data-appearance]')) button.addEventListener('click', () => {
+    root.dataset.appearance = button.dataset.appearance;
+    try { localStorage.setItem(appearanceKey, root.dataset.appearance); } catch {}
+    applyAppearance();
+  });
+  appearanceMedia.addEventListener('change', applyAppearance);
+  window.addEventListener('storage', event => { if (event.key === appearanceKey) { root.dataset.appearance = ['light', 'dark'].includes(event.newValue) ? event.newValue : 'auto'; applyAppearance(); } });
+  applyAppearance();
   const detail = document.querySelector('#remaining-minutes'), warning = document.querySelector('#warning');
   const preUsageBalance = document.querySelector('#pre-usage-balance');
   const usageSummary = document.querySelector('#usage-summary'), saveChanges = document.querySelector('#save-changes');
