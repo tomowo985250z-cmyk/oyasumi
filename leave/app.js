@@ -621,7 +621,10 @@
     return balance;
   }
   function compAllocation() {
-    return dailyAllocation([el('comp-days').value, el('comp-am').value, el('comp-pm').value, '', ''], 'last', 0).map(day => ({ units: +day.parts[0] || (+day.parts[1] && +day.parts[2]) ? 2 : 1, slot: +day.parts[0] || (+day.parts[1] && +day.parts[2]) ? 'full' : +day.parts[1] ? 'am' : 'pm' }));
+    return [
+      ...Array.from({ length: Number(el('comp-days').value) || 0 }, () => ({ units: 2, slot: 'full' })),
+      ...['am', 'pm'].filter(slot => Number(el(`comp-${slot}`).value) > 0).map(slot => ({ units: 1, slot }))
+    ];
   }
   function compRender(clear = false) {
     if (clear) for (const id of ['comp-days', 'comp-am', 'comp-pm']) el(id).value = '';
