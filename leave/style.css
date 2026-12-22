@@ -77,22 +77,23 @@ button { width: 100%; min-height: 58px; margin: 0; padding: 14px; border: 1px so
   #usage-section select { font-size: 1.35rem; }
 }
 .wrap, #history-view, #history-list { touch-action: pan-y; }
-.swipe-view { position: fixed; inset: 0; transform: translate3d(var(--swipe-x, 0px), 0, 0); will-change: transform; }
-.swipe-view.swipe-settle { transition: transform 160ms cubic-bezier(.2, .8, .2, 1); }
-@media (prefers-reduced-motion: reduce) { .swipe-view.swipe-settle { transition: none; } }
-.view-link { position: absolute; top: 5px; right: 8px; width: auto; min-height: 28px; padding: 2px 6px; border: 0; background: transparent; font-size: .7rem; }
+.view-link { position: absolute; top: 5px; right: 8px; width: auto; min-width: 64px; min-height: 44px; padding: 6px 10px; border: 0; background: #1570ef; color: #fff; font-size: 1rem; }
+.result .eyebrow { min-height: 28px; padding-right: 68px; }
+button, select, summary { touch-action: manipulation; }
 #history-view { position: fixed; inset: 0; width: min(680px, 100%); margin: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
 #history-view header, .history-filters, .history-actions, .dialog-actions { display: flex; align-items: center; gap: 8px; }
 #history-view h2, dialog h2 { margin: 0; font-size: 1.25rem; }
-#back-calculator { width: auto; min-height: 40px; padding: 6px 10px; font-size: 1rem; }
+#back-calculator { width: auto; min-height: 44px; padding: 6px 10px; background: #1570ef; border-color: #1570ef; color: #fff; font-size: 1rem; }
+#history-view header { flex-wrap: wrap; }
+#history-view h2 { flex: 1; white-space: nowrap; }
 .history-filters label { flex: 1; min-width: 0; min-height: 0; font-size: 1rem; white-space: nowrap; }
-.history-filters select { width: 100%; min-height: 42px; padding: 4px; font-size: 1rem; }
+.history-filters select { width: 100%; min-height: 44px; padding: 4px; font-size: 1rem; }
 #history-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid #c8d3e5; border-radius: 12px; padding: 10px; }
 #history-list h3 { margin: 8px 0; font-size: 1.1rem; }
 #history-list article { padding: 10px 0; border-bottom: 1px solid #e4e7ec; font-size: .85rem; overflow-wrap: anywhere; }
 #history-list p { margin: 6px 0; }
-#history-list summary { padding: 10px 0; font-size: .95rem; font-weight: 700; cursor: pointer; }
-.history-actions button { width: auto; min-height: 36px; padding: 4px 16px; font-size: .9rem; }
+#history-list summary { padding: 10px 0; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.history-actions button { width: auto; min-height: 44px; padding: 4px 16px; font-size: .9rem; }
 dialog { width: min(620px, calc(100% - 20px)); max-height: calc(100dvh - 20px); padding: 14px; border: 1px solid #98a2b3; border-radius: 14px; color: #172033; overflow-y: auto; overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(23 32 51 / 45%); }
 dialog form { display: grid; min-width: 0; gap: 10px; }
@@ -116,20 +117,20 @@ dialog input, dialog select { width: 100%; min-width: 0; min-height: 42px; paddi
 .dialog-actions { position: sticky; bottom: 0; padding-top: 6px; background: #fff; }
 .dialog-actions button[type="submit"] { background: #1570ef; border-color: #1570ef; color: #fff; }
 button:disabled { opacity: .6; }
-#history-calendar { width: auto; min-height: 36px; padding: 4px 8px; margin-left: auto; font-size: .8rem; }
+#history-calendar { width: auto; min-height: 44px; padding: 4px 8px; margin-left: auto; font-size: .8rem; }
 #history-list summary > span { display: inline; }
-#history-list summary > small { display: block; margin-top: 5px; font-size: .85rem; }
+#history-list summary > small { display: block; margin-top: 5px; font-size: 1rem; }
 #history-list .record-meta { color: #475467; font-size: .72rem; font-weight: 400; }
-#select-calendar-dates { min-height: 42px; padding: 6px; font-size: .95rem; }
+#select-calendar-dates { min-height: 44px; padding: 6px; font-size: .95rem; }
 input[aria-haspopup="dialog"] { cursor: pointer; }
 #calendar-dialog { width: min(620px, calc(100% - 20px)); }
-.calendar-nav { display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 5px; margin: 10px 0; }
-.calendar-nav button, .calendar-nav select { min-width: 0; min-height: 38px; padding: 3px; font-size: 1rem; }
+.calendar-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 5px; margin: 10px 0; }
+.calendar-nav button, .calendar-nav select { min-width: 0; min-height: 44px; padding: 3px; font-size: 1rem; }
 .calendar-legend { display: flex; justify-content: center; gap: 12px; padding: 4px 0 8px; }
-.calendar-legend span { font-size: .75rem; font-weight: 700; }
-.calendar-legend span:nth-child(1) { color: #067647; }
-.calendar-legend span:nth-child(2) { color: #175cd3; }
-.calendar-legend span:nth-child(3) { color: #b54708; }
+.calendar-legend span { padding: 4px 6px; border-radius: 5px; font-size: .75rem; font-weight: 700; }
+.calendar-legend span:nth-child(1) { color: #067647; background: #d1fadf; }
+.calendar-legend span:nth-child(2) { color: #175cd3; background: #d1e9ff; }
+.calendar-legend span:nth-child(3) { color: #b54708; background: #fedf89; }
 .calendar-week, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .calendar-week { padding: 5px 0; text-align: center; font-size: .8rem; }
 .calendar-week span:first-child, .calendar-day[data-holiday="true"] > span { color: #b42318; }
@@ -142,7 +143,7 @@ input[aria-haspopup="dialog"] { cursor: pointer; }
 .calendar-day[data-status="past"] { background: #d1fadf; }
 .calendar-day[data-status="future"] { background: #d1e9ff; }
 .calendar-day[data-selected="true"] { background: #fedf89; }
-.calendar-day[aria-current="date"] > span { text-decoration: underline; text-underline-offset: 3px; }
+.calendar-day[aria-current="date"] > span { min-width: 28px; border-radius: 14px; background: #172033; color: #fff; font-weight: 800; }
 .calendar-day[aria-pressed="true"] { border-color: #b54708; box-shadow: inset 0 0 0 1px #b54708; }
 #calendar-details { margin-top: 10px; overflow-wrap: anywhere; }
 #calendar-details h3 { margin: 0 0 5px; font-size: 1rem; }

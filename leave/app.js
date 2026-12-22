@@ -18,8 +18,13 @@
   const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
   let carryoverConfigured = false;
   let ledger, ready = false, pendingRecord = null, pendingAdjustment = null, pendingEntry = null, pendingDelete = null;
+  let resultHeight = 0;
   const syncResultHeight = () => {
-    root.style.setProperty('--result-height', `${result.getBoundingClientRect().height}px`);
+    const height = result.getBoundingClientRect().height;
+    if (height && height !== resultHeight) {
+      root.style.setProperty('--result-height', `${height}px`);
+      resultHeight = height;
+    }
   };
   let viewportTop = '', viewportFrame = 0;
   const syncViewportPosition = () => {
@@ -649,71 +654,14 @@
   el('calendar-prev').addEventListener('click', () => moveCalendar(-1)); el('calendar-next').addEventListener('click', () => moveCalendar(1));
   el('calendar-year').addEventListener('change', event => { calendarYear = Number(event.target.value); renderCalendar(); });
   el('calendar-month').addEventListener('change', event => { calendarMonth = Number(event.target.value); renderCalendar(); });
-  const swipeViews = [document.querySelector('.wrap'), el('history-view')];
-  let gesture = null, wheelBusy = false, swipeFrame = 0, swipeTimer = 0;
-  function clearSwipe(show = gesture?.fromHistory) {
-    if (!gesture) return;
-    gesture = null; cancelAnimationFrame(swipeFrame); swipeFrame = 0; clearTimeout(swipeTimer);
-    swipeViews.forEach(view => { view.classList.remove('swipe-view', 'swipe-settle'); view.style.removeProperty('--swipe-x'); });
-    swipeViews[0].hidden = show; swipeViews[1].hidden = !show;
-    if (!show) syncResultHeight();
-  }
   function showHistory(show) {
     if (!ready || document.querySelector('dialog[open]')) return;
-    clearSwipe(show);
     document.querySelector('.wrap').hidden = show; el('history-view').hidden = !show;
-    if (show) { renderHistory(); refresh(); }
+    if (show) refresh();
     else { syncResultHeight(); calculate(); }
   }
   el('open-history').addEventListener('click', () => showHistory(true));
   el('back-calculator').addEventListener('click', () => showHistory(false));
-  document.addEventListener('focusin', event => { if (event.target instanceof HTMLSelectElement) wheelBusy = true; });
-  document.addEventListener('focusout', event => { if (event.target instanceof HTMLSelectElement) wheelBusy = false; });
-  document.addEventListener('change', () => { wheelBusy = false; });
-  document.addEventListener('pointerdown', event => {
-    if (!event.isPrimary) { clearSwipe(); return; }
-    if (gesture) clearSwipe(gesture.settling ? gesture.toHistory : gesture.fromHistory);
-    if (!ready || event.pointerType === 'mouse' || document.querySelector('dialog[open]') || event.target.closest('input, select, textarea, label, button, dialog, summary, a, [contenteditable]')) return;
-    if (wheelBusy) { document.activeElement?.blur(); return; }
-    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, fromHistory: !swipeViews[1].hidden, locked: false, width: root.clientWidth };
-  }, { passive: true });
-  function moveSwipe(state, dx) {
-    const current = swipeViews[state.fromHistory ? 1 : 0], next = swipeViews[state.fromHistory ? 0 : 1];
-    current.style.setProperty('--swipe-x', `${dx}px`);
-    next.style.setProperty('--swipe-x', `${dx + (state.fromHistory ? -state.width : state.width)}px`);
-  }
-  document.addEventListener('pointermove', event => {
-    const state = gesture;
-    if (!state || state.settling || event.pointerId !== state.id) return;
-    const dx = event.clientX - state.x, dy = event.clientY - state.y;
-    if (!state.locked) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
-      if (Math.abs(dx) <= Math.abs(dy) * 1.5 || dx * (state.fromHistory ? 1 : -1) <= 0) { clearSwipe(); return; }
-      state.locked = true;
-      swipeViews.forEach(view => { view.hidden = false; view.classList.add('swipe-view'); });
-      syncResultHeight(); moveSwipe(state, 0);
-    }
-    state.dx = state.fromHistory ? Math.max(0, Math.min(dx, state.width)) : Math.min(0, Math.max(dx, -state.width));
-    if (!swipeFrame) swipeFrame = requestAnimationFrame(() => { swipeFrame = 0; if (gesture === state) moveSwipe(state, state.dx); });
-  }, { passive: true });
-  document.addEventListener('pointerup', event => {
-    const state = gesture;
-    if (!state || event.pointerId !== state.id || state.settling) return;
-    if (!state.locked || wheelBusy || document.querySelector('dialog[open]')) { clearSwipe(); return; }
-    const dx = event.clientX - state.x, dy = event.clientY - state.y;
-    const commit = dx * (state.fromHistory ? 1 : -1) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.5;
-    state.toHistory = commit ? !state.fromHistory : state.fromHistory; state.settling = true;
-    cancelAnimationFrame(swipeFrame); swipeFrame = 0;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { showHistory(state.toHistory); return; }
-    moveSwipe(state, state.dx);
-    swipeViews.forEach(view => view.classList.add('swipe-settle'));
-    swipeFrame = requestAnimationFrame(() => { swipeFrame = 0; if (gesture === state) moveSwipe(state, commit ? (state.fromHistory ? state.width : -state.width) : 0); });
-    swipeTimer = setTimeout(() => { if (gesture === state) showHistory(state.toHistory); }, 190);
-  }, { passive: true });
-  document.addEventListener('pointercancel', () => clearSwipe());
-  window.addEventListener('resize', () => clearSwipe(gesture?.settling ? gesture.toHistory : gesture?.fromHistory));
-  window.addEventListener('blur', () => clearSwipe(gesture?.settling ? gesture.toHistory : gesture?.fromHistory));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clearSwipe(); });
   window.addEventListener('storage', event => { if (event.key === KEY) refresh(); });
   window.addEventListener('focus', refresh);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
