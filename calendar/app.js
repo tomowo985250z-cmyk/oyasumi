@@ -11,7 +11,7 @@
   const today = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
   const monday = s => addDays(s, -(dateOf(s).getDay() + 6) % 7);
   const empty = () => ({ version: 1, settings: { eventCount: 7, fontSize: 11, appearance: 'auto' }, events: [] });
-  let state = empty(), selectedDate = '', selectedId = '', draft = null, clipboard = null, firstWeek = addDays(monday(today()), -26 * 7), weekCount = 79, frame = 0, gesture = null, drag = null, dragFrame = 0, suppressClickUntil = 0, messageTimer;
+  let state = empty(), selectedDate = '', selectedId = '', draft = null, clipboard = null, firstWeek = addDays(monday(today()), -26 * 7), weekCount = 79, frame = 0, gesture = null, drag = null, dragFrame = 0, suppressClickUntil = 0, messageTimer, undoState = null, undoTimer;
   function validate(data) {
     if (!data || data.version !== 1 || !data.settings || !Array.isArray(data.events) || data.events.length > 20000) throw new Error('バックアップの形式を確認してください。');
     const { eventCount, fontSize, appearance = 'auto' } = data.settings; if (!['auto', 'light', 'dark'].includes(appearance)) throw new Error('外観設定を確認してください。');
@@ -22,9 +22,24 @@
     });
     return { version: 1, settings: { eventCount, fontSize, appearance }, events };
   }
-  function notify(text) { clearTimeout(messageTimer); $('message').textContent = text; $('message').hidden = false; messageTimer = setTimeout(() => { $('message').hidden = true; }, 4000); }
+  function notify(text) { clearTimeout(messageTimer); $('message').textContent = text; $('message').hidden = false; positionUndo(); messageTimer = setTimeout(() => { $('message').hidden = true; }, 4000); }
   try { const saved = localStorage.getItem(KEY); if (saved) state = validate(JSON.parse(saved)); } catch { notify('保存データを読み込めません。元のデータは保持しています。'); }
-  function commit(next) { try { localStorage.setItem(KEY, JSON.stringify(next)); state = next; return true; } catch { notify('保存できませんでした。端末の空き容量を確認してください。'); return false; } }
+  function commit(next, undoable = false) { try { const before = state.events, changed = JSON.stringify(before) !== JSON.stringify(next.events); localStorage.setItem(KEY, JSON.stringify(next)); state = next; if (changed) { clearUndo(); if (undoable) { undoState = { events: structuredClone(before), after: JSON.stringify(next.events), expires: performance.now() + 5000 }; $('undo').hidden = false; positionUndo(); undoTimer = setTimeout(clearUndo, 5000); } } return true; } catch { notify('保存できませんでした。端末の空き容量を確認してください。'); return false; } }
+  function clearUndo() { clearTimeout(undoTimer); undoState = null; $('undo').hidden = true; }
+  function positionUndo() {
+    if ($('undo').hidden) return;
+    const controls = ['add', 'paste', 'cancel-copy', 'event-actions', 'message'].map($).filter(element => !element.hidden);
+    $('undo').style.bottom = Math.max(8, ...controls.map(element => window.innerHeight - element.getBoundingClientRect().top + 8)) + 'px';
+  }
+  window.addEventListener('resize', positionUndo);
+  $('undo').addEventListener('click', () => {
+    if (!undoState || performance.now() > undoState.expires) { clearUndo(); return; }
+    try {
+      const current = validate(JSON.parse(localStorage.getItem(KEY)));
+      if (JSON.stringify(current.events) !== undoState.after) { clearUndo(); notify('\u4fdd\u5b58\u5185\u5bb9\u304c\u5909\u66f4\u3055\u308c\u305f\u305f\u3081\u3001\u5143\u306b\u623b\u305b\u307e\u305b\u3093\u3002'); return; }
+      if (commit({ ...current, events: undoState.events })) { suppressClickUntil = 0; selectedId = ''; selectedDate = ''; applySettings(); render(); }
+    } catch { notify('\u5143\u306b\u623b\u305b\u307e\u305b\u3093\u3067\u3057\u305f\u3002'); }
+  });
   const holidayYears = new Map();
   function holidays(year) {
     if (holidayYears.has(year)) return holidayYears.get(year);
@@ -116,7 +131,7 @@
     if (anchor?.isConnected) calendar.scrollTop += anchor.getBoundingClientRect().top - top;
   }
   calendar.addEventListener('scroll', () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; if (!drag) extend(); updateMonth(); }); }, { passive: true });
-  function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('add').hidden = !!event; $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; }
+  function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('add').hidden = !!event; $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); positionUndo(); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; }
   function selectEvent(id, date) { const event = state.events.find(e => e.id === id); if (!event) return; selectedId = id; selectedDate = validDate(date) && date >= event.start && date <= event.end ? date : event.start; render(); }
   weeks.addEventListener('click', event => {
     if (performance.now() < suppressClickUntil) return;
@@ -138,6 +153,30 @@
     if (!week || beforeNextMonth && week.offsetTop === 0) { firstWeek = addDays(start, -26 * 7); weekCount = 79; }
     render(false); calendar.scrollTop = weeks.querySelector(`[data-start="${start}"]`).offsetTop - (beforeNextMonth ? 1 : 0); updateMonth();
   });
+  function syncJumpWheel(wheel) {
+    const index = Math.max(0, Math.min(wheel.children.length - 1, Math.round(wheel.scrollTop / 44))), option = wheel.children[index];
+    wheel.querySelector('[aria-selected="true"]')?.setAttribute('aria-selected', 'false'); option.setAttribute('aria-selected', 'true'); wheel.setAttribute('aria-activedescendant', option.id);
+    return Number(option.dataset.value);
+  }
+  for (const [id, values, suffix] of [['jump-year', Array.from({ length: 251 }, (_, i) => 1900 + i), '\u5e74'], ['jump-month', Array.from({ length: 12 }, (_, i) => i + 1), '\u6708']]) {
+    const wheel = $(id);
+    for (const value of values) { const option = document.createElement('div'); option.id = id + '-' + value; option.dataset.value = value; option.setAttribute('role', 'option'); option.setAttribute('aria-selected', 'false'); option.textContent = value + suffix; wheel.append(option); }
+    wheel.addEventListener('scroll', () => syncJumpWheel(wheel), { passive: true });
+    wheel.addEventListener('click', event => { const option = event.target.closest('[role="option"]'); if (option) { wheel.scrollTop = [...wheel.children].indexOf(option) * 44; syncJumpWheel(wheel); } });
+    wheel.addEventListener('keydown', event => { const steps = { ArrowUp: -1, ArrowDown: 1, Home: -251, End: 251 }; if (event.key in steps) { event.preventDefault(); wheel.scrollTop += steps[event.key] * 44; syncJumpWheel(wheel); } });
+  }
+  function openMonthJump() {
+    finishDrag(true);
+    const parts = $('month-title').textContent.match(/^(\d+)\u5e74(\d+)\u6708/);
+    $('month-jump').showModal();
+    for (const [id, value] of [['jump-year', Number(parts[1])], ['jump-month', Number(parts[2])]]) { const wheel = $(id), index = [...wheel.children].findIndex(option => Number(option.dataset.value) === value); wheel.scrollTop = Math.max(0, index) * 44; syncJumpWheel(wheel); }
+  }
+  $('month-title').addEventListener('click', openMonthJump);
+  $('month-title').addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMonthJump(); } });
+  $('jump-form').addEventListener('submit', event => {
+    event.preventDefault(); const year = syncJumpWheel($('jump-year')), month = syncJumpWheel($('jump-month')), date = `${year}-${String(month).padStart(2, '0')}-01`;
+    selectedId = ''; selectedDate = date; firstWeek = addDays(monday(date), -26 * 7); weekCount = 79; $('month-jump').close(); render(false); calendar.scrollTop = weeks.querySelector(`[data-start="${monday(date)}"]`).offsetTop; updateMonth();
+  });
   $('add').addEventListener('click', () => openEditor());
   $('cancel-copy').addEventListener('click', () => { clipboard = null; updateActions(); });
   $('paste').addEventListener('click', () => {
@@ -145,11 +184,11 @@
     const end = addDays(selectedDate, diff(clipboard.end, clipboard.start));
     if (!validDate(end)) { notify('貼り付け先の期間を確認してください。'); return; }
     const next = structuredClone(state); next.events.push({ ...clipboard, id: crypto.randomUUID(), start: selectedDate, end, done: false, createdAt: Date.now() });
-    if (commit(next)) render();
+    if (commit(next, true)) render();
   });
-  $('event-form').addEventListener('submit', event => { event.preventDefault(); if (!draft) return; const title = $('event-title').value.trim(); if (!title) { $('editor-error').textContent = 'タイトルを入力してください。'; return; } const next = structuredClone(state), index = next.events.findIndex(e => e.id === draft.id), record = { ...draft, title }; if (index < 0) next.events.push(record); else next.events[index] = record; if (!commit(next)) return; selectedId = ''; draft = null; $('editor').close(); render(); });
+  $('event-form').addEventListener('submit', event => { event.preventDefault(); if (!draft) return; const title = $('event-title').value.trim(); if (!title) { $('editor-error').textContent = 'タイトルを入力してください。'; return; } const next = structuredClone(state), index = next.events.findIndex(e => e.id === draft.id), record = { ...draft, title }; if (index < 0) next.events.push(record); else next.events[index] = record; if (!commit(next, true)) return; selectedId = ''; draft = null; $('editor').close(); render(); });
   $('editor').addEventListener('close', () => { draft = null; clearRangePreview(); });
-  $('event-actions').addEventListener('click', event => { const action = event.target.closest('[data-action]')?.dataset.action, record = state.events.find(e => e.id === selectedId); if (!action || !record) return; if (action === 'edit') openEditor(record); else if (action === 'copy') { clipboard = structuredClone(record); selectedId = ''; selectedDate = ''; render(); } else if (action === 'close') { selectedId = ''; selectedDate = ''; render(); } else if (action === 'done') { const next = structuredClone(state); next.events.find(e => e.id === selectedId).done = !record.done; if (commit(next)) render(); } else if (action === 'delete' && confirm('この予定を削除しますか？')) { const next = structuredClone(state); next.events = next.events.filter(e => e.id !== selectedId); if (commit(next)) { selectedId = ''; render(); } } });
+  $('event-actions').addEventListener('click', event => { const action = event.target.closest('[data-action]')?.dataset.action, record = state.events.find(e => e.id === selectedId); if (!action || !record) return; if (action === 'edit') openEditor(record); else if (action === 'copy') { clipboard = structuredClone(record); selectedId = ''; selectedDate = ''; render(); } else if (action === 'close') { selectedId = ''; selectedDate = ''; render(); } else if (action === 'done') { const next = structuredClone(state); next.events.find(e => e.id === selectedId).done = !record.done; if (commit(next, true)) render(); } else if (action === 'delete' && confirm('この予定を削除しますか？')) { const next = structuredClone(state); next.events = next.events.filter(e => e.id !== selectedId); if (commit(next, true)) { selectedId = ''; render(); } } });
   $('open-settings').addEventListener('click', () => { cancelGesture(); $('settings').hidden = false; settingsStatus(''); });
   $('back').addEventListener('click', () => { $('settings').hidden = true; });
   for (const button of document.querySelectorAll('[data-setting]')) button.addEventListener('click', () => { const next = structuredClone(state), key = button.dataset.setting, value = next.settings[key] + Number(button.dataset.step); if (value < (key === 'eventCount' ? 1 : 9) || value > 20) return; const anchor = visibleWeek(), snapshot = anchor && { date: anchor.dataset.start, top: anchor.getBoundingClientRect().top }; next.settings[key] = value; if (commit(next)) { applySettings(); render(true, snapshot); } });
@@ -222,7 +261,7 @@
   function finishDrag(cancel = false) {
     if (!drag) { cancelGesture(); return; } const current = drag; drag = null; cancelAnimationFrame(dragFrame); current.preview.remove(); document.body.classList.remove('dragging'); suppressClickUntil = performance.now() + 450; cancelGesture();
     if (current.create) { clearRangePreview(); if (!cancel && validDate(current.start) && validDate(current.end)) { selectedId = ''; selectedDate = current.start; render(); showRangePreview(current.start, current.end); openEditor(null, current); } else render(); return; }
-    if (!cancel && validDate(current.start) && validDate(current.end)) { const next = structuredClone(state), record = next.events.find(e => e.id === current.id); if (record) { record.start = current.start; record.end = current.end; if (commit(next)) { selectedId = current.id; selectedDate = current.target || record.start; } } }
+    if (!cancel && validDate(current.start) && validDate(current.end)) { const next = structuredClone(state), record = next.events.find(e => e.id === current.id); if (record) { record.start = current.start; record.end = current.end; if (commit(next, true)) { selectedId = current.id; selectedDate = current.target || record.start; } } }
     render();
   }
   function trackMove(x, y, event) {
@@ -238,10 +277,10 @@
   document.addEventListener('pointermove', event => { if (event.pointerType !== 'touch' && gesture?.pointer === event.pointerId) trackMove(event.clientX, event.clientY, event); });
   document.addEventListener('pointerup', event => { if (event.pointerType !== 'touch' && gesture?.pointer === event.pointerId) finishDrag(); });
   document.addEventListener('pointercancel', event => { if (event.pointerType !== 'touch') finishDrag(true); });
-  document.addEventListener('click', event => { if (performance.now() < suppressClickUntil && !event.target.closest('dialog')) { event.preventDefault(); event.stopPropagation(); } }, true);
+  document.addEventListener('click', event => { if (performance.now() < suppressClickUntil && !event.target.closest('dialog,#undo')) { event.preventDefault(); event.stopPropagation(); } }, true);
   weeks.addEventListener('contextmenu', event => { if (event.target.closest('.event,.day')) event.preventDefault(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) finishDrag(true); else for (const day of weeks.querySelectorAll('.day')) { if (day.dataset.date === today()) day.setAttribute('aria-current', 'date'); else day.removeAttribute('aria-current'); } });
-  window.addEventListener('storage', event => { if (event.key !== KEY || drag || draft) return; try { state = event.newValue ? validate(JSON.parse(event.newValue)) : empty(); selectedId = ''; applySettings(); render(); } catch { notify('別画面の保存データを確認してください。'); } });
+  window.addEventListener('storage', event => { if (event.key !== KEY) return; clearUndo(); if (drag || draft) return; try { state = event.newValue ? validate(JSON.parse(event.newValue)) : empty(); selectedId = ''; applySettings(); render(); } catch { notify('別画面の保存データを確認してください。'); } });
   applySettings(); render(false); const initial = weeks.querySelector(`[data-start="${monday(today())}"]`); if (initial) calendar.scrollTop = initial.offsetTop - (addDays(initial.dataset.start, 6).slice(0, 7) !== today().slice(0, 7) ? 1 : 0); updateMonth();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
 })();

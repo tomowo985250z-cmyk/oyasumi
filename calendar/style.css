@@ -9,7 +9,8 @@ button:focus-visible, .file-button:focus-within { outline: 2px solid var(--blue)
 #header { position: fixed; inset: 0 0 auto; z-index: 10; padding-top: env(safe-area-inset-top, 0px); background: var(--nav); color: white; }
 .heading { position: relative; height: 46px; display: flex; align-items: center; justify-content: center; background: var(--nav); color: white; }
 h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
-#month-title { max-width: calc(100% - 120px); white-space: nowrap; overflow: hidden; }
+#month-title { max-width: calc(100% - 120px); min-height: 44px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; cursor: pointer; touch-action: manipulation; }
+#month-title:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .heading button { position: absolute; right: 10px; width: 44px; height: 44px; padding: 6px; border: 0; background: none; color: white; }
 .heading svg { width: 30px; height: 30px; fill: currentColor; }
 .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); height: 24px; background: var(--surface); color: var(--muted); border-bottom: 2px solid var(--boundary); text-align: center; font-size: 16px; font-weight: 700; }
@@ -24,7 +25,10 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 .day.saturday { color: var(--saturday); }
 .day.holiday { color: var(--sunday); }
 .day.month-edge { border-top: 4px solid var(--boundary); }
-.day.month-start { border-left: 4px solid var(--boundary); }
+.day.month-start::before { content: ""; position: absolute; left: -1px; top: -4px; bottom: 0; width: 4px; background: var(--boundary); z-index: 1; pointer-events: none; }
+.day.month-start:first-child::before { left: 0; }
+.day.month-start > span { left: 5px; }
+.day.month-edge:not(:last-child):not(:has(+ .month-edge))::after { content: ""; position: absolute; right: -4px; top: -4px; width: 4px; height: 4px; background: var(--boundary); z-index: 1; pointer-events: none; }
 .day[aria-current="date"] { background: var(--today); }
 body:not(.dragging) .day[aria-pressed="true"], .day[data-drop="true"] { background: var(--selected); }
 .week-events { position: absolute; top: var(--date-height); left: 0; right: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--row-height); pointer-events: none; }
@@ -123,3 +127,10 @@ html[data-theme="dark"], [data-theme="dark"] body { background: #293d35; }
 
 
 #settings-status.success { font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--text); }
+#undo { position: fixed; left: 50%; transform: translateX(-50%); z-index: 20; min-height: 44px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); color: var(--blue); font-size: 16px; font-weight: 700; }
+.jump-wheels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; text-align: center; color: var(--text); }
+.jump-wheels label { display: block; margin-bottom: 8px; font-weight: 700; }
+.jump-wheel { height: 220px; overflow-y: auto; padding-block: 88px; scroll-snap-type: y mandatory; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; background: var(--surface); border-radius: 12px; }
+.jump-wheel::-webkit-scrollbar { display: none; }
+.jump-wheel [role="option"] { height: 44px; display: flex; align-items: center; justify-content: center; scroll-snap-align: center; font-size: 22px; font-weight: 700; cursor: pointer; }
+.jump-wheel [aria-selected="true"] { background: var(--blue); color: var(--surface); border-radius: 12px; }
