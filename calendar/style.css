@@ -37,7 +37,7 @@ body:not(.dragging) .day[aria-pressed="true"], .day[data-drop="true"] { backgrou
 .range-preview { pointer-events: none; border: 2px solid #d8eeee; }
 .week[data-creating] .month-mark { visibility: hidden; }
 .day { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.month-mark { position: absolute; bottom: 0; width: calc(100% / 7); display: flex; align-items: center; justify-content: center; padding: 4px; font-size: min(64px, calc((min(100vw, 750px) / 7 - 8px) / 1.4), calc(var(--month-space) * .75)); line-height: 1; font-weight: 800; color: var(--month); pointer-events: none; }
+.month-mark { position: absolute; bottom: 0; width: calc(100% / 7); display: flex; align-items: center; justify-content: center; padding: 4px; font-size: min(64px, calc((min(100vw, 750px) / 7 - 8px) / 1.4), calc(var(--month-space) * .7)); line-height: 1; font-weight: 800; color: var(--month); pointer-events: none; }
 .more { position: absolute; height: 22px; padding: 0; border: 0; background: none; color: var(--blue); font-size: 12px; font-weight: 700; }
 #add, #paste { position: fixed; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 12; width: 56px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: #6b9cff; box-shadow: 0 2px 3px #0004; color: white; font-size: 13px; font-weight: 700; }
 #paste { left: 16px; right: auto; font-size: 17px; }

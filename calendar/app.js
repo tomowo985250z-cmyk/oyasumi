@@ -55,10 +55,11 @@
   }
   systemAppearance.addEventListener('change', applyAppearance);
   for (const button of document.querySelectorAll('[data-appearance]')) button.addEventListener('click', () => { const next = structuredClone(state); next.settings.appearance = button.dataset.appearance; if (commit(next)) applyAppearance(); });
+  const WEEK_FOOTER = 22 + 36; // Overflow count and minimum month-number space, reserved in every week.
   function applySettings() {
     applyAppearance();
     const { eventCount, fontSize } = state.settings, row = Math.max(24, Math.ceil(fontSize * 2.4) + 6);
-    document.documentElement.style.setProperty('--event-font', fontSize + 'px'); document.documentElement.style.setProperty('--row-height', row + 'px'); document.documentElement.style.setProperty('--week-height', 29 + row * eventCount + 84 + 'px');
+    document.documentElement.style.setProperty('--event-font', fontSize + 'px'); document.documentElement.style.setProperty('--row-height', row + 'px'); document.documentElement.style.setProperty('--week-height', 29 + row * eventCount + WEEK_FOOTER + 'px');
     $('event-count').textContent = eventCount; $('font-size').textContent = fontSize + 'px';
     for (const button of document.querySelectorAll('[data-setting]')) { const key = button.dataset.setting, n = state.settings[key] + Number(button.dataset.step); button.disabled = n < (key === 'eventCount' ? 1 : 9) || n > 20; }
   }
@@ -79,11 +80,10 @@
       if (lane < 0) { for (let i = from; i <= to; i++) hidden[i].push(event); continue; }
       slots[lane] |= mask; const button = eventButton(event); button.style.gridColumn = `${from + 1} / ${to + 2}`; button.style.gridRow = String(lane + 1); layer.append(button);
     }
-    week.append(days, layer); const row = Math.max(24, Math.ceil(state.settings.fontSize * 2.4) + 6), extra = hidden.some(list => list.length) ? 22 : 0;
-    if (extra) week.style.height = 29 + row * state.settings.eventCount + 84 + extra + 'px';
+    week.append(days, layer); const row = Math.max(24, Math.ceil(state.settings.fontSize * 2.4) + 6);
     hidden.forEach((events, i) => { if (!events.length) return; const button = document.createElement('button'); button.type = 'button'; button.className = 'more'; button.dataset.more = dates[i]; button.textContent = `＋${events.length}`; button.style.cssText = `left:${i * 100 / 7}%;width:${100 / 7}%;top:${29 + row * state.settings.eventCount}px`; week.append(button); });
     const middle = dates.find(date => date.slice(8) === '15');
-    if (middle) { const overflow = hidden[3].length ? 22 : 0, lastLane = overflow ? state.settings.eventCount : slots.reduce((last, mask, index) => mask & 8 ? index + 1 : last, 0), mark = document.createElement('span'); mark.className = 'month-mark'; mark.textContent = Number(middle.slice(5, 7)); mark.style.top = 29 + lastLane * row + overflow + 'px'; mark.style.left = 300 / 7 + '%'; mark.style.setProperty('--month-space', row * (state.settings.eventCount - lastLane) + 84 + extra - overflow + 'px'); mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
+    if (middle) { const overflow = hidden[3].length ? 22 : 0, lastLane = overflow ? state.settings.eventCount : slots.reduce((last, mask, index) => mask & 8 ? index + 1 : last, 0), mark = document.createElement('span'); mark.className = 'month-mark'; mark.textContent = Number(middle.slice(5, 7)); mark.style.top = 29 + lastLane * row + overflow + 'px'; mark.style.left = 300 / 7 + '%'; mark.style.setProperty('--month-space', row * (state.settings.eventCount - lastLane) + WEEK_FOOTER - overflow + 'px'); mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
     return week;
   }
   function visibleWeek() {
