@@ -24,30 +24,28 @@ header select { width:94px; border-radius:24px; font-size:14px; }
 #result-meta:empty { display:none; }
 #error { min-height:18px; font-size:13px; color:var(--negative); white-space:nowrap; }
 #error:empty { display:none; }
-#time-panel { flex:2 1 350px; min-height:288px; display:grid; grid-template-columns:minmax(0,3fr) minmax(66px,1fr); grid-template-rows:72px minmax(0,1fr); gap:8px; }
-#time-panel button { font-size:clamp(32px,11vw,44px); font-weight:800; padding:2px; line-height:1; }
+#time-panel { flex:2 1 350px; min-height:288px; display:grid; grid-template-columns:minmax(0,3fr) minmax(66px,1fr); grid-template-rows:repeat(5,minmax(44px,1fr)); gap:8px; }
+:is(#time-panel,#calculator-panel) button { display:grid; place-items:center; min-width:0; font-size:clamp(32px,10vw,40px); font-weight:800; padding:2px; line-height:1; }
 #equals { background:var(--accent); color:var(--panel); }
 #calculator-panel { flex:2 1 350px; min-height:288px; display:grid; grid-template-columns:minmax(0,3fr) minmax(66px,1fr); grid-template-rows:minmax(0,1fr); gap:8px; }
-#calculator-panel button { padding:2px; font-size:clamp(30px,10vw,42px); font-weight:800; line-height:1; }
 #calculator-panel .control { color:var(--accent); background:var(--active); }
 .calculator-equals { background:var(--accent); color:var(--panel); }
-.calculator-zero { grid-column:span 2; }
+.calculator-zero { grid-column:2; }
 #calculator-panel .calculator-keys { grid-template-rows:repeat(5,minmax(44px,1fr)); }
 .calculator-extra { grid-column:span 3; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .compact #calculator-panel { min-height:246px; gap:4px; }
-.compact #calculator-panel button { font-size:32px; }
+.compact :is(#time-panel,#calculator-panel) button { font-size:32px; }
 .time-entry { display:grid; grid-column:1; grid-row:1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-#time-panel .time-entry button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:2px solid var(--line); font-size:32px; background:var(--field); }
+#time-panel .time-entry button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border:2px solid var(--line); padding:0; background:var(--field); }
+.time-entry strong { font-weight:inherit; }
 .time-entry span { font-size:13px; color:var(--muted); }
 #time-panel .time-entry [aria-pressed="true"] { border-color:var(--accent); background:var(--active); }
 .key-deck { display:contents; }
-.key-deck > .number-keys { grid-column:1; grid-row:2; }
-.key-deck > .time-actions { grid-column:2; grid-row:1 / 3; }
+.key-deck > .number-keys { grid-column:1; grid-row:2 / 6; }
+.key-deck > .time-actions { grid-column:2; grid-row:1 / 6; }
 .number-keys { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(44px,1fr)); gap:8px; }
-#hour-keys [data-key="0"] { grid-column:span 2; }
+#hour-keys [data-key="0"] { grid-column:2; }
 .time-actions { display:grid; grid-template-rows:repeat(5,minmax(44px,1fr)); gap:8px; }
-:is(#time-panel,#calculator-panel) .time-actions button { font-size:30px; }
-:is(#time-panel,#calculator-panel) .time-actions :is([data-key="backspace"],[data-key="clear"],[data-calc-key="backspace"],[data-calc-key="clear"]) { font-size:20px; }
 #minute-keys [aria-pressed="true"] { color:var(--panel); background:var(--accent); }
 .result-caption { display:none; }
 :is([data-mode="time"],[data-mode="calculator"]) .result { position:relative; }
@@ -75,10 +73,10 @@ main.compact { gap:6px; }
 .compact #result { font-size:50px; }
 .compact #expression { min-height:18px; font-size:18px; line-height:1; }
 .compact #result-meta { min-height:20px; font-size:16px; }
-.compact #time-panel { min-height:246px; grid-template-rows:54px minmax(0,1fr); gap:4px; }
+.compact #time-panel { min-height:246px; gap:4px; }
 .compact .number-keys,.compact .time-actions,.compact .calculator-extra { gap:4px; }
 .compact[data-mode="time"] #error { min-height:14px; font-size:11px; }
-.compact #time-panel .time-entry button { font-size:26px; gap:2px; }
+.compact .time-entry span { font-size:11px; }
 .compact #date-panel { gap:8px; }
 .compact .start-panel { padding:8px; }
 .compact .start-panel > label { font-size:14px; margin-bottom:2px; }
