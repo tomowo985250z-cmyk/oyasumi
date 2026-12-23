@@ -13,15 +13,15 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 #month-title:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .heading button { position: absolute; right: 10px; width: 44px; height: 44px; padding: 6px; border: 0; background: none; color: white; }
 .heading svg { width: 30px; height: 30px; fill: currentColor; }
-.weekdays { display: grid; grid-template-columns: repeat(7, 1fr); height: 24px; background: var(--surface); color: var(--muted); border-bottom: 2px solid var(--boundary); text-align: center; font-size: 16px; font-weight: 700; }
+.weekdays { display: grid; grid-template-columns: repeat(7, 1fr); height: 24px; background: var(--calendar-background, var(--surface)); color: var(--muted); border-bottom: 2px solid var(--boundary); text-align: center; font-size: 16px; font-weight: 700; }
 .weekdays span:nth-child(6) { color: var(--saturday); }
 .weekdays span:nth-child(7) { color: var(--sunday); }
-#calendar { position: fixed; inset: var(--header-height) 0 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; touch-action: pan-y; overflow-anchor: none; -webkit-overflow-scrolling: touch; }
+#calendar { position: fixed; inset: var(--header-height) 0 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; touch-action: pan-y; overflow-anchor: none; -webkit-overflow-scrolling: touch; background: var(--calendar-background, var(--surface)); }
 .week { position: relative; height: var(--week-height); contain: layout style; }
 .days { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.day { position: relative; min-width: 0; width: 100%; height: 100%; padding: 0; border: 0; box-shadow: inset -.5px 0 var(--grid-color), inset 0 .5px var(--grid-color); border-radius: 0; background: var(--surface); text-align: left; align-content: start; }
+.day { position: relative; min-width: 0; width: 100%; height: 100%; padding: 0; border: 0; box-shadow: inset -.5px 0 var(--grid-color), inset 0 .5px var(--grid-color); border-radius: 0; background: var(--calendar-background, var(--surface)); text-align: left; align-content: start; }
 :root { --grid-color: #c8cecb; }
-:root[data-theme="dark"] { --grid-color: #415149; }
+:root[data-theme="dark"] { --grid-color: #415149; --calendar-background: #17221E; }
 .day:last-child { box-shadow: inset 0 .5px var(--grid-color); }
 .day > span { position: absolute; left: 4px; top: 4px; font-size: 19px; line-height: 23px; font-weight: 600; }
 .day.saturday { color: var(--saturday); }
