@@ -193,7 +193,7 @@
           },
           {
             "id": "calendar_61962",
-            "title": "第25回　定時株主総会（予定）",
+            "title": "第25回　定時株主総会",
             "category": "決算・IR",
             "url": "https://www.kringle-pharma.com/ir_info/news/",
             "calendar": true,
@@ -2326,6 +2326,50 @@
             }
           },
           {
+            "id": "press_2932961",
+            "title": "事業計画及び成長可能性に関する事項",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932961/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-23T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "press_2932963",
+            "title": "取締役選任および代表取締役選定に関するお知らせ",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932963/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-23T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "press_2932964",
+            "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+            "category": "資金調達",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-23T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "press_2933057",
+            "title": "コーポレート・ガバナンスに関する報告書 2026/12/23",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933057/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-23T16:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2560283",
             "title": "2025年９月期第１四半期決算短信〔日本基準〕（非連結）",
             "category": "決算・IR",
@@ -2459,20 +2503,68 @@
           }
         ]
       },
-      "hash": "adf6403f3230029012659120ce9bae95075430732152a0612c73d461c0a2e3ea",
-      "observedAt": "2026-12-22T12:08:38.097Z",
+      "hash": "3c43384084efdc39b6913a6701e7c7cfefade061ecdc87ed9434c2b4663d240f",
+      "observedAt": "2026-12-23T11:51:18.887Z",
       "latestChanges": [
         {
-          "id": "8d4834e29e490250faa84355",
+          "id": "0748f0045b06fd2f45aa3519",
           "source": "ir",
-          "entityId": "pr_2932628",
-          "title": "線維性疾患に対するHGF（肝細胞増殖因子）を用いた新規治療剤に関する特許の優先権主張出願のお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932628/00.pdf",
+          "entityId": "calendar_61962",
+          "title": "第25回　定時株主総会",
+          "url": "https://www.kringle-pharma.com/ir_info/news/",
+          "field": "名称",
+          "before": "第25回　定時株主総会（予定）",
+          "after": "第25回　定時株主総会",
+          "kind": "updated",
+          "confirmedAt": "2026-12-23T11:51:18.887Z"
+        },
+        {
+          "id": "1faf11d16075915c49a4c9a2",
+          "source": "ir",
+          "entityId": "press_2932961",
+          "title": "事業計画及び成長可能性に関する事項",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932961/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-22T12:08:38.097Z"
+          "confirmedAt": "2026-12-23T11:51:18.887Z"
+        },
+        {
+          "id": "1c9ea13d4a942c9db98a08a3",
+          "source": "ir",
+          "entityId": "press_2932963",
+          "title": "取締役選任および代表取締役選定に関するお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932963/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-23T11:51:18.887Z"
+        },
+        {
+          "id": "f709921e71308af0a61b1274",
+          "source": "ir",
+          "entityId": "press_2932964",
+          "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-23T11:51:18.887Z"
+        },
+        {
+          "id": "ea561fdcdbd1eb4febc66698",
+          "source": "ir",
+          "entityId": "press_2933057",
+          "title": "コーポレート・ガバナンスに関する報告書 2026/12/23",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933057/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-23T11:51:18.887Z"
         }
       ]
     },
@@ -2533,23 +2625,80 @@
               "開示日時": "2026-12-14T09:00:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "140120261223501459",
+            "title": "事業計画及び成長可能性に関する事項",
+            "category": "IR",
+            "url": "https://www.release.tdnet.info/inbs/140120261223501459.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-23T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "140120261223501461",
+            "title": "取締役選任および代表取締役選定に関するお知らせ",
+            "category": "IR",
+            "url": "https://www.release.tdnet.info/inbs/140120261223501461.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-23T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "140120261223501464",
+            "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+            "category": "資金調達",
+            "url": "https://www.release.tdnet.info/inbs/140120261223501464.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-23T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "f006c8fe10e097458a2f2637790c9a54b7932d500a3ad2eab1a6b780693848b1",
-      "observedAt": "2026-12-14T21:41:21.812Z",
+      "hash": "09a126cdad55a6879e68e03d10d2497cff5c87c8a8580027e686c4285707bf7b",
+      "observedAt": "2026-12-23T11:51:18.887Z",
       "latestChanges": [
         {
-          "id": "0a39591faea536f69727260e",
+          "id": "1cbe6d29f1a8cdc277be6b73",
           "source": "tdnet",
-          "entityId": "140120261213595707",
-          "title": "声帯瘢痕に対するHGF（肝細胞増殖因子）の第III相臨床試験における最終観察日終了に関するお知らせ",
-          "url": "https://www.release.tdnet.info/inbs/140120261213595707.pdf",
+          "entityId": "140120261223501459",
+          "title": "事業計画及び成長可能性に関する事項",
+          "url": "https://www.release.tdnet.info/inbs/140120261223501459.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-14T21:41:21.812Z"
+          "confirmedAt": "2026-12-23T11:51:18.887Z"
+        },
+        {
+          "id": "6c234d198922773af5a05912",
+          "source": "tdnet",
+          "entityId": "140120261223501461",
+          "title": "取締役選任および代表取締役選定に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261223501461.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-23T11:51:18.887Z"
+        },
+        {
+          "id": "4a50eb822b77bc835174f96a",
+          "source": "tdnet",
+          "entityId": "140120261223501464",
+          "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261223501464.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-23T11:51:18.887Z"
         }
       ]
     },
@@ -3523,6 +3672,102 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-22T12:08:38.097Z"
+    },
+    {
+      "id": "0748f0045b06fd2f45aa3519",
+      "source": "ir",
+      "entityId": "calendar_61962",
+      "title": "第25回　定時株主総会",
+      "url": "https://www.kringle-pharma.com/ir_info/news/",
+      "field": "名称",
+      "before": "第25回　定時株主総会（予定）",
+      "after": "第25回　定時株主総会",
+      "kind": "updated",
+      "confirmedAt": "2026-12-23T11:51:18.887Z"
+    },
+    {
+      "id": "1faf11d16075915c49a4c9a2",
+      "source": "ir",
+      "entityId": "press_2932961",
+      "title": "事業計画及び成長可能性に関する事項",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932961/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-23T11:51:18.887Z"
+    },
+    {
+      "id": "1c9ea13d4a942c9db98a08a3",
+      "source": "ir",
+      "entityId": "press_2932963",
+      "title": "取締役選任および代表取締役選定に関するお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932963/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-23T11:51:18.887Z"
+    },
+    {
+      "id": "f709921e71308af0a61b1274",
+      "source": "ir",
+      "entityId": "press_2932964",
+      "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-23T11:51:18.887Z"
+    },
+    {
+      "id": "ea561fdcdbd1eb4febc66698",
+      "source": "ir",
+      "entityId": "press_2933057",
+      "title": "コーポレート・ガバナンスに関する報告書 2026/12/23",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933057/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-23T11:51:18.887Z"
+    },
+    {
+      "id": "1cbe6d29f1a8cdc277be6b73",
+      "source": "tdnet",
+      "entityId": "140120261223501459",
+      "title": "事業計画及び成長可能性に関する事項",
+      "url": "https://www.release.tdnet.info/inbs/140120261223501459.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-23T11:51:18.887Z"
+    },
+    {
+      "id": "6c234d198922773af5a05912",
+      "source": "tdnet",
+      "entityId": "140120261223501461",
+      "title": "取締役選任および代表取締役選定に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261223501461.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-23T11:51:18.887Z"
+    },
+    {
+      "id": "4a50eb822b77bc835174f96a",
+      "source": "tdnet",
+      "entityId": "140120261223501464",
+      "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261223501464.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-23T11:51:18.887Z"
     }
   ],
   "automation": {
@@ -3590,6 +3835,32 @@
         "lastModified": "Tue, 15 Dec 2026 02:03:02 GMT",
         "resolvedUrl": "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf",
         "observedAt": "2026-12-16T00:47:32.651Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf",
+        "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+        "publishedAt": "2026-12-23",
+        "source": "ir",
+        "hash": "3086cfed19a7c4bf6e047c050a445d8341bdbd158271827ba25b14e6e5ba96d5",
+        "etag": null,
+        "lastModified": "Wed, 23 Dec 2026 06:32:11 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf",
+        "observedAt": "2026-12-23T11:51:18.887Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://www.release.tdnet.info/inbs/140120261223501464.pdf": {
+        "url": "https://www.release.tdnet.info/inbs/140120261223501464.pdf",
+        "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+        "publishedAt": "2026-12-23",
+        "source": "tdnet",
+        "hash": "3086cfed19a7c4bf6e047c050a445d8341bdbd158271827ba25b14e6e5ba96d5",
+        "etag": "\"203df-2c795-6634734dd2540\"",
+        "lastModified": "Wed, 23 Dec 2026 06:29:01 GMT",
+        "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261223501464.pdf",
+        "observedAt": "2026-12-23T11:51:18.887Z",
         "result": "pending",
         "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
       }
