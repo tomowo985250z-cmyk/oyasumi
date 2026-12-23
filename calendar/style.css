@@ -21,23 +21,23 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 .day { position: relative; min-width: 0; width: 100%; height: 100%; padding: 0; border: 0; border-right: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); text-align: left; align-content: start; }
 .day:last-child { border-right: 0; }
 .day > span { position: absolute; left: 1px; top: 0; font-size: 19px; line-height: 23px; font-weight: 600; }
-.day.saturday { color: var(--saturday); background: var(--sat-bg); }
-.day.holiday { color: var(--sunday); background: var(--sun-bg); }
+.day.saturday { color: var(--saturday); }
+.day.holiday { color: var(--sunday); }
 .day.month-edge { border-top: 4px solid var(--boundary); }
 .day.month-start { border-left: 4px solid var(--boundary); }
 .day[aria-current="date"] { background: var(--today); }
 body:not(.dragging) .day[aria-pressed="true"], .day[data-drop="true"] { background: var(--selected); }
 .week-events { position: absolute; top: var(--date-height); left: 0; right: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--row-height); pointer-events: none; }
-.event { pointer-events: auto; min-width: 0; height: calc(var(--row-height) - 2px); margin: 0 1px; padding: 1px; border: 1px solid #ffffff80; border-radius: 3px; background: var(--event-color); color: #FFFFFF; text-align: left; font-size: var(--event-font); line-height: 1.2; font-weight: 700; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.event { pointer-events: auto; min-width: 0; height: calc(var(--row-height) - 2px); margin: 0 1px; padding: 1px; border: 1px solid #ffffff80; border-radius: 3px; background: color-mix(in srgb, var(--event-color) var(--band-alpha, 90%), transparent); color: #FFFFFF; text-align: left; font-size: var(--event-font); line-height: 1.2; font-weight: 700; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .event > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; white-space: pre-wrap; }
-.event.done { background: color-mix(in srgb, var(--event-color) 30%, var(--surface)); text-decoration: line-through; }
-.event[data-selected="true"] { background: var(--selected-event); outline: 2px solid #d8eeee; outline-offset: -1px; }
-.event.drag-source { opacity: .3; }
+.event.done { background: color-mix(in srgb, color-mix(in srgb, var(--event-color) 30%, var(--surface)) var(--band-alpha, 90%), transparent); text-decoration: line-through; }
+.event[data-selected="true"] { background: color-mix(in srgb, var(--selected-event) var(--band-alpha, 90%), transparent); outline: 2px solid #d8eeee; outline-offset: -1px; }
+.event.drag-source { --band-alpha: 85%; }
 .event.resizing { visibility: hidden; }
 .range-preview { pointer-events: none; border: 2px solid #d8eeee; }
-.week[data-creating] .month-mark { visibility: hidden; }
 .day { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.month-mark { position: absolute; bottom: 0; width: calc(100% / 7); display: flex; align-items: center; justify-content: center; padding: 4px; font-size: min(64px, calc((min(100vw, 750px) / 7 - 8px) / 1.4), calc(var(--month-space) * .7)); line-height: 1; font-weight: 800; color: var(--month); pointer-events: none; }
+.month-mark { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; font-size: min(140px, 24vw, calc(var(--week-height) * .5)); line-height: 1; font-weight: 800; color: var(--text); opacity: .18; pointer-events: none; }
+.week-events, .more, .day > span { z-index: 2; }
 .more { position: absolute; height: 22px; padding: 0; border: 0; background: none; color: var(--blue); font-size: 12px; font-weight: 700; }
 #add, #paste { position: fixed; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 12; width: 56px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: #6b9cff; box-shadow: 0 2px 3px #0004; color: white; font-size: 13px; font-weight: 700; }
 #paste { left: 16px; right: auto; font-size: 17px; }

@@ -55,7 +55,7 @@
   }
   systemAppearance.addEventListener('change', applyAppearance);
   for (const button of document.querySelectorAll('[data-appearance]')) button.addEventListener('click', () => { const next = structuredClone(state); next.settings.appearance = button.dataset.appearance; if (commit(next)) applyAppearance(); });
-  const WEEK_FOOTER = 22 + 36; // Overflow count and minimum month-number space, reserved in every week.
+  const WEEK_FOOTER = 22; // Reserve only the overflow-count row in every week.
   function applySettings() {
     applyAppearance();
     const { eventCount, fontSize } = state.settings, row = Math.max(24, Math.ceil(fontSize * 2.4) + 6);
@@ -83,7 +83,7 @@
     week.append(days, layer); const row = Math.max(24, Math.ceil(state.settings.fontSize * 2.4) + 6);
     hidden.forEach((events, i) => { if (!events.length) return; const button = document.createElement('button'); button.type = 'button'; button.className = 'more'; button.dataset.more = dates[i]; button.textContent = `＋${events.length}`; button.style.cssText = `left:${i * 100 / 7}%;width:${100 / 7}%;top:${29 + row * state.settings.eventCount}px`; week.append(button); });
     const middle = dates.find(date => date.slice(8) === '15');
-    if (middle) { const overflow = hidden[3].length ? 22 : 0, lastLane = overflow ? state.settings.eventCount : slots.reduce((last, mask, index) => mask & 8 ? index + 1 : last, 0), mark = document.createElement('span'); mark.className = 'month-mark'; mark.textContent = Number(middle.slice(5, 7)); mark.style.top = 29 + lastLane * row + overflow + 'px'; mark.style.left = 300 / 7 + '%'; mark.style.setProperty('--month-space', row * (state.settings.eventCount - lastLane) + WEEK_FOOTER - overflow + 'px'); mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
+    if (middle) { const mark = document.createElement('span'); mark.className = 'month-mark'; mark.textContent = Number(middle.slice(5, 7)) + '\u6708'; mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
     return week;
   }
   function visibleWeek() {
