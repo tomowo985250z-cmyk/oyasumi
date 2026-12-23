@@ -9,18 +9,19 @@
   const diff = (a, b) => Math.round((Date.parse(a + 'T00:00:00Z') - Date.parse(b + 'T00:00:00Z')) / 86400000);
   const validDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && s >= '1900-01-01' && s <= '2150-12-31' && localDate(dateOf(s)) === s;
   const today = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
-  const monday = s => addDays(s, -(dateOf(s).getDay() + 6) % 7);
-  const empty = () => ({ version: 1, settings: { eventCount: 7, fontSize: 11, appearance: 'auto' }, events: [] });
-  let state = empty(), selectedDate = '', selectedId = '', draft = null, clipboard = null, firstWeek = addDays(monday(today()), -26 * 7), weekCount = 79, frame = 0, gesture = null, drag = null, dragFrame = 0, suppressClickUntil = 0, messageTimer, undoState = null, undoTimer;
+  const weekStart = s => addDays(s, -(dateOf(s).getDay() - state.settings.weekStart + 7) % 7);
+  const empty = () => ({ version: 1, settings: { eventCount: 7, fontSize: 11, appearance: 'auto', weekStart: 1 }, events: [] });
+  let state = empty(), selectedDate = '', selectedId = '', draft = null, clipboard = null, firstWeek = addDays(weekStart(today()), -26 * 7), weekCount = 79, frame = 0, gesture = null, drag = null, dragFrame = 0, suppressClickUntil = 0, messageTimer, undoState = null, undoTimer;
   function validate(data) {
     if (!data || data.version !== 1 || !data.settings || !Array.isArray(data.events) || data.events.length > 20000) throw new Error('バックアップの形式を確認してください。');
     const { eventCount, fontSize, appearance = 'auto' } = data.settings; if (!['auto', 'light', 'dark'].includes(appearance)) throw new Error('外観設定を確認してください。');
+    const { weekStart = 1 } = data.settings; if (weekStart !== 0 && weekStart !== 1) throw new Error('週の開始曜日を確認してください。');
     if (!Number.isInteger(eventCount) || eventCount < 1 || eventCount > 20 || !Number.isInteger(fontSize) || fontSize < 9 || fontSize > 20) throw new Error('設定値を確認してください。');
     const ids = new Set(), events = data.events.map(e => {
       if (!e || typeof e.id !== 'string' || !e.id || e.id.length > 100 || ids.has(e.id) || typeof e.title !== 'string' || !e.title.trim() || e.title.length > 300 || !validDate(e.start) || !validDate(e.end) || e.start > e.end || !Number.isInteger(e.color) || e.color < 0 || e.color >= COLORS.length || typeof e.done !== 'boolean' || !Number.isFinite(e.createdAt)) throw new Error('予定データを確認してください。');
       ids.add(e.id); return { id: e.id, title: e.title.trim(), start: e.start, end: e.end, color: e.color, done: e.done, createdAt: e.createdAt };
     });
-    return { version: 1, settings: { eventCount, fontSize, appearance }, events };
+    return { version: 1, settings: { eventCount, fontSize, appearance, weekStart }, events };
   }
   function notify(text) { clearTimeout(messageTimer); $('message').textContent = text; $('message').hidden = false; positionUndo(); messageTimer = setTimeout(() => { $('message').hidden = true; }, 4000); }
   try { const saved = localStorage.getItem(KEY); if (saved) state = validate(JSON.parse(saved)); } catch { notify('保存データを読み込めません。元のデータは保持しています。'); }
@@ -70,11 +71,16 @@
   }
   systemAppearance.addEventListener('change', applyAppearance);
   for (const button of document.querySelectorAll('[data-appearance]')) button.addEventListener('click', () => { const next = structuredClone(state); next.settings.appearance = button.dataset.appearance; if (commit(next)) applyAppearance(); });
-  const WEEK_FOOTER = 22; // Reserve only the overflow-count row in every week.
+  const DATE_HEIGHT = 28, WEEK_FOOTER = 16;
+  const eventRowHeight = () => Math.ceil(state.settings.fontSize * 2.4) + 5; // Two text lines, padding/border, and a 1px gap.
   function applySettings() {
     applyAppearance();
-    const { eventCount, fontSize } = state.settings, row = Math.max(24, Math.ceil(fontSize * 2.4) + 6);
-    document.documentElement.style.setProperty('--event-font', fontSize + 'px'); document.documentElement.style.setProperty('--row-height', row + 'px'); document.documentElement.style.setProperty('--week-height', 29 + row * eventCount + WEEK_FOOTER + 'px');
+    firstWeek = weekStart(addDays(firstWeek, 3));
+    weekdays.replaceChildren(...Array.from({ length: 7 }, (_, i) => { const day = (state.settings.weekStart + i) % 7, label = document.createElement('span'); label.textContent = '日月火水木金土'[day]; label.className = day === 0 ? 'holiday' : day === 6 ? 'saturday' : ''; return label; }));
+    calendar.setAttribute('aria-label', `${state.settings.weekStart === 0 ? '日曜' : '月曜'}始まりのカレンダー`);
+    for (const button of document.querySelectorAll('[data-week-start]')) button.setAttribute('aria-pressed', String(Number(button.dataset.weekStart) === state.settings.weekStart));
+    const { eventCount, fontSize } = state.settings, row = eventRowHeight();
+    document.documentElement.style.setProperty('--event-font', fontSize + 'px'); document.documentElement.style.setProperty('--row-height', row + 'px'); document.documentElement.style.setProperty('--date-height', DATE_HEIGHT + 'px'); document.documentElement.style.setProperty('--week-height', DATE_HEIGHT + row * eventCount + WEEK_FOOTER + 'px');
     $('event-count').textContent = eventCount; $('font-size').textContent = fontSize + 'px';
     for (const button of document.querySelectorAll('[data-setting]')) { const key = button.dataset.setting, n = state.settings[key] + Number(button.dataset.step); button.disabled = n < (key === 'eventCount' ? 1 : 9) || n > 20; }
   }
@@ -95,8 +101,8 @@
       if (lane < 0) { for (let i = from; i <= to; i++) hidden[i].push(event); continue; }
       slots[lane] |= mask; const button = eventButton(event); button.style.gridColumn = `${from + 1} / ${to + 2}`; button.style.gridRow = String(lane + 1); layer.append(button);
     }
-    week.append(days, layer); const row = Math.max(24, Math.ceil(state.settings.fontSize * 2.4) + 6);
-    hidden.forEach((events, i) => { if (!events.length) return; const button = document.createElement('button'); button.type = 'button'; button.className = 'more'; button.dataset.more = dates[i]; button.textContent = `＋${events.length}`; button.style.cssText = `left:${i * 100 / 7}%;width:${100 / 7}%;top:${29 + row * state.settings.eventCount}px`; week.append(button); });
+    week.append(days, layer); const row = eventRowHeight();
+    hidden.forEach((events, i) => { if (!events.length) return; const button = document.createElement('button'); button.type = 'button'; button.className = 'more'; button.dataset.more = dates[i]; button.textContent = `＋${events.length}`; button.style.cssText = `left:${i * 100 / 7}%;width:${100 / 7}%;top:${DATE_HEIGHT + row * state.settings.eventCount}px`; week.append(button); });
     const middle = dates.find(date => date.slice(8) === '15');
     if (middle) { const mark = document.createElement('span'); mark.className = 'month-mark'; const label = document.createElement('span'), unit = document.createElement('span'); label.textContent = Number(middle.slice(5, 7)); unit.className = 'month-unit'; unit.textContent = '\u6708'; label.append(unit); mark.append(label); mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
     return week;
@@ -110,7 +116,7 @@
   function render(preserve = true, snapshot = null) {
     const anchor = preserve ? visibleWeek() : null, date = snapshot?.date || anchor?.dataset.start, top = snapshot?.top ?? anchor?.getBoundingClientRect().top;
     const fragment = document.createDocumentFragment(); for (let i = 0; i < weekCount; i++) fragment.append(makeWeek(addDays(firstWeek, i * 7))); weeks.replaceChildren(fragment);
-    if (date) { const same = weeks.querySelector(`[data-start="${date}"]`); if (same) calendar.scrollTop += same.getBoundingClientRect().top - top; }
+    if (date) { const same = weeks.querySelector(`[data-start="${weekStart(date)}"]`); if (same) calendar.scrollTop += same.getBoundingClientRect().top - top; }
     updateActions(); updateMonth();
   }
   const fullDate = date => `${Number(date.slice(0, 4))}年${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`;
@@ -151,7 +157,7 @@
   function renderColors() { $('colors').replaceChildren(...COLORS.map((color, index) => { const button = document.createElement('button'); button.type = 'button'; button.dataset.color = index; paintEvent(button, index); button.textContent = draft.color === index ? '✓' : ''; button.setAttribute('aria-label', `背景色 ${index + 1}`); button.setAttribute('aria-pressed', String(draft.color === index)); return button; })); }
   $('colors').addEventListener('click', event => { const button = event.target.closest('[data-color]'); if (button) { draft.color = Number(button.dataset.color); renderColors(); } });
   $('go-today').addEventListener('click', () => {
-    finishDrag(true); selectedDate = today(); selectedId = ''; const start = monday(selectedDate), beforeNextMonth = addDays(start, 6).slice(0, 7) !== selectedDate.slice(0, 7), week = weeks.querySelector(`[data-start="${start}"]`);
+    finishDrag(true); selectedDate = today(); selectedId = ''; const start = weekStart(selectedDate), beforeNextMonth = addDays(start, 6).slice(0, 7) !== selectedDate.slice(0, 7), week = weeks.querySelector(`[data-start="${start}"]`);
     if (!week || beforeNextMonth && week.offsetTop === 0) { firstWeek = addDays(start, -26 * 7); weekCount = 79; }
     render(false); calendar.scrollTop = weeks.querySelector(`[data-start="${start}"]`).offsetTop - (beforeNextMonth ? 1 : 0); updateMonth();
   });
@@ -177,7 +183,7 @@
   $('month-title').addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMonthJump(); } });
   $('jump-form').addEventListener('submit', event => {
     event.preventDefault(); const year = syncJumpWheel($('jump-year')), month = syncJumpWheel($('jump-month')), date = `${year}-${String(month).padStart(2, '0')}-01`;
-    selectedId = ''; selectedDate = date; firstWeek = addDays(monday(date), -26 * 7); weekCount = 79; $('month-jump').close(); render(false); calendar.scrollTop = weeks.querySelector(`[data-start="${monday(date)}"]`).offsetTop; updateMonth();
+    selectedId = ''; selectedDate = date; firstWeek = addDays(weekStart(date), -26 * 7); weekCount = 79; $('month-jump').close(); render(false); calendar.scrollTop = weeks.querySelector(`[data-start="${weekStart(date)}"]`).offsetTop; updateMonth();
   });
   $('add').addEventListener('click', () => openEditor());
   $('cancel-copy').addEventListener('click', () => { clipboard = null; updateActions(); });
@@ -193,6 +199,11 @@
   $('event-actions').addEventListener('click', event => { const action = event.target.closest('[data-action]')?.dataset.action, record = state.events.find(e => e.id === selectedId); if (!action || !record) return; if (action === 'edit') openEditor(record); else if (action === 'copy') { clipboard = structuredClone(record); selectedId = ''; selectedDate = ''; render(); } else if (action === 'close') { selectedId = ''; selectedDate = ''; render(); } else if (action === 'done') { const next = structuredClone(state); next.events.find(e => e.id === selectedId).done = !record.done; if (commit(next, true)) render(); } else if (action === 'delete' && confirm('この予定を削除しますか？')) { const next = structuredClone(state); next.events = next.events.filter(e => e.id !== selectedId); if (commit(next, true)) { selectedId = ''; render(); } } });
   $('open-settings').addEventListener('click', () => { cancelGesture(); $('settings').hidden = false; settingsStatus(''); });
   $('back').addEventListener('click', () => { $('settings').hidden = true; });
+  for (const button of document.querySelectorAll('[data-week-start]')) button.addEventListener('click', () => {
+    const value = Number(button.dataset.weekStart); if (value === state.settings.weekStart) return;
+    finishDrag(true); const anchor = visibleWeek(), snapshot = anchor && { date: anchor.dataset.start, top: anchor.getBoundingClientRect().top }, next = structuredClone(state);
+    next.settings.weekStart = value; if (commit(next)) { applySettings(); render(true, snapshot); }
+  });
   for (const button of document.querySelectorAll('[data-setting]')) button.addEventListener('click', () => { const next = structuredClone(state), key = button.dataset.setting, value = next.settings[key] + Number(button.dataset.step); if (value < (key === 'eventCount' ? 1 : 9) || value > 20) return; const anchor = visibleWeek(), snapshot = anchor && { date: anchor.dataset.start, top: anchor.getBoundingClientRect().top }; next.settings[key] = value; if (commit(next)) { applySettings(); render(true, snapshot); } });
   const BACKUP_KEY = 'oyasumi:calendar:lastBackup';
   function settingsStatus(text, success = false) { $('settings-status').textContent = text; $('settings-status').classList.toggle('success', success); }
@@ -283,6 +294,6 @@
   weeks.addEventListener('contextmenu', event => { if (event.target.closest('.event,.day')) event.preventDefault(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) finishDrag(true); else for (const day of weeks.querySelectorAll('.day')) { if (day.dataset.date === today()) day.setAttribute('aria-current', 'date'); else day.removeAttribute('aria-current'); } });
   window.addEventListener('storage', event => { if (event.key !== KEY) return; clearUndo(); if (drag || draft) return; try { state = event.newValue ? validate(JSON.parse(event.newValue)) : empty(); selectedId = ''; applySettings(); render(); } catch { notify('別画面の保存データを確認してください。'); } });
-  applySettings(); render(false); const initial = weeks.querySelector(`[data-start="${monday(today())}"]`); if (initial) calendar.scrollTop = initial.offsetTop - (addDays(initial.dataset.start, 6).slice(0, 7) !== today().slice(0, 7) ? 1 : 0); updateMonth();
+  applySettings(); render(false); const initial = weeks.querySelector(`[data-start="${weekStart(today())}"]`); if (initial) calendar.scrollTop = initial.offsetTop - (addDays(initial.dataset.start, 6).slice(0, 7) !== today().slice(0, 7) ? 1 : 0); updateMonth();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
 })();
