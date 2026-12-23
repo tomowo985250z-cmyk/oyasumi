@@ -113,6 +113,9 @@
     $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false';
     try {
       if (mode === 'time') {
+        const entry = !evaluated && minutes !== null ? (hours || '0') + ':' + minutes : '';
+        const text = (expression + entry).replace(/[+-]$/, '');
+        total = text ? evaluateTime(text) : 0;
         const pending = !evaluated && (hours || minuteInput) ? (hours || '0') + ':' + (minuteInput || '--') : '';
         $('entry-hours').textContent = hours || '0'; $('entry-minutes').textContent = minuteInput || '--';
         for (const button of document.querySelectorAll('[data-key="hours"], [data-key="minutes"]')) button.setAttribute('aria-pressed', String(button.dataset.key === phase && !evaluated));

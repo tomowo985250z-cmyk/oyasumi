@@ -13,7 +13,9 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 button:active { background:var(--active); }
 :is(#time-panel,#calculator-panel) { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 :is(#time-panel,#calculator-panel) button.key-pressed { background:var(--accent); background:color-mix(in srgb,var(--accent) 85%,var(--text)); color:var(--panel); transform:translateY(1px); box-shadow:inset 0 2px 2px rgb(0 0 0 / 18%); }
-#hour-keys button:disabled { background:var(--field); background:color-mix(in srgb,var(--panel) 75%,#000); color:var(--muted); opacity:1; cursor:default; transform:none; box-shadow:none; }
+#hour-keys button:disabled { background:#e7e9e8; color:#a4aaa6; border-color:#d9dedb; opacity:1; cursor:default; transform:none; box-shadow:none; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) #hour-keys button:disabled { background:#0b120e; color:#344239; border-color:#1b2921; } }
+:root[data-theme="dark"] #hour-keys button:disabled { background:#0b120e; color:#344239; border-color:#1b2921; }
 button:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
 header { display:flex; gap:8px; align-items:center; flex:0 0 44px; }
 header select { width:94px; border-radius:24px; font-size:14px; }
@@ -31,7 +33,7 @@ header select { width:94px; border-radius:24px; font-size:14px; }
 #time-panel { flex:2 1 350px; min-height:288px; display:grid; grid-template-columns:minmax(0,3fr) minmax(66px,1fr); grid-template-rows:repeat(5,minmax(44px,1fr)); gap:8px; }
 :is(#time-panel,#calculator-panel) button { display:grid; place-items:center; min-width:0; font-size:clamp(32px,10vw,40px); font-weight:700; padding:2px; line-height:1; }
 :is(#time-panel,#calculator-panel) button:where(:not([data-key="backspace"],[data-key="clear"],[data-calc-key="backspace"],[data-calc-key="clear"])) { font-size:clamp(36px,12vw,48px); font-weight:600; }
-#equals { background:var(--accent); color:var(--panel); }
+#time-panel [data-key="+"] { grid-row:4 / 6; background:var(--accent); color:var(--panel); }
 #calculator-panel { flex:2 1 350px; min-height:288px; display:grid; grid-template-columns:minmax(0,3fr) minmax(66px,1fr); grid-template-rows:minmax(0,1fr); gap:8px; }
 #calculator-panel .control { color:var(--accent); background:var(--active); }
 .calculator-equals { background:var(--accent); color:var(--panel); }
