@@ -65,9 +65,9 @@
       } else if (key === '=') { phase = 'minutes'; calculate(); $('error').textContent = '分を選択してください'; return; }
       else if (!expression || expression === '-') expression = key === '-' ? '-' : '';
       else if (/[+-]$/.test(expression)) expression = expression.slice(0, -1) + key;
-    } else if (/^\d$/.test(key)) {
+    } else if (/^(?:\d|00)$/.test(key)) {
       startEntry();
-      if (phase !== 'hours' || hours.length >= 4) return;
+      if (phase !== 'hours' || hours.length + key.length > 4) return;
       hours += key; minutes = null; if (hours.length === 4) phase = 'minutes';
     } else if (/^minute:[0-5][05]$/.test(key)) {
       startEntry(); minutes = key.slice(7); phase = 'minutes';
