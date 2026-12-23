@@ -24,10 +24,10 @@
     });
     return { version: 1, settings: { eventCount, fontSize, appearance, weekStart, monthView }, events };
   }
-  function notify(text) { clearTimeout(messageTimer); $('message').textContent = text; $('message').hidden = false; positionUndo(); fitMonthView(); messageTimer = setTimeout(() => { $('message').hidden = true; fitMonthView(); }, 4000); }
+  function notify(text) { clearTimeout(messageTimer); $('message').textContent = text; $('message').hidden = false; positionUndo(); messageTimer = setTimeout(() => { $('message').hidden = true; }, 4000); }
   try { const saved = localStorage.getItem(KEY); if (saved) state = validate(JSON.parse(saved)); } catch { notify('保存データを読み込めません。元のデータは保持しています。'); }
   function commit(next, undoable = false) { try { const before = state.events, changed = JSON.stringify(before) !== JSON.stringify(next.events); localStorage.setItem(KEY, JSON.stringify(next)); state = next; if (changed) { clearUndo(); if (undoable) { undoState = { events: structuredClone(before), after: JSON.stringify(next.events), expires: performance.now() + 5000 }; $('undo').hidden = false; positionUndo(); undoTimer = setTimeout(clearUndo, 5000); } } return true; } catch { notify('保存できませんでした。端末の空き容量を確認してください。'); return false; } }
-  function clearUndo() { clearTimeout(undoTimer); undoState = null; $('undo').hidden = true; fitMonthView(); }
+  function clearUndo() { clearTimeout(undoTimer); undoState = null; $('undo').hidden = true; }
   function positionUndo() {
     if ($('undo').hidden) return;
     const controls = ['add', 'paste', 'cancel-copy', 'event-actions', 'message'].map($).filter(element => !element.hidden);
@@ -74,24 +74,28 @@
   for (const button of document.querySelectorAll('[data-appearance]')) button.addEventListener('click', () => { const next = structuredClone(state); next.settings.appearance = button.dataset.appearance; if (commit(next)) applyAppearance(); });
   const DATE_HEIGHT = 28, WEEK_FOOTER = 16;
   const eventRowHeight = () => Math.ceil(state.settings.fontSize * 2.4) + 5; // Two text lines, padding/border, and a 1px gap.
-  const displayEventCount = () => state.settings.monthView ? 3 : state.settings.eventCount;
+  let monthEventCount = 0;
+  const displayEventCount = () => state.settings.monthView ? monthEventCount : state.settings.eventCount;
   function fitMonthView() {
     if (!state.settings.monthView) return;
     const anchor = visibleWeek(), top = anchor?.getBoundingClientRect().top, root = document.documentElement;
-    const controls = ['add', 'paste', 'cancel-copy', 'event-actions', 'undo', 'message'].map($).filter(element => !element.hidden);
-    const bottom = Math.min(innerHeight, ...controls.map(element => element.getBoundingClientRect().top - 6));
-    const height = Math.max(18, Math.floor((bottom - calendar.getBoundingClientRect().top) / 6)), dateHeight = Math.min(DATE_HEIGHT, height * .4), row = (height - dateHeight) / 3;
-    const font = Math.min(state.settings.fontSize, Math.max(1, (row - 3) / 1.2)), dateFont = Math.min(19, Math.max(1, (dateHeight - 5) * 19 / 23));
-    root.style.setProperty('--month-footer', innerHeight - bottom + 'px'); root.style.setProperty('--week-height', height + 'px'); root.style.setProperty('--date-height', dateHeight + 'px'); root.style.setProperty('--row-height', row + 'px'); root.style.setProperty('--event-font', font + 'px');
+    const height = calendar.getBoundingClientRect().height / 6, dateHeight = Math.min(DATE_HEIGHT, height);
+    // One text line, two 1px borders and a 1px gap; round up to the layout pixel grid.
+    const font = state.settings.fontSize, row = Math.ceil((font * 1.2 + 3) * 64) / 64, dateFont = Math.min(19, Math.max(1, (dateHeight - 5) * 19 / 23));
+    const count = Math.max(0, Math.floor((height - dateHeight) / row)), changed = count !== monthEventCount;
+    monthEventCount = count; $('auto-event-count').textContent = `1日の最大表示件数：${count}件（自動）`;
+    root.style.setProperty('--week-height', height + 'px'); root.style.setProperty('--date-height', dateHeight + 'px'); root.style.setProperty('--row-height', row + 'px'); root.style.setProperty('--event-font', font + 'px');
     root.style.setProperty('--month-date-font', dateFont + 'px'); root.style.setProperty('--month-date-line', dateFont * 23 / 19 + 'px'); root.style.setProperty('--month-date-top', Math.min(4, dateHeight - dateFont * 23 / 19 - 1) + 'px');
     if (anchor?.isConnected) calendar.scrollTop += anchor.getBoundingClientRect().top - top;
+    return changed;
   }
   let monthFrame = 0;
-  const resizeMonthView = () => { cancelAnimationFrame(monthFrame); monthFrame = requestAnimationFrame(fitMonthView); };
+  const resizeMonthView = () => { cancelAnimationFrame(monthFrame); monthFrame = requestAnimationFrame(() => { if (fitMonthView()) render(); }); };
   window.addEventListener('resize', resizeMonthView); window.visualViewport?.addEventListener('resize', resizeMonthView);
   function applySettings() {
     applyAppearance();
     document.documentElement.classList.toggle('month-view', state.settings.monthView);
+    $('auto-event-count').hidden = !state.settings.monthView; $('event-count-heading').hidden = $('event-count-setting').hidden = state.settings.monthView;
     firstWeek = weekStart(addDays(firstWeek, 3));
     weekdays.replaceChildren(...Array.from({ length: 7 }, (_, i) => { const day = (state.settings.weekStart + i) % 7, label = document.createElement('span'); label.textContent = '日月火水木金土'[day]; label.className = day === 0 ? 'holiday' : day === 6 ? 'saturday' : ''; return label; }));
     calendar.setAttribute('aria-label', `${state.settings.weekStart === 0 ? '日曜' : '月曜'}始まりのカレンダー`);
@@ -156,7 +160,7 @@
     if (anchor?.isConnected) calendar.scrollTop += anchor.getBoundingClientRect().top - top;
   }
   calendar.addEventListener('scroll', () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; if (!drag) extend(); updateMonth(); }); }, { passive: true });
-  function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('add').hidden = !!event; $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); positionUndo(); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; fitMonthView(); }
+  function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('add').hidden = !!event || state.settings.monthView && !validDate(selectedDate); $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); positionUndo(); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; }
   function alignMonth(date) {
     const start = weekStart(date.slice(0, 7) + '-01');
     if (!weeks.querySelector(`[data-start="${start}"]`)) { firstWeek = addDays(start, -26 * 7); weekCount = 79; render(false); }
@@ -274,6 +278,7 @@
   function clearRangePreview() { for (const band of weeks.querySelectorAll('.range-preview')) band.remove(); for (const week of weeks.querySelectorAll('[data-creating]')) delete week.dataset.creating; }
   function showRangePreview(start, end, record = null) {
     clearRangePreview();
+    if (!displayEventCount()) return;
     for (const week of weeks.children) {
       const first = week.dataset.start; if (first > end || addDays(first, 6) < start) continue;
       const from = Math.max(0, diff(start, first)) + 1, to = Math.min(6, diff(end, first)) + 2, layer = week.querySelector('.week-events'), bars = [...layer.querySelectorAll('.event')].filter(bar => !record || bar.dataset.id !== record.id);
