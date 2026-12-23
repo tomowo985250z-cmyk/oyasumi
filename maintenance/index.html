@@ -7,18 +7,26 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#263a33">
   <title>整備 時間・日付計算機</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-  <main>
-    <header><nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="date" aria-pressed="false">日付</button></nav><select id="appearance" aria-label="外観"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></header>
-    <section class="result" aria-label="計算結果"><div id="expression" aria-label="計算式"></div><output id="result" aria-live="polite">0000:00</output><div id="result-meta"></div><div id="error" role="status"></div></section>
+  <main data-mode="time">
+    <header><nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="date" aria-pressed="false">日付</button><button type="button" data-mode="calculator" aria-pressed="false">電卓</button></nav><select id="appearance" aria-label="外観"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></header>
+    <section class="result" aria-label="計算結果"><span class="result-caption">計算結果</span><div id="expression" aria-label="計算式"></div><output id="result" aria-live="polite">0000:00</output><div id="result-meta"></div><div id="error" role="status"></div></section>
     <section id="time-panel" aria-label="時間電卓">
-      <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="backspace" aria-label="1文字削除">⌫</button>
-      <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="clear" class="control">AC</button>
-      <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="+" class="control" aria-label="加算">＋</button>
-      <button type="button" data-key=":">:</button><button type="button" data-key="0">0</button><button type="button" data-key=":00">:00</button><button type="button" data-key="-" class="control" aria-label="減算">−</button>
-      <button type="button" data-key="=" id="equals">＝</button>
+      <div class="time-entry" aria-label="入力中"><button type="button" data-key="hours" aria-pressed="true"><span>入力・時間</span><strong id="entry-hours">0</strong></button><button type="button" data-key="minutes" aria-pressed="false"><span>入力・分</span><strong id="entry-minutes">--</strong></button></div>
+      <div class="key-deck">
+        <div id="hour-keys" class="number-keys"><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="0">0</button><button type="button" data-key="minutes">分</button></div>
+        <div id="minute-keys" class="number-keys" aria-label="分を選択" hidden><button type="button" data-minute="00">00</button><button type="button" data-minute="05">05</button><button type="button" data-minute="10">10</button><button type="button" data-minute="15">15</button><button type="button" data-minute="20">20</button><button type="button" data-minute="25">25</button><button type="button" data-minute="30">30</button><button type="button" data-minute="35">35</button><button type="button" data-minute="40">40</button><button type="button" data-minute="45">45</button><button type="button" data-minute="50">50</button><button type="button" data-minute="55">55</button></div>
+        <div class="time-actions"><button type="button" data-key="backspace">戻る</button><button type="button" data-key="clear">AC</button><button type="button" data-key="+" aria-label="加算">＋</button><button type="button" data-key="-" aria-label="減算">−</button><button type="button" data-key="=" id="equals">＝</button></div>
+      </div>
+    </section>
+    <section id="calculator-panel" aria-label="通常電卓" hidden>
+      <button type="button" data-calc-key="clear" class="control">AC</button><button type="button" data-calc-key="backspace" aria-label="1文字削除">⌫</button><button type="button" data-calc-key="/" class="control">÷</button><button type="button" data-calc-key="*" class="control">×</button>
+      <button type="button" data-calc-key="7">7</button><button type="button" data-calc-key="8">8</button><button type="button" data-calc-key="9">9</button><button type="button" data-calc-key="-" class="control">−</button>
+      <button type="button" data-calc-key="4">4</button><button type="button" data-calc-key="5">5</button><button type="button" data-calc-key="6">6</button><button type="button" data-calc-key="+" class="control">＋</button>
+      <button type="button" data-calc-key="1">1</button><button type="button" data-calc-key="2">2</button><button type="button" data-calc-key="3">3</button><button type="button" data-calc-key="=" class="calculator-equals">＝</button>
+      <button type="button" data-calc-key="0" class="calculator-zero">0</button><button type="button" data-calc-key=".">.</button>
     </section>
     <form id="date-panel" autocomplete="off" novalidate hidden>
       <section class="start-panel"><label for="start-date">開始日</label><div class="start-row"><input id="start-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY/MM/DD" aria-label="開始日（西暦年月日）"><label class="calendar-trigger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg><input id="calendar-date" type="date" min="0001-01-01" max="9999-12-31" aria-label="カレンダーで開始日を選択"></label><button type="button" id="today">今日</button></div><div id="start-meta"></div></section>
@@ -26,6 +34,7 @@
       <button type="button" id="date-clear">全クリア</button>
     </form>
   </main>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=4"></script>
+  <script src="calculator.js?v=4"></script>
 </body>
 </html>
