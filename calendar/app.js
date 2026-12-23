@@ -67,9 +67,9 @@
   }
   function makeWeek(start) {
     const week = document.createElement('section'), days = document.createElement('div'), layer = document.createElement('div'); week.className = 'week'; week.dataset.start = start; days.className = 'days'; layer.className = 'week-events';
-    const end = addDays(start, 6), now = today(), dates = Array.from({ length: 7 }, (_, i) => addDays(start, i)), selected = state.events.find(event => event.id === selectedId);
+    const end = addDays(start, 6), now = today(), dates = Array.from({ length: 7 }, (_, i) => addDays(start, i));
     for (const date of dates) {
-      const d = dateOf(date), button = document.createElement('button'), label = document.createElement('span'); button.type = 'button'; button.className = 'day'; button.dataset.date = date; label.textContent = d.getDate(); button.setAttribute('aria-label', date); button.setAttribute('aria-pressed', String(selected ? date >= selected.start && date <= selected.end : date === selectedDate));
+      const d = dateOf(date), button = document.createElement('button'), label = document.createElement('span'); button.type = 'button'; button.className = 'day'; button.dataset.date = date; label.textContent = d.getDate(); button.setAttribute('aria-label', date); button.setAttribute('aria-pressed', String(date === selectedDate));
       if (d.getDay() === 6) button.classList.add('saturday'); if (d.getDay() === 0 || holidays(d.getFullYear()).has(date)) button.classList.add('holiday');
       if (d.getDate() <= 7) button.classList.add('month-edge'); if (d.getDate() === 1) button.classList.add('month-start'); if (date === now) button.setAttribute('aria-current', 'date'); button.append(label); days.append(button);
     }
@@ -117,15 +117,15 @@
   }
   calendar.addEventListener('scroll', () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; if (!drag) extend(); updateMonth(); }); }, { passive: true });
   function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('add').hidden = !!event; $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; }
-  function selectEvent(id) { const event = state.events.find(e => e.id === id); if (!event) return; selectedId = id; selectedDate = event.start; render(); }
+  function selectEvent(id, date) { const event = state.events.find(e => e.id === id); if (!event) return; selectedId = id; selectedDate = validDate(date) && date >= event.start && date <= event.end ? date : event.start; render(); }
   weeks.addEventListener('click', event => {
     if (performance.now() < suppressClickUntil) return;
     const bar = event.target.closest('.event'), more = event.target.closest('[data-more]'), day = event.target.closest('[data-date]');
-    if (bar) selectEvent(bar.dataset.id);
+    if (bar) selectEvent(bar.dataset.id, hitDate(event.clientX, event.clientY));
     else if (more) { const date = more.dataset.more; $('overflow-title').textContent = date; $('overflow-events').replaceChildren(...state.events.filter(e => e.start <= date && e.end >= date).map(eventButton)); $('overflow').showModal(); }
     else if (day) { selectedDate = selectedDate === day.dataset.date && !selectedId ? '' : day.dataset.date; selectedId = ''; render(); }
   });
-  $('overflow-events').addEventListener('click', event => { const bar = event.target.closest('.event'); if (bar) { $('overflow').close(); selectEvent(bar.dataset.id); } });
+  $('overflow-events').addEventListener('click', event => { const bar = event.target.closest('.event'); if (bar) { $('overflow').close(); selectEvent(bar.dataset.id, $('overflow-title').textContent); } });
   for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
   function openEditor(event = null, range = null) {
     draft = event ? { ...event } : { id: crypto.randomUUID(), title: '', start: range?.start || selectedDate || today(), end: range?.end || selectedDate || today(), color: 0, done: false, createdAt: Date.now() };
@@ -222,7 +222,7 @@
   function finishDrag(cancel = false) {
     if (!drag) { cancelGesture(); return; } const current = drag; drag = null; cancelAnimationFrame(dragFrame); current.preview.remove(); document.body.classList.remove('dragging'); suppressClickUntil = performance.now() + 450; cancelGesture();
     if (current.create) { clearRangePreview(); if (!cancel && validDate(current.start) && validDate(current.end)) { selectedId = ''; selectedDate = current.start; render(); showRangePreview(current.start, current.end); openEditor(null, current); } else render(); return; }
-    if (!cancel && validDate(current.start) && validDate(current.end)) { const next = structuredClone(state), record = next.events.find(e => e.id === current.id); if (record) { record.start = current.start; record.end = current.end; if (commit(next)) { selectedId = current.id; selectedDate = record.start; } } }
+    if (!cancel && validDate(current.start) && validDate(current.end)) { const next = structuredClone(state), record = next.events.find(e => e.id === current.id); if (record) { record.start = current.start; record.end = current.end; if (commit(next)) { selectedId = current.id; selectedDate = current.target || record.start; } } }
     render();
   }
   function trackMove(x, y, event) {
