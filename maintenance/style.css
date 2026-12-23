@@ -34,9 +34,9 @@ header select { width:94px; border-radius:24px; font-size:14px; }
 #calculator-panel { flex:2 1 350px; min-height:288px; display:grid; grid-template-columns:minmax(0,3fr) minmax(66px,1fr); grid-template-rows:minmax(0,1fr); gap:8px; }
 #calculator-panel .control { color:var(--accent); background:var(--active); }
 .calculator-equals { background:var(--accent); color:var(--panel); }
-.calculator-zero { grid-column:2; }
+.number-keys > .calculator-zero,.number-keys > [data-calc-key="00"] { grid-column:span 3; }
 #calculator-panel .calculator-keys { grid-template-rows:repeat(5,minmax(44px,1fr)); }
-.calculator-extra { grid-column:span 3; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.calculator-extra { grid-column:span 6; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .compact #calculator-panel { min-height:246px; gap:4px; }
 .compact :is(#time-panel,#calculator-panel) button { font-size:32px; }
 .time-entry { display:grid; grid-column:1; grid-row:1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
@@ -47,8 +47,9 @@ header select { width:94px; border-radius:24px; font-size:14px; }
 .key-deck { display:contents; }
 .key-deck > .number-keys { grid-column:1; grid-row:2 / 6; }
 .key-deck > .time-actions { grid-column:2; grid-row:1 / 6; }
-.number-keys { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(44px,1fr)); gap:8px; }
-#hour-keys [data-key="0"] { grid-column:2; }
+.number-keys { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(44px,1fr)); gap:8px; }
+.number-keys > button { grid-column:span 2; }
+#hour-keys [data-key="0"],#hour-keys [data-key="00"] { grid-column:span 3; }
 .time-actions { display:grid; grid-template-rows:repeat(5,minmax(44px,1fr)); gap:8px; }
 .result-caption { display:none; }
 :is([data-mode="time"],[data-mode="calculator"]) .result { position:relative; }

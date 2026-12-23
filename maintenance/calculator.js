@@ -62,11 +62,11 @@
       if (!expression || expression === '-') expression = key === '-' ? '-' : '';
       else if (/[+*/-]$/.test(expression)) { if (key === '-' && /[*/]$/.test(expression)) expression += '-'; else expression = expression.replace(/[+*/-]+$/, key); }
       else expression += key;
-    } else if (/^[0-9.]$/.test(key)) {
+    } else if (/^(?:[0-9.]|00)$/.test(key)) {
       if (evaluated) { expression = ''; evaluated = false; carry = null; }
       const operand = expression.split(/[+*/-]/).at(-1);
       if (key === '.' && operand.includes('.')) return;
-      if (/\d/.test(key) && operand.replace('.', '').length >= 15) { render('入力は15桁までです'); return; }
+      if (/\d/.test(key) && operand.replace('.', '').length + key.length > 15) { render('入力は15桁までです'); return; }
       expression += key === '.' && !operand ? '0.' : key;
     }
     if (expression.length > 240) { expression = expression.slice(0, 240); message = '式が長すぎます'; }
