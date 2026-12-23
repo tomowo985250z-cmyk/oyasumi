@@ -7,9 +7,9 @@
   "percent": 48,
   "provisional": true,
   "delta": null,
-  "deltaDay": "2026-12-21",
-  "updatedAt": "2026-12-22T13:00:43.313Z",
-  "lastCheckedAt": "2026-12-22T13:00:43.313Z",
+  "deltaDay": "2026-12-22",
+  "updatedAt": "2026-12-23T12:44:55.587Z",
+  "lastCheckedAt": "2026-12-23T12:44:55.587Z",
   "status": "updated",
   "metrics": {
     "overseas": {
@@ -178,34 +178,34 @@
         {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4586.T\",\"last\":187,\"first\":62,\"ma20\":119.15,\"avgVol\":8217642.622950819,\"vol\":17432375,\"points\":61}",
+          "original": "{\"ticker\":\"4586.T\",\"last\":173,\"first\":62,\"ma20\":122.15,\"avgVol\":8299219.354838709,\"vol\":15996995,\"points\":62}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-22T00:00:00.000Z",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
           "market": {
-            "last": 187,
+            "last": 173,
             "first": 62,
-            "ma20": 119.15,
-            "avgVol": 8217642.622950819,
-            "vol": 17432375,
-            "points": 61
+            "ma20": 122.15,
+            "avgVol": 8299219.354838709,
+            "vol": 15996995,
+            "points": 62
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-22T00:00:00.000Z"
+          "asOf": "2026-12-23T00:00:00.000Z"
         }
       ],
       "reason": "直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。",
       "status": "evaluated",
       "market": {
-        "last": 187,
+        "last": 173,
         "first": 62,
-        "ma20": 119.15,
-        "avgVol": 8217642.622950819,
-        "vol": 17432375,
-        "points": 61
+        "ma20": 122.15,
+        "avgVol": 8299219.354838709,
+        "vol": 15996995,
+        "points": 62
       },
       "positiveScore": 16,
       "riskScore": 0
@@ -392,7 +392,8 @@
     "50d11d4997c543f79b84679a7b974cf4c7427d0c4a4e4006cc0dde236b3279df",
     "a6ecd96080c90ec7bb7a1eb2959dfcb6f1a98980eb4f25603982cb60948320a3",
     "7dc13299bcf1bd771539d0e987dffda18eebafdca84976d9c76fce66739df901",
-    "88dbda4b6dcb943c8623e2eb89b38ccdbe679fa72406fec4d79a2aabf68bb855"
+    "88dbda4b6dcb943c8623e2eb89b38ccdbe679fa72406fec4d79a2aabf68bb855",
+    "0b8414a7983eb75a94f117cb1a6a34cad29ad39708559aa20c935df7a0e7fa34"
   ],
   "history": [
     {
@@ -618,6 +619,22 @@
     {
       "day": "2026-12-22",
       "at": "2026-12-22T13:00:43.313Z",
+      "total": null,
+      "subtotal": 29,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 3,
+        "industry": 10,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 48
+    },
+    {
+      "day": "2026-12-23",
+      "at": "2026-12-23T12:44:55.587Z",
       "total": null,
       "subtotal": 29,
       "assessed": 3,
@@ -1341,11 +1358,11 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
         "etag": null,
-        "lastModified": "Tue, 22 Dec 2026 12:00:00 GMT",
-        "hash": "9e953f742475909ec62acca4259233daeb6a8a82e4da78499b384d58398c1100",
+        "lastModified": "Tue, 22 Dec 2026 21:16:00 GMT",
+        "hash": "68e6ee52b457586c4803861cd2078d4fecb5683fec9172b2ba2e2d60f0db3d91",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1354,11 +1371,11 @@
       "society": {
         "name": "学会登録書誌（Crossref・90日）",
         "kind": "society",
-        "url": "https://api.crossref.org/works?query.title=Bondlido&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-24",
+        "url": "https://api.crossref.org/works?query.title=Bondlido&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-25",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
         "etag": null,
         "lastModified": null,
         "hash": "464be54ded7b96446ab288162070398ef35de9b4fe6ba7ff6ce76e6fbe524f5d",
@@ -1373,7 +1390,7 @@
         "url": "https://investors.altoneuroscience.com/news/default.aspx",
         "result": "failed",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
         "lastSuccessAt": "2026-12-10T12:08:13.919Z",
         "etag": "\"04d16cef0ab990a96d52a5d8a1ff0085\"",
         "lastModified": null,
@@ -1389,11 +1406,11 @@
         "url": "https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:BONDLIDO&limit=1",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
-        "etag": "W/\"d69-jPosodxPQUbapEkOkxP2EL2GZnw\"",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
+        "etag": "W/\"d69-qJb/xxJzT0n80hSSK4Opp0r5QYU\"",
         "lastModified": null,
-        "hash": "1a22e47b241cd89ba5fd2cba0ab6ffc9299cb96ff7f67cea14c6c52264d50cb9",
+        "hash": "c135d8c42a11f7cdba858d249a556401397003449962b058afd0a08cce4c9f56",
         "items": [
           {
             "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215029Orig1s000ltr.pdf",
@@ -1418,8 +1435,8 @@
         "url": "https://www.bondlido.com/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
         "etag": null,
         "lastModified": null,
         "hash": "cdc6d8c840524840270881efcf931c0b37651d4e376fcc791686dd7ad3c359c2",
@@ -1446,8 +1463,8 @@
         "url": "https://terrainrx.com/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
         "etag": "W/\"cbb888cf43d941eb5b152e01d03484cc-ssl\"",
         "lastModified": null,
         "hash": "cfd7fa1dcaca618d9bcdefa0edeadb91436d81993e55866e0f7a868afe99edfe",
@@ -1474,11 +1491,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Terrain+Pharmaceuticals%22+OR+%28%22Terrain+Rx%22+Bondlido%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
         "etag": null,
         "lastModified": null,
-        "hash": "26f881549b04d6d3131ba22076aa2e5231d4fffa01584a58d0adbc7b371185f0",
+        "hash": "2c6251f5c3905be416b374762422b219f2c1e552ac231ff4b8ff717458a5ca6e",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYTdFMkc0N3VnTE5pc1JWUzN6XzdIRmVCc2Izdl83NTVjUWFOTXdEZkVqQmxDd3ZNU1NPZk1qOWc0YVl5X2hkOEU0QnNZY0lfRUlVRUxyTFRVSl9FQjBVVllMX2tTNW5fbjN6WjZES01JV05RbGNONDEydS11NVdSRg?oc=5",
@@ -1532,11 +1549,11 @@
         "url": "https://news.google.com/rss/search?q=%28MedRx+%28pharma+OR+pharmaceutical+OR+lidocaine+OR+%22MRX-5LBT%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
         "etag": null,
         "lastModified": null,
-        "hash": "a79a31caac7472b34733145c012aacd323e2abbd5d9d4da35a883252aee7edfc",
+        "hash": "fd9bc9cd1f6448fd6b63d294f1126210bc2aad0ded4b3cc76842298cfe4650b5",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYTdFMkc0N3VnTE5pc1JWUzN6XzdIRmVCc2Izdl83NTVjUWFOTXdEZkVqQmxDd3ZNU1NPZk1qOWc0YVl5X2hkOEU0QnNZY0lfRUlVRUxyTFRVSl9FQjBVVllMX2tTNW5fbjN6WjZES01JV05RbGNONDEydS11NVdSRg?oc=5",
@@ -1590,11 +1607,11 @@
         "url": "https://news.google.com/rss/search?q=%28Bondlido+OR+%22MRX-5LBT%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
         "etag": null,
         "lastModified": null,
-        "hash": "7d351f2a3c82ecfcdffdfdb3ce608a19c83dc41b3bbf21f2c5a985a448f85220",
+        "hash": "1c194a2ce23e46193983649fca3094e2dc18fa249e2d9094c8559d4fee7975fd",
         "items": [
           {
             "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYTdFMkc0N3VnTE5pc1JWUzN6XzdIRmVCc2Izdl83NTVjUWFOTXdEZkVqQmxDd3ZNU1NPZk1qOWc0YVl5X2hkOEU0QnNZY0lfRUlVRUxyTFRVSl9FQjBVVllMX2tTNW5fbjN6WjZES01JV05RbGNONDEydS11NVdSRg?oc=5",
@@ -1648,28 +1665,28 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-22T13:00:43.313Z",
-        "lastSuccessAt": "2026-12-22T13:00:43.313Z",
+        "lastAttemptAt": "2026-12-23T12:44:55.587Z",
+        "lastSuccessAt": "2026-12-23T12:44:55.587Z",
         "etag": null,
         "lastModified": null,
-        "hash": "6da407883f0e2bddf6ad9289fc3e9f9fe44af4dde2b9a9799e9bcbbd31ddfbaa",
+        "hash": "fe3c56e01923d884228946db260809b090defddfd6737ae1477ce37c98c35ede",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
             "title": "無料市場データ（Yahoo Finance chart）",
-            "original": "{\"ticker\":\"4586.T\",\"last\":187,\"first\":62,\"ma20\":119.15,\"avgVol\":8217642.622950819,\"vol\":17432375,\"points\":61}",
+            "original": "{\"ticker\":\"4586.T\",\"last\":173,\"first\":62,\"ma20\":122.15,\"avgVol\":8299219.354838709,\"vol\":15996995,\"points\":62}",
             "page": "Yahoo Finance chart API",
             "publisher": "Yahoo Finance",
             "kind": "market",
             "foreign": false,
-            "publishedAt": "2026-12-22T00:00:00.000Z",
+            "publishedAt": "2026-12-23T00:00:00.000Z",
             "market": {
-              "last": 187,
+              "last": 173,
               "first": 62,
-              "ma20": 119.15,
-              "avgVol": 8217642.622950819,
-              "vol": 17432375,
-              "points": 61
+              "ma20": 122.15,
+              "avgVol": 8299219.354838709,
+              "vol": 15996995,
+              "points": 62
             }
           }
         ],
@@ -1722,19 +1739,19 @@
       {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
         "title": "無料市場データ（Yahoo Finance chart）",
-        "original": "{\"ticker\":\"4586.T\",\"last\":187,\"first\":62,\"ma20\":119.15,\"avgVol\":8217642.622950819,\"vol\":17432375,\"points\":61}",
+        "original": "{\"ticker\":\"4586.T\",\"last\":173,\"first\":62,\"ma20\":122.15,\"avgVol\":8299219.354838709,\"vol\":15996995,\"points\":62}",
         "page": "Yahoo Finance chart API",
         "publisher": "Yahoo Finance",
         "kind": "market",
         "foreign": false,
-        "publishedAt": "2026-12-22T00:00:00.000Z",
+        "publishedAt": "2026-12-23T00:00:00.000Z",
         "market": {
-          "last": 187,
+          "last": 173,
           "first": 62,
-          "ma20": 119.15,
-          "avgVol": 8217642.622950819,
-          "vol": 17432375,
-          "points": 61
+          "ma20": 122.15,
+          "avgVol": 8299219.354838709,
+          "vol": 15996995,
+          "points": 62
         },
         "sourceId": "market",
         "retrievalStatus": "success"
@@ -1808,23 +1825,23 @@
         "evidence": {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4586.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4586.T\",\"last\":187,\"first\":62,\"ma20\":119.15,\"avgVol\":8217642.622950819,\"vol\":17432375,\"points\":61}",
+          "original": "{\"ticker\":\"4586.T\",\"last\":173,\"first\":62,\"ma20\":122.15,\"avgVol\":8299219.354838709,\"vol\":15996995,\"points\":62}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-22T00:00:00.000Z",
+          "publishedAt": "2026-12-23T00:00:00.000Z",
           "market": {
-            "last": 187,
+            "last": 173,
             "first": 62,
-            "ma20": 119.15,
-            "avgVol": 8217642.622950819,
-            "vol": 17432375,
-            "points": 61
+            "ma20": 122.15,
+            "avgVol": 8299219.354838709,
+            "vol": 15996995,
+            "points": 62
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-22T00:00:00.000Z"
+          "asOf": "2026-12-23T00:00:00.000Z"
         }
       },
       {
@@ -1890,16 +1907,16 @@
     "sources": {
       "ir": {
         "result": "success",
-        "lastAttemptAt": "2026-12-22T13:00:40.032Z",
-        "lastSuccessAt": "2026-12-22T13:00:40.032Z",
+        "lastAttemptAt": "2026-12-23T12:44:52.710Z",
+        "lastSuccessAt": "2026-12-23T12:44:52.710Z",
         "dataResult": "unchanged",
         "url": "https://www.xj-storage.jp/public-list/GetList2.aspx?company=AS98942&len=100&output=json",
         "coverage": "メドレックス公式サイト指定のXJ-Storage・最新100開示。過去の保存分は保持。"
       },
       "documents": {
         "result": "success",
-        "lastAttemptAt": "2026-12-22T13:00:40.032Z",
-        "lastSuccessAt": "2026-12-22T13:00:40.032Z",
+        "lastAttemptAt": "2026-12-23T12:44:52.710Z",
+        "lastSuccessAt": "2026-12-23T12:44:52.710Z",
         "coverage": "対象公式PDFのみ。23時間キャッシュと条件付き取得を使用し、未確認の表現は採点しない。"
       }
     }
