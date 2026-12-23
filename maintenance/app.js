@@ -40,9 +40,11 @@
     return sum;
   }
   const updateMinutes = () => { minutes = minuteInput && Number(minuteInput) <= 55 && Number(minuteInput) % 5 === 0 ? minuteInput.padStart(2, '0') : null; };
+  const minuteKeyAllowed = key => phase !== 'minutes' || evaluated || (minuteInput.length === 0 ? /^(?:[0-5]|00)$/.test(key) : minuteInput.length === 1 && /^[05]$/.test(key));
   const clearEntry = () => { hours = ''; minutes = null; minuteInput = ''; phase = 'hours'; };
   function startEntry() { if (evaluated) { expression = ''; evaluated = false; clearEntry(); } }
   function timeKey(key) {
+    if (/^(?:\d|00)$/.test(key) && !minuteKeyAllowed(key)) return;
     $('error').textContent = '';
     if (key === 'clear') { expression = ''; evaluated = false; clearEntry(); }
     else if (key === 'hours' || key === 'minutes') { startEntry(); phase = key; }
@@ -116,6 +118,7 @@
         const pending = !evaluated && (hours || minuteInput) ? (hours || '0') + ':' + (minuteInput || '--') : '';
         $('entry-hours').textContent = hours || '0'; $('entry-minutes').textContent = minuteInput || '--';
         for (const button of document.querySelectorAll('[data-key="hours"], [data-key="minutes"]')) button.setAttribute('aria-pressed', String(button.dataset.key === phase && !evaluated));
+        for (const button of $('hour-keys').querySelectorAll('button')) { button.disabled = !minuteKeyAllowed(button.dataset.key); if (button.disabled) button.classList.remove('key-pressed'); }
         $('expression').textContent = (expression + pending).replace(/\+/g, ' + ').replace(/-(?=\d)/g, ' − ') + (evaluated ? ' =' : '');
         $('expression').title = $('expression').textContent;
         result.textContent = timeText(total); result.dataset.negative = String(total < 0);
