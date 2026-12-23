@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id), active = () => document.querySelector('main').dataset.mode === 'calculator';
-  let expression = '', evaluated = false, answer = { n:0n, d:1n }, carry = null;
+  let expression = '', evaluated = false, answer = { n:0n, d:1n }, carry = null, resultRequested = false;
   const limit = 1000000000000000n;
   function fraction(text) { const [whole, rest = ''] = text.split('.'); return { n:BigInt((whole || '0') + rest), d:10n ** BigInt(rest.length) }; }
   function operate(a, b, op) {
@@ -43,13 +43,15 @@
     $('expression').textContent = formula; $('expression').title = formula; $('result-meta').textContent = '';
     try {
       const preview = expression.replace(/[+*/-]+$/, '');
-      const value = evaluated ? answer : preview ? evaluate(preview) : { n:0n, d:1n };
-      $('result').textContent = display(value); $('result').dataset.negative = String(value.n < 0n); $('error').textContent = message;
+      const operand = !evaluated && !resultRequested && !/[+*/-]$/.test(expression) ? expression.match(/(?:^|[+*/-])(-?\d+(?:\.\d*)?)$/)?.[1] : null;
+      const value = operand ? null : evaluated ? answer : preview ? evaluate(preview) : { n:0n, d:1n };
+      $('result').textContent = operand ? operand.replace('-', '−') : display(value); $('result').dataset.negative = String(operand ? operand.startsWith('-') : value.n < 0n); $('error').textContent = message;
     } catch (error) { $('result').textContent = '—'; $('result').dataset.negative = 'false'; $('error').textContent = error.message; }
     document.dispatchEvent(new Event('maintenance-fit'));
   }
   function key(key) {
     let message = '';
+    resultRequested = key === '=' || /^[+*/-]$/.test(key);
     if (key === 'clear') { expression = ''; evaluated = false; carry = null; }
     else if (key === 'backspace') { expression = expression.slice(0, -1); evaluated = false; if (carry && !expression.startsWith(carry.prefix)) carry = null; }
     else if (key === '=') {
