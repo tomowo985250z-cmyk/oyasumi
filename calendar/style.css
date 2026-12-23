@@ -36,7 +36,9 @@ body:not(.dragging) .day[aria-pressed="true"], .day[data-drop="true"] { backgrou
 .event.resizing { visibility: hidden; }
 .range-preview { pointer-events: none; border: 2px solid #d8eeee; }
 .day { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.month-mark { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; font-size: min(140px, 24vw, calc(var(--week-height) * .5)); line-height: 1; font-weight: 800; color: var(--text); opacity: .18; pointer-events: none; }
+.month-mark { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; font-size: min(119px, 20.4vw, calc(var(--week-height) * .425)); line-height: 1; font-weight: 800; color: var(--text); opacity: .18; pointer-events: none; }
+.month-mark > span { white-space: nowrap; }
+.month-unit { font-size: 50%; vertical-align: baseline; }
 .week-events, .more, .day > span { z-index: 2; }
 .more { position: absolute; height: 22px; padding: 0; border: 0; background: none; color: var(--blue); font-size: 12px; font-weight: 700; }
 #add, #paste { position: fixed; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 12; width: 56px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: #6b9cff; box-shadow: 0 2px 3px #0004; color: white; font-size: 13px; font-weight: 700; }

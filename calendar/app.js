@@ -83,7 +83,7 @@
     week.append(days, layer); const row = Math.max(24, Math.ceil(state.settings.fontSize * 2.4) + 6);
     hidden.forEach((events, i) => { if (!events.length) return; const button = document.createElement('button'); button.type = 'button'; button.className = 'more'; button.dataset.more = dates[i]; button.textContent = `＋${events.length}`; button.style.cssText = `left:${i * 100 / 7}%;width:${100 / 7}%;top:${29 + row * state.settings.eventCount}px`; week.append(button); });
     const middle = dates.find(date => date.slice(8) === '15');
-    if (middle) { const mark = document.createElement('span'); mark.className = 'month-mark'; mark.textContent = Number(middle.slice(5, 7)) + '\u6708'; mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
+    if (middle) { const mark = document.createElement('span'); mark.className = 'month-mark'; const label = document.createElement('span'), unit = document.createElement('span'); label.textContent = Number(middle.slice(5, 7)); unit.className = 'month-unit'; unit.textContent = '\u6708'; label.append(unit); mark.append(label); mark.setAttribute('aria-hidden', 'true'); week.append(mark); }
     return week;
   }
   function visibleWeek() {
