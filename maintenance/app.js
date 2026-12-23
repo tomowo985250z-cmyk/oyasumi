@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id), root = document.documentElement, result = $('result');
-  let mode = 'time', expression = '', evaluated = false, total = 0, hours = '', minutes = null, phase = 'hours';
+  let mode = 'time', expression = '', evaluated = false, total = 0, hours = '', minutes = null, minuteInput = '', phase = 'hours';
   const keyButton = target => target instanceof Element ? target.closest('#time-panel button, #calculator-panel button') : null;
   const pressedKeys = new Map();
   const releaseKey = event => { pressedKeys.get(event.pointerId)?.classList.remove('key-pressed'); pressedKeys.delete(event.pointerId); };
@@ -39,15 +39,16 @@
     }
     return sum;
   }
-  const clearEntry = () => { hours = ''; minutes = null; phase = 'hours'; };
+  const updateMinutes = () => { minutes = minuteInput && Number(minuteInput) <= 55 && Number(minuteInput) % 5 === 0 ? minuteInput.padStart(2, '0') : null; };
+  const clearEntry = () => { hours = ''; minutes = null; minuteInput = ''; phase = 'hours'; };
   function startEntry() { if (evaluated) { expression = ''; evaluated = false; clearEntry(); } }
   function timeKey(key) {
     $('error').textContent = '';
     if (key === 'clear') { expression = ''; evaluated = false; clearEntry(); }
     else if (key === 'hours' || key === 'minutes') { startEntry(); phase = key; }
     else if (key === 'backspace') {
-      if (phase === 'minutes' && !evaluated) { minutes = null; phase = 'hours'; }
-      else if (hours && !evaluated) { hours = hours.slice(0, -1); minutes = null; }
+      if (phase === 'minutes' && !evaluated) { if (minuteInput) minuteInput = minuteInput.slice(0, -1); else phase = 'hours'; updateMinutes(); }
+      else if (hours && !evaluated) { hours = hours.slice(0, -1); minutes = null; minuteInput = ''; }
       else {
         const match = /([+-]?)(\d+):([0-5]\d)[+-]?$/.exec(expression);
         if (match && match[2].length > 4) { expression = expression.replace(/[+-]$/, ''); clearEntry(); evaluated = true; calculate(); return; }
@@ -57,20 +58,23 @@
       }
     } else if (key === '+' || key === '-' || key === '=') {
       if (evaluated) { if (key === '=') return; expression = timeText(total, false).replace('−', '-') + key; evaluated = false; clearEntry(); }
-      else if (hours || minutes !== null) {
-        if (minutes === null) { phase = 'minutes'; calculate(); $('error').textContent = '分を選択してください'; return; }
+      else if (hours || minuteInput) {
+        if (minutes === null) { phase = 'minutes'; calculate(); $('error').textContent = minuteInput ? '分は00〜55の5分刻みで入力してください' : '分を入力してください'; return; }
         expression += (hours || '0') + ':' + minutes;
         total = evaluateTime(expression); clearEntry();
         if (key === '=') evaluated = true; else expression += key;
-      } else if (key === '=') { phase = 'minutes'; calculate(); $('error').textContent = '分を選択してください'; return; }
+      } else if (key === '=') { phase = 'minutes'; calculate(); $('error').textContent = '分を入力してください'; return; }
       else if (!expression || expression === '-') expression = key === '-' ? '-' : '';
       else if (/[+-]$/.test(expression)) expression = expression.slice(0, -1) + key;
     } else if (/^(?:\d|00)$/.test(key)) {
       startEntry();
-      if (phase !== 'hours' || hours.length + key.length > 4) return;
-      hours += key; minutes = null; if (hours.length === 4) phase = 'minutes';
-    } else if (/^minute:[0-5][05]$/.test(key)) {
-      startEntry(); minutes = key.slice(7); phase = 'minutes';
+      if (phase === 'hours') {
+        if (hours.length + key.length > 4) return;
+        hours += key; minutes = null; minuteInput = ''; if (hours.length === 4) phase = 'minutes';
+      } else {
+        if (minuteInput.length + key.length > 2) return;
+        minuteInput += key; updateMinutes();
+      }
     }
     calculate();
   }
@@ -101,6 +105,7 @@
   let fitFrame = 0;
   function fitResult() { if (fitFrame) return; fitFrame = requestAnimationFrame(() => { fitFrame = 0; result.style.fontSize = ''; const width = result.parentElement.clientWidth - 24, size = parseFloat(getComputedStyle(result).fontSize); if (result.scrollWidth > width) result.style.fontSize = Math.floor(size * width / result.scrollWidth) + 'px'; for (const id of ['years', 'months', 'days']) { const input = $(id); input.style.fontSize = input.value.length > 4 && input.clientWidth ? Math.floor((input.clientWidth - 16) / (input.value.length * .65)) + 'px' : ''; } $('expression').scrollLeft = $('expression').scrollWidth; }); }
   document.addEventListener('maintenance-fit', fitResult);
+  document.fonts.ready.then(fitResult);
   function calculate() {
     if (mode === 'calculator') { document.dispatchEvent(new Event('calculator-render')); return; }
     $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false';
@@ -108,11 +113,9 @@
       if (mode === 'time') {
         const entry = !evaluated && minutes !== null ? (hours || '0') + ':' + minutes : '';
         const text = (expression + entry).replace(/[+-]$/, ''); total = text ? evaluateTime(text) : 0;
-        const pending = !evaluated && (hours || minutes !== null) ? (hours || '0') + ':' + (minutes === null ? '--' : minutes) : '';
-        $('entry-hours').textContent = hours || '0'; $('entry-minutes').textContent = minutes === null ? '--' : minutes;
+        const pending = !evaluated && (hours || minuteInput) ? (hours || '0') + ':' + (minuteInput || '--') : '';
+        $('entry-hours').textContent = hours || '0'; $('entry-minutes').textContent = minuteInput || '--';
         for (const button of document.querySelectorAll('[data-key="hours"], [data-key="minutes"]')) button.setAttribute('aria-pressed', String(button.dataset.key === phase && !evaluated));
-        $('hour-keys').hidden = phase !== 'hours'; $('minute-keys').hidden = phase !== 'minutes';
-        for (const button of document.querySelectorAll('[data-minute]')) button.setAttribute('aria-pressed', String(button.dataset.minute === minutes));
         $('expression').textContent = (expression + pending).replace(/\+/g, ' ＋ ').replace(/-(?=\d)/g, ' − ') + (evaluated ? ' ＝' : '');
         $('expression').title = $('expression').textContent;
         result.textContent = timeText(total); result.dataset.negative = String(total < 0);
@@ -129,7 +132,6 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('button'); if (!button) return;
     if (button.dataset.key) timeKey(button.dataset.key);
-    else if (button.dataset.minute !== undefined) timeKey('minute:' + button.dataset.minute);
     else if (button.dataset.mode) { mode = button.dataset.mode; for (const item of document.querySelectorAll('button[data-mode]')) item.setAttribute('aria-pressed', String(item.dataset.mode === mode)); document.querySelector('main').dataset.mode = mode; $('time-panel').hidden = mode !== 'time'; $('date-panel').hidden = mode !== 'date'; $('calculator-panel').hidden = mode !== 'calculator'; calculate(); }
     else if (button.id === 'today' || button.id === 'date-clear') { if (button.id === 'date-clear') { for (const id of ['years', 'months', 'days']) $(id).value = ''; document.activeElement?.blur(); } $('start-date').value = today(); calculate(); }
   });
