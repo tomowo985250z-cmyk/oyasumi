@@ -144,7 +144,9 @@
   for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
   function openEditor(event = null, range = null) {
     draft = event ? { ...event } : { id: crypto.randomUUID(), title: '', start: range?.start || selectedDate || today(), end: range?.end || selectedDate || today(), color: 0, done: false, createdAt: Date.now() };
+    $('event-form').reset();
     $('editor-title').textContent = event ? '編集' : '追加'; $('event-title').value = draft.title; $('event-period').textContent = draft.start === draft.end ? fullDate(draft.start) : `${fullDate(draft.start)} 〜\n${fullDate(draft.end)}`; $('editor-error').textContent = ''; renderColors(); $('editor').showModal();
+    $('event-title').setSelectionRange(0, 0); $('event-title').scrollTop = 0;
   }
   function renderColors() { $('colors').replaceChildren(...COLORS.map((color, index) => { const button = document.createElement('button'); button.type = 'button'; button.dataset.color = index; paintEvent(button, index); button.textContent = draft.color === index ? '✓' : ''; button.setAttribute('aria-label', `背景色 ${index + 1}`); button.setAttribute('aria-pressed', String(draft.color === index)); return button; })); }
   $('colors').addEventListener('click', event => { const button = event.target.closest('[data-color]'); if (button) { draft.color = Number(button.dataset.color); renderColors(); } });
@@ -187,7 +189,7 @@
     if (commit(next, true)) render();
   });
   $('event-form').addEventListener('submit', event => { event.preventDefault(); if (!draft) return; const title = $('event-title').value.trim(); if (!title) { $('editor-error').textContent = 'タイトルを入力してください。'; return; } const next = structuredClone(state), index = next.events.findIndex(e => e.id === draft.id), record = { ...draft, title }; if (index < 0) next.events.push(record); else next.events[index] = record; if (!commit(next, true)) return; selectedId = ''; draft = null; $('editor').close(); render(); });
-  $('editor').addEventListener('close', () => { draft = null; clearRangePreview(); });
+  $('editor').addEventListener('close', () => { if ($('editor').open) return; draft = null; $('event-form').reset(); clearRangePreview(); });
   $('event-actions').addEventListener('click', event => { const action = event.target.closest('[data-action]')?.dataset.action, record = state.events.find(e => e.id === selectedId); if (!action || !record) return; if (action === 'edit') openEditor(record); else if (action === 'copy') { clipboard = structuredClone(record); selectedId = ''; selectedDate = ''; render(); } else if (action === 'close') { selectedId = ''; selectedDate = ''; render(); } else if (action === 'done') { const next = structuredClone(state); next.events.find(e => e.id === selectedId).done = !record.done; if (commit(next, true)) render(); } else if (action === 'delete' && confirm('この予定を削除しますか？')) { const next = structuredClone(state); next.events = next.events.filter(e => e.id !== selectedId); if (commit(next, true)) { selectedId = ''; render(); } } });
   $('open-settings').addEventListener('click', () => { cancelGesture(); $('settings').hidden = false; settingsStatus(''); });
   $('back').addEventListener('click', () => { $('settings').hidden = true; });
