@@ -21,7 +21,7 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 .days { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .day { position: relative; min-width: 0; width: 100%; height: 100%; padding: 0; border: 0; box-shadow: inset -.5px 0 var(--grid-color), inset 0 .5px var(--grid-color); border-radius: 0; background: var(--calendar-background, var(--surface)); text-align: left; align-content: start; }
 :root { --grid-color: #c8cecb; }
-:root[data-theme="dark"] { --grid-color: #415149; --calendar-background: #17221E; }
+:root[data-theme="dark"] { --grid-color: #415149; --calendar-background: #17221E; --event-border-tint: #fff; }
 .day:last-child { box-shadow: inset 0 .5px var(--grid-color); }
 .day > span { position: absolute; left: 4px; top: 4px; font-size: 19px; line-height: 23px; font-weight: 600; }
 .day.saturday { color: var(--saturday); }
@@ -36,7 +36,7 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 .day[aria-current="date"] { background: var(--today); }
 body:not(.dragging) .day[aria-pressed="true"], .day[data-drop="true"] { background: var(--selected); }
 .week-events { position: absolute; top: var(--date-height); left: 0; right: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--row-height); pointer-events: none; }
-.event { pointer-events: auto; min-width: 0; height: calc(var(--row-height) - 2px); margin: 0 1px; padding: 1px; border: .5px solid #ffffff60; border-radius: 3px; background: color-mix(in srgb, var(--event-color) var(--band-alpha, 90%), transparent); color: #FFFFFF; text-align: left; font-size: var(--event-font); line-height: 1.2; font-weight: 700; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.event { pointer-events: auto; min-width: 0; height: calc(var(--row-height) - 2px); margin: 0 1px; padding: 1px; border: 1px solid color-mix(in srgb, var(--event-color) 75%, var(--event-border-tint, #000)); border-radius: 3px; background: color-mix(in srgb, var(--event-color) var(--band-alpha, 90%), transparent); color: #FFFFFF; text-align: left; font-size: var(--event-font); line-height: 1.2; font-weight: 700; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .event > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; white-space: pre-wrap; }
 .event.done { background: color-mix(in srgb, color-mix(in srgb, var(--event-color) 30%, var(--surface)) var(--band-alpha, 90%), transparent); text-decoration: line-through; }
 .event[data-selected="true"] { background: color-mix(in srgb, var(--selected-event) var(--band-alpha, 90%), transparent); outline: 2px solid #d8eeee; outline-offset: -1px; }
