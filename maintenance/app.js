@@ -2,6 +2,24 @@
   'use strict';
   const $ = id => document.getElementById(id), root = document.documentElement, result = $('result');
   let mode = 'time', expression = '', evaluated = false, total = 0, hours = '', minutes = null, phase = 'hours';
+  const keyButton = target => target instanceof Element ? target.closest('#time-panel button, #calculator-panel button') : null;
+  const pressedKeys = new Map();
+  const releaseKey = event => { pressedKeys.get(event.pointerId)?.classList.remove('key-pressed'); pressedKeys.delete(event.pointerId); };
+  if ('PointerEvent' in window) {
+    document.addEventListener('pointerdown', event => {
+      const button = keyButton(event.target);
+      if (!button || button.disabled || event.button !== 0 || pressedKeys.has(event.pointerId)) return;
+      event.preventDefault(); pressedKeys.set(event.pointerId, button); button.classList.add('key-pressed');
+      try { navigator.vibrate?.(10); } catch {}
+      button.click();
+    }, { capture:true, passive:false });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) document.addEventListener(type, releaseKey, true);
+    document.addEventListener('click', event => {
+      if (keyButton(event.target) && event.isTrusted && (event.detail > 0 || event.pointerType)) { event.preventDefault(); event.stopImmediatePropagation(); }
+    }, true);
+    window.addEventListener('blur', () => { for (const button of pressedKeys.values()) button.classList.remove('key-pressed'); pressedKeys.clear(); });
+  }
+  document.addEventListener('contextmenu', event => { if (keyButton(event.target)) event.preventDefault(); });
   const timeText = (minutes, padded = true) => (minutes < 0 ? '−' : '') + String(Math.floor(Math.abs(minutes) / 60)).padStart(padded ? 4 : 1, '0') + ':' + String(Math.abs(minutes) % 60).padStart(2, '0');
   function timeValue(text) {
     const match = /^(\d+)(?::(\d{0,2}))?$/.exec(text);
@@ -80,7 +98,9 @@
     if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() > 9999) throw Error('期限日は1年〜9999年の範囲です');
     return date;
   }
-  function fitResult() { result.style.fontSize = ''; const width = result.parentElement.clientWidth - 24, size = parseFloat(getComputedStyle(result).fontSize); if (result.scrollWidth > width) result.style.fontSize = Math.floor(size * width / result.scrollWidth) + 'px'; for (const id of ['years', 'months', 'days']) { const input = $(id); input.style.fontSize = input.value.length > 4 && input.clientWidth ? Math.floor((input.clientWidth - 16) / (input.value.length * .65)) + 'px' : ''; } }
+  let fitFrame = 0;
+  function fitResult() { if (fitFrame) return; fitFrame = requestAnimationFrame(() => { fitFrame = 0; result.style.fontSize = ''; const width = result.parentElement.clientWidth - 24, size = parseFloat(getComputedStyle(result).fontSize); if (result.scrollWidth > width) result.style.fontSize = Math.floor(size * width / result.scrollWidth) + 'px'; for (const id of ['years', 'months', 'days']) { const input = $(id); input.style.fontSize = input.value.length > 4 && input.clientWidth ? Math.floor((input.clientWidth - 16) / (input.value.length * .65)) + 'px' : ''; } $('expression').scrollLeft = $('expression').scrollWidth; }); }
+  document.addEventListener('maintenance-fit', fitResult);
   function calculate() {
     if (mode === 'calculator') { document.dispatchEvent(new Event('calculator-render')); return; }
     $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false';
@@ -94,7 +114,7 @@
         $('hour-keys').hidden = phase !== 'hours'; $('minute-keys').hidden = phase !== 'minutes';
         for (const button of document.querySelectorAll('[data-minute]')) button.setAttribute('aria-pressed', String(button.dataset.minute === minutes));
         $('expression').textContent = (expression + pending).replace(/\+/g, ' ＋ ').replace(/-(?=\d)/g, ' − ') + (evaluated ? ' ＝' : '');
-        $('expression').title = $('expression').textContent; $('expression').scrollLeft = $('expression').scrollWidth;
+        $('expression').title = $('expression').textContent;
         result.textContent = timeText(total); result.dataset.negative = String(total < 0);
       } else {
         $('expression').textContent = '期限日'; $('expression').title = ''; $('start-meta').textContent = '';

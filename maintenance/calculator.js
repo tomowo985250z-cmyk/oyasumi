@@ -40,14 +40,13 @@
   function render(message = '') {
     if (!active()) return;
     const formula = expression.replace(/\*/g, ' × ').replace(/\//g, ' ÷ ').replace(/\+/g, ' ＋ ').replace(/-/g, ' − ') + (evaluated ? ' ＝' : '');
-    $('expression').textContent = formula; $('expression').title = formula; $('expression').scrollLeft = $('expression').scrollWidth; $('result-meta').textContent = '';
+    $('expression').textContent = formula; $('expression').title = formula; $('result-meta').textContent = '';
     try {
       const preview = expression.replace(/[+*/-]+$/, '');
       const value = evaluated ? answer : preview ? evaluate(preview) : { n:0n, d:1n };
       $('result').textContent = display(value); $('result').dataset.negative = String(value.n < 0n); $('error').textContent = message;
     } catch (error) { $('result').textContent = '—'; $('result').dataset.negative = 'false'; $('error').textContent = error.message; }
-    const result = $('result'); result.style.fontSize = ''; const size = parseFloat(getComputedStyle(result).fontSize), width = result.parentElement.clientWidth - 24;
-    if (result.scrollWidth > width) result.style.fontSize = Math.floor(size * width / result.scrollWidth) + 'px';
+    document.dispatchEvent(new Event('maintenance-fit'));
   }
   function key(key) {
     let message = '';
