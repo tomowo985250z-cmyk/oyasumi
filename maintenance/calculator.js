@@ -39,6 +39,7 @@
   }
   function render(message = '') {
     if (!active()) return;
+    $('result').dataset.confirmed = 'false';
     const formula = expression.replace(/\*/g, ' × ').replace(/\//g, ' ÷ ').replace(/\+/g, ' + ').replace(/-/g, ' − ') + (evaluated ? ' =' : '');
     $('expression').textContent = formula; $('expression').title = formula; $('result-meta').textContent = '';
     try {
@@ -46,6 +47,7 @@
       const operand = !evaluated && !resultRequested && !/[+*/-]$/.test(expression) ? expression.match(/(?:^|[+*/-])(-?\d+(?:\.\d*)?)$/)?.[1] : null;
       const value = operand ? null : evaluated ? answer : preview ? evaluate(preview) : { n:0n, d:1n };
       $('result').textContent = operand ? operand.replace('-', '−') : display(value); $('result').dataset.negative = String(operand ? operand.startsWith('-') : value.n < 0n); $('error').textContent = message;
+      $('result').dataset.confirmed = String(evaluated && !message);
     } catch (error) { $('result').textContent = '—'; $('result').dataset.negative = 'false'; $('error').textContent = error.message; }
     document.dispatchEvent(new Event('maintenance-fit'));
   }

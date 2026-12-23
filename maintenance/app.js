@@ -2,6 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id), root = document.documentElement, result = $('result');
   let mode = 'time', expression = '', evaluated = false, total = 0, hours = '', minutes = null, minuteInput = '', phase = 'hours';
+  let timeConfirmed = false;
   const keyButton = target => target instanceof Element ? target.closest('#time-panel button, #calculator-panel button') : null;
   const pressedKeys = new Map();
   const releaseKey = event => { pressedKeys.get(event.pointerId)?.classList.remove('key-pressed'); pressedKeys.delete(event.pointerId); };
@@ -45,6 +46,7 @@
   function startEntry() { if (evaluated) { expression = ''; evaluated = false; clearEntry(); } }
   function timeKey(key) {
     if (/^(?:\d|00)$/.test(key) && !minuteKeyAllowed(key)) return;
+    timeConfirmed = evaluated && key === '=';
     $('error').textContent = '';
     if (key === 'clear') { expression = ''; evaluated = false; total = 0; clearEntry(); }
     else if (key === 'hours' || key === 'minutes') { startEntry(); phase = key; }
@@ -78,6 +80,7 @@
         minuteInput += key; updateMinutes();
       }
     }
+    timeConfirmed = evaluated || phase === 'minutes' && minuteInput.length === 2 && minutes !== null && /^(?:\d|00)$/.test(key);
     calculate();
   }
   const today = () => { const now = new Date(); return `${String(now.getFullYear()).padStart(4, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`; };
@@ -120,7 +123,7 @@
   document.fonts.ready.then(fitResult);
   function calculate() {
     if (mode === 'calculator') { document.dispatchEvent(new Event('calculator-render')); return; }
-    $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false';
+    $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false'; result.dataset.confirmed = 'false';
     try {
       if (mode === 'time') {
         const entry = !evaluated && minutes !== null ? (hours || '0') + ':' + minutes : '';
@@ -128,17 +131,19 @@
         total = text ? evaluateTime(text) : 0;
         const pending = !evaluated && (hours || minuteInput) ? (hours || '0') + ':' + (minuteInput || '--') : '';
         $('entry-hours').textContent = hours || '0'; $('entry-minutes').textContent = minuteInput || '--';
-        for (const button of document.querySelectorAll('[data-key="hours"], [data-key="minutes"]')) button.setAttribute('aria-pressed', String(button.dataset.key === phase && !evaluated));
+        for (const button of document.querySelectorAll('[data-key="hours"], [data-key="minutes"]')) button.setAttribute('aria-pressed', String(button.dataset.key === phase && !evaluated && !timeConfirmed));
         for (const button of $('hour-keys').querySelectorAll('button')) { button.disabled = !minuteKeyAllowed(button.dataset.key); if (button.disabled) button.classList.remove('key-pressed'); }
         $('expression').textContent = (expression + pending).replace(/\+/g, ' + ').replace(/-(?=\d)/g, ' − ') + (evaluated ? ' =' : '');
         $('expression').title = $('expression').textContent;
         result.textContent = timeText(total); result.dataset.negative = String(total < 0);
+        result.dataset.confirmed = String(timeConfirmed);
       } else {
         $('expression').textContent = '期限日'; $('expression').title = ''; $('start-meta').textContent = '';
         const start = parseDate($('start-date').value);
         $('start-meta').textContent = japaneseDate(start); $('calendar-date').value = isoDate(start);
         const date = addPeriod(start, integer('years'), integer('months'), integer('days'));
         result.textContent = westernDate(date); $('result-meta').textContent = japaneseDate(date);
+        result.dataset.confirmed = String(['years', 'months', 'days'].some(id => $(id).value !== ''));
       }
     } catch (error) { result.textContent = '—'; $('error').textContent = error.message; }
     fitResult();
@@ -154,7 +159,10 @@
     const key = event.key === 'Enter' ? '=' : event.key === 'Backspace' ? 'backspace' : event.key === ':' ? 'minutes' : event.key === 'Escape' || event.key === 'Delete' ? 'clear' : event.key;
     if (/^[0-9+\-=]$/.test(key) || key === 'minutes' || key === 'backspace' || key === 'clear') { event.preventDefault(); timeKey(key); }
   });
-  $('date-panel').addEventListener('submit', event => event.preventDefault()); $('date-panel').addEventListener('input', event => { if (event.target.id === 'calendar-date' && event.target.value) $('start-date').value = event.target.value.replace(/-/g, '/'); calculate(); });
+  $('date-panel').addEventListener('submit', event => event.preventDefault()); $('date-panel').addEventListener('input', event => { if (event.target.id === 'calendar-date' && event.target.value) $('start-date').value = event.target.value.replace(/-/g, '/'); calculate(); result.dataset.confirmed = 'false'; });
+  $('date-panel').addEventListener('focusin', event => { if (event.target instanceof HTMLInputElement) result.dataset.confirmed = 'false'; });
+  $('date-panel').addEventListener('focusout', event => { if (event.target instanceof HTMLInputElement) calculate(); });
+  $('date-panel').addEventListener('change', () => calculate());
   $('calendar-date').addEventListener('change', () => { if ($('calendar-date').value) $('start-date').value = $('calendar-date').value.replace(/-/g, '/'); calculate(); });
   $('start-date').addEventListener('blur', () => { try { $('start-date').value = westernDate(parseDate($('start-date').value)); } catch {} });
   $('date-panel').addEventListener('keydown', event => { if (event.key !== 'Enter' || event.isComposing) return; const ids = ['start-date', 'years', 'months', 'days'], index = ids.indexOf(event.target.id); if (index < 0) return; event.preventDefault(); if (index < 3) $(ids[index + 1]).focus(); else event.target.blur(); });
