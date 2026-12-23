@@ -125,6 +125,18 @@ button:disabled { opacity: .6; }
 #history-list summary > span { display: inline; }
 #history-list summary > small { display: block; margin-top: 5px; font-size: 1rem; }
 #history-list .record-meta { color: var(--muted); font-size: .72rem; font-weight: 400; }
+#history-list > details { margin-bottom: 12px; padding: 12px; border: var(--border-width) solid var(--panel-border); border-radius: var(--radius-control); background: var(--button); }
+#history-list details details { margin-top: 8px; padding-top: 8px; border-top: var(--border-width) solid var(--separator); }
+#history-list summary { list-style: none; padding: 4px 0; }
+#history-list summary::-webkit-details-marker { display: none; }
+#history-list summary > :is(strong, span) { display: block; overflow-wrap: anywhere; }
+#history-list summary > strong { font-size: 1rem; }
+#history-list summary > span { margin-top: 6px; font-size: .95rem; }
+#history-list summary > span:last-child { color: var(--muted); font-size: .85rem; font-weight: 600; }
+#history-list summary[data-kind="usage"] { color: var(--annual-label); }
+#history-list summary[data-kind="comp"] { color: var(--comp-text); }
+#history-list summary[data-kind="accrual"] { color: var(--orange-text); }
+#history-list summary:is([data-kind="adjustment"], [data-kind="annual"]) { color: var(--text); }
 #select-calendar-dates { min-height: 44px; padding: 6px; font-size: .95rem; }
 input[aria-haspopup="dialog"] { cursor: pointer; }
 #calendar-dialog { width: min(680px, 100%); max-width: none; height: 100dvh; max-height: 100dvh; padding: 12px; overflow: hidden; }
@@ -215,8 +227,7 @@ option { background: var(--panel); color: var(--text); }
 #comp-dialog [data-filled="true"] { background: var(--filled); border-color: var(--saturday); color: var(--on-accent); font-weight: 800; }
 
 .result .eyebrow { display: flex; align-items: center; justify-content: center; gap: 4px; }
-.appearance-toggle { position: relative; flex: 0 0 28px; width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: var(--radius-pill); font-size: 1.05rem; line-height: 1; }
-.appearance-toggle::before { content: ""; position: absolute; inset: -8px; }
+.appearance-toggle { align-self: center; flex: 0 0 auto; width: auto; min-height: 44px; padding: 4px 16px; border-radius: var(--radius-pill); font-size: .8rem; }
 .view-link, #back-calculator, #history-calendar, #comp-manage-candidates, .calendar-nav button { border-radius: var(--radius-pill); }
 #calendar-dialog { background: var(--page); }
 #calendar-content { background: var(--panel); border-radius: var(--radius-panel); }

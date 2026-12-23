@@ -15,12 +15,12 @@
       root.style.colorScheme = root.dataset.theme; root.style.backgroundColor = dark ? '#293D35' : '#f5f7fb';
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=appearance-20261222">
+  <link rel="stylesheet" href="style.css?v=same-day-20261223">
 </head>
 <body>
   <main class="wrap">
     <section class="result" aria-live="polite">
-      <p class="eyebrow">年次休暇の残数<button type="button" class="appearance-toggle" aria-label="外観設定" aria-haspopup="dialog">⚙</button></p>
+      <p class="eyebrow">年次休暇の残数</p>
       <button type="button" id="open-comp" class="view-link mode-link">代休</button>
       <button type="button" id="open-history" class="view-link">履歴 ›</button>
       <h1 id="remaining">—</h1>
@@ -55,7 +55,7 @@
   </main>
   <main id="comp-view" class="wrap" hidden>
     <section id="comp-result" class="result" aria-live="polite">
-      <p class="eyebrow">代休の残数<button type="button" class="appearance-toggle" aria-label="外観設定" aria-haspopup="dialog">⚙</button></p>
+      <p class="eyebrow">代休の残数</p>
       <button type="button" id="open-annual" class="view-link mode-link">年休</button>
       <button type="button" id="comp-history" class="view-link">履歴 ›</button>
       <h1 id="comp-remaining">0日</h1>
@@ -78,6 +78,7 @@
     <header><button type="button" id="back-calculator">計算画面へ戻る</button><h2>取得履歴</h2><button type="button" id="history-calendar">カレンダー</button></header>
     <div class="history-filters"><label>年度<select id="history-year"></select></label><label>月<select id="history-month"><option value="">すべて</option><option value="04">4月</option><option value="05">5月</option><option value="06">6月</option><option value="07">7月</option><option value="08">8月</option><option value="09">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option><option value="01">1月</option><option value="02">2月</option><option value="03">3月</option></select></label></div>
     <div id="history-list" tabindex="0"></div>
+    <button type="button" class="appearance-toggle" aria-haspopup="dialog">外観設定</button>
   </section>
   <dialog id="record-dialog" aria-labelledby="record-title">
     <form id="record-form">
@@ -142,6 +143,6 @@
     </div>
   </dialog>
   <dialog id="appearance-dialog" aria-labelledby="appearance-title"><h2 id="appearance-title">外観設定</h2><div class="appearance-options"><button type="button" data-appearance="auto">自動</button><button type="button" data-appearance="light">ライト</button><button type="button" data-appearance="dark">ダーク</button></div><div class="dialog-actions"><button type="button" data-close>閉じる</button></div></dialog>
-  <script src="app.js?v=appearance-20261222"></script>
+  <script src="app.js?v=same-day-20261223"></script>
 </body>
 </html>
