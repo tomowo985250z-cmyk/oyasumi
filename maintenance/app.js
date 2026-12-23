@@ -46,7 +46,7 @@
   function timeKey(key) {
     if (/^(?:\d|00)$/.test(key) && !minuteKeyAllowed(key)) return;
     $('error').textContent = '';
-    if (key === 'clear') { expression = ''; evaluated = false; clearEntry(); }
+    if (key === 'clear') { expression = ''; evaluated = false; total = 0; clearEntry(); }
     else if (key === 'hours' || key === 'minutes') { startEntry(); phase = key; }
     else if (key === 'backspace') {
       if (phase === 'minutes' && !evaluated) { if (minuteInput) minuteInput = minuteInput.slice(0, -1); else phase = 'hours'; updateMinutes(); }
@@ -63,8 +63,8 @@
       else if (hours || minuteInput) {
         if (minutes === null) { phase = 'minutes'; calculate(); $('error').textContent = minuteInput ? '分は00〜55の5分刻みで入力してください' : '分を入力してください'; return; }
         expression += (hours || '0') + ':' + minutes;
-        total = evaluateTime(expression); clearEntry();
-        if (key === '=') evaluated = true; else expression += key;
+        clearEntry();
+        if (key === '=') { total = evaluateTime(expression); evaluated = true; } else expression += key;
       } else if (key === '=') { phase = 'minutes'; calculate(); $('error').textContent = '分を入力してください'; return; }
       else if (!expression || expression === '-') expression = key === '-' ? '-' : '';
       else if (/[+-]$/.test(expression)) expression = expression.slice(0, -1) + key;
@@ -113,8 +113,6 @@
     $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false';
     try {
       if (mode === 'time') {
-        const entry = !evaluated && minutes !== null ? (hours || '0') + ':' + minutes : '';
-        const text = (expression + entry).replace(/[+-]$/, ''); total = text ? evaluateTime(text) : 0;
         const pending = !evaluated && (hours || minuteInput) ? (hours || '0') + ':' + (minuteInput || '--') : '';
         $('entry-hours').textContent = hours || '0'; $('entry-minutes').textContent = minuteInput || '--';
         for (const button of document.querySelectorAll('[data-key="hours"], [data-key="minutes"]')) button.setAttribute('aria-pressed', String(button.dataset.key === phase && !evaluated));
