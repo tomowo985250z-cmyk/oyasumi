@@ -136,7 +136,7 @@
         $('expression').textContent = (expression + pending).replace(/\+/g, ' + ').replace(/-(?=\d)/g, ' − ') + (evaluated ? ' =' : '');
         $('expression').title = $('expression').textContent;
         result.textContent = timeText(total); result.dataset.negative = String(total < 0);
-        result.dataset.confirmed = String(timeConfirmed);
+        result.dataset.confirmed = String(timeConfirmed && /:\d{2}[+-]\d/.test(text));
       } else {
         $('expression').textContent = '期限日'; $('expression').title = ''; $('start-meta').textContent = '';
         const start = parseDate($('start-date').value);
