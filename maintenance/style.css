@@ -110,3 +110,34 @@ main.tiny { gap:4px; padding-top:4px; padding-bottom:4px; }
 .tiny #date-clear { min-height:44px; }
 .result:has(#error:not(:empty)) #result { font-size:30px; }
 .compact[data-mode="time"] .result:has(#error:not(:empty)) #result { font-size:24px; }
+[data-mode="date"] .result { flex-basis:clamp(112px,23vh,170px); gap:8px; padding:6px 12px; text-align:center; }
+[data-mode="date"] #expression { text-align:center; font-size:22px; line-height:1.2; }
+[data-mode="date"] #result { font-size:clamp(38px,11vw,60px); line-height:1.1; }
+[data-mode="date"] #result-meta { width:100%; min-height:0; font-size:22px; line-height:1.2; white-space:nowrap; }
+#date-panel { display:grid; grid-template-rows:minmax(98px,1.2fr) 28px minmax(70px,1fr) minmax(44px,.6fr); gap:8px; }
+#date-panel .start-panel { min-height:0; display:grid; grid-template-rows:auto minmax(44px,1fr) auto; gap:6px; padding:8px; }
+#date-panel .start-panel > label { margin:0; font-size:22px; line-height:1.1; white-space:nowrap; }
+#date-panel .start-row { min-height:0; grid-template-columns:minmax(0,1fr) 52px 62px; }
+#date-panel :is(#start-date,.start-row button,.calendar-trigger) { height:100%; min-height:44px; }
+#date-panel #start-date { font-size:32px; }
+#date-panel .start-row button { font-size:22px; }
+#date-panel #start-meta { min-height:0; margin:0; font-size:22px; line-height:1.15; white-space:nowrap; }
+.date-add { align-self:center; text-align:center; font-size:32px; line-height:1; color:var(--accent); }
+#date-panel .date-parts { min-height:0; }
+#date-panel .date-parts label { display:flex; flex-direction:column; min-height:0; padding:6px; gap:4px; border:1px solid var(--line); border-radius:16px; background:var(--field); }
+#date-panel .date-parts span { margin:0; font-size:24px; line-height:1.1; white-space:nowrap; }
+#date-panel .date-parts input { flex:1; min-height:0; height:0; padding:0; border:0; background:transparent; font-size:60px; }
+#date-panel #date-clear { min-height:44px; font-size:26px; white-space:nowrap; }
+.compact[data-mode="date"] .result { gap:4px; padding:4px 12px; }
+.compact[data-mode="date"] #expression { min-height:0; font-size:16px; }
+.compact[data-mode="date"] #result { font-size:38px; }
+.compact[data-mode="date"] #result-meta { font-size:18px; }
+.compact #date-panel { grid-template-rows:minmax(98px,1.2fr) 20px minmax(70px,1fr) minmax(44px,.6fr); gap:4px; }
+.compact #date-panel .start-panel { gap:4px; padding:4px; }
+.compact #date-panel .start-panel > label { font-size:16px; }
+.compact #date-panel #start-meta { font-size:16px; }
+.compact .date-add { font-size:26px; }
+.compact #date-panel .date-parts label { padding:4px; gap:2px; }
+.compact #date-panel .date-parts span { font-size:16px; }
+.compact #date-panel .date-parts input { font-size:38px; }
+.compact #date-panel #date-clear { font-size:22px; }

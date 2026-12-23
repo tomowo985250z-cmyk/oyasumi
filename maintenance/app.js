@@ -105,7 +105,17 @@
     return date;
   }
   let fitFrame = 0;
-  function fitResult() { if (fitFrame) return; fitFrame = requestAnimationFrame(() => { fitFrame = 0; result.style.fontSize = ''; const width = result.parentElement.clientWidth - 24, size = parseFloat(getComputedStyle(result).fontSize); if (result.scrollWidth > width) result.style.fontSize = Math.floor(size * width / result.scrollWidth) + 'px'; for (const id of ['years', 'months', 'days']) { const input = $(id); input.style.fontSize = input.value.length > 4 && input.clientWidth ? Math.floor((input.clientWidth - 16) / (input.value.length * .65)) + 'px' : ''; } $('expression').scrollLeft = $('expression').scrollWidth; }); }
+  function fitDateText() {
+    const measure = document.createElement('canvas').getContext('2d');
+    for (const id of ['start-date', 'start-meta', 'result-meta', 'years', 'months', 'days']) {
+      const element = $(id); element.style.fontSize = '';
+      const style = getComputedStyle(element), available = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const width = measure.measureText(element.value ?? element.textContent).width;
+      if (available > 0 && width > available) element.style.fontSize = Math.floor(parseFloat(style.fontSize) * available / width) + 'px';
+    }
+  }
+  function fitResult() { if (fitFrame) return; fitFrame = requestAnimationFrame(() => { fitFrame = 0; result.style.fontSize = ''; const width = result.parentElement.clientWidth - 24, size = parseFloat(getComputedStyle(result).fontSize); if (result.scrollWidth > width) result.style.fontSize = Math.floor(size * width / result.scrollWidth) + 'px'; for (const id of ['years', 'months', 'days']) { const input = $(id); input.style.fontSize = input.value.length > 4 && input.clientWidth ? Math.floor((input.clientWidth - 16) / (input.value.length * .65)) + 'px' : ''; } if (mode === 'date') fitDateText(); $('expression').scrollLeft = $('expression').scrollWidth; }); }
   document.addEventListener('maintenance-fit', fitResult);
   document.fonts.ready.then(fitResult);
   function calculate() {

@@ -1,5 +1,5 @@
-const CACHE = 'oyasumi-maintenance-equal-operators-20261223';
-const ASSETS = ['./', './index.html', './style.css?v=equal-operators-20261223', './app.js?v=auto-time-20261223', './calculator.js?v=wide-zero-20261223', './manifest.webmanifest?v=green-gold-20261223', './icon-180.png?v=green-gold-20261223', './icon-192.png?v=green-gold-20261223', './icon-512.png?v=green-gold-20261223', './Inter-SemiBold.woff2', './BIZUDGothic-Regular.woff', './BIZUDGothic-Bold.woff'];
+const CACHE = 'oyasumi-maintenance-date-readability-20261223';
+const ASSETS = ['./', './index.html', './style.css?v=date-readability-20261223', './app.js?v=date-readability-20261223', './calculator.js?v=wide-zero-20261223', './manifest.webmanifest?v=green-gold-20261223', './icon-180.png?v=green-gold-20261223', './icon-192.png?v=green-gold-20261223', './icon-512.png?v=green-gold-20261223', './Inter-SemiBold.woff2', './BIZUDGothic-Regular.woff', './BIZUDGothic-Bold.woff'];
 self.addEventListener('install', event => { self.skipWaiting(); event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('oyasumi-maintenance-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', event => {
