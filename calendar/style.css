@@ -17,8 +17,8 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 .weekdays .saturday { color: var(--saturday); }
 .weekdays .holiday { color: var(--sunday); }
 .month-view #calendar { bottom:env(safe-area-inset-bottom,0px); }
-.month-view #add { width:44px; height:44px; bottom:calc(8px + env(safe-area-inset-bottom,0px)); border-radius:50%; gap:0; background:#297fe6b3; font-size:0; }
-:root[data-theme="dark"].month-view #add { background:#3e6f9cb3; }
+:root #add { width:44px; height:44px; bottom:calc(8px + env(safe-area-inset-bottom,0px)); border-radius:50%; gap:0; background:#297fe6b3; font-size:0; }
+:root[data-theme="dark"] #add { background:#3e6f9cb3; }
 .month-view .day > span { top:var(--month-date-top); font-size:var(--month-date-font); line-height:var(--month-date-line); }
 .month-view .day.month-edge > span { top:calc(var(--month-date-top) - 4px); }
 .month-view .event { padding-block:0; }

@@ -160,7 +160,7 @@
     if (anchor?.isConnected) calendar.scrollTop += anchor.getBoundingClientRect().top - top;
   }
   calendar.addEventListener('scroll', () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; if (!drag) extend(); updateMonth(); }); }, { passive: true });
-  function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('add').hidden = !!event || state.settings.monthView && !validDate(selectedDate); $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); positionUndo(); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; }
+  function updateActions() { const event = state.events.find(e => e.id === selectedId); $('event-actions').hidden = !event; $('selected-title').textContent = event?.title || ''; $('add').hidden = !!event || !validDate(selectedDate); $('paste').hidden = !clipboard || !!event; $('cancel-copy').hidden = !clipboard || !!event; $('paste').disabled = !validDate(selectedDate); positionUndo(); document.querySelector('[data-action="done"] span').textContent = event?.done ? '未完了' : '完了'; }
   function alignMonth(date) {
     const start = weekStart(date.slice(0, 7) + '-01');
     if (!weeks.querySelector(`[data-start="${start}"]`)) { firstWeek = addDays(start, -26 * 7); weekCount = 79; render(false); }
