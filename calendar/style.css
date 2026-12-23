@@ -16,6 +16,11 @@ h1, h2 { margin: 0; font-size: 23px; font-weight: 800; }
 .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); height: 24px; background: var(--calendar-background, var(--surface)); color: var(--muted); border-bottom: 2px solid var(--boundary); text-align: center; font-size: 16px; font-weight: 700; }
 .weekdays .saturday { color: var(--saturday); }
 .weekdays .holiday { color: var(--sunday); }
+.month-view #calendar { bottom:var(--month-footer,80px); }
+.month-view .day > span { top:var(--month-date-top); font-size:var(--month-date-font); line-height:var(--month-date-line); }
+.month-view .day.month-edge > span { top:calc(var(--month-date-top) - 4px); }
+.month-view .event { padding-block:0; }
+.month-view .event > span { display:block; white-space:nowrap; text-overflow:ellipsis; -webkit-line-clamp:unset; }
 #calendar { position: fixed; inset: var(--header-height) 0 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; touch-action: pan-y; overflow-anchor: none; -webkit-overflow-scrolling: touch; background: var(--calendar-background, var(--surface)); }
 .week { position: relative; height: var(--week-height); contain: layout style; }
 .days { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
