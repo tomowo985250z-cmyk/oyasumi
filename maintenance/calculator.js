@@ -39,7 +39,7 @@
   }
   function render(message = '') {
     if (!active()) return;
-    const formula = expression.replace(/\*/g, ' × ').replace(/\//g, ' ÷ ').replace(/\+/g, ' ＋ ').replace(/-/g, ' − ') + (evaluated ? ' ＝' : '');
+    const formula = expression.replace(/\*/g, ' × ').replace(/\//g, ' ÷ ').replace(/\+/g, ' + ').replace(/-/g, ' − ') + (evaluated ? ' =' : '');
     $('expression').textContent = formula; $('expression').title = formula; $('result-meta').textContent = '';
     try {
       const preview = expression.replace(/[+*/-]+$/, '');

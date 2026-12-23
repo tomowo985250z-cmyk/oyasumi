@@ -116,7 +116,7 @@
         const pending = !evaluated && (hours || minuteInput) ? (hours || '0') + ':' + (minuteInput || '--') : '';
         $('entry-hours').textContent = hours || '0'; $('entry-minutes').textContent = minuteInput || '--';
         for (const button of document.querySelectorAll('[data-key="hours"], [data-key="minutes"]')) button.setAttribute('aria-pressed', String(button.dataset.key === phase && !evaluated));
-        $('expression').textContent = (expression + pending).replace(/\+/g, ' ＋ ').replace(/-(?=\d)/g, ' − ') + (evaluated ? ' ＝' : '');
+        $('expression').textContent = (expression + pending).replace(/\+/g, ' + ').replace(/-(?=\d)/g, ' − ') + (evaluated ? ' =' : '');
         $('expression').title = $('expression').textContent;
         result.textContent = timeText(total); result.dataset.negative = String(total < 0);
       } else {

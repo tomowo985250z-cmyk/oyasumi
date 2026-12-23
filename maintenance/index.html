@@ -14,7 +14,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=green-gold-20261223">
   <link rel="preload" href="BIZUDGothic-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="BIZUDGothic-Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=ud-font-20261223">
+  <link rel="preload" href="Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=inter600-20261223">
 </head>
 <body>
   <main data-mode="time">
@@ -24,7 +25,7 @@
       <div class="time-entry" aria-label="入力中"><button type="button" data-key="hours" aria-pressed="true"><span>入力・時間</span><strong id="entry-hours">0</strong></button><button type="button" data-key="minutes" aria-pressed="false"><span>入力・分</span><strong id="entry-minutes">--</strong></button></div>
       <div class="key-deck">
         <div id="hour-keys" class="number-keys"><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="0">0</button><button type="button" data-key="00">00</button></div>
-        <div class="time-actions"><button type="button" data-key="backspace">戻る</button><button type="button" data-key="clear">AC</button><button type="button" data-key="+" aria-label="加算">＋</button><button type="button" data-key="-" aria-label="減算">−</button><button type="button" data-key="=" id="equals">＝</button></div>
+        <div class="time-actions"><button type="button" data-key="backspace">戻る</button><button type="button" data-key="clear">AC</button><button type="button" data-key="+" aria-label="加算">+</button><button type="button" data-key="-" aria-label="減算">−</button><button type="button" data-key="=" id="equals">=</button></div>
       </div>
     </section>
     <section id="calculator-panel" aria-label="通常電卓" hidden>
@@ -35,7 +36,7 @@
         <button type="button" data-calc-key="1">1</button><button type="button" data-calc-key="2">2</button><button type="button" data-calc-key="3">3</button>
         <button type="button" data-calc-key="0" class="calculator-zero">0</button><button type="button" data-calc-key=".">.</button>
       </div>
-      <div class="time-actions"><button type="button" data-calc-key="backspace" aria-label="1文字削除">戻る</button><button type="button" data-calc-key="clear">AC</button><button type="button" data-calc-key="+">＋</button><button type="button" data-calc-key="-">−</button><button type="button" data-calc-key="=" class="calculator-equals">＝</button></div>
+      <div class="time-actions"><button type="button" data-calc-key="backspace" aria-label="1文字削除">戻る</button><button type="button" data-calc-key="clear">AC</button><button type="button" data-calc-key="+">+</button><button type="button" data-calc-key="-">−</button><button type="button" data-calc-key="=" class="calculator-equals">=</button></div>
     </section>
     <form id="date-panel" autocomplete="off" novalidate hidden>
       <section class="start-panel"><label for="start-date">開始日</label><div class="start-row"><input id="start-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY/MM/DD" aria-label="開始日（西暦年月日）"><label class="calendar-trigger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg><input id="calendar-date" type="date" min="0001-01-01" max="9999-12-31" aria-label="カレンダーで開始日を選択"></label><button type="button" id="today">今日</button></div><div id="start-meta"></div></section>
@@ -43,7 +44,7 @@
       <button type="button" id="date-clear">全クリア</button>
     </form>
   </main>
-  <script src="app.js?v=ud-font-20261223"></script>
-  <script src="calculator.js?v=operand-display-20261223"></script>
+  <script src="app.js?v=inter600-20261223"></script>
+  <script src="calculator.js?v=inter600-20261223"></script>
 </body>
 </html>
