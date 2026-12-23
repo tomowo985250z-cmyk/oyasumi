@@ -6,29 +6,26 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#263a33">
-  <title>整備 時間・日数計算機</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <title>整備 時間・日付計算機</title>
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main>
-    <header><span>整備計算機</span><label class="appearance"><span class="sr-only">外観</span><select id="appearance" aria-label="外観"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></header>
-    <section class="result" aria-label="計算結果"><span id="result-label">時間：分</span><output id="result" aria-live="polite">—</output><span id="error" role="status"></span></section>
-    <nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="date" aria-pressed="false">日数</button></nav>
-    <form id="calculator" autocomplete="off" novalidate>
-      <section id="time-panel" aria-label="時間計算">
-        <div class="time-row"><label><span>時間</span><input id="hours-a" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" enterkeyhint="next" aria-label="最初の時間"></label><label><span>分</span><input id="minutes-a" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="最初の分"></label></div>
-        <div class="segments operators" aria-label="時間の演算"><button type="button" data-time-op="add" aria-pressed="true">＋</button><button type="button" data-time-op="subtract" aria-pressed="false">−</button></div>
-        <div class="time-row"><label><span class="sr-only">時間</span><input id="hours-b" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" enterkeyhint="next" aria-label="次の時間"></label><label><span class="sr-only">分</span><input id="minutes-b" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" aria-label="次の分"></label></div>
-      </section>
-      <section id="date-panel" aria-label="日数計算" hidden>
-        <div class="segments date-operators" aria-label="日数の演算"><button type="button" data-date-op="difference" aria-pressed="true">日付差</button><button type="button" data-date-op="add" aria-pressed="false">日付＋日数</button><button type="button" data-date-op="subtract" aria-pressed="false">日付−日数</button></div>
-        <label class="date-row"><span id="date-a-label">対象日</span><input id="date-a" type="date" min="0001-01-01" max="9999-12-31" aria-labelledby="date-a-label"><button type="button" data-today="date-a">今日</button></label>
-        <label class="date-row" id="date-b-row"><span>基準日</span><input id="date-b" type="date" min="0001-01-01" max="9999-12-31" aria-label="基準日"><button type="button" data-today="date-b">今日</button></label>
-        <label id="days-row" hidden><span>日数</span><input id="days" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" enterkeyhint="done" aria-label="加算または減算する日数"></label>
-      </section>
+    <header><nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="date" aria-pressed="false">日付</button></nav><select id="appearance" aria-label="外観"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></header>
+    <section class="result" aria-label="計算結果"><div id="expression" aria-label="計算式"></div><output id="result" aria-live="polite">0000:00</output><div id="result-meta"></div><div id="error" role="status"></div></section>
+    <section id="time-panel" aria-label="時間電卓">
+      <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="backspace" aria-label="1文字削除">⌫</button>
+      <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="clear" class="control">AC</button>
+      <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="+" class="control" aria-label="加算">＋</button>
+      <button type="button" data-key=":">:</button><button type="button" data-key="0">0</button><button type="button" data-key=":00">:00</button><button type="button" data-key="-" class="control" aria-label="減算">−</button>
+      <button type="button" data-key="=" id="equals">＝</button>
+    </section>
+    <form id="date-panel" autocomplete="off" novalidate hidden>
+      <section class="start-panel"><label for="start-date">開始日</label><div class="start-row"><input id="start-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY/MM/DD" aria-label="開始日（西暦年月日）"><label class="calendar-trigger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg><input id="calendar-date" type="date" min="0001-01-01" max="9999-12-31" aria-label="カレンダーで開始日を選択"></label><button type="button" id="today">今日</button></div><div id="start-meta"></div></section>
+      <div class="date-parts"><label><span>年</span><input id="years" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" enterkeyhint="next" aria-label="加算する年"></label><label><span>ヶ月</span><input id="months" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" enterkeyhint="next" aria-label="加算するヶ月"></label><label><span>日</span><input id="days" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" enterkeyhint="done" aria-label="加算する日"></label></div>
+      <button type="button" id="date-clear">全クリア</button>
     </form>
-    <button type="button" id="clear">すべてクリア</button>
   </main>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
