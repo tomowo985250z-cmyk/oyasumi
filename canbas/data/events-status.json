@@ -4,8 +4,8 @@
     "ir": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-23T11:25:55.629Z",
-      "lastSuccessAt": "2026-12-23T11:25:55.629Z",
+      "lastAttemptAt": "2026-12-24T11:26:18.125Z",
+      "lastSuccessAt": "2026-12-24T11:26:18.125Z",
       "snapshotHash": "29c1eb9be33c9ab1b6a078aacfa7e6ba0154fad40e97040f5bd89d9448e5a380",
       "error": null,
       "coverage": "2025年以降の公開IR一覧。過去取得分も保持"
@@ -13,17 +13,17 @@
     "tdnet": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-23T11:25:55.629Z",
-      "lastSuccessAt": "2026-12-23T11:25:55.629Z",
+      "lastAttemptAt": "2026-12-24T11:26:18.125Z",
+      "lastSuccessAt": "2026-12-24T11:26:18.125Z",
       "snapshotHash": "4a1bcdfd6af94e8746c80b29947a5f55224e69bf1489784c49701949cee29759",
       "error": null,
-      "coverage": "20261221〜20261223（全ページ・過去取得分保持）"
+      "coverage": "20261222〜20261224（全ページ・過去取得分保持）"
     },
     "ctis": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-23T11:25:55.629Z",
-      "lastSuccessAt": "2026-12-23T11:25:54.386Z",
+      "lastAttemptAt": "2026-12-24T11:26:18.125Z",
+      "lastSuccessAt": "2026-12-24T11:26:16.874Z",
       "snapshotHash": "707bd76dc68b646c498a725b77dd4ac31d02b3403b241a0ee3ca114e63a12d30",
       "error": null,
       "coverage": "既存のCTIS取得結果と照合。国・施設情報（同じ取得で通信を重複しない）"
@@ -31,8 +31,8 @@
     "ctgov": {
       "result": "success",
       "dataResult": "unchanged",
-      "lastAttemptAt": "2026-12-23T11:25:55.629Z",
-      "lastSuccessAt": "2026-12-23T11:25:55.629Z",
+      "lastAttemptAt": "2026-12-24T11:26:18.125Z",
+      "lastSuccessAt": "2026-12-24T11:26:18.125Z",
       "snapshotHash": "8277944d9b8fdf525121f01d341e3d7daefc753412293152d425f66b52c07802",
       "error": null,
       "coverage": "スポンサー名CanBasの公開試験。FUJI-PanC01との対応は未確認"
@@ -40,24 +40,24 @@
   },
   "automation": {
     "result": "success",
-    "lastAttemptAt": "2026-12-23T11:25:55.629Z",
+    "lastAttemptAt": "2026-12-24T11:26:18.125Z",
     "checks": {
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2921212/00.pdf": "2026-12-23T11:25:55.629Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2921320/00.pdf": "2026-12-22T11:29:48.376Z",
       "https://www.release.tdnet.info/inbs/140120261123584555.pdf": "2026-12-23T11:25:55.629Z",
-      "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-12-21T11:45:29.397Z",
-      "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-21T11:45:29.397Z",
+      "https://www.release.tdnet.info/inbs/140120261124584819.pdf": "2026-12-24T11:26:18.125Z",
+      "https://ssl4.eir-parts.net/doc/4575/tdnet/2921831/00.pdf": "2026-12-24T11:26:18.125Z",
       "https://www.release.tdnet.info/inbs/140120261125585865.pdf": "2026-12-22T11:29:48.376Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2922746/00.pdf": "2026-12-23T11:25:55.629Z",
-      "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-21T11:45:29.397Z",
+      "https://www.release.tdnet.info/inbs/140120261126587209.pdf": "2026-12-24T11:26:18.125Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2923552/00.pdf": "2026-12-22T11:29:48.376Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2923569/00.pdf": "2026-12-22T11:29:48.376Z",
       "https://www.release.tdnet.info/inbs/140120261130588422.pdf": "2026-12-23T11:25:55.629Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2924692/00.pdf": "2026-12-23T11:25:55.629Z",
-      "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-21T11:45:29.397Z",
+      "https://www.release.tdnet.info/inbs/140120261201589480.pdf": "2026-12-24T11:26:18.125Z",
       "https://ssl4.eir-parts.net/doc/4575/tdnet/2927974/00.pdf": "2026-12-23T11:25:55.629Z",
-      "https://ssl4.eir-parts.net/doc/4575/tdnet/2932165/00.pdf": "2026-12-22T11:29:48.376Z",
-      "https://www.release.tdnet.info/inbs/140120261221500238.pdf": "2026-12-22T11:29:48.376Z"
+      "https://ssl4.eir-parts.net/doc/4575/tdnet/2932165/00.pdf": "2026-12-24T11:26:18.125Z",
+      "https://www.release.tdnet.info/inbs/140120261221500238.pdf": "2026-12-24T11:26:18.125Z"
     },
     "error": null
   }
