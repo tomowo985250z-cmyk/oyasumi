@@ -82,6 +82,17 @@
             }
           },
           {
+            "id": "announcement_127324",
+            "title": "第25回定時株主総会決議ご通知",
+            "category": "決算・IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/announcement/127324/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-24T00:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "calendar_49244",
             "title": "2025年9月期（第24期）第1四半期決算発表",
             "category": "決算・IR",
@@ -1002,6 +1013,17 @@
             "calendar": false,
             "fields": {
               "開示日時": "2026-12-22T16:40:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "pr_2933783",
+            "title": "未来医療国際拠点「Nakanoshima Qross」のオウンドメディア「医の滴（いのしずく）」に当社代表取締役社長CEOのインタビュー記事が掲載されました",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933783/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-24T16:40:00+09:00",
               "本文確認": "未確認"
             }
           },
@@ -2370,6 +2392,50 @@
             }
           },
           {
+            "id": "press_2933255",
+            "title": "第25回定時株主総会決議ご通知",
+            "category": "決算・IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933255/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-24T08:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "press_2933369",
+            "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
+            "category": "治験",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-24T12:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "press_2933370",
+            "title": "Kringle Pharma Announces First Patient Enrolled in Additional Phase 3 in Japan of Oremepermin Alfa for Acute Spinal Cord Injury",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933370/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-24T12:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "press_2933787",
+            "title": "第25回定時株主総会における議決権行使結果に関するお知らせ",
+            "category": "資金調達",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933787/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-24T16:50:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2560283",
             "title": "2025年９月期第１四半期決算短信〔日本基準〕（非連結）",
             "category": "決算・IR",
@@ -2503,68 +2569,80 @@
           }
         ]
       },
-      "hash": "3c43384084efdc39b6913a6701e7c7cfefade061ecdc87ed9434c2b4663d240f",
-      "observedAt": "2026-12-23T11:51:18.887Z",
+      "hash": "b3ad9d8433204ca79f7fb6b04e87501b759c154864e052647486ba6946303e52",
+      "observedAt": "2026-12-24T11:57:54.980Z",
       "latestChanges": [
         {
-          "id": "0748f0045b06fd2f45aa3519",
+          "id": "878e5076d443a20330eb946e",
           "source": "ir",
-          "entityId": "calendar_61962",
-          "title": "第25回　定時株主総会",
-          "url": "https://www.kringle-pharma.com/ir_info/news/",
-          "field": "名称",
-          "before": "第25回　定時株主総会（予定）",
-          "after": "第25回　定時株主総会",
-          "kind": "updated",
-          "confirmedAt": "2026-12-23T11:51:18.887Z"
-        },
-        {
-          "id": "1faf11d16075915c49a4c9a2",
-          "source": "ir",
-          "entityId": "press_2932961",
-          "title": "事業計画及び成長可能性に関する事項",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932961/00.pdf",
+          "entityId": "announcement_127324",
+          "title": "第25回定時株主総会決議ご通知",
+          "url": "https://ssl4.eir-parts.net/doc/4884/announcement/127324/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-23T11:51:18.887Z"
+          "confirmedAt": "2026-12-24T11:57:54.980Z"
         },
         {
-          "id": "1c9ea13d4a942c9db98a08a3",
+          "id": "7bb43010a68a0b05e04f19c4",
           "source": "ir",
-          "entityId": "press_2932963",
-          "title": "取締役選任および代表取締役選定に関するお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932963/00.pdf",
+          "entityId": "pr_2933783",
+          "title": "未来医療国際拠点「Nakanoshima Qross」のオウンドメディア「医の滴（いのしずく）」に当社代表取締役社長CEOのインタビュー記事が掲載されました",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933783/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-23T11:51:18.887Z"
+          "confirmedAt": "2026-12-24T11:57:54.980Z"
         },
         {
-          "id": "f709921e71308af0a61b1274",
+          "id": "2a40b88aef071a47b1f9e5fa",
           "source": "ir",
-          "entityId": "press_2932964",
-          "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf",
+          "entityId": "press_2933255",
+          "title": "第25回定時株主総会決議ご通知",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933255/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-23T11:51:18.887Z"
+          "confirmedAt": "2026-12-24T11:57:54.980Z"
         },
         {
-          "id": "ea561fdcdbd1eb4febc66698",
+          "id": "2f2d809d65cb9228301ab853",
           "source": "ir",
-          "entityId": "press_2933057",
-          "title": "コーポレート・ガバナンスに関する報告書 2026/12/23",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933057/00.pdf",
+          "entityId": "press_2933369",
+          "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-23T11:51:18.887Z"
+          "confirmedAt": "2026-12-24T11:57:54.980Z"
+        },
+        {
+          "id": "04b131e58b8a5eea1a13774a",
+          "source": "ir",
+          "entityId": "press_2933370",
+          "title": "Kringle Pharma Announces First Patient Enrolled in Additional Phase 3 in Japan of Oremepermin Alfa for Acute Spinal Cord Injury",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933370/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-24T11:57:54.980Z"
+        },
+        {
+          "id": "9054831766668fab0331041e",
+          "source": "ir",
+          "entityId": "press_2933787",
+          "title": "第25回定時株主総会における議決権行使結果に関するお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933787/00.pdf",
+          "field": "掲載",
+          "before": "前回データなし",
+          "after": "新たに取得",
+          "kind": "added",
+          "confirmedAt": "2026-12-24T11:57:54.980Z"
         }
       ]
     },
@@ -2658,47 +2736,57 @@
               "開示日時": "2026-12-23T15:30:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "140120261224502497",
+            "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
+            "category": "治験",
+            "url": "https://www.release.tdnet.info/inbs/140120261224502497.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-24T12:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "140120261224503002",
+            "title": "第25回定時株主総会における議決権行使結果に関するお知らせ",
+            "category": "資金調達",
+            "url": "https://www.release.tdnet.info/inbs/140120261224503002.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-24T16:50:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "09a126cdad55a6879e68e03d10d2497cff5c87c8a8580027e686c4285707bf7b",
-      "observedAt": "2026-12-23T11:51:18.887Z",
+      "hash": "bed570740c3b4bbb598035c841b074e44da65b3f73e86fa2d952be87b68e58eb",
+      "observedAt": "2026-12-24T11:57:54.980Z",
       "latestChanges": [
         {
-          "id": "1cbe6d29f1a8cdc277be6b73",
+          "id": "2ad05a6807474dc01e96479b",
           "source": "tdnet",
-          "entityId": "140120261223501459",
-          "title": "事業計画及び成長可能性に関する事項",
-          "url": "https://www.release.tdnet.info/inbs/140120261223501459.pdf",
+          "entityId": "140120261224502497",
+          "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261224502497.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-23T11:51:18.887Z"
+          "confirmedAt": "2026-12-24T11:57:54.980Z"
         },
         {
-          "id": "6c234d198922773af5a05912",
+          "id": "c7e9f4d817a9be704af8a871",
           "source": "tdnet",
-          "entityId": "140120261223501461",
-          "title": "取締役選任および代表取締役選定に関するお知らせ",
-          "url": "https://www.release.tdnet.info/inbs/140120261223501461.pdf",
+          "entityId": "140120261224503002",
+          "title": "第25回定時株主総会における議決権行使結果に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261224503002.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-23T11:51:18.887Z"
-        },
-        {
-          "id": "4a50eb822b77bc835174f96a",
-          "source": "tdnet",
-          "entityId": "140120261223501464",
-          "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
-          "url": "https://www.release.tdnet.info/inbs/140120261223501464.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-23T11:51:18.887Z"
+          "confirmedAt": "2026-12-24T11:57:54.980Z"
         }
       ]
     },
@@ -3768,6 +3856,102 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-23T11:51:18.887Z"
+    },
+    {
+      "id": "878e5076d443a20330eb946e",
+      "source": "ir",
+      "entityId": "announcement_127324",
+      "title": "第25回定時株主総会決議ご通知",
+      "url": "https://ssl4.eir-parts.net/doc/4884/announcement/127324/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-24T11:57:54.980Z"
+    },
+    {
+      "id": "7bb43010a68a0b05e04f19c4",
+      "source": "ir",
+      "entityId": "pr_2933783",
+      "title": "未来医療国際拠点「Nakanoshima Qross」のオウンドメディア「医の滴（いのしずく）」に当社代表取締役社長CEOのインタビュー記事が掲載されました",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933783/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-24T11:57:54.980Z"
+    },
+    {
+      "id": "2a40b88aef071a47b1f9e5fa",
+      "source": "ir",
+      "entityId": "press_2933255",
+      "title": "第25回定時株主総会決議ご通知",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933255/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-24T11:57:54.980Z"
+    },
+    {
+      "id": "2f2d809d65cb9228301ab853",
+      "source": "ir",
+      "entityId": "press_2933369",
+      "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-24T11:57:54.980Z"
+    },
+    {
+      "id": "04b131e58b8a5eea1a13774a",
+      "source": "ir",
+      "entityId": "press_2933370",
+      "title": "Kringle Pharma Announces First Patient Enrolled in Additional Phase 3 in Japan of Oremepermin Alfa for Acute Spinal Cord Injury",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933370/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-24T11:57:54.980Z"
+    },
+    {
+      "id": "9054831766668fab0331041e",
+      "source": "ir",
+      "entityId": "press_2933787",
+      "title": "第25回定時株主総会における議決権行使結果に関するお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933787/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-24T11:57:54.980Z"
+    },
+    {
+      "id": "2ad05a6807474dc01e96479b",
+      "source": "tdnet",
+      "entityId": "140120261224502497",
+      "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261224502497.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-24T11:57:54.980Z"
+    },
+    {
+      "id": "c7e9f4d817a9be704af8a871",
+      "source": "tdnet",
+      "entityId": "140120261224503002",
+      "title": "第25回定時株主総会における議決権行使結果に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261224503002.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-24T11:57:54.980Z"
     }
   ],
   "automation": {
@@ -3861,6 +4045,32 @@
         "lastModified": "Wed, 23 Dec 2026 06:29:01 GMT",
         "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261223501464.pdf",
         "observedAt": "2026-12-23T11:51:18.887Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf",
+        "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
+        "publishedAt": "2026-12-24",
+        "source": "ir",
+        "hash": "6bafa4958e67135a69f3dcf9df4011f1b9ee54ebc1de43d76ccaf46755f3ef80",
+        "etag": null,
+        "lastModified": "Thu, 24 Dec 2026 03:32:55 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf",
+        "observedAt": "2026-12-24T11:57:54.980Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://www.release.tdnet.info/inbs/140120261224502497.pdf": {
+        "url": "https://www.release.tdnet.info/inbs/140120261224502497.pdf",
+        "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
+        "publishedAt": "2026-12-24",
+        "source": "tdnet",
+        "hash": "6bafa4958e67135a69f3dcf9df4011f1b9ee54ebc1de43d76ccaf46755f3ef80",
+        "etag": "\"1203f6-54102-66358ceea5700\"",
+        "lastModified": "Thu, 24 Dec 2026 03:29:00 GMT",
+        "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261224502497.pdf",
+        "observedAt": "2026-12-24T11:57:54.980Z",
         "result": "pending",
         "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
       }
