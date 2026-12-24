@@ -2,95 +2,98 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {CATEGORIES,CATEGORY_LABELS,RULES,assessRubric4,titleKey,uniqueEvidence,validateTemperature,inWindow,day} from '../temperature-model.mjs';
+import {CATEGORIES,WEIGHTS,RUBRIC_VERSION,RULES,assess,titleKey,uniqueEvidence,validateTemperature,futureRange,inWindow,day} from '../temperature-model.mjs';
 import {collectExternal} from './external.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 export const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 export async function read(file){try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT')return null;throw e;}}
 export async function write(file,data){await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file+'.tmp',JSON.stringify(data,null,2)+'\n');await fs.rename(file+'.tmp',file);}
-const evidence=(item,extra={})=>({url:item.source?.url||item.url,title:item.source?.title||item.title,page:String(item.source?.page||'公式開示一覧'),original:item.original||item.detail||item.note||item.title,asOf:item.date||item.reviewedAt||item.publishedAt||null,...extra});
-const metric=(score,entries,reason,status=score===null?'insufficient':score===0?'no_matches':'evaluated',extra={})=>({score,evidence:uniqueEvidence(entries),reason,status,...extra});
-const risk=/\b(?:risk|warning|delay|halt|terminate|terminated|negative|recall|rejection|failure|lawsuit|discontinu|concern|問題|中止|失敗|解消|終了|遅延|懸念|不承認)\b/i;
-const trust={regulator:8,partner:7,society:5,media:3};
-const fixedAssessment=entries=>{
- const unique=uniqueEvidence(entries),positive=[],negative=[];
- for(const e of unique)(risk.test(`${e.title} ${e.original}`)?negative:positive).push(e);
- const byKind=rows=>{const kinds=new Set();return rows.reduce((n,e)=>{const k=e.kind||'media';if(kinds.has(k))return n;kinds.add(k);return n+(trust[k]||trust.media);},0);};
- const positiveScore=Math.min(20,byKind(positive)),riskScore=Math.min(20,byKind(negative));
- return {positiveScore,riskScore,positiveEvidence:positive,riskEvidence:negative,reliability:trust};
-};
-const ended=/解消|失効|解除|返還|契約終了|提携終了|撤回|terminated|expired|termination/i;
 const official={canbas:'https://www.canbas.co.jp/ir/',kringle:'https://www.kringle-pharma.com/ir_info/news/',joby:'https://ir.jobyaviation.com/',medrx:'https://www.medrx.co.jp/ir/index.html'};
-const success=s=>['success','fallback'].includes(s?.result);
-function noMatches(company,label,sources,at){
- if(!sources.length||sources.some(s=>!success(s)))return metric(null,[],'取得失敗・未取得の情報源があり、'+label+'の有無を判定できません。','failed');
- return metric(0,sources.map(s=>({url:s.url||official[company],title:s.name||label+'の取得記録',page:'取得範囲',original:label+'：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。',asOf:at,kind:'coverage'})),'正常取得した設定範囲で'+label+'の該当情報なし（0点）。');
+const metric=(score,entries,reason,status=score===null?'insufficient':'evaluated',extra={})=>({score,evidence:uniqueEvidence(entries),reason,status,...extra});
+const evidence=(item,company)=>({url:item.source?.url||item.url||official[company],title:item.title||item.source?.title||'公式情報',page:String(item.source?.page||item.page||'公式公開情報'),original:String(item.detail||item.original||item.title||'').slice(0,900),publishedAt:item.publishedAt||item.source?.publishedAt||null,...item.range?{eventDate:item.range.start,eventDateEnd:item.range.end}:{},...item.topicId?{topicId:item.topicId}:{}});
+export function materialIdentity(company,item){
+ const t=[item.title,item.detail,item.original].filter(v=>typeof v==='string').join(' ').normalize('NFKC');
+ const project=/CBP[ -]?501|FUJI[ -]?PanC01/i.test(t)?'cbp501':/CBS[ -]?9106/i.test(t)?'cbs9106':/Bondlido|MRX[ -]?5LBT/i.test(t)?'bondlido':/CSB[ -]?001/i.test(t)?'csb001':/KP[ -]?100/i.test(t)?'kp100':company;
+ const kind=/トップライン|主要.*結果|topline|pivotal.*results|readout/i.test(t)?'results':/承認|approval|authori[sz]|FDA.*decision|certification.*decision/i.test(t)?'decision':/上市|販売開始|運航開始|launch|commercial.*(?:flight|service)/i.test(t)?'launch':/募集|登録|開始|enrol|initiates?|start/i.test(t)?'start':/提携|契約|買収|partnership|agreement|acquisition/i.test(t)?'deal':/決算|earnings|financial results/i.test(t)?'earnings':/学会|conference|present/i.test(t)?'presentation':titleKey(item.title);
+ const region=/欧州|Europe|\bEU\b/i.test(t)?'eu':/米国|\bUS\b|United States|FDA/i.test(t)?'us':'other';
+ return {key:project+':'+kind+':'+region,weight:({results:30,decision:30,launch:24,deal:20,start:15,earnings:12,presentation:8})[kind]||6,kind};
 }
-export function materialIdentity(company,e){
- const t=(e.title+' '+(e.fields?.['原文表題']||'')).normalize('NFKC'),project=/CBP[ -]?501/i.test(t)?'cbp501':/CBS[ -]?9106/i.test(t)?'cbs9106':/Bondlido|MRX[ -]?5LBT/i.test(t)?'bondlido':/CSB[ -]?001/i.test(t)?'csb001':/KP[ -]?100/i.test(t)?'kp100':company;
- const phase3=/第(?:3|III|Ⅲ)相|phase\s*(?:3|iii)/i.test(t),eu=/欧州|Europe|\bEU\b/i.test(t),approval=/承認|approval|authori[sz]/i.test(t);
- if(phase3&&approval)return {key:project+':phase3-authorization:'+(eu?'eu':'other'),weight:8};
- if(/販売承認|marketing approval|NDA.*approv/i.test(t))return {key:project+':marketing-approval',weight:10};
- if(/トップライン|主要.*結果|topline|pivotal.*results/i.test(t))return {key:project+':pivotal-results',weight:10};
- if(/解消|中止|terminated|discontinu/i.test(t))return {key:project+':termination',weight:5};
- if(/提携|契約|partnership|agreement/i.test(t))return {key:project+':partnership:'+( /Terrain/i.test(t)?'terrain':/Toyota/i.test(t)?'toyota':'business'),weight:/締結|signed|enters|establish/i.test(t)?5:2};
- if(/開始|start|initiates?|launch/i.test(t))return {key:project+':start',weight:5};
- return {key:project+':'+titleKey(t),weight:2};
+const relevant=/CBP|KP[ -]?100|CSB|MRX|Bondlido|臨床|治験|承認|提携|販売|買収|新株|増資|資金|認証|試験|観察|決算|certif|trial|results|approval|partnership|launch|acquisition|offering|funding|earnings|flight/i;
+const negative=/希薄化|新株|新株予約権|増資|資金不足|資金繰り|中止|失敗|遅延|不承認|dilution|offering|cash shortfall|delay|failure|rejection|termination/i;
+const success=s=>['success','fallback'].includes(s?.result);
+function rawEvents(data,external){
+ const reviewed=(data.reviewed?.events||[]).map(e=>({...e,official:true}));
+ const facts=Object.values(data.automation?.facts||{}).filter(f=>f.kind==='event').map(f=>({...f.value,source:f.evidence,official:true}));
+ const entries=Object.entries(data.sources||{}).filter(([id])=>['ir','tdnet'].includes(id)).flatMap(([,s])=>(s.record?.entries||[]).map(e=>({...e,official:true,publishedAt:e.publishedAt||e.fields?.['開示日時']||e.fields?.['公表日時']})));
+ const signals=(data.signals||[]).map(s=>({...s.evidence,official:true}));
+ const outside=(external?.items||Object.values(external?.sources||{}).flatMap(s=>s.items||[])).filter(e=>e.kind!=='market'&&e.retrievalStatus!=='failed'&&e.verification?.article!=='not_fetched').map(e=>({...e,official:['partner','regulator'].includes(e.kind)}));
+ return [...reviewed,...facts,...entries,...signals,...outside];
 }
 export function candidatesFor(company,data,at,{health=data.health,external=data.external}={}){
- const candidates={},reviewed=data.reviewed||{},facts=Object.values(data.automation?.facts||{}),signals=data.signals||[];
- const stages={'第Ⅰ相':5,'第Ⅱ相':10,'第Ⅲ相':15,'承認申請':18,'承認':20};
- const primary=p=>company==='canbas'?p.id==='cbp501-eu':company==='kringle'?['sci-jp','vfs-jp'].includes(p.id):false;
- const pipelines=(reviewed.pipelines||[]).filter(p=>primary(p)&&stages[p.stage]);
- for(const f of facts.filter(f=>f.kind==='pipeline'&&primary({id:f.target})&&stages[f.value.stage]))pipelines.push({...f.value,id:f.target,source:f.evidence,original:f.evidence.original});
- const dev=pipelines.filter(p=>p.state!=='planned'||company==='canbas'&&p.stage==='第Ⅲ相'&&/開始承認|承認.*受領/.test(p.note||p.original||'')).map(p=>({score:stages[p.stage],e:evidence(p,{asOf:p.source?.publishedAt||p.reviewedAt})}));
- if(company==='medrx')dev.push(...signals.filter(s=>s.category==='development'&&/Bondlido|MRX[ -]?5LBT/i.test(s.evidence.title)).map(s=>({score:s.score,e:s.evidence})));
- if(company==='canbas'&&success(health?.sources?.ctis)){const country=data.sources?.ctis?.record.entries.find(e=>e.original?.trialId==='2024-511500-16-01'&&e.original.approval==='approved');if(country)dev.push({score:15,e:evidence(country,{asOf:country.fields['判断日'],page:'CTIS国別承認情報',original:'CBP501欧州第III相 FUJI-PanC01：'+JSON.stringify(country.original)})});}
- if(company==='joby'){
-  const cert=reviewed.certifications?.at(-1);if(cert?.stages.length===5&&cert.stages.every(s=>Number.isFinite(s.faa)&&s.faa>=0&&s.faa<=100)&&success(health?.sources?.shareholders)&&health?.automation?.result!=='failed'){const sum=cert.stages.reduce((n,s)=>n+s.faa,0);dev.push({score:Math.round(sum/25),e:{...evidence({source:cert.source||{},title:'会社公表のFAA認証進捗',detail:'FAA系列 '+cert.stages.map(s=>s.faa+'%').join(' / ')+'。合計÷5×20/100 = '+(sum/25).toFixed(2)+'点（四捨五入）。',date:cert.asOf}),title:'Joby会社公表・FAA各段階の途中進捗',page:String(cert.source?.page||'7')}});}
+ const candidates={},raw=rawEvents(data,external),events=new Map(),risks=new Map();
+ const failed=Object.values(health?.sources||{}).some(s=>s.result==='failed')||Object.values(external?.sources||{}).some(s=>s.kind!=='market'&&s.result==='failed');
+ for(const item of raw){
+  const text=[item.title,item.detail,item.original].filter(v=>typeof v==='string').join(' ');
+  const publication=v=>Date.parse(v.publishedAt||v.source?.publishedAt||'')||0;
+  if(raw.some(other=>other!==item&&['completed','cancelled','canceled','terminated'].includes(other.progress)&&publication(other)>=publication(item)&&materialIdentity(company,other).key===materialIdentity(company,item).key))continue;
+  const range=futureRange(item,at);if(!range||!relevant.test(text)||item.verification?.article==='not_fetched')continue;
+  const identity=materialIdentity(company,item),topicId=identity.key,e={...item,range,topicId,identity};
+  const list=negative.test(text)?risks:events,old=list.get(topicId);if(!old||(!old.official&&e.official)||old.official===e.official&&Date.parse(e.publishedAt||e.source?.publishedAt||0)>Date.parse(old.publishedAt||old.source?.publishedAt||0))list.set(topicId,e);
  }
- const primaryOK=company==='joby'?success(health?.sources?.shareholders):company==='medrx'?success(external?.sources?.fda)||success(health?.sources?.documents):company==='canbas'?['ir','ctis'].some(k=>success(health?.sources?.[k])):['ir','ctgov','jrct'].some(k=>success(health?.sources?.[k]));
- candidates.development=dev.length&&primaryOK?metric(dev.sort((a,b)=>b.score-a.score)[0].score,[dev[0].e],RULES.development):metric(null,[],'主力製品の最新段階を確認できる正常取得・根拠が不足しています。',primaryOK?'insufficient':'failed');
- const events=reviewed.events||[],terminated=events.filter(e=>ended.test(e.title+' '+e.detail));
- const inactive=e=>ended.test(e.title+' '+(e.detail||''))||e.expiresAt&&e.expiresAt<day(at)||terminated.some(t=>t.pipeline&&t.pipeline===e.pipeline||/CBS9106|Stemline/i.test(t.title)&&/CBS9106|Stemline/i.test(e.title));
- const partnerships=events.filter(e=>e.certainty==='confirmed'&&['completed','in_progress'].includes(e.progress)&&/提携|共同研究|ライセンス/.test(e.category+' '+e.title)&&!/新株|資金調達|検討|予定/.test(e.title)&&!inactive(e)).map(e=>evidence(e));
- partnerships.push(...signals.filter(s=>s.category==='partnership'&&!ended.test(s.evidence.title+' '+s.evidence.original)).map(s=>s.evidence));
- const unique=uniqueEvidence(partnerships),ir=health?.sources?.ir;
- candidates.partnership=success(ir)&&health?.sources?.documents?.result!=='failed'?(unique.length?metric(Math.min(20,unique.reduce((sum,e)=>sum+(/契約条件書|基本合意|term sheet/i.test(e.original)?2:4),0)),unique,RULES.partnership):noMatches(company,'現在有効な提携',[{...ir,url:official[company]}],at)):metric(null,[],'提携情報の取得に失敗したため未評価です。','failed');
- for(const k of ['overseas','industry']){const days=k==='overseas'?30:90,all=uniqueEvidence(signals.filter(s=>s.category===k&&s.independentOfficial===true&&s.evidence.windowEligible!==false).map(s=>s.evidence)),recent=all.filter(e=>inWindow(e.publishedAt||e.asOf,days,at)===true);let a=recent;
-  const topics=new Set();a=a.filter(e=>{const key=e.eventTopic||e.topicId||titleKey(e.title);if(topics.has(key))return false;topics.add(key);return true;});
-  const sources=Object.values(external?.sources||{}).filter(s=>(k==='overseas'?['media','society','partner','regulator']:['society','partner','regulator']).includes(s.kind));
-  if(a.length){const fixed=fixedAssessment(a),score=Math.max(0,Math.min(20,fixed.positiveScore-fixed.riskScore));candidates[k]=metric(score,a,RULES[k],score===0?'no_matches':'evaluated',{positiveScore:fixed.positiveScore,riskScore:fixed.riskScore,positiveEvidence:fixed.positiveEvidence,riskEvidence:fixed.riskEvidence});}
-  else candidates[k]=all.some(e=>inWindow(e.publishedAt||e.asOf,days,at)===null)?metric(null,[],'公表日を確認できない情報があり、直近'+days+'日の評価根拠が不足しています。'):noMatches(company,'直近'+days+'日の'+CATEGORIES[k],sources,at);
- }
- const entries=Object.entries(data.sources||{}).filter(([id])=>(id==='ir'||id==='tdnet')&&success(health?.sources?.[id])).flatMap(([,s])=>s.record?.entries||[]).filter(e=>!e.calendar);
- const dated=entries.map(e=>({...e,publishedAt:e.fields?.['開示日時']||e.fields?.['公表日時']||e.publishedAt})).filter(e=>inWindow(e.publishedAt,30,at)===true);
- const material=uniqueEvidence(dated.filter(e=>/MRX|CBP|KP-|Bondlido|治験|臨床|FDA|薬事|販売承認|提携|共同研究|導出|ライセンス|flight|certification|partnership|contract|acqui|launch|FAA/i.test(e.title)&&!/新株|株式|行使|資金調達|決算|業績|インフォグラフィックス|infographic|financial results|conference call|market segment/i.test(e.title)).map(e=>evidence(e,{asOf:e.publishedAt})));
- const topics=new Map();for(const e of material){const m=materialIdentity(company,e),old=topics.get(m.key);if(!old||m.weight>old.weight)topics.set(m.key,{...m,e});}
- const materialSources=['ir','tdnet'].map(k=>health?.sources?.[k]).filter(Boolean);
- candidates.novelty=material.length?metric(Math.min(20,[...topics.values()].reduce((sum,m)=>sum+m.weight,0)),[...topics.values()].map(m=>({...m.e,topicId:m.key,importance:m.weight})),RULES.novelty):noMatches(company,'直近30日の重要材料',materialSources,at);
- // Rubric 4: fixed five-factor stock-upside assessment. Legacy keys are retained for JSON/UI compatibility.
- const marketEntries=signals.filter(s=>s.category==='market'&&s.evidence?.market).map(s=>s.evidence),market=marketEntries.at(-1)?.market;
- const catalystEntries=signals.filter(s=>['overseas','industry','partnership'].includes(s.category)&&s.independentOfficial===true&&s.evidence?.windowEligible!==false&&inWindow(s.evidence.publishedAt||s.evidence.asOf,90,at)===true).map(s=>s.evidence);
- if(catalystEntries.length){const f=fixedAssessment(catalystEntries);candidates.overseas=metric(Math.max(0,f.positiveScore-f.riskScore),catalystEntries,'今後3か月の株価を動かし得る具体的材料を固定配点で評価。','evaluated',{positiveScore:f.positiveScore,riskScore:f.riskScore,positiveEvidence:f.positiveEvidence,riskEvidence:f.riskEvidence});}else candidates.overseas=metric(null,[],'株価を動かす具体的な好材料を確認できないため未評価。');
- const probabilityEvidence=[candidates.development?.evidence||[],candidates.partnership?.evidence||[],catalystEntries].flat().filter(e=>e.kind!=='coverage');
- if(probabilityEvidence.length){const f=fixedAssessment(probabilityEvidence),progress=candidates.development?.score??0,p=Math.min(20,Math.max(0,Math.round(f.positiveScore*.6+progress*.4)));candidates.industry=metric(p,probabilityEvidence,'材料の進捗・実現距離・情報源の信頼度を固定配点で評価。','evaluated',{positiveScore:p,riskScore:f.riskScore,positiveEvidence:f.positiveEvidence,riskEvidence:f.riskEvidence});}else candidates.industry=metric(null,[],'材料の実現確度を確認できる根拠が不足しているため未評価。');
- if(market){const trend=market.last>market.first,aboveMA=market.last>=market.ma20,liquid=market.avgVol>0&&market.vol>=market.avgVol*.8,score=(trend?6:2)+(aboveMA?6:2)+(liquid?4:1);candidates.development=metric(Math.min(20,score),marketEntries,'直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。','evaluated',{market,positiveScore:score,riskScore:trend?0:4});}else candidates.development=metric(null,[],'市場データを取得できないため株価・需給は未評価。',external?.sources?.market?.result==='failed'?'failed':'insufficient');
- const valuation=data.valuation||data.sources?.valuation;
- candidates.partnership=valuation?.marketCap&&valuation?.revenue?metric(Math.min(20,Math.max(0,Math.round((valuation.revenue/valuation.marketCap)*10))),[evidence(valuation)],'確認可能な時価総額・売上情報から上値余地を評価。','evaluated',{valuation}):metric(null,[],'時価総額・将来売上の確認可能な比較情報が不足しているため未評価。');
- const riskEntries=uniqueEvidence([...material.filter(e=>/新株|希薄化|資金調達|行使|増資|delay|terminate|failure|競争|cash/i.test(e.title+' '+e.original)),...catalystEntries.filter(e=>risk.test(e.title+' '+e.original))]);
- if(riskEntries.length){const f=fixedAssessment(riskEntries),riskScore=Math.min(20,f.positiveScore+f.riskScore);candidates.novelty=metric(Math.max(0,20-riskScore),riskEntries,'確認可能な下落要因を20点から減点。','evaluated',{positiveScore:0,riskScore,riskEvidence:riskEntries});}else candidates.novelty=metric(null,[],'確認可能な下落リスクが不足しているため未評価。');
- const observed=[...new Set([...entries.map(e=>hash([e.url,titleKey(e.title),e.fields])),...Object.values(candidates).flatMap(m=>m.evidence.map(e=>hash([e.url,e.original,e.asOf])))])].sort();
- return {candidates,observed};
+ const catalystRows=[...events.values()],riskRows=[...risks.values()];
+ const marketSource=external?.sources?.market,marketItem=marketSource?.items?.at(-1),market=marketItem?.market;
+ const marketOK=success(marketSource)&&inWindow(marketItem?.publishedAt,8,at)===true&&market?.points>=20&&Number.isFinite(market.first20)&&market.first20>0&&market.last>0&&market.ma20>0&&market.avgVol20>0&&Number.isFinite(market.lastVolume);
+ const unknown=label=>metric(null,[],label+'の30日内の根拠が不足しています。',failed?'failed':'insufficient');
+ if(catalystRows.length){
+  const scores=catalystRows.map(e=>{
+   const published=e.publishedAt||e.source?.publishedAt;
+   let score=e.identity.weight*(published&&Number.isFinite(Date.parse(published))&&day(published)===day(at)?1:.6);
+   const rows=market?.history?.filter(r=>r.date.slice(0,10)>=String(published||'').slice(0,10));
+   const reaction=published&&rows?.length&&rows[0].close>0?market.last/rows[0].close-1:null;
+   if(reaction!==null&&reaction>=.15)score*=.5;
+   return {event:e,score:Math.round(score),pricedInReaction:reaction};
+  }).sort((a,b)=>b.score-a.score);
+  candidates.overseas=metric(Math.min(30,scores[0].score),scores.map(v=>evidence(v.event,company)),RULES.overseas,'evaluated',{pricing:'公表翌日以降の既知予定は40%割引。発表後の値上がりを確認できる場合は追加割引。',reaction:scores[0].pricedInReaction});
+  const certainty=catalystRows.map(e=>({e,score:(e.official?(e.certainty==='confirmed'?20:12):8)+(e.range.precise?5:3)})).sort((a,b)=>b.score-a.score);
+  candidates.industry=metric(certainty[0].score,[evidence(certainty[0].e,company)],RULES.industry);
+ }else {candidates.overseas=unknown('上昇材料');candidates.industry=unknown('実現確度・時期');}
+ const scenario=data.valuation;
+ const scenarioRange=scenario&&futureRange({eventDate:scenario.targetDate},at);
+ if(marketOK&&scenarioRange&&inWindow(scenario.asOf,8,at)===true&&scenario.targetPrice>0&&scenario.source?.url&&scenario.basis&&scenario.horizonDays<=30){
+  const upside=Math.max(0,scenario.targetPrice/market.last-1);
+  candidates.partnership=metric(Math.min(15,Math.round(upside/.3*15)),[evidence({...scenario,title:'30日価格シナリオ',original:scenario.basis,range:scenarioRange},company),evidence(marketItem,company)],RULES.partnership);
+ }else candidates.partnership=metric(null,[],'30日以内の価格シナリオを裏付ける出典・現在株価が不足。過去高値や売上倍率だけでは上値余地を作りません。',marketSource?.result==='failed'?'failed':'insufficient');
+ if(marketOK){
+  const change=market.last/market.first20-1,volume=market.avgVol20>0?market.lastVolume/market.avgVol20:null;
+  let score=(change>=.05?6:change>=0?4:change>=-.05?2:0)+(market.last>=market.ma20?5:1)+(volume===null?0:volume>=1.2?4:volume>=.8?2:0);
+  if(change>=.3&&market.last/market.ma20>=1.2)score=Math.max(0,score-4);
+  candidates.development=metric(Math.min(15,score),[evidence(marketItem,company)],RULES.development,'evaluated',{marketAsOf:marketItem.publishedAt,change20:change,volumeRatio:volume});
+ }else candidates.development=metric(null,[],'最新8暦日以内・20営業日以上の株価と出来高を確認できず未評価。',marketSource?.result==='failed'?'failed':'insufficient');
+ const coverage=data.riskCoverage;
+ if(coverage?.complete===true&&inWindow(coverage.asOf,2,at)===true&&coverage.source?.url){
+  const penalty=riskRows.reduce((n,e)=>n+(/新株|希薄化|offering|dilution/i.test(e.title)?8:5),0);
+  candidates.novelty=metric(Math.max(0,15-penalty),[evidence({...coverage,title:'30日下落リスクの確認範囲',original:coverage.basis||'資金繰り・希薄化・開発・規制リスクを確認'},company),...riskRows.map(e=>evidence(e,company))],RULES.novelty);
+ }else candidates.novelty=metric(null,riskRows.map(e=>evidence(e,company)),'資金繰り・希薄化・開発・規制リスクを十分に確認できず未評価。確認できた下落要因は別途表示。',failed?'failed':'insufficient');
+ const catalysts=catalystRows.map(e=>({...evidence(e,company),certainty:e.certainty||'planned'})),downsideRisks=riskRows.map(e=>evidence(e,company));
+ return {candidates,catalysts,downsideRisks,observed:[...new Set([...catalysts,...downsideRisks].map(e=>hash([e.topicId,e.original])))]};
 }
-export async function updateTemperature(company,{directory=root,now=new Date(),fetchImpl=fetch,forceExternal=false}={}){
+export async function updateTemperature(company,{directory=root,now=new Date(),fetchImpl=fetch,forceExternal=false,cachedExternal=false}={}){
  const data=await read(path.join(directory,company,'data/events.json'));if(!data)throw Error('公式保存データがありません。');
  const health=await read(path.join(directory,company,'data',company==='canbas'?'events-status.json':'status.json'));
  const file=path.join(directory,'stocks/data',company+'.json'),previous=await read(file),at=now.toISOString();
- const external=await collectExternal(company,{previous:previous?.external,fetchImpl,now,force:forceExternal,data,health});
- const {candidates,observed}=candidatesFor(company,{...data,signals:[...(data.signals||[]),...external.signals]},at,{health,external});
- const next=assessRubric4({previous,candidates,observed,at,failed:Object.values(candidates).some(m=>m.status==='failed')});next.external=external;
- next.company=company;next.sources=health;next.retrievalWarnings=Object.entries(health?.sources||{}).filter(([,s])=>s.result==='failed').map(([id,s])=>({source:id,error:s.error||'取得失敗'}));next.unassessed=Object.keys(CATEGORIES).filter(k=>next.metrics[k].score===null);
- validateTemperature(next);await write(file,next);return {company,status:next.status,total:next.total,assessed:next.assessed};
+ if(previous&&previous.rubricVersion!==RUBRIC_VERSION){
+  const backup=path.join(directory,'stocks/data/history-backup',company+'-v'+(previous.rubricVersion??'legacy')+'.json');
+  if(!await read(backup))await write(backup,previous);
+ }
+ const external=cachedExternal?previous?.external:await collectExternal(company,{previous:previous?.external,fetchImpl,now,force:forceExternal,data,health});
+ const {candidates,observed,catalysts,downsideRisks}=candidatesFor(company,data,at,{health,external});
+ const next=assess({previous,candidates,observed,at,failed:Object.values(candidates).some(m=>m.status==='failed')});
+ next.company=company;next.external=external;next.sources=health;next.catalysts=catalysts;next.downsideRisks=downsideRisks;
+ next.unassessed=Object.keys(CATEGORIES).filter(k=>next.metrics[k].score===null);
+ next.retrievalWarnings=[...Object.entries(health?.sources||{}),...Object.entries(external?.sources||{})].filter(([,s])=>s.result==='failed').map(([source,s])=>({source,error:s.error||'取得失敗'}));
+ validateTemperature(next);await write(file,next);return {company,status:next.status,percent:next.percent,assessed:next.assessed,window:next.window};
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))try{const company=process.argv[process.argv.indexOf('--company')+1];if(!['canbas','kringle','joby','medrx'].includes(company))throw Error('--companyを指定してください。');console.log(JSON.stringify(await updateTemperature(company)));}catch(e){console.error(e.message);process.exitCode=1;}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))try{
+ const company=process.argv[process.argv.indexOf('--company')+1];if(!['canbas','kringle','joby','medrx'].includes(company))throw Error('--companyを指定してください。');
+ console.log(JSON.stringify(await updateTemperature(company,{cachedExternal:process.argv.includes('--cached-external')})));
+}catch(e){console.error(e.message);process.exitCode=1;}

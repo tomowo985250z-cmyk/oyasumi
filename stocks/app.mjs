@@ -10,7 +10,7 @@ function resetScroll(frame){
 function select(id,updateURL=true){
   if(!order.includes(id))id=order[0];const previous=current;current=id;
   for(const tab of document.querySelectorAll('[role=tab]')){const active=tab.dataset.screen===id;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById('screen-'+tab.dataset.screen).hidden=!active;}
-  const frame=frames.get(id);if(!frame.hasAttribute('src'))frame.src='../'+id+'/';resetScroll(frame);
+  const frame=frames.get(id);if(!frame.hasAttribute('src'))frame.src='./company.html?company='+id;resetScroll(frame);
   if(previous!==id){
     transition?.cancel();swipeUntil=performance.now()+180;
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){

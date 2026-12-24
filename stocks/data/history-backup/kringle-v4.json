@@ -1,0 +1,3038 @@
+{
+  "schemaVersion": 1,
+  "rubricVersion": 4,
+  "total": null,
+  "subtotal": 38,
+  "assessed": 3,
+  "percent": 63,
+  "provisional": true,
+  "delta": null,
+  "deltaDay": "2026-12-23",
+  "updatedAt": "2026-12-24T11:58:01.240Z",
+  "lastCheckedAt": "2026-12-24T11:58:01.240Z",
+  "status": "updated",
+  "metrics": {
+    "overseas": {
+      "score": 10,
+      "evidence": [
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+          "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-12-07",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-07"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+          "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+          "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-11-30",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-30"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+          "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-10-15",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-15"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
+          "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "TipRanks",
+          "publisherURL": "https://www.tipranks.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-14T02:52:44.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-14T02:52:44.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+          "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-12-04T18:18:13.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-04T18:18:13.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+          "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Wisevoter",
+          "publisherURL": "https://wisevoter.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-10-11T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11T07:00:00.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+          "title": "Claris Biotherapeutics moving HQ from Jersey City",
+          "original": "Claris Biotherapeutics moving HQ from Jersey City",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "NJBIZ",
+          "publisherURL": "https://njbiz.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-09-29T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-29T07:00:00.000Z"
+        }
+      ],
+      "reason": "今後3か月の株価を動かし得る具体的材料を固定配点で評価。",
+      "status": "evaluated",
+      "positiveScore": 10,
+      "riskScore": 0,
+      "positiveEvidence": [
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+          "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-12-07",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-07"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+          "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+          "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-11-30",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-30"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+          "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-10-15",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-15"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
+          "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "TipRanks",
+          "publisherURL": "https://www.tipranks.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-14T02:52:44.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-14T02:52:44.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+          "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-12-04T18:18:13.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-04T18:18:13.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+          "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Wisevoter",
+          "publisherURL": "https://wisevoter.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-10-11T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11T07:00:00.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+          "title": "Claris Biotherapeutics moving HQ from Jersey City",
+          "original": "Claris Biotherapeutics moving HQ from Jersey City",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "NJBIZ",
+          "publisherURL": "https://njbiz.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-09-29T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-29T07:00:00.000Z"
+        }
+      ],
+      "riskEvidence": []
+    },
+    "industry": {
+      "score": 12,
+      "evidence": [
+        {
+          "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+          "title": "2026年9月期 決算短信",
+          "page": "PDF 4頁",
+          "original": "追加試験を実施中。承認申請時期は未定。",
+          "asOf": "2026-11-21"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+          "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-12-07",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-07"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+          "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+          "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-11-30",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-30"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+          "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-10-15",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-15"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
+          "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "TipRanks",
+          "publisherURL": "https://www.tipranks.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-14T02:52:44.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-14T02:52:44.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+          "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-12-04T18:18:13.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-04T18:18:13.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+          "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Wisevoter",
+          "publisherURL": "https://wisevoter.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-10-11T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11T07:00:00.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+          "title": "Claris Biotherapeutics moving HQ from Jersey City",
+          "original": "Claris Biotherapeutics moving HQ from Jersey City",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "NJBIZ",
+          "publisherURL": "https://njbiz.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-09-29T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-29T07:00:00.000Z"
+        }
+      ],
+      "reason": "材料の進捗・実現距離・情報源の信頼度を固定配点で評価。",
+      "status": "evaluated",
+      "positiveScore": 12,
+      "riskScore": 0,
+      "positiveEvidence": [
+        {
+          "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+          "title": "2026年9月期 決算短信",
+          "page": "PDF 4頁",
+          "original": "追加試験を実施中。承認申請時期は未定。",
+          "asOf": "2026-11-21"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+          "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-12-07",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-07"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+          "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+          "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-11-30",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-30"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+          "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-10-15",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-15"
+        },
+        {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
+          "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "TipRanks",
+          "publisherURL": "https://www.tipranks.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-14T02:52:44.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-14T02:52:44.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+          "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-12-04T18:18:13.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-04T18:18:13.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+          "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Wisevoter",
+          "publisherURL": "https://wisevoter.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-10-11T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11T07:00:00.000Z"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+          "title": "Claris Biotherapeutics moving HQ from Jersey City",
+          "original": "Claris Biotherapeutics moving HQ from Jersey City",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "NJBIZ",
+          "publisherURL": "https://njbiz.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-09-29T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-29T07:00:00.000Z"
+        }
+      ],
+      "riskEvidence": []
+    },
+    "development": {
+      "score": 16,
+      "evidence": [
+        {
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
+          "title": "無料市場データ（Yahoo Finance chart）",
+          "original": "{\"ticker\":\"4884.T\",\"last\":650,\"first\":511,\"ma20\":636,\"avgVol\":466352.38095238095,\"vol\":576095,\"points\":63}",
+          "page": "Yahoo Finance chart API",
+          "publisher": "Yahoo Finance",
+          "kind": "market",
+          "foreign": false,
+          "publishedAt": "2026-12-24T00:00:00.000Z",
+          "market": {
+            "last": 650,
+            "first": 511,
+            "ma20": 636,
+            "avgVol": 466352.38095238095,
+            "vol": 576095,
+            "points": 63
+          },
+          "sourceId": "market",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-24T00:00:00.000Z"
+        }
+      ],
+      "reason": "直近3か月の株価、20日移動平均、出来高を評価。薄商いの一時変動は限定的に評価。",
+      "status": "evaluated",
+      "market": {
+        "last": 650,
+        "first": 511,
+        "ma20": 636,
+        "avgVol": 466352.38095238095,
+        "vol": 576095,
+        "points": 63
+      },
+      "positiveScore": 16,
+      "riskScore": 0
+    },
+    "partnership": {
+      "score": null,
+      "evidence": [],
+      "reason": "時価総額・将来売上の確認可能な比較情報が不足しているため未評価。",
+      "status": "insufficient"
+    },
+    "novelty": {
+      "score": null,
+      "evidence": [],
+      "reason": "確認可能な下落リスクが不足しているため未評価。",
+      "status": "insufficient"
+    }
+  },
+  "observed": [
+    "020264584650a86265eda21a357590cd167dc3274dfb481fededa55f38c02b5a",
+    "02e0e90d9beff851659241649fd8516e99fad306872cd3c3d509160e56dabf96",
+    "0332ee824e9d9cc2d09c0a7d39c29664f7ed5316e5a93bd64358cb083cb9fca9",
+    "0488cc9844b5772dbb9a84fe21065396b45d9dcf7404aa6b2608f46e34158870",
+    "056a2affeac78622340f9dcdfbe730ed84836ac73b1fe31af8d294a531843987",
+    "05a91e29c7928aefcca86fe5d771d58e49db77e158fc7804cac1285cb67d660b",
+    "063a7b061f288c4e6364005ee21a14a53930d2bd68d5e9e72467ac224d9792ac",
+    "06e2111637da4ef59a5607e16581922cbd26a9e449bcc0bbc98cbbb63e278076",
+    "08f3cd5270b447f2d4a4f63ec4352b8bd9b7c68d5a332d94c57ba2f4407f38e2",
+    "09b0dd814aa5751de97afd01d08efa61c821b01f620fe95903b8c7e6cda74789",
+    "09f01a34f1b6794d0f8030121ca452f0c0c157ec6890be5e8a7d5cd7b5ab1f90",
+    "09fd6e60ce4bb3858f8c0057e5f2107b501653538089eddc9a21b531c2402254",
+    "0a58e6ff7514a8b2e23a2dcff391ef32d27805f90074dd5a30f2e0bad347f7b4",
+    "0c2952ce1ef02ff1b7e053c64cec0e87bfa571559f2833ed9554963698572510",
+    "0e155394bce4dd6e6ce3abf549efc2ec171c93868da3c2b4990308931a713414",
+    "0ede3eff6ba60e2d908a5f92b2c7e8f434be850c96fa5b34495394ba2dac6ff8",
+    "0fe5a6dce5aa6c6512ccd454f079fb937fb54a5e75439eeab65d014f238349d1",
+    "101e327d50f9a5101d0d37e4d291e5d73a22512c602f133678ce84d8f37a533b",
+    "1062d2149e57c444cc954d12518e28ac698bffeb1917e205de109f8c73850c5a",
+    "12851300015f68325a9c1f6378fdf70861781cbd592f1ed1c72ad20d07adb92d",
+    "12a8b24a76727050dad266a9dcdeff36e5d3356f27e26e69fbd85ac62880c949",
+    "1329c71e13dcef73bc396097838e4652358b42118f7052f1df3800e1d122c22a",
+    "137693e11e28fb919d191de4f79faca34a12fa0e78fc271bd91101bef639ed55",
+    "16c1084f2c1cb00ee04fbd1a114802b3ada1d570b55a3888038398ed304acbce",
+    "16e69535afc036c777c3317ccac6fbb4ae5d41fd014c3ac4ede7d52dc4856ff8",
+    "1874e283cb191da437d3ecf674ca6c9ea340cd47cfd6665e63b09589a291d61e",
+    "18ed0003283b21364074ed4477be514dc180b78613994e64d114e368288e975d",
+    "19a5af340843f82932ce828f18cbe5d6bac560da375d5b9dc39fc64ceaeb72f3",
+    "1abf25cc6ed24f8ebae9b59904007d2683251785a04ec937bf76ecb1563b73f0",
+    "1d5669fab00168603427350cd35ce135b588b7ec65ac48744c5529cc0b779150",
+    "1fa4a6a1f0b3faa84f1b91be26933232136e4e177ba37e7da68021ceb3258b47",
+    "203fdd47e975f76337ca2bc75974800093c55b9c0c947de453a63fad9ba02522",
+    "2061193e69727e2bca9f4f1a9e387a79a3ca0a71ef8247b3a80ce6951247fa55",
+    "210d84ef138fa4e317d66eb2615e4347be5fd8afb500e1b0bb64ba455aabe681",
+    "211df927b1e2fa081bf90ae842d7d3e896a0db2da58f9348ef8ec277be1d7e17",
+    "22bdaadfa2c194df5868fff34e0fdd7c977d794337036418a784b729ae801ef2",
+    "2355a85618eb5e441fb0fd94a5774d9711e11bb2325e6e980bcce90ba5b6007e",
+    "2880ceb3ba4e53f891806c0ea6eb04d7f14a8601190625c123c92a8f5a2fc201",
+    "288562ab4aa4675c686c853183ff8af990faf14282b892c9af2ae0347bfcf9df",
+    "29ba671723b7c81bf6300b7001143261bbaefe8e34998ee110be140b9ad3e893",
+    "29ffbda9c33be50ae094d442bcf5ff98779f23228dde1734a1233c9972a53fed",
+    "2af4674987371c4fad2655a2fad56f83bdd5b644a061ceb2562103d79b44e94a",
+    "2cade908728cf1ee2af41a3bd95a1499e30a67c76e9c293dd5d69d0108ecc9d3",
+    "30a897d0a7d89d83f0e52b61034cfa543f4eb30a2525b499eee0dfd1de43434a",
+    "30cf7f468a4aae72ab0f24565fd49a574b134fb0d6f521da22daf45cccb0da01",
+    "33a68f8b35f30fa3a302e291be876f1bc7a11a180c79a2af903c06422bbf51db",
+    "342404e79169458163685c4f8a2e2d582144d7ccf33a4dd395c7366110b9836e",
+    "34e591282920c605ff9b20685bd7829eda1ad1971297d039730c0256bfe5d954",
+    "3555cc61c35a6210bdbee6cd3ac568a0bbd05c7a3c87ebdb49f9abcf5a78c1ac",
+    "35d6d79cc5f5e249e9e29756eab9d8833903f3d75e2d6ad7ed4a3c802cf58fea",
+    "35daa9bb214a87c77dbceaae5ed1f6e4faee471edfeb585bdab0e4f0ff2d156b",
+    "37276aaa10bb569cdc5e7834a748cc8b548996cd040c30f5e964c3e904e220af",
+    "38837143e4678fe209d36a59c57fc2530443809d0df19367203f9fa3fa38a8b6",
+    "3b20637fa6bb05870135c78173545568560799a632670f0f1de802d4b81b819a",
+    "3cb32a4289c88e5b34f3dfbb638163f3bd1db6a8b285a23da3f858e2748c58b9",
+    "3d4985452c4a3ee30abf826765d11189fc499e72250393790b3552eedb5598cb",
+    "3fcb81cd71db85cf0b0a65b2822c40eba2a60b62f7311f734c07e54fb8326cde",
+    "41cd57471224402ec23a168e0fffc4dcfbd23dd44b410284336580eb7a8999d3",
+    "41fe3ec07e0d5f8b3ed34d62413a120ad1608c1f7e06a08d9392886f0c252466",
+    "44db280f632400cb1856e621b05e4d19faccd18ff263eb5a5e4062a93163adba",
+    "452ab448e29c49c2a72faddc4e0fcdba5449e0893665bce55262fca00cb82973",
+    "457700c243d58630fd7bccb792d34df58079d71d25067b594edff80be25fc387",
+    "46716cefbb1857645689fab0f261e6c6f980911cf13084d85ddb224ea200785b",
+    "47f9ce1bf092f732876c6ce3b9aea577868fadf450407d81e5d77db365fb339e",
+    "4840a6bf12de68161a2ad7b5f29eb14c1256c8b5485bbba5b12b167003500d8b",
+    "4dd958e3203745c245dedab7124608e3f92dbd224101985e21b7746ef00559df",
+    "5146e441ed9143e30dbfeb610a21f340745f84c6d51bfa0e8e1a33c1c874f6d0",
+    "51f2685b1dec1dd12038eea7e3091ba7d5512a9b8188f29d593607008222296e",
+    "520fd916dee4a6540e92b1165d3fa4c0cdddda516c582bc4fcf376615148222e",
+    "53c786c9ad589c8159ce9e8d5e98247f6d0ba4d9998dbc25a14e2f6ade18ca09",
+    "541af3864a9ed2cb073c300b29ec01c580ca5c171591287b2dc3f2a32804d7f2",
+    "5669d90622445a2df6fa1638b22e5c79fc64c52adab28c2b9059eaacdaa8d1fa",
+    "5838583c60df3ac6c3cf416af4ddcec6b96513c016ec5ae339f405a193ad3a85",
+    "58fedb0f541f705ccee9c37f521c85ae7060acaa285c93f56a2fea3523cca0e9",
+    "5bae226eab340677e37652c1e0e252aa1a24b1f169c83cb0753cca7c3782dd65",
+    "5cc3465a76fd14422c2397b5ed8412909fe2374f09f7572429a40cc3b7507d47",
+    "5f17607861f2a6ace763664a0978c41a35f0c6a820b474429642acf19a34dcab",
+    "5f1db218610010477cafb28610e963f6e07385893ba6b4c305746c9dbdbd8057",
+    "60493bf009e603f6cb310bcc322abee7dafe145ed672359507bbf3b7579b9231",
+    "618259d37186de0fdfbf00e87bd3a5071524d169b9eebb6852518af39f70fdef",
+    "61a64b8cade752e9c34ca7b3b0871e2b1a541520fd85feab68b83dba6269ca7b",
+    "62d093ca8178076a55511974822e3ae15d160cefd02fc63711123f66383f78d5",
+    "6705899d738005409922e7c1d612576adf0226d1e82815b113daef8fc35f3dec",
+    "673617f76ee99f97383d82e0d2492833bcf3cbbb92d6bbe45c4fab53bafb5fa7",
+    "695b3657d6fde199820a8a7ee19b58464d39111a42fe06fb0503a9d0f79dd835",
+    "6a8f66bd9d5598b0646dc2f81109904fcd06e3378c84272a3d314f4e4e39b10e",
+    "6aa8786b122c58f85cff2108b0eb7cf40ad96859bdd59cbd09b832e5bf54e782",
+    "6b60e5b5827b5af506b242ca28532029f4f980de9281bc3abf83c4b74c515f78",
+    "6cb3ebbdde94e89c9c2d790629ef32d2fba3dada719c2a08ad5cbb41b0bf586a",
+    "6de1bbba16cd6c8cd5f277bbddd9f21b7567934f5a90df63f7888b3b33fb5b7c",
+    "6e75af5abd72dcc1dbfe03b4135e0eb6a362f89b5672d804d7b0421c3e1b164a",
+    "7047347c2e30c5a3b3828bcf70eea6f9ee6d46fa2698f73f0fd0bf8b46575014",
+    "714033be4a092ba4019b8a6b02f5cc67f4d7371e2c2ab299ed432633d14367db",
+    "7208aa64e6da2de024ec148891cf30f05629fef9fae01e06592aefc1591f9b34",
+    "74895a2fe9b3f49eee567ba40ade15ec7d7a1292459edb6be65f92d6fe69be13",
+    "75db58fb3dc0b3acb8af52b687f3381112008d8be61c0c67d75a1db40fbd74a1",
+    "77f756aa24369c295c01defc9335ff5341e4e66ae9d07ba0e08e9f931f09d1c6",
+    "787d677157251ca811127b1ce08c4bfb940428d2bdd20703b4222491dd6ab33c",
+    "78ccb6e24263f7aa9875f798bbc22c66713ebdd4d9f8130698041b32571c4772",
+    "79cb36c51d0b2443759ff34a09be044aa965a329baf30f26f7857973dcc4cb59",
+    "7b75e69b2d91fead802614a3a2bd772610e86836ad96a6fc4a10cd726893e9f0",
+    "7be5d551c157074f245ab8367bbc4f18e54bb559a9c70d896b6e5cff3c7b2c6a",
+    "7bf3602add1e02ff0d26b7867c5648d461437780686dae5649b9ca4447a56941",
+    "7d0beecd93d49ed3cc79b96c3ecbeb6540f6b462130cb9faef9366b48f4ff0ac",
+    "7eabe48c50d1aa1cfe45df3f377b07166141cbb76c972a1c3b8f1a6c5ef00c63",
+    "80df4dd897d3794553995e240b436e079855ac385beb1db99bad44c2dd3e31d5",
+    "83dd8194fe0d47a490582965f15c1e8ea832396c441484beecf4065890c667b2",
+    "8587711ba04f79b7348ff6ad4ff136fa58a02ff9f39a67ada01aa26e2e53acb6",
+    "87c44e809e24460959cbb069e8876d80a6a30d60ea83c08a6959a74865d2fcfd",
+    "87e9afe1439991d3b3cb79f9eeb7e652f4f6485afef3c713cb4cf7649b3539f0",
+    "88c96b347eb361e70aff0a2abeb977146ebdd359061fbb08781c379343558e97",
+    "89d3ac383596f22e17711ad36e59b8134c39896abae4e363787166aad1b71fdd",
+    "8a4f3d93165dc2f12baa3311d7a85c2247dfec9a6f7e7e5ddc34b403306eea4e",
+    "8ad43bd6ef844cade27329fd596caebaba6c5a904c3f3dd4473eb6751b865b78",
+    "8b9df65b7e571e73f8262e4d20aebc2a59b4135ba1ae027703c677ae5c79043b",
+    "8c72b40d438d3f498b9f43876c927fd36b0f1d5e74f9bd28f44441f1b2931533",
+    "8cf998885b8bf7dc3264fd8c7c2f4ae9231e1c7697345fe8a466df2730580c2e",
+    "903c5107d388d430391e28b348d8a558eeebe05cf84d53fdfa391784cd01f53e",
+    "914e0b57999f8ee1d705159eefbaa195824ef55a982c9fcd7859256b0ac4a721",
+    "9151aec9958d4fb4c74729d526599513d33b46913d06c50ccea38d6958967de0",
+    "922a02d3ea2051553d51de122e85cb9abe0caa7d7066f5f663039503b48d3f98",
+    "9306f149bd226987655acbf372b2882e8ffcccc6383d9759f920893fd0117e39",
+    "9550aa4ec313d2db781ef4f90663ecb223eb5d6e2facca4ababfaec8a6eb3f1b",
+    "994ef8bd55bb4f857cf425e2ef12fb3b453c292e52a64f168d9a5212704fc7bb",
+    "a0a787474c9cc21dbbd968dd23748a931ce50a3c8d42533757ff99b255d97199",
+    "a18c4c6c7ab57e06e601931fe89d5f55c332ae88e96b9e0ab159326b639b709c",
+    "a206c2665d69904855b8e39c411c4f9ab7af3339bd7a56cc07c1ba7b11cecd02",
+    "a2ae9c45c3e399dcd06df07e78faf677a87829e488cdce34e7cf0e330aab0c0f",
+    "a42152f8a6a64fb3eb0c6ed5c599c4c57044963350ce27ae0d34c676fcf0b8b0",
+    "a4cfa920c9d1b0ac394d99cc67b1aa4b9223fdb8c753813bcb80f6aa6d36e92d",
+    "a4f2658d6fae27374e8cfd5efcd07942d86638c0de02fbb6b6e3f185684d485b",
+    "a7413a21fe30759307ccaf02e6285aca932ffb2de46d8598e6a2c9e8d1bee950",
+    "a7b8fcb3fe7e8c0030dde4df05fef077da468fab0dd63df0ea56b4bdf89a7083",
+    "a7e0b42258faef91e96ed273527c33d4e7ebcf5b3228193b0885c6f2ddc4fb41",
+    "a9936afd291892213fe63f39cb9d0f80ada61c93384f6c4cba9f09a8ae40a41a",
+    "a9ae4e27487d21a503e3c6b8681e99c468e5e7561a67d6acebf757c8cf5b95e3",
+    "aa4ff7aab1b1bda70721e96fccfce36bee48fdfc4d62dceff1d6d8d41d9b0118",
+    "aafb6450994b0219aee1f87fa08ccf9e3fc12f0ccb05102e4e9053b51030ca07",
+    "abc45f7655e751268bf53fb10381960e1aa732cbf972c10e0c38a6267f8ac15d",
+    "ad520041c19c015d6b0500b8f8ebe695a4a9d2fbd4152e21d594801a1dfa5655",
+    "adbe03fcd53e34125a52bb031dd8ba09493d846283080492eaef8a9cf3f49820",
+    "b0fb57cd44c572d28384734535b8fedf66148425ca96c2b0d4e331e4332179d0",
+    "b221dec938b84d54ad059ceae2daa054da6c4b04ee5e67cf68d1ffa27a72874d",
+    "b31425aa1b6baa417c364eba6cd1c8f23f63243e285c99061f74d55b95726220",
+    "b427d738c3d297c702eea5ce748058c81029951d9f10dfb6b13c5d39791e6c23",
+    "b511c457eec5882e256b8640cec9bb30152eeccd6d5fc2c4e4c5a7c71cd6ed9b",
+    "b55b24fa12d2e4ca56e49b879f53b22626e2d0a65d4bafeb47f27c8a670ffdc2",
+    "b5ad16ab26d6c330991e3e83cf90ca92624fcb729479aebe64ce1baae00bd5e1",
+    "b5ef6659f8e3dd1cf519e98e463987345489bc1fa577dffd735454fde7f8159c",
+    "bb7ccef0a117f091a2412faea5d62739314b65ff2011d5c4177773ba830bd6fb",
+    "bbb6460792cf5883aa4601f22bb99bd1aac416fe31f3e5e92dc7b55649bf1e4e",
+    "be0809cacb38ece07392bf99f62b337a861a091c637d40193b583a30364b3ca5",
+    "beb2c530f0032e1fc4cd7868b28c08c3234d939dcb3b57b146c1cd15aa52109a",
+    "c25dfd9172b067d8fe63140eea9cd9ec3acff4435691188b3db2d6e69112bc73",
+    "c4621cd9445b726bf8824565f31cbbbb325992d3026d2a904cf4f9f9c9990843",
+    "c57b07ee3451e6ba09a6ad3d697793991f10012f46e8f10822d2b2e5ac8dc487",
+    "c92438dd1158d6a030bd3687121bb430fd1f02b439757241cb344f3f2a71840d",
+    "cb6973f6c3713b61ee4e89cf47512a210c2d69049793f44ffe257664f2bbe478",
+    "cbc8d5413aebe66997319316d1d1b12df9abfdd1aeff484fcd5f1d87cbbafdb0",
+    "cd0e15f8f9fc7b7ed7fb262f37d2efc9e67505dcf92f594529346534a8013c84",
+    "cd58d3e6e7fd60793014996dbbbbd40eada0b7853356a3b5800c3aa31216fb5c",
+    "cd6f2e9f4d5d056226d98a0725a0b924c6bb0be70562e6d0d6a5f9cfe035b2ec",
+    "ce5e2b1cbbf3eaaad54521b17ada9592eec2725cc76337cad9f2435cb62894a0",
+    "cf7bb0dd3be2a8de0d1c870eee4efda5179b7797f587ad61a65781f43ad33511",
+    "cfc7b185c74629137bf1045059f76fff706a7e3d18ec401e77edcb27c24f97d5",
+    "d0224032bb5e190b728d6e4833868f5e582d1ea6ceece6176bd4a929a30134d2",
+    "d19ccb0805d5fc032325e30a4061b17c415e1276b9f691889051f07a178614f7",
+    "d1ec142af45c75de66e99f9352ac438b3507aee4b0b4e4b322dde2e2f7d0287c",
+    "d2fab95f6dfafe0cee07bb330659616e52ae8521f17823a3c1ca3ad2795169d4",
+    "d35c8069694f52273bfd35bb6f594618dfa23cf739525ab578915da5504dcbcb",
+    "d48f271e2f6fc238ccbfaf1bd4fa7eacc04f2fe51c48fcc1df6d81b05c12ebbb",
+    "d602dc09dbbf0fa6ad2cf27b7040e90b7c6141109463da1e1bfba42afa31ed84",
+    "d9db97050323bb709abbd4e3cc91b48d730d1272a692bc12bc702f806ab7879a",
+    "dbbd83a76085feca4fef13fd26555b9fdbe2707c9612fbab42da69d538c41e8c",
+    "dbe183edd32e46d1edaff42c569f6a0c46b80e1ee23ec08ccdb7666f17a39aae",
+    "dc05944dd5764370bc74d97739981d9f05a5a8a1fafbf24e55cc6eeb167e22ee",
+    "dc2c58449ebe148481dc23139aabe93401f7fae6d9ae01c2831d19be7f915794",
+    "dd7cf91438c8aa33ae2cf604f91f504db0c969159ebead556fcfb66a53bf5f39",
+    "ddac0f33b7763bbba3947028b1615a36dee65734b9c51d54a4372e581f0b4478",
+    "e169e74127fa20728a78c04e5c904e85a23b15903600f76430b65b5e64c5a5b1",
+    "e19de1b96aab5f048e113249824333be325973328d6515bda542c7616fbac2f5",
+    "e21f228e8377e427ee3a5e12744c044614e38abb08dec33a1d3cf79f466a56ad",
+    "e3bd3178e13b509afa4ef8766945e941be6bba9ae98f4c4383d30a5533c696fb",
+    "e66d4d58440de3134f12b8d8eccd89a6f9aa79ba5a87027e11a0b2b426a59365",
+    "e7e9a0c191e5c875dd76690e5be101efbb8ef04349bfa450a11cc2b19205e9d0",
+    "e89eb5c40889e2764be15189ccf6e01b03d22b1b5ba21df7d94924ffe1a4e9c9",
+    "e8e840c5b2dd90f75d2f06bf0f550403225dd5df2cfd55b52f2fbdc85630f0c0",
+    "e935d1e66d07b88bcd90a6b4fa58100dd980e6f487a0de4c15d5f318b272288e",
+    "e98c1d34df9ea045dd8ab00f53ba0e4e07434a5b84395ab99d12f3aa6f259bc3",
+    "ead2483b734f404fffa57b434112557270b0e95d6e37c62cc4e146c7d6a68472",
+    "ebbd4ae3d5137bed2fcb27c61b45a84f41e8d8437799568291ec176b7ca0ba9c",
+    "ebd0a408676d3aec99e6f6fc677eb00c4403255de6533661c666e64fd434b5f2",
+    "ebe44b19e39786fee62b38edf42ce641b044292270db543bc5dc88fa8bbf7656",
+    "ec1eb11ccacf03c9c2fd9b69f4474ba7db301132665e3cbd4afa8a490099d3b5",
+    "f01af50d0d22eb61051a93706ea5d648de387e4454bfed6c2c8e1fa5f0d9c403",
+    "f08b45efa3fd8a7b7672a40175bffd88a29810a4df850bdbe46294a36fbe78d6",
+    "f0eb1e13e755e2dcd3d59450fe0279e5a84d7c7b8dfe3810696088ea5d8dd13f",
+    "f17ca2429dfbcb1a8ded71058701ba6fc6df32cb4865c16b9f39ce79610e2a93",
+    "f1dfbeaa5137eac4a34270415d46578fc19f601f8bf8ac5939f3e3a132bf4a46",
+    "f24ceb5047526dfc1ddc700b3be7fa97ce757203ef39dc9df305f1f1d445e09b",
+    "f2d17b71999e15d280ac96fe69a25158b68fb2f03b5977cc6825c4412f866205",
+    "f6b056aa717fa46a16c905c7c1b679d4f1ff2926b5ba89065ab7c5410efbccfe",
+    "f75e65c8988fe4f9ef4ecc1cbc410cf0b0f6cb019ebf7c62be5c37c7d08643fb",
+    "f9865b87f2cea53902b378f6d79243d3e5c50f6d2c906940946fcbbff41ad2fe",
+    "fa5617024360fe6b74c22e285091c528ad92d58b1c6bc96afec50129d523761e",
+    "fa98f33883e99525411e585883d72b1fb61566420f6d026d1d5633136cd5eb69",
+    "fab38503a8f0e9f2adcbaa4dfb235f564963fb7ce265f1e81f3bc8e55e679c29",
+    "fabed52c4774ffa90e0681e1a07c90b877e47f5951053fa3d874b9378687885a",
+    "fc2b35ece4c254b2bdf8fa0e51c9eb9e7204d0513515a9576ae5830c7dd68695",
+    "fc2f9c6fa43ceb2595dd49551dd220dfd5e1a8f151204dedf68e972f715650bc",
+    "fd63495b480f69298ec2d35bb9519ecf1cfa2a7f53ba6262fdf19655ccca75c9",
+    "fdc4195d71c8b3e94606804e6291f1d09cdd3969909749e162a76e63a427399a",
+    "ffd6e54462ddbb0b63966a67ba6db276f1bfd007d9e4739c33ae2beccbecc695",
+    "7ca26fba013c160af553a6b810cd85aa21f8cc9cf7ed1e434931d97947045cf0",
+    "edf2f7bd59be377a9326209aebc5523421444461341b45ab41be3bbe69ed74c7",
+    "d9731dd19ea057699b454db93821c318af74637f907c345417dbcc710de82d2b",
+    "e2c1b1ad28e1dd980f68267f62ac723bd4030ba72edadeb7ae7671c2aa601e1b",
+    "fdd8691afe924182b14a08735d8dc1a14184b9863c012cb0573545774cd6a4db",
+    "bef8d86cce169530e0bab06be237e0ec026866ccd4ad0054c046adc0b87fc353",
+    "2381c1753e0aa66c4beeb372246b238d4f65c25288cb9266c62b8efbf7a2b8aa",
+    "05f53105d0d6888fe67df13d18626430fbf403350f0fd51136c99c71fac98b55",
+    "72a92e2ec5d6094c6e8a318ffff7f91aafb6190962ca766904fa1139a4be7d76",
+    "cf9430741978192049e8b909be5acd9b0cf0dd575822a8dcbd92375803754c58",
+    "12dbf42d15fb02709baca42252e21a3948f6a5b981d1e2a0c4502f191068604a",
+    "1ba4e23bef25d6df40aa979a696aeb4e02446f99eda9b194fc7c3d87ff925bf4",
+    "0887c1a75abe698063be743604387af49eda68f0272ec4c21a9b422fcd4e4f2d",
+    "0985ad43c01ed9d2aa5e387a102b57f66d05760312fa171b526fbf1279543897",
+    "24b2298ff3e1f9ffa006df818fd01cdb55affd0d2ce3f65dd235b83f01c8be8d",
+    "3a0a6975e984927064a2120a88619ac3e1aeb9f6b3ac267effc48cef0d52d8ca",
+    "623bda447a1e37d0a7949892c518ed1aeee78709fc402121c6005e4f2a0db729",
+    "807ca96119b5e32b2467fbf5f6cf372bb65f973d75da08d2fc5e628840942c6e",
+    "8cdd30cb188b573b3c89e232e538a3ae2136e09c5f55c3247343c95b27ab1f0b",
+    "bb704a8b32dca3700af2b5047ba87e7f009b189ee0287c25ff0772cd9945dfc7",
+    "d00c701728b76faeefc85eac2ce963db47bff1bf226ff9672b9269df300a43c7",
+    "e893d4831fefe6f6398abe0025f23a5fb6cc349e32d1090a82a53c1790f6cda2",
+    "e928e101742a463fc743186cc6d96f225e90a02132e7b99859704697f1c44f7c",
+    "f2cb6428d73f710a6b1b69b52b64e942815146fa9f7473e0e3294fdcd9096263",
+    "05bfbf0e9a7ecb62f9fdf5056f64d6d212fa07a9e09b112e2205e8dbd755fbe0",
+    "10976b33aa0480ccf477062bc8ce9273022283dcb802ff15d4ea2a9c5151980a",
+    "04d70e87240870657497ba07794f2923eec444e7195c9123705d0642afb9c6fe",
+    "1cb48bcd1530b374c084d9b2c0c123fa8faf8ae25c2f68d82baec77db91a51a1",
+    "560fbdec464314794cfc16729c4e5a9ce88d5603538954b08b7634592380d3b7",
+    "5310df1b79344daad6e95ca38eca868c538f14320d68366729ff4b260c52ca57",
+    "303e06dab3fece90b7297ccba5d323852b18bff145087c355ffcd8f87a62d04f",
+    "78ce4deeb54dba70d7652369a691659cd9ecaaaebe679eac450acb5031911658",
+    "02816fc63acf9a2ad527d48c19db5589367b3aceb2864dd24c72b9169b83fabb",
+    "58f764307fc7575fad66a1f07250d5b63b5810958720af12fe2273f6a238dff4",
+    "aa8a213b01298ea031971781b4a9505cbb63980a855d1314975cc0a6fcf04678",
+    "ca197adb4bf8fda3c0d379c2d8e17dc5abad3f97b03c1a6812df5e59168d018f",
+    "dcdff2ceae6b4126433e09399a34a51f9b2a52b047403e3d6a9e3c1ac8c6416d",
+    "dce0ccfcd9bf9ac28f4e8a3d7485bafa33184d4ef47aa428ecc87db5c8e64047",
+    "e872302adea6ab755f65ff39df587115b76b9c43351f5a4740d7f9a23a1f5140",
+    "f561c81d205f59e8dd05be8a2633ad5c1a16a6d5a641222d604f8ae86544c230",
+    "02e6769166f5130fc666b0bd1601053399d3ed9d943b85224b5db4535fcf137d",
+    "1011a59e9760a4332508a40f325fba2526f5fb9feb79674e397ab030782b2bd5",
+    "3117ffba6b3f323bb11991221f3812fbdf18fe3741a891f2cf46f616eb6205b5",
+    "5dc4e1ee27363357fe36f255fc99621d67b35b3b962459c66b120e3283815c2f",
+    "6aa6c56a1f282e81cbca1090ecda403c5e46aab4080f2db7c0b4f3e0e36b621d",
+    "d9dfea40faaaa8791535f15e4d5232a8895f5e9b5e0cdae9bd7548ae0716d3ae",
+    "e208723f4872d5367714e117f6ae1553814a3deb8223ecb1e71d47006677fbd7",
+    "e5c87e8d88ccd6d03e19760c6b1db5fcbb94fb941e83064b4b03ced89fbff822",
+    "ef6f539b02499e11da96114c41817eb1c1f7b6b3e5b1c26b577f48aecb5c9ffc"
+  ],
+  "history": [
+    {
+      "day": "2026-12-09",
+      "at": "2026-12-09T14:44:06.293Z",
+      "total": null,
+      "subtotal": 19,
+      "assessed": 2
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-09T20:34:12.259Z",
+      "total": null,
+      "subtotal": 27,
+      "assessed": 4,
+      "percent": 34
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-10T12:16:21.382Z",
+      "total": 25,
+      "subtotal": 25,
+      "assessed": 5,
+      "rubricVersion": 4,
+      "percent": 25
+    },
+    {
+      "day": "2026-12-10",
+      "at": "2026-12-10T12:37:31.251Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 4,
+      "percent": 29
+    },
+    {
+      "day": "2026-12-11",
+      "at": "2026-12-10T20:16:55.385Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 4,
+      "percent": 29
+    },
+    {
+      "day": "2026-12-12",
+      "at": "2026-12-11T21:27:59.216Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 4,
+      "percent": 29
+    },
+    {
+      "day": "2026-12-13",
+      "at": "2026-12-12T20:09:11.761Z",
+      "total": 29,
+      "subtotal": 29,
+      "assessed": 5,
+      "rubricVersion": 4,
+      "percent": 29
+    },
+    {
+      "day": "2026-12-13",
+      "at": "2026-12-13T07:40:57.034Z",
+      "total": null,
+      "subtotal": 8,
+      "assessed": 1,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": null,
+        "industry": 8,
+        "development": null,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 40
+    },
+    {
+      "day": "2026-12-14",
+      "at": "2026-12-13T19:33:00.421Z",
+      "total": null,
+      "subtotal": 8,
+      "assessed": 1,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": null,
+        "industry": 8,
+        "development": null,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 40
+    },
+    {
+      "day": "2026-12-15",
+      "at": "2026-12-14T21:41:26.708Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-16",
+      "at": "2026-12-16T00:47:36.791Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-17",
+      "at": "2026-12-16T15:39:49.355Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-17",
+      "at": "2026-12-17T11:16:26.357Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-18",
+      "at": "2026-12-18T10:49:47.578Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-19",
+      "at": "2026-12-19T10:20:45.767Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-20",
+      "at": "2026-12-20T10:26:13.573Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-21",
+      "at": "2026-12-21T12:22:55.983Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-22",
+      "at": "2026-12-22T12:08:42.072Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-23",
+      "at": "2026-12-23T11:51:23.022Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    },
+    {
+      "day": "2026-12-24",
+      "at": "2026-12-24T11:58:01.240Z",
+      "total": null,
+      "subtotal": 38,
+      "assessed": 3,
+      "rubricVersion": 4,
+      "metricScores": {
+        "overseas": 10,
+        "industry": 12,
+        "development": 16,
+        "partnership": null,
+        "novelty": null
+      },
+      "percent": 63
+    }
+  ],
+  "assessmentRevisions": [
+    {
+      "at": "2026-12-09T20:42:43.009Z",
+      "rubricVersion": 2,
+      "percent": 34,
+      "assessed": 4,
+      "metrics": {
+        "overseas": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+              "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+              "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": null,
+              "asOf": null
+            }
+          ],
+          "reason": "海外媒体・学会・当局・提携先自身の公開情報で会社・製品への言及を確認し、発信元1組織4点、最大20点。日本国外の発信元を対象とし、英語だけでは海外扱いしない。自社発表・登録一覧だけでは採点しない。"
+        },
+        "industry": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+              "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": true,
+              "publishedAt": null,
+              "asOf": null
+            }
+          ],
+          "reason": "学会登録抄録・規制判断・提携先が公表した具体的な臨床結果や協業実施を1話題4点、最大20点。将来の登壇予定・自社の期待表現は除外。掲載や反応の確認であり、有効性・好評の保証ではない。"
+        },
+        "development": {
+          "score": 15,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 4頁",
+              "original": "追加試験を実施中。承認申請時期は未定。",
+              "asOf": "2026-11-21"
+            }
+          ],
+          "reason": "確認済みの到達段階：第I相5、第II相10、第III相15、承認申請18、販売承認20。開始予定は除外。Jobyは会社公表表で両系列100%の認証段階1つにつき4点。型式証明取得率ではない。"
+        },
+        "partnership": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 7頁",
+              "original": "国内の独占的販売許諾等に関する契約を締結。販売開始日・承認日は未定です。",
+              "asOf": "2026-09"
+            }
+          ],
+          "reason": "締結・実施を確認できた事業提携を1話題4点、最大20点。資金調達契約・検討・予定は除外。"
+        },
+        "novelty": {
+          "score": null,
+          "evidence": [],
+          "reason": "採点に必要な公式根拠を確認できていません。"
+        }
+      }
+    },
+    {
+      "at": "2026-12-10T12:16:21.382Z",
+      "rubricVersion": 3,
+      "percent": 25,
+      "assessed": 5,
+      "metrics": {
+        "overseas": {
+          "score": 2,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+              "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+              "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-12-07",
+              "needsDetail": false,
+              "sourceId": "claris",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-07"
+            }
+          ],
+          "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
+          "status": "evaluated"
+        },
+        "industry": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+              "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": true,
+              "publishedAt": "2026-10-11",
+              "needsDetail": false,
+              "sourceId": "claris",
+              "retrievalStatus": "success",
+              "asOf": "2026-10-11"
+            }
+          ],
+          "reason": "直近90暦日の学会掲載・規制判断・提携先の具体的な臨床結果や協業実施を1話題4点、最大20点。古い論文、予定だけの発表、日付不明は加点しない。好評・有効性の保証ではない。",
+          "status": "evaluated"
+        },
+        "development": {
+          "score": 15,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 4頁",
+              "original": "追加試験を実施中。承認申請時期は未定。",
+              "asOf": "2026-11-21"
+            }
+          ],
+          "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+          "status": "evaluated"
+        },
+        "partnership": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 7頁",
+              "original": "国内の独占的販売許諾等に関する契約を締結。販売開始日・承認日は未定です。",
+              "asOf": "2026-09"
+            }
+          ],
+          "reason": "現在有効と確認できる事業提携を1話題4点、法的拘束力のある基本条件合意は2点、最大20点。解消・失効・返還済み、交渉・予定だけは加点しない。",
+          "status": "evaluated"
+        },
+        "novelty": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://www.kringle-pharma.com/ir_info/news/",
+              "title": "直近30日の重要材料の取得記録",
+              "page": "取得範囲",
+              "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-10T12:16:21.382Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で直近30日の重要材料の該当情報なし（0点）。",
+          "status": "no_matches"
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T20:09:11.761Z",
+      "rubricVersion": 3,
+      "percent": 29,
+      "assessed": 5,
+      "metrics": {
+        "overseas": {
+          "score": 6,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+              "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+              "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-12-07",
+              "needsDetail": false,
+              "sourceId": "claris",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-07"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+              "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+              "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+              "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+              "publisher": "Yahoo Finance",
+              "publisherURL": "https://finance.yahoo.com/",
+              "kind": "media",
+              "foreign": true,
+              "publishedAt": "2026-12-04T18:18:13.000Z",
+              "windowEligible": true,
+              "syndicated": false,
+              "verification": {
+                "date": "RSS pubDate",
+                "relevance": "会社・製品の見出し照合",
+                "article": "not_fetched",
+                "origin": "RSS publisher"
+              },
+              "industry": false,
+              "sourceId": "google-partner",
+              "retrievalStatus": "success",
+              "asOf": "2026-12-04T18:18:13.000Z"
+            }
+          ],
+          "reason": "直近30暦日の海外発信。媒体4点、学会3点、当局・提携先2点／発信元、最大20点。同じ組織は重複加点しない。公表日不明・自社発表・登録一覧だけは加点しない。",
+          "status": "evaluated"
+        },
+        "industry": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+              "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": true,
+              "publishedAt": "2026-10-11",
+              "needsDetail": false,
+              "sourceId": "claris",
+              "retrievalStatus": "success",
+              "asOf": "2026-10-11"
+            }
+          ],
+          "reason": "直近90暦日の学会掲載・規制判断・提携先の具体的な臨床結果や協業実施を1話題4点、最大20点。古い論文、予定だけの発表、日付不明は加点しない。好評・有効性の保証ではない。",
+          "status": "evaluated"
+        },
+        "development": {
+          "score": 15,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 4頁",
+              "original": "追加試験を実施中。承認申請時期は未定。",
+              "asOf": "2026-11-21"
+            }
+          ],
+          "reason": "主力製品の最新確認段階：第I相5、第II相10、第III相開始承認15、承認申請18、販売承認20。CanBasはCBP501欧州試験、KringleはKP-100、MedRxはBondlido。Jobyは各FAA段階の途中進捗も含め、5段階のFAA公表系列の平均率×20点。会社公表値であり型式証明取得率ではない。",
+          "status": "evaluated"
+        },
+        "partnership": {
+          "score": 4,
+          "evidence": [
+            {
+              "url": "https://www2.jpx.co.jp/disc/48840/140120261111572874.pdf",
+              "title": "2026年9月期 決算短信",
+              "page": "PDF 7頁",
+              "original": "国内の独占的販売許諾等に関する契約を締結。販売開始日・承認日は未定です。",
+              "asOf": "2026-09"
+            }
+          ],
+          "reason": "現在有効と確認できる事業提携を1話題4点、法的拘束力のある基本条件合意は2点、最大20点。解消・失効・返還済み、交渉・予定だけは加点しない。",
+          "status": "evaluated"
+        },
+        "novelty": {
+          "score": 0,
+          "evidence": [
+            {
+              "url": "https://www.kringle-pharma.com/ir_info/news/",
+              "title": "直近30日の重要材料の取得記録",
+              "page": "取得範囲",
+              "original": "直近30日の重要材料：設定した公開情報源を正常取得しましたが、採点条件に該当する情報はありません。",
+              "asOf": "2026-12-12T20:09:11.761Z",
+              "kind": "coverage"
+            }
+          ],
+          "reason": "正常取得した設定範囲で直近30日の重要材料の該当情報なし（0点）。",
+          "status": "no_matches"
+        }
+      }
+    },
+    {
+      "at": "2026-12-13T07:40:57.034Z",
+      "rubricVersion": null,
+      "history": [
+        {
+          "day": "2026-12-09",
+          "at": "2026-12-09T14:44:06.293Z",
+          "total": null,
+          "subtotal": 19,
+          "assessed": 2
+        },
+        {
+          "day": "2026-12-10",
+          "at": "2026-12-09T20:34:12.259Z",
+          "total": null,
+          "subtotal": 27,
+          "assessed": 4,
+          "percent": 34
+        }
+      ]
+    }
+  ],
+  "external": {
+    "schemaVersion": 1,
+    "sources": {
+      "media": {
+        "name": "BioPharma Dive",
+        "kind": "media",
+        "url": "https://www.biopharmadive.com/feeds/news/",
+        "result": "success",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-24T11:58:01.240Z",
+        "lastSuccessAt": "2026-12-24T11:58:01.240Z",
+        "etag": null,
+        "lastModified": "Wed, 23 Dec 2026 16:01:00 GMT",
+        "hash": "d49f5ff3d8a86f52b488f7fa08321fb2f21e6dd30c7ff1bbb04973539152132f",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null
+      },
+      "claris": {
+        "name": "Claris Bio",
+        "kind": "partner",
+        "url": "https://www.clarisbio.com/news/press-releases/",
+        "result": "success",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-24T11:58:01.240Z",
+        "lastSuccessAt": "2026-12-24T11:58:01.240Z",
+        "etag": null,
+        "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
+        "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
+        "items": [
+          {
+            "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+            "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+            "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+            "page": "公開見出し",
+            "publisher": "Claris Bio",
+            "kind": "partner",
+            "foreign": true,
+            "industry": false,
+            "publishedAt": "2026-12-07",
+            "needsDetail": false
+          },
+          {
+            "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+            "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+            "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+            "page": "公開見出し",
+            "publisher": "Claris Bio",
+            "kind": "partner",
+            "foreign": true,
+            "industry": false,
+            "publishedAt": "2026-11-30",
+            "needsDetail": false
+          },
+          {
+            "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+            "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+            "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+            "page": "公開見出し",
+            "publisher": "Claris Bio",
+            "kind": "partner",
+            "foreign": true,
+            "industry": false,
+            "publishedAt": "2026-10-15",
+            "needsDetail": false
+          },
+          {
+            "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+            "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+            "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+            "page": "公開見出し",
+            "publisher": "Claris Bio",
+            "kind": "partner",
+            "foreign": true,
+            "industry": true,
+            "publishedAt": "2026-10-11",
+            "needsDetail": false
+          }
+        ],
+        "details": {
+          "https://www.clarisbio.com/news/press-releases/12-07-2026/": {
+            "hash": "aaa6237a4a130151d4c67252618e49788242a1debfe349c27465c713a3a27dbe",
+            "etag": null,
+            "lastModified": "Tue, 08 Dec 2026 23:06:32 GMT",
+            "lastSuccessAt": "2026-12-10T12:08:07.530Z",
+            "item": {
+              "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+              "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+              "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-12-07",
+              "needsDetail": false
+            }
+          },
+          "https://www.clarisbio.com/news/press-releases/11-30-2026/": {
+            "hash": "ef463193e172ce70372398b4652d8ce0bc34da58a90290020ef1b7017ee4c7f2",
+            "etag": null,
+            "lastModified": "Tue, 08 Dec 2026 23:06:32 GMT",
+            "lastSuccessAt": "2026-12-10T12:08:07.530Z",
+            "item": {
+              "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+              "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+              "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-11-30",
+              "needsDetail": false
+            }
+          },
+          "https://www.clarisbio.com/news/press-releases/11-23-2026/": {
+            "hash": "3ced7124a81d17a2c392150fd5e5c30c1690a392f1e36142b5dec24ae1b0b476",
+            "etag": null,
+            "lastModified": "Tue, 08 Dec 2026 23:06:33 GMT",
+            "lastSuccessAt": "2026-12-10T12:08:07.530Z",
+            "item": {
+              "url": "https://www.clarisbio.com/news/press-releases/11-23-2026/",
+              "title": "Claris Biotherapeutics to Present at Piper Sandler 38th Annual Healthcare Conference",
+              "original": "Claris Biotherapeutics to Present at Piper Sandler 38th Annual Healthcare Conference",
+              "page": "公開見出し",
+              "publisher": "Claris Bio",
+              "kind": "partner",
+              "foreign": true,
+              "industry": false,
+              "publishedAt": "2026-11-23",
+              "needsDetail": false,
+              "exclude": true
+            }
+          }
+        },
+        "matchCount": 4,
+        "error": null
+      },
+      "society": {
+        "name": "学会登録書誌（Crossref・90日）",
+        "kind": "society",
+        "url": "https://api.crossref.org/works?query.title=CSB-001&rows=12&filter=type%3Ajournal-article%2Cfrom-pub-date%3A2026-09-26",
+        "result": "success",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-24T11:58:01.240Z",
+        "lastSuccessAt": "2026-12-24T11:58:01.240Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "d7853fd3f4cf322b7058234c7cd4e2f696387d359f091863bb6502d0204d8a47",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null
+      },
+      "regulator": {
+        "name": "ClinicalTrials.gov",
+        "kind": "regulator",
+        "url": "https://clinicaltrials.gov/",
+        "result": "success",
+        "lastAttemptAt": "2026-12-24T11:57:54.980Z",
+        "lastSuccessAt": "2026-12-24T11:57:54.980Z",
+        "error": null,
+        "items": [],
+        "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。"
+      },
+      "google-company": {
+        "name": "Google News RSS・company",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%22Kringle+Pharma%22+OR+%22Kringle+Pharmaceuticals%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-24T11:58:01.240Z",
+        "lastSuccessAt": "2026-12-24T11:58:01.240Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "8a4509c8116018adbe137f511482bc263c6c6d23dfb32a99bc66d75292b8ae0a",
+        "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+            "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+            "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Yahoo Finance UK",
+            "publisherURL": "https://uk.finance.yahoo.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-16T15:29:03.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
+            "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+            "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "TipRanks",
+            "publisherURL": "https://www.tipranks.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-14T02:52:44.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+            "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+            "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Tokyo Brief",
+            "publisherURL": "https://tokyobrief.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-10-19T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yWUk0RF85cjBCSm1zMGRaREt0X3VnSl9oY3RJWjhsTE85S1R6dG9Lb3RiSjhoMVdfaXNGRDZZbDdkcjJaS1oxRXF1ajRrZXJPVWxmV2dZdDd3SDd5VjlqOVM4dUhXakc3NUg0eGZsTVhqTW91WXluaXNlLTBpdw?oc=5",
+            "title": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
+            "original": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Tokyo Brief",
+            "publisherURL": "https://tokyobrief.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-09-24T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT0NnMFZhdWF0SFJiU3ZDa3pnZEU1Z2pfNjU2TDBxY1MyYm8zdHRCa2pxRmc2czFCZkdILVBteXptV091emdZZjc2YWVlQjEtZ3Q0UWFGRld0OHRiT0MzYmRKSlZURGZvUV9YeE92b0w2UmZxT1N0VHJzcnhnOW84cEV6VEZZSFEtNHpHYjRR?oc=5",
+            "title": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+            "original": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Tokyo Brief",
+            "publisherURL": "https://tokyobrief.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-09-16T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdmg3b2lkaU5Vc1kwXzZSMGpNSjNqT1dtOFNUZnFBTXVsd3hXUjlSS3ZfZVlKYUxQNTV4dWhiVlU0S19LX0JRQXRkVDE1bWk0VV85RUQzenhNakxia29oUTBDVGlLbDhJYTVxT1pnVEhCN2l4Q1Y2MWtVOXBFT3gyREpIRFBlV1FPMnBzU1MtZlNBVVppZGFianBScmx6bExjOFhfY1FFSFUwY2NGdDlFemZJc1p1YTd5UzZ4d0RnTWE?oc=5",
+            "title": "Kringle Pharma Reports Fiscal 2026 Results",
+            "original": "Kringle Pharma Reports Fiscal 2026 Results",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "The Globe and Mail",
+            "publisherURL": "https://www.theglobeandmail.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-11-24T08:00:00.000Z",
+            "windowEligible": false,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "syndication_unresolved"
+            },
+            "industry": false
+          }
+        ],
+        "details": {},
+        "matchCount": 6,
+        "error": null,
+        "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
+        "group": "company",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "company",
+          "query": "\"Kringle Pharma\" OR \"Kringle Pharmaceuticals\" when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "google-products": {
+        "name": "Google News RSS・products",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%28HGF+OR+%22hepatocyte+growth+factor%22+OR+%22KP-100%22%29+%28Kringle+OR+Claris+OR+%22CSB-001%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-24T11:58:01.240Z",
+        "lastSuccessAt": "2026-12-24T11:58:01.240Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "88f7b9e94cfb23b735f774faa3e7a8908de214024a53db1aa28708abfa06d79f",
+        "items": [],
+        "details": {},
+        "matchCount": 0,
+        "error": null,
+        "query": "(HGF OR \"hepatocyte growth factor\" OR \"KP-100\") (Kringle OR Claris OR \"CSB-001\") when:90d",
+        "group": "products",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "products",
+          "query": "(HGF OR \"hepatocyte growth factor\" OR \"KP-100\") (Kringle OR Claris OR \"CSB-001\") when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 0,
+          "accepted": 0,
+          "retained": 0,
+          "excluded": {
+            "unrelated": 0,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "google-partner": {
+        "name": "Google News RSS・partner",
+        "kind": "media",
+        "url": "https://news.google.com/rss/search?q=%28%22Claris+Bio%22+OR+%22Claris+Biotherapeutics%22+OR+%22CSB-001%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+        "result": "success",
+        "parserVersion": 4,
+        "lastAttemptAt": "2026-12-24T11:58:01.240Z",
+        "lastSuccessAt": "2026-12-24T11:58:01.240Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "a1d53c93ba3214c61c6d8c32b14d75ba68e6e2af65082729d4a5887c9458dd09",
+        "items": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+            "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+            "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Yahoo Finance",
+            "publisherURL": "https://finance.yahoo.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-12-04T18:18:13.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdk9RNGdIQlZkQ1o0Y1pzUVZDMkdPTlJ5NmVoa3JyQURvSFQwR3VqVTJfWUczT3dtaUNkdTJyNmNnY2U1bmk1eldONF9mVFVXZEEzYkZPUlBfaDlod0JUOFNBenJJR3NEMmUyVkJCRklDTDZvR1hvbEpEOE9jZWRJaFN1MVBqWU5fZ3d1T3FlNGR1MzBlMVVPOHlCTFp2TzVoSXc0UjlxQ0dZUDEtTGF3YWgzVQ?oc=5",
+            "title": "Claris Biotherapeutics Appoints Kawa Chiu Chief Technology Officer",
+            "original": "Claris Biotherapeutics Appoints Kawa Chiu Chief Technology Officer",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "VisionMonday.com",
+            "publisherURL": "https://www.visionmonday.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-01T08:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+            "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+            "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "Wisevoter",
+            "publisherURL": "https://wisevoter.com/",
+            "kind": "media",
+            "foreign": true,
+            "publishedAt": "2026-10-11T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPRzNVRXZCb1U2STh0SGZWNHFHOVM0M0x4Q09fUXhyT2pIY1d6TkVHb1VrX3hudFZxbVZkNndkeFdBTE5yVTJXSkczWWZJOEtrY0tSWDUwYjR0MFVCN3FzWjZ6MHhwNmVJaWJyQVhXbldVVFpIb2gyS1lneFN6a2xyMU51V213S2lEWmh6ZXAyTGU2SzliaWVzV3J4VTY3QUVmQkowWUoyWDFBXzVYRUtTUW1McWg0a0dfYnR6anB0QlRNY0RWV2xpV2E4SG53cW5GMnIxWjhJYW9ERnRZXzZzeEpJZ1BzOEJlUzNoZ19TSFBUeGprZkN5djlYT2tscGxMYkJncDN2OUVKTndDaWFRVk9HYzI5TjVyZEJtWUtET2YzWVQ0Z3V3TTA3QWowSnYtaTF3aA?oc=5",
+            "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+            "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "The Daily Tribune News",
+            "publisherURL": "https://www.daily-tribune.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-10-11T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+            "title": "Claris Biotherapeutics moving HQ from Jersey City",
+            "original": "Claris Biotherapeutics moving HQ from Jersey City",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "NJBIZ",
+            "publisherURL": "https://njbiz.com/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-09-29T07:00:00.000Z",
+            "windowEligible": true,
+            "syndicated": false,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          },
+          {
+            "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQS0VWeHdIRXcyNVFwRlhmaTlnYzVGSEhiQVhrNHdWVFVZR215aXowM3RoZ2FoNVNXN3pUWEYxNlNobGpyWTBGV0c3MFlSUXlMN0RBdnlBcVdWeEFpUl8zVkVuMFR0OFhkZVhiRklqcEFMT3FsLXFyNExpcTVtbm9aTzRtemJIOGllUU5sOFRWb3NsdnVSeC1uTWF1UGNIUlprdDMzVnpIYURrajhPbHN5ek8tY3lPTldweU5RUS1oeFU5bGlMMERsMlRFT0tHZGtDNmItNWVOVmVRREJ5VkR2Qnplc1lUajBYUXUxM3FPQdIB9AFBVV95cUxPUVVfN2Z4QVBudks0MXIxUEcwR3M3RUEwUU5EWkFIOXQ1M0FQZmlHa2paWDhpR1BsTEZDWGJhVWlxY3NNOXRGaHVlWGFCVXVIWFIyQ2ZHOG90QlZpNmN2Zm1RdUlrNXBwaFRZX2F2aHNRZmhCblRjeFJJeE1yYklrT0I2TlZlcTBmTlBlMjFGdHNRYTJwcnNFMk1JRGtuQXZ1N3RnUGROOUlSbmhTZFl3VE5WOVREMDdBc2p6TV9RNWo4YXYydGZkSVpTWmpESm82VGFscmM4X0tIWjVseXAtekZxbDhIak1mUjdFb3pjTzdZMnY2?oc=5",
+            "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+            "original": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+            "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+            "publisher": "The Manila Times",
+            "publisherURL": "https://www.manilatimes.net/",
+            "kind": "media",
+            "foreign": true,
+            "social": false,
+            "publishedAt": "2026-12-07T08:00:00.000Z",
+            "windowEligible": false,
+            "syndicated": true,
+            "verification": {
+              "date": "RSS pubDate",
+              "relevance": "会社・製品の見出し照合",
+              "article": "not_fetched",
+              "origin": "RSS publisher"
+            },
+            "industry": false
+          }
+        ],
+        "details": {},
+        "matchCount": 6,
+        "error": null,
+        "query": "\"Claris Bio\" OR \"Claris Biotherapeutics\" OR \"CSB-001\" when:90d",
+        "group": "partner",
+        "searchCoverage": {
+          "status": "limited",
+          "sufficient": false,
+          "group": "partner",
+          "query": "\"Claris Bio\" OR \"Claris Biotherapeutics\" OR \"CSB-001\" when:90d",
+          "locale": "en-US",
+          "windowDays": 90,
+          "received": 6,
+          "accepted": 4,
+          "retained": 4,
+          "excluded": {
+            "unrelated": 2,
+            "date": 0,
+            "source": 0
+          },
+          "truncated": false,
+          "reason": "Google索引・英語版・最大100件の範囲。保存は条件適合を優先して新しい8件まで。日付・関連性はRSS確認、本文未確認。配信成功は網羅性を意味しません。"
+        }
+      },
+      "market": {
+        "name": "無料市場データ（Yahoo Finance chart）",
+        "kind": "market",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
+        "result": "success",
+        "parserVersion": 3,
+        "lastAttemptAt": "2026-12-24T11:58:01.240Z",
+        "lastSuccessAt": "2026-12-24T11:58:01.240Z",
+        "etag": null,
+        "lastModified": null,
+        "hash": "e0f9c53c34822cb5e89bae089dc8cb0841f60ad31478a63e97b9d6ca306c98ed",
+        "items": [
+          {
+            "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
+            "title": "無料市場データ（Yahoo Finance chart）",
+            "original": "{\"ticker\":\"4884.T\",\"last\":650,\"first\":511,\"ma20\":636,\"avgVol\":466352.38095238095,\"vol\":576095,\"points\":63}",
+            "page": "Yahoo Finance chart API",
+            "publisher": "Yahoo Finance",
+            "kind": "market",
+            "foreign": false,
+            "publishedAt": "2026-12-24T00:00:00.000Z",
+            "market": {
+              "last": 650,
+              "first": 511,
+              "ma20": 636,
+              "avgVol": 466352.38095238095,
+              "vol": 576095,
+              "points": 63
+            }
+          }
+        ],
+        "details": {},
+        "matchCount": 1,
+        "error": null
+      }
+    },
+    "items": [
+      {
+        "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+        "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+        "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+        "page": "公開見出し",
+        "publisher": "Claris Bio",
+        "kind": "partner",
+        "foreign": true,
+        "industry": false,
+        "publishedAt": "2026-12-07",
+        "needsDetail": false,
+        "sourceId": "claris",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+        "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+        "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+        "page": "公開見出し",
+        "publisher": "Claris Bio",
+        "kind": "partner",
+        "foreign": true,
+        "industry": false,
+        "publishedAt": "2026-11-30",
+        "needsDetail": false,
+        "sourceId": "claris",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+        "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+        "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+        "page": "公開見出し",
+        "publisher": "Claris Bio",
+        "kind": "partner",
+        "foreign": true,
+        "industry": false,
+        "publishedAt": "2026-10-15",
+        "needsDetail": false,
+        "sourceId": "claris",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+        "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+        "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+        "page": "公開見出し",
+        "publisher": "Claris Bio",
+        "kind": "partner",
+        "foreign": true,
+        "industry": true,
+        "publishedAt": "2026-10-11",
+        "needsDetail": false,
+        "sourceId": "claris",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
+        "title": "無料市場データ（Yahoo Finance chart）",
+        "original": "{\"ticker\":\"4884.T\",\"last\":650,\"first\":511,\"ma20\":636,\"avgVol\":466352.38095238095,\"vol\":576095,\"points\":63}",
+        "page": "Yahoo Finance chart API",
+        "publisher": "Yahoo Finance",
+        "kind": "market",
+        "foreign": false,
+        "publishedAt": "2026-12-24T00:00:00.000Z",
+        "market": {
+          "last": 650,
+          "first": 511,
+          "ma20": 636,
+          "avgVol": 466352.38095238095,
+          "vol": 576095,
+          "points": 63
+        },
+        "sourceId": "market",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+        "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+        "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Yahoo Finance UK",
+        "publisherURL": "https://uk.finance.yahoo.com/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-12-16T15:29:03.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
+        "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+        "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "TipRanks",
+        "publisherURL": "https://www.tipranks.com/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-12-14T02:52:44.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+        "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+        "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Tokyo Brief",
+        "publisherURL": "https://tokyobrief.com/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-10-19T07:00:00.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yWUk0RF85cjBCSm1zMGRaREt0X3VnSl9oY3RJWjhsTE85S1R6dG9Lb3RiSjhoMVdfaXNGRDZZbDdkcjJaS1oxRXF1ajRrZXJPVWxmV2dZdDd3SDd5VjlqOVM4dUhXakc3NUg0eGZsTVhqTW91WXluaXNlLTBpdw?oc=5",
+        "title": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
+        "original": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Tokyo Brief",
+        "publisherURL": "https://tokyobrief.com/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-09-24T07:00:00.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT0NnMFZhdWF0SFJiU3ZDa3pnZEU1Z2pfNjU2TDBxY1MyYm8zdHRCa2pxRmc2czFCZkdILVBteXptV091emdZZjc2YWVlQjEtZ3Q0UWFGRld0OHRiT0MzYmRKSlZURGZvUV9YeE92b0w2UmZxT1N0VHJzcnhnOW84cEV6VEZZSFEtNHpHYjRR?oc=5",
+        "title": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+        "original": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Tokyo Brief",
+        "publisherURL": "https://tokyobrief.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-09-16T07:00:00.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdmg3b2lkaU5Vc1kwXzZSMGpNSjNqT1dtOFNUZnFBTXVsd3hXUjlSS3ZfZVlKYUxQNTV4dWhiVlU0S19LX0JRQXRkVDE1bWk0VV85RUQzenhNakxia29oUTBDVGlLbDhJYTVxT1pnVEhCN2l4Q1Y2MWtVOXBFT3gyREpIRFBlV1FPMnBzU1MtZlNBVVppZGFianBScmx6bExjOFhfY1FFSFUwY2NGdDlFemZJc1p1YTd5UzZ4d0RnTWE?oc=5",
+        "title": "Kringle Pharma Reports Fiscal 2026 Results",
+        "original": "Kringle Pharma Reports Fiscal 2026 Results",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "The Globe and Mail",
+        "publisherURL": "https://www.theglobeandmail.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-11-24T08:00:00.000Z",
+        "windowEligible": false,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "syndication_unresolved"
+        },
+        "industry": false,
+        "sourceId": "google-company",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+        "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+        "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Yahoo Finance",
+        "publisherURL": "https://finance.yahoo.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-12-04T18:18:13.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-partner",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+        "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+        "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "Wisevoter",
+        "publisherURL": "https://wisevoter.com/",
+        "kind": "media",
+        "foreign": true,
+        "publishedAt": "2026-10-11T07:00:00.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-partner",
+        "retrievalStatus": "success"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+        "title": "Claris Biotherapeutics moving HQ from Jersey City",
+        "original": "Claris Biotherapeutics moving HQ from Jersey City",
+        "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+        "publisher": "NJBIZ",
+        "publisherURL": "https://njbiz.com/",
+        "kind": "media",
+        "foreign": true,
+        "social": false,
+        "publishedAt": "2026-09-29T07:00:00.000Z",
+        "windowEligible": true,
+        "syndicated": false,
+        "verification": {
+          "date": "RSS pubDate",
+          "relevance": "会社・製品の見出し照合",
+          "article": "not_fetched",
+          "origin": "RSS publisher"
+        },
+        "industry": false,
+        "sourceId": "google-partner",
+        "retrievalStatus": "success"
+      }
+    ],
+    "signals": [
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/12-07-2026/",
+          "title": "Claris Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "original": " studies of its lead program, CSB-001, in limbal stem cell deficiency (LSCD) in 2027. Presentation details: Date: Wednesday, January 13, 2027 Time: 3:00-3:25 p.m. PT Location: The Westin St. Francis, ",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-12-07",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-07"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/11-30-2026/",
+          "title": "Claris Biotherapeutics Appoints Kawa Chiu as Chief Technical Officer",
+          "original": "dquo;As we prepare to advance CSB-001 into pivotal development in patients with limbal stem cell deficiency, we&rsquo;re thrilled to have Kawa join the team to lead manufacturing from end to end,&rdqu",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-11-30",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-11-30"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/10-15-2026/",
+          "title": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "original": "Claris Biotherapeutics to Host Virtual KOL Event on Positive CSB-001 Data and the Unmet Need in Limbal Stem Cell Deficiency (LSCD)",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": false,
+          "publishedAt": "2026-10-15",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-15"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
+        }
+      },
+      {
+        "category": "industry",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://www.clarisbio.com/news/press-releases/10-11-2026/",
+          "title": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "original": "Claris Biotherapeutics Releases Positive CSB-001 Clinical Proof-of-Concept Data in Limbal Stem Cell Deficiency at AAO 2026 Annual Meeting",
+          "page": "公開見出し",
+          "publisher": "Claris Bio",
+          "kind": "partner",
+          "foreign": true,
+          "industry": true,
+          "publishedAt": "2026-10-11",
+          "needsDetail": false,
+          "sourceId": "claris",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11"
+        }
+      },
+      {
+        "category": "market",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
+          "title": "無料市場データ（Yahoo Finance chart）",
+          "original": "{\"ticker\":\"4884.T\",\"last\":650,\"first\":511,\"ma20\":636,\"avgVol\":466352.38095238095,\"vol\":576095,\"points\":63}",
+          "page": "Yahoo Finance chart API",
+          "publisher": "Yahoo Finance",
+          "kind": "market",
+          "foreign": false,
+          "publishedAt": "2026-12-24T00:00:00.000Z",
+          "market": {
+            "last": 650,
+            "first": 511,
+            "ma20": 636,
+            "avgVol": 466352.38095238095,
+            "vol": 576095,
+            "points": 63
+          },
+          "sourceId": "market",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-24T00:00:00.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96WTNEWUljQWd1VF9LRGJCeG13UGlQU2tKOWVkZ1FMTmx3M0U0cUdJUU9RZ2hITEFRdktfNVJxblZ6aHdWcTlLMndIZlVEeHRjMHhraTZEMkNyMy1rZWtRUlZBSFM?oc=5",
+          "title": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "original": "Kringle Pharma, Inc. (4884.T) Seasonal returns chart",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance UK",
+          "publisherURL": "https://uk.finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-16T15:29:03.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-16T15:29:03.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVm50ZlRVSmVHT0pZYXhrd0hsZFc2ellZNEMtY0ZFSjd1U21nZzRDR09pMk1QOElsTVFkZmtaRGhHUWxpcnlTN2tRTnZSZUhFR19ScldqWU5uanlwMTNGdEgzdGZUUkhrWmJ4bWFZdHJVZVlpODBnSko2Wm1Ud012blpWQ3ktYnB5N1B2azI2OC02V18wczlUOV95SjN4WHNqSVB6V0RyNThvaUpZcHlCSWNucTlDVVQwNnJ3Ul96QQ?oc=5",
+          "title": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "original": "Kringle Pharma Reports Last Patient Out in Vocal Fold Scarring Phase 3",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "TipRanks",
+          "publisherURL": "https://www.tipranks.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-12-14T02:52:44.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-14T02:52:44.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdDEwZUJpeTdrQmN5OWVaMWNkaktmVThpcjktM1pZX3hKUHRDZHZlbHZYQy1OWTJHVnNObG1ORThOU0doTmZPZVM2ZFpZMU93b094SVV5amRodFY0VjRJU0JXamZqY1BnX1dVUnd5dURCbjRDZmFhTlVCY2lIcVJjZGJKbWIyb3c?oc=5",
+          "title": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "original": "Kringle Pharma's US trial application for spinal-injury drug takes effect",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-10-19T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-19T07:00:00.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yWUk0RF85cjBCSm1zMGRaREt0X3VnSl9oY3RJWjhsTE85S1R6dG9Lb3RiSjhoMVdfaXNGRDZZbDdkcjJaS1oxRXF1ajRrZXJPVWxmV2dZdDd3SDd5VjlqOVM4dUhXakc3NUg0eGZsTVhqTW91WXluaXNlLTBpdw?oc=5",
+          "title": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
+          "original": "Kringle Pharma Asks FDA to Clear US Trial of Spinal-Injury Protein Drug",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-09-24T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-24T07:00:00.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT0NnMFZhdWF0SFJiU3ZDa3pnZEU1Z2pfNjU2TDBxY1MyYm8zdHRCa2pxRmc2czFCZkdILVBteXptV091emdZZjc2YWVlQjEtZ3Q0UWFGRld0OHRiT0MzYmRKSlZURGZvUV9YeE92b0w2UmZxT1N0VHJzcnhnOW84cEV6VEZZSFEtNHpHYjRR?oc=5",
+          "title": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+          "original": "Kringle Pharma Narrows Loss Forecast After Signing Maruishi Licensing Deal",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Tokyo Brief",
+          "publisherURL": "https://tokyobrief.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-09-16T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-company",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-16T07:00:00.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZkdBR2J1bjlfbDZDMXdzQ1F3ckt1VVQxTDRWZ194cTdTU2dfNjJRRzNjNElEYlhEWWs1RnRpVTBoc2IzX0ktazJhT1lGdEpOME05SFhNRHJMVFIyaElzejByaHpGY0FJQmVHVGNmVFQ2NVNyTDQ4TnBpR3MyRjZzWA?oc=5",
+          "title": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "original": "Claris Bio CEO Stephen Brady Discusses How Firm is Using $118 Million Series B",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Yahoo Finance",
+          "publisherURL": "https://finance.yahoo.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-12-04T18:18:13.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-12-04T18:18:13.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTmdqMDN6RVJHbHowZDZORDB0OXdNcDliRmNVRTdQSkNtT1B6ZFBfYjVERkFaN041QlFyTGJnOTZ6cmgxS3hmbElXSWRXTUVNZDVzXzJYQjJSXzNlQWNYbXNuNmhXYmMwUXFNUlpwTUVCLVVxcXA4YkdTSTNVSm51aGNPbUhZY0QzUVhKa1NqNA?oc=5",
+          "title": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "original": "Claris Biotherapeutics Released CSB-001 Clinical Data",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "Wisevoter",
+          "publisherURL": "https://wisevoter.com/",
+          "kind": "media",
+          "foreign": true,
+          "publishedAt": "2026-10-11T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-10-11T07:00:00.000Z"
+        }
+      },
+      {
+        "category": "overseas",
+        "independentOfficial": true,
+        "evidence": {
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzOWNOVEdmY0hiR0QyemtKd0hpNVBPb2VmV2Flbk5QdnRaNlZ0YndkWkF3S29KNF9ubW1lYXU5bHFDYVpEd2tBWUdzTzI3bUhtSEFGQTBNNVlFenFweHh2aElMdUdEZTZTUU8zMGk2ZmVMUm5wbENZ?oc=5",
+          "title": "Claris Biotherapeutics moving HQ from Jersey City",
+          "original": "Claris Biotherapeutics moving HQ from Jersey City",
+          "page": "Google News RSS・配信メタデータ（元記事本文未確認）",
+          "publisher": "NJBIZ",
+          "publisherURL": "https://njbiz.com/",
+          "kind": "media",
+          "foreign": true,
+          "social": false,
+          "publishedAt": "2026-09-29T07:00:00.000Z",
+          "windowEligible": true,
+          "syndicated": false,
+          "verification": {
+            "date": "RSS pubDate",
+            "relevance": "会社・製品の見出し照合",
+            "article": "not_fetched",
+            "origin": "RSS publisher"
+          },
+          "industry": false,
+          "sourceId": "google-partner",
+          "retrievalStatus": "success",
+          "asOf": "2026-09-29T07:00:00.000Z"
+        }
+      }
+    ],
+    "searchCoverage": {
+      "status": "limited",
+      "sufficient": false,
+      "expectedGroups": [
+        "company",
+        "products",
+        "partner",
+        "regulator",
+        "social"
+      ],
+      "completedGroups": [
+        "company",
+        "products",
+        "partner"
+      ],
+      "failedGroups": [],
+      "missingGroups": [
+        "regulator",
+        "social"
+      ],
+      "domains": {
+        "foreign": true,
+        "domestic": true,
+        "social": true
+      },
+      "reason": "共通5分野の設定検索について取得成否を記録。国内情報は各社IR・治験・規制取得と併記し、SNS話題量は実質的進展の採点から分離。検索範囲の十分性は別管理。"
+    }
+  },
+  "company": "kringle",
+  "sources": {
+    "schemaVersion": 1,
+    "sources": {
+      "ir": {
+        "result": "success",
+        "dataResult": "changed",
+        "lastAttemptAt": "2026-12-24T11:57:54.980Z",
+        "lastSuccessAt": "2026-12-24T11:57:54.980Z",
+        "snapshotHash": "b3ad9d8433204ca79f7fb6b04e87501b759c154864e052647486ba6946303e52",
+        "error": null,
+        "coverage": "2025年以降の公式IR公開一覧"
+      },
+      "tdnet": {
+        "result": "success",
+        "dataResult": "changed",
+        "lastAttemptAt": "2026-12-24T11:57:54.980Z",
+        "lastSuccessAt": "2026-12-24T11:57:54.980Z",
+        "snapshotHash": "bed570740c3b4bbb598035c841b074e44da65b3f73e86fa2d952be87b68e58eb",
+        "error": null,
+        "coverage": "20261222〜20261224（全ページ確認・過去取得分を保持）"
+      },
+      "jrct": {
+        "result": "failed",
+        "dataResult": null,
+        "lastAttemptAt": "2026-12-24T11:57:54.980Z",
+        "lastSuccessAt": "2026-12-04T05:35:50.166Z",
+        "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
+        "error": "公式情報源がHTTP 503を返しました。",
+        "coverage": "対象2試験の公開詳細"
+      },
+      "ctgov": {
+        "result": "success",
+        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-24T11:57:54.980Z",
+        "lastSuccessAt": "2026-12-24T11:57:54.980Z",
+        "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
+        "error": null,
+        "coverage": "対象2試験の公開JSON"
+      }
+    },
+    "automation": {
+      "result": "success",
+      "lastAttemptAt": "2026-12-24T11:57:54.980Z",
+      "checks": {
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-23T11:51:18.887Z",
+        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-24T11:57:54.980Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-23T11:51:18.887Z",
+        "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-23T11:51:18.887Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-24T11:57:54.980Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf": "2026-12-24T11:57:54.980Z",
+        "https://www.release.tdnet.info/inbs/140120261223501464.pdf": "2026-12-24T11:57:54.980Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf": "2026-12-24T11:57:54.980Z",
+        "https://www.release.tdnet.info/inbs/140120261224502497.pdf": "2026-12-24T11:57:54.980Z"
+      },
+      "error": null
+    }
+  },
+  "retrievalWarnings": [
+    {
+      "source": "jrct",
+      "error": "公式情報源がHTTP 503を返しました。"
+    }
+  ],
+  "unassessed": [
+    "partnership",
+    "novelty"
+  ]
+}
