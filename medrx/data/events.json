@@ -5,6 +5,36 @@
       "record": {
         "entries": [
           {
+            "id": "https://contents.xj-storage.jp/xcontents/AS98942/c5fad68c/0d1d/4030/ba74/1d51fa758fa2/140120261225503702.pdf",
+            "title": "Bondlido 上市時期のお知らせ",
+            "url": "https://contents.xj-storage.jp/xcontents/AS98942/c5fad68c/0d1d/4030/ba74/1d51fa758fa2/140120261225503702.pdf",
+            "publishedAt": "2026-12-25T15:30:00+09:00",
+            "fields": {
+              "開示日時": "2026-12-25T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "https://contents.xj-storage.jp/xcontents/AS98942/c81714d8/f0ae/4374/888b/28c71fefd93c/140120261225503709.pdf",
+            "title": "第三者割当による行使価額修正条項付第32回及び第35回新株予約権調達資金の支出予定金額及び支出予定時期変更に関するお知らせ",
+            "url": "https://contents.xj-storage.jp/xcontents/AS98942/c81714d8/f0ae/4374/888b/28c71fefd93c/140120261225503709.pdf",
+            "publishedAt": "2026-12-25T15:30:00+09:00",
+            "fields": {
+              "開示日時": "2026-12-25T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
+            "id": "https://contents.xj-storage.jp/xcontents/AS98942/8f5f2108/bcac/48dd/9623/0942d9ccdc9c/140120261225503751.pdf",
+            "title": "業績予想の修正に関するお知らせ",
+            "url": "https://contents.xj-storage.jp/xcontents/AS98942/8f5f2108/bcac/48dd/9623/0942d9ccdc9c/140120261225503751.pdf",
+            "publishedAt": "2026-12-25T15:30:00+09:00",
+            "fields": {
+              "開示日時": "2026-12-25T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "https://contents.xj-storage.jp/xcontents/AS98942/24e551af/7b24/4efc/b842/ea4a93233009/20240712074505379s.pdf",
             "title": "License, Distribution and Supply Agreement with Terrain for “Bondlido™” in the US",
             "url": "https://contents.xj-storage.jp/xcontents/AS98942/24e551af/7b24/4efc/b842/ea4a93233009/20240712074505379s.pdf",
@@ -986,15 +1016,15 @@
           }
         ]
       },
-      "hash": "48d59db3f3e1e6133d9b5566137c6ba5cecd8a912a454f69b713731e199744ac",
-      "observedAt": "2026-12-16T16:21:19.617Z"
+      "hash": "13479220efc4bccfb0f9b6c0b8336e7532735ff51a659a209b31cba9b1071bcc",
+      "observedAt": "2026-12-25T12:41:08.858Z"
     }
   },
   "documents": {
     "https://contents.xj-storage.jp/xcontents/AS98942/920fc8bd/32e8/4888/99a1/f1f32d6e7612/140120261030560641.pdf": {
       "result": "success",
       "hash": "a8858826aeb1ee7ef54a1de4818e888f4d2eda4ac9d6c06e2be374fd3a5d9d56",
-      "checkedAt": "2026-12-24T12:50:58.916Z",
+      "checkedAt": "2026-12-25T12:41:08.858Z",
       "signals": [
         {
           "category": "partnership",
@@ -1015,7 +1045,7 @@
     "https://contents.xj-storage.jp/xcontents/AS98942/ef9e1dc9/12cb/48c1/b30e/f633197bae41/140120251223524996.pdf": {
       "result": "success",
       "hash": "b0b6442d4c939e7d1d5dcf2de7809c06f032cbb9bc91f6785c794232860939cf",
-      "checkedAt": "2026-12-24T12:50:58.916Z",
+      "checkedAt": "2026-12-25T12:41:08.858Z",
       "signals": [
         {
           "category": "development",
@@ -1036,7 +1066,7 @@
     "https://contents.xj-storage.jp/xcontents/AS98942/6948e755/d8d5/4a33/8d0c/b34fabffe341/140120250925561941.pdf": {
       "result": "success",
       "hash": "c6a19b3cfc2dd50ecd52c269a80286e398d81f3bbb27616cede11dc6e20cd6a8",
-      "checkedAt": "2026-12-24T12:50:58.916Z",
+      "checkedAt": "2026-12-25T12:41:08.858Z",
       "signals": [
         {
           "category": "development",
@@ -1214,6 +1244,15 @@
       "kind": "updated",
       "newURLs": [
         "https://contents.xj-storage.jp/xcontents/AS98942/4ead22d7/296c/4143/a066/4439889bb117/140120261216597702.pdf"
+      ]
+    },
+    {
+      "at": "2026-12-25T12:41:08.858Z",
+      "kind": "updated",
+      "newURLs": [
+        "https://contents.xj-storage.jp/xcontents/AS98942/c5fad68c/0d1d/4030/ba74/1d51fa758fa2/140120261225503702.pdf",
+        "https://contents.xj-storage.jp/xcontents/AS98942/c81714d8/f0ae/4374/888b/28c71fefd93c/140120261225503709.pdf",
+        "https://contents.xj-storage.jp/xcontents/AS98942/8f5f2108/bcac/48dd/9623/0942d9ccdc9c/140120261225503751.pdf"
       ]
     }
   ]

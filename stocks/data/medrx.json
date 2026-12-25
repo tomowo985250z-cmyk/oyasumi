@@ -15,7 +15,7 @@
   "delta": null,
   "deltaDay": null,
   "updatedAt": "2026-12-24T16:38:17.006Z",
-  "lastCheckedAt": "2026-12-24T16:38:17.006Z",
+  "lastCheckedAt": "2026-12-25T12:41:13.336Z",
   "status": "failed",
   "metrics": {
     "overseas": {
@@ -64,7 +64,7 @@
   "history": [
     {
       "day": "2026-12-25",
-      "at": "2026-12-24T16:38:17.006Z",
+      "at": "2026-12-25T12:41:13.336Z",
       "rubricVersion": 5,
       "percent": 73,
       "total": null,
@@ -86,14 +86,9 @@
   "latest": {
     "percent": 73,
     "delta": null,
-    "at": "2026-12-24T16:38:17.006Z",
+    "at": "2026-12-25T12:41:13.336Z",
     "rubricVersion": 5,
     "provisional": true
-  },
-  "migration": {
-    "from": 4,
-    "at": "2026-12-24T16:38:17.006Z",
-    "historyBackup": "history-backup/medrx-v4.json"
   },
   "company": "medrx",
   "external": {
@@ -105,8 +100,8 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-24T12:51:01.898Z",
-        "lastSuccessAt": "2026-12-24T12:51:01.898Z",
+        "lastAttemptAt": "2026-12-25T12:41:13.336Z",
+        "lastSuccessAt": "2026-12-25T12:41:13.336Z",
         "etag": null,
         "lastModified": "Wed, 23 Dec 2026 16:01:00 GMT",
         "hash": "d49f5ff3d8a86f52b488f7fa08321fb2f21e6dd30c7ff1bbb04973539152132f",
@@ -121,7 +116,7 @@
         "url": "https://investors.altoneuroscience.com/news/default.aspx",
         "result": "failed",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-24T12:51:01.898Z",
+        "lastAttemptAt": "2026-12-25T12:41:13.336Z",
         "lastSuccessAt": "2026-12-10T12:08:13.919Z",
         "etag": "\"04d16cef0ab990a96d52a5d8a1ff0085\"",
         "lastModified": null,
@@ -137,11 +132,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Terrain+Pharmaceuticals%22+OR+%28%22Terrain+Rx%22+Bondlido%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-24T12:51:01.898Z",
-        "lastSuccessAt": "2026-12-24T12:51:01.898Z",
+        "lastAttemptAt": "2026-12-25T12:41:13.336Z",
+        "lastSuccessAt": "2026-12-25T12:41:13.336Z",
         "etag": null,
         "lastModified": null,
-        "hash": "eb600a2c2b75c50b003c4a062a03a11c570a756ba4e0118168fcb6400b3af7dc",
+        "hash": "daa5950b0e7dcce5faecb668c436ebf23db32e81a2cec147511df041491f4ea8",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -173,11 +168,11 @@
         "url": "https://news.google.com/rss/search?q=%28MedRx+%28pharma+OR+pharmaceutical+OR+lidocaine+OR+%22MRX-5LBT%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-24T12:51:01.898Z",
-        "lastSuccessAt": "2026-12-24T12:51:01.898Z",
+        "lastAttemptAt": "2026-12-25T12:41:13.336Z",
+        "lastSuccessAt": "2026-12-25T12:41:13.336Z",
         "etag": null,
         "lastModified": null,
-        "hash": "c40459c4ccfbf7c061051f79b8c36d17eda16c947b5ca402940e6a5c0d47b282",
+        "hash": "53a42e37fba518addeacf5c583e2cd9a9ab466426208116b7e75bc4cfef35b85",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -209,11 +204,11 @@
         "url": "https://news.google.com/rss/search?q=%28Bondlido+OR+%22MRX-5LBT%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-24T12:51:01.898Z",
-        "lastSuccessAt": "2026-12-24T12:51:01.898Z",
+        "lastAttemptAt": "2026-12-25T12:41:13.336Z",
+        "lastSuccessAt": "2026-12-25T12:41:13.336Z",
         "etag": null,
         "lastModified": null,
-        "hash": "ac0bd903d0f9b46eea159d7feafb5fd7fd9d868cce1260dfdcb8dbc0418a20ad",
+        "hash": "006f35030e8aadc5f1d7fee5b7c3296eac5ff293c277bf0d5d727e7c5efb1fe3",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -1302,16 +1297,16 @@
     "sources": {
       "ir": {
         "result": "success",
-        "lastAttemptAt": "2026-12-24T12:50:58.916Z",
-        "lastSuccessAt": "2026-12-24T12:50:58.916Z",
-        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-25T12:41:08.858Z",
+        "lastSuccessAt": "2026-12-25T12:41:08.858Z",
+        "dataResult": "changed",
         "url": "https://www.xj-storage.jp/public-list/GetList2.aspx?company=AS98942&len=100&output=json",
         "coverage": "メドレックス公式サイト指定のXJ-Storage・最新100開示。過去の保存分は保持。"
       },
       "documents": {
         "result": "success",
-        "lastAttemptAt": "2026-12-24T12:50:58.916Z",
-        "lastSuccessAt": "2026-12-24T12:50:58.916Z",
+        "lastAttemptAt": "2026-12-25T12:41:08.858Z",
+        "lastSuccessAt": "2026-12-25T12:41:08.858Z",
         "coverage": "対象公式PDFのみ。23時間キャッシュと条件付き取得を使用し、未確認の表現は採点しない。"
       }
     }
