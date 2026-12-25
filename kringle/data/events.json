@@ -1028,6 +1028,17 @@
             }
           },
           {
+            "id": "pr_2934045",
+            "title": "日本せきずい基金 菅原崇理事長と当社代表取締役社長CEO 安達喜一の対談動画公開のお知らせ",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2934045/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-25T11:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "press_2547631",
             "title": "第一種医薬品製造販売業許可取得のお知らせ",
             "category": "IR",
@@ -2569,80 +2580,20 @@
           }
         ]
       },
-      "hash": "b3ad9d8433204ca79f7fb6b04e87501b759c154864e052647486ba6946303e52",
-      "observedAt": "2026-12-24T11:57:54.980Z",
+      "hash": "56b15b072a207250bb18859b7b07b25acfa5ebae05b27f569226b483e51370b6",
+      "observedAt": "2026-12-25T11:49:11.640Z",
       "latestChanges": [
         {
-          "id": "878e5076d443a20330eb946e",
+          "id": "68695112bae70ad5e0820f8f",
           "source": "ir",
-          "entityId": "announcement_127324",
-          "title": "第25回定時株主総会決議ご通知",
-          "url": "https://ssl4.eir-parts.net/doc/4884/announcement/127324/00.pdf",
+          "entityId": "pr_2934045",
+          "title": "日本せきずい基金 菅原崇理事長と当社代表取締役社長CEO 安達喜一の対談動画公開のお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2934045/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-24T11:57:54.980Z"
-        },
-        {
-          "id": "7bb43010a68a0b05e04f19c4",
-          "source": "ir",
-          "entityId": "pr_2933783",
-          "title": "未来医療国際拠点「Nakanoshima Qross」のオウンドメディア「医の滴（いのしずく）」に当社代表取締役社長CEOのインタビュー記事が掲載されました",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933783/00.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-24T11:57:54.980Z"
-        },
-        {
-          "id": "2a40b88aef071a47b1f9e5fa",
-          "source": "ir",
-          "entityId": "press_2933255",
-          "title": "第25回定時株主総会決議ご通知",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933255/00.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-24T11:57:54.980Z"
-        },
-        {
-          "id": "2f2d809d65cb9228301ab853",
-          "source": "ir",
-          "entityId": "press_2933369",
-          "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-24T11:57:54.980Z"
-        },
-        {
-          "id": "04b131e58b8a5eea1a13774a",
-          "source": "ir",
-          "entityId": "press_2933370",
-          "title": "Kringle Pharma Announces First Patient Enrolled in Additional Phase 3 in Japan of Oremepermin Alfa for Acute Spinal Cord Injury",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933370/00.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-24T11:57:54.980Z"
-        },
-        {
-          "id": "9054831766668fab0331041e",
-          "source": "ir",
-          "entityId": "press_2933787",
-          "title": "第25回定時株主総会における議決権行使結果に関するお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2933787/00.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-24T11:57:54.980Z"
+          "confirmedAt": "2026-12-25T11:49:11.640Z"
         }
       ]
     },
@@ -3952,6 +3903,18 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-24T11:57:54.980Z"
+    },
+    {
+      "id": "68695112bae70ad5e0820f8f",
+      "source": "ir",
+      "entityId": "pr_2934045",
+      "title": "日本せきずい基金 菅原崇理事長と当社代表取締役社長CEO 安達喜一の対談動画公開のお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2934045/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-25T11:49:11.640Z"
     }
   ],
   "automation": {
