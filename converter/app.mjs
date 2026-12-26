@@ -85,6 +85,9 @@ function fitNumbers() {
     element.querySelector('.number').style.fontSize = `${size}px`;
     element.querySelector('.measurement-unit').style.fontSize = `${Math.max(10, size * .38)}px`;
   };
+  const pendingLabel = document.createRange();
+  pendingLabel.selectNodeContents($('result-placeholder'));
+  const pendingRight = pendingLabel.getBoundingClientRect().right + 6;
   for (const element of document.querySelectorAll('.measurement')) {
     if (!element.getClientRects().length || element.closest('#results')) continue;
     const number = element.querySelector('.number'), unit = element.querySelector('.measurement-unit');
@@ -108,7 +111,8 @@ function fitNumbers() {
       if (measureRendered) applySize(element, size);
       const width = measureRendered ? number.getBoundingClientRect().width + unit.getBoundingClientRect().width
         : numberWidth * size + unitWidth * Math.max(10, size * .38);
-      if (width + 6 > element.clientWidth - 2 || (measureRendered && number.getBoundingClientRect().height > height + (element.id === 'primary-measurement' ? 1 : -2))) high = size;
+      const pendingOverlap = element.id === 'primary-measurement' && !number.textContent && unit.getBoundingClientRect().left < pendingRight;
+      if (pendingOverlap || width + 6 > element.clientWidth - 2 || (measureRendered && number.getBoundingClientRect().height > height + (element.id === 'primary-measurement' ? 1 : -2))) high = size;
       else low = size;
     }
     applySize(element, low);
@@ -195,7 +199,7 @@ function render() {
   confirmButton.querySelector('.hold-progress').hidden = !confirmed;
   $('result-state').textContent = confirmed ? '確定済' : '入力中';
   $('primary-result').textContent = result == null ? '' : formatValue(result);
-  $('primary-measurement').hidden = result == null;
+  $('primary-measurement').hidden = !selectionValid();
   $('result-placeholder').hidden = result != null;
   $('result-open').dataset.confirmed = String(confirmed);
   document.querySelector('.input-panel').dataset.editing = String(!confirmed && (active ? Object.values(fraction).some(Boolean) || fractionNegative : raw !== ''));
@@ -514,6 +518,7 @@ for (const element of [$('results'), $('result-open'), document.querySelector('.
 document.fonts.ready.then(scheduleFit);
 let viewportFrame;
 function syncViewport() {
+  if (document.documentElement.dataset.embedded === 'maintenance') return;
   cancelAnimationFrame(viewportFrame);
   viewportFrame = requestAnimationFrame(() => {
     const viewport = window.visualViewport, height = viewport?.height || innerHeight;

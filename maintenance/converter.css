@@ -2,5 +2,8 @@
 @font-face { font-family:"BIZ UDGothic"; src:url("./BIZUDGothic-Bold.woff") format("woff"); font-style:normal; font-weight:700; font-display:swap; }
 html[data-embedded="maintenance"] { font-synthesis:none; }
 html[data-embedded="maintenance"] main > header { visibility:hidden; }
+html[data-embedded="maintenance"] main { position:absolute; top:0; left:0; transform:none; width:var(--maintenance-width,100%); height:var(--maintenance-height,100%); padding:var(--maintenance-padding-top,8px) var(--maintenance-padding-right,12px) var(--maintenance-padding-bottom,8px) var(--maintenance-padding-left,12px); gap:var(--maintenance-gap,8px); }
+html[data-embedded="maintenance"] main > header { flex-basis:var(--maintenance-header-height,44px); }
+html[data-embedded="maintenance"] .result-panel { flex-basis:var(--maintenance-result-height,var(--calculator-result-height)); }
 html[data-embedded="maintenance"] :is(#picker,#all-results) { padding-top:calc(max(20px,env(safe-area-inset-top)) + 52px); }
 html[data-embedded="maintenance"] dialog:not(#picker):not(#all-results) { max-height:calc(100dvh - 76px); }

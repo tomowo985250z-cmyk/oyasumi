@@ -96,7 +96,8 @@ const server = http.createServer((request, response) => {
         await choose(0,0,1); assert.equal(await frame.locator('#heading-category').isVisible(), true); assert.equal(await frame.locator('#primary-result').textContent(), '');
         assert.equal(await frame.locator('#heading-category').textContent(), categories[0].name);
         if (beforeSelection) assert.deepEqual(await frame.evaluate(() => ['#result-open','.input-panel','#editing-input','#result-placeholder'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON())), beforeSelection);
-        await press('AC'); assert.equal(await frame.locator('#heading-category').isVisible(), true); await inputAlignment(); await page.keyboard.type('12');
+        assert.equal(await frame.locator('#target-name').isVisible(), true); assert.equal(await frame.locator('#target-name').textContent(), 'ft-lb');
+        await press('AC'); assert.equal(await frame.locator('#target-name').isVisible(), true); assert.equal(await frame.locator('#heading-category').isVisible(), true); await inputAlignment(); await page.keyboard.type('12');
         assert.equal(await frame.locator('#heading-category').textContent(), categories[0].name);
         assert.equal(await frame.locator('#primary-result').textContent(), '1'); const decimalInput = await inputAlignment();
         const converterNumber = await numberCenter(frame); assert.ok(Math.abs(converterNumber.center + box.y - timeNumber.center) < .6, JSON.stringify({ converterNumber,timeNumber,box })); assert.ok(Math.abs(converterNumber.size - calculatorNumber.size) < .1, JSON.stringify({ converterNumber,calculatorNumber }));
@@ -112,6 +113,8 @@ const server = http.createServer((request, response) => {
         await choose(2,0,3,true); await inputAlignment(); await paste('1 1/4'); assert.equal(await frame.locator('#primary-result').textContent(), '31.75');
         const fractionInput = await inputAlignment(); await press('='); assert.deepEqual(await inputAlignment(), fractionInput); await unlock(); assert.deepEqual(await inputAlignment(), fractionInput);
         await choose(2,0,0,true); await paste('3/8'); assert.equal(await frame.locator('#primary-result').textContent(), '0.375');
+        await choose(1,3,0); await frame.locator('#selection-open').tap(); await frame.locator('[data-reference="unspecified"]').tap(); await frame.locator('#picker-done').tap(); assert.equal(await frame.locator('#target-name').textContent(), 'psi'); assert.equal(await frame.locator('#target-name').isVisible(), true);
+        for (const [reference,label] of [['gauge','psig'],['absolute','psia']]) { await frame.locator('#selection-open').tap(); await frame.locator(`[data-reference="${reference}"]`).tap(); await frame.locator('#picker-done').tap(); await press('AC'); assert.equal(await frame.locator('#target-name').textContent(), label); assert.equal(await frame.locator('#target-name').isVisible(), true); assert.equal(await frame.locator('#primary-result').textContent(), ''); }
         await choose(1,0,3); await frame.locator('#selection-open').tap(); await frame.locator('[data-reference="gauge"]').tap(); await frame.locator('#picker-done').tap(); await press('1');
         assert.equal(await frame.locator('#primary-result').textContent(), '6894.757'); assert.match(await frame.locator('#result-reference').textContent(), /ゲージ圧/);
         await page.locator('#settings-open').tap(); assert.match(await frame.locator('#settings').textContent(), /代替/);
@@ -130,7 +133,7 @@ const server = http.createServer((request, response) => {
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
       assert.ok(await page.locator('#calculator-panel .calculator-keys').evaluate(node => getComputedStyle(node).gridTemplateRows.startsWith('subgrid')));
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v6')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v7')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       const redirected = async () => {
@@ -157,7 +160,7 @@ const server = http.createServer((request, response) => {
         if (registration.active) return;
         await new Promise(resolve => { const worker = registration.installing || registration.waiting; worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); }); });
       });
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v30')));
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v31')));
       await context.setOffline(true);
       for (const entry of ['converter/', 'converter/index.html?legacy=1#old']) {
         await standalone.goto(`http://127.0.0.1:${server.address().port}/${entry}`); shared = await redirected();

@@ -5,7 +5,21 @@
   let timeConfirmed = false;
   const converterFrame = $('converter-frame'), appearanceKey = 'oyasumi.converter.appearance.v1';
   let converterReady = false;
-  function syncConverter() { converterFrame.contentWindow?.postMessage({ type:'maintenance-converter', appearance:$('appearance').value, active:mode === 'converter' }, location.origin); }
+  function syncConverter() {
+    const child = converterFrame.contentDocument, childMain = child?.querySelector('main');
+    if (child?.documentElement?.dataset.embedded === 'maintenance' && childMain) {
+      const main = document.querySelector('main'), box = main.getBoundingClientRect(), style = getComputedStyle(main);
+      // Resolve viewport units and safe areas once, in the top-level document.
+      const dimensions = { width:box.width + 'px', height:box.height + 'px', gap:style.gap,
+        'header-height':document.querySelector('main > header').getBoundingClientRect().height + 'px',
+        'result-height':getComputedStyle(result.parentElement).flexBasis };
+      for (const side of ['top','right','bottom','left']) dimensions['padding-' + side] = style.getPropertyValue('padding-' + side);
+      for (const [name,value] of Object.entries(dimensions)) child.documentElement.style.setProperty('--maintenance-' + name, value);
+      for (const name of ['compact','tiny']) childMain.classList.toggle(name, main.classList.contains(name));
+    }
+    converterFrame.contentWindow?.postMessage({ type:'maintenance-converter', appearance:$('appearance').value, active:mode === 'converter' }, location.origin);
+  }
+  new ResizeObserver(syncConverter).observe(document.querySelector('main'));
   function applyAppearance(value) {
     value = ['auto', 'light', 'dark'].includes(value) ? value : 'auto';
     $('appearance').value = value;
@@ -185,7 +199,7 @@
   $('settings').addEventListener('close', () => { if (mode === 'converter') converterFrame.contentWindow.focus(); });
   try { applyAppearance(localStorage.getItem(appearanceKey)); } catch { applyAppearance('auto'); }
   let viewportFrame;
-  function syncViewport() { cancelAnimationFrame(viewportFrame); viewportFrame = requestAnimationFrame(() => { const viewport = window.visualViewport, height = viewport?.height || innerHeight, main = document.querySelector('main'); root.style.setProperty('--viewport-top', (viewport?.offsetTop || 0) + 'px'); root.style.setProperty('--viewport-height', height + 'px'); main.classList.toggle('compact', height <= 520); main.classList.toggle('tiny', height <= 370); fitResult(); }); }
+  function syncViewport() { cancelAnimationFrame(viewportFrame); viewportFrame = requestAnimationFrame(() => { const viewport = window.visualViewport, height = viewport?.height || innerHeight, main = document.querySelector('main'); root.style.setProperty('--viewport-top', (viewport?.offsetTop || 0) + 'px'); root.style.setProperty('--viewport-height', height + 'px'); main.classList.toggle('compact', height <= 520); main.classList.toggle('tiny', height <= 370); fitResult(); syncConverter(); }); }
   window.visualViewport?.addEventListener('resize', syncViewport, { passive:true }); window.visualViewport?.addEventListener('scroll', syncViewport, { passive:true }); window.addEventListener('resize', syncViewport, { passive:true });
   $('start-date').value = today(); calculate(); syncViewport();
   if (location.hash === '#converter') document.querySelector('.segments [data-mode="converter"]').click();
