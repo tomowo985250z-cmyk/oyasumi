@@ -19,7 +19,7 @@ dialog{width:min(calc(100% - 24px),460px);max-height:calc(100dvh - 24px);overflo
 
 .result-panel{padding-top:30px}.result-caption{position:absolute;top:8px;left:12px;font-size:16px;line-height:20px;font-weight:700;white-space:nowrap}
 
-#selection-open{min-height:24px}.selection-title{font-size:20px;line-height:24px}#editing-input{flex:1;display:flex;gap:6px;min-height:0;min-width:0}#editing-input #value{height:100%;width:0}#source-unit{align-self:center;color:var(--accent)}#editing-input #fraction-inputs{min-width:0;width:0}#editing-input #fraction-inputs:not([hidden])~#source-unit{color:var(--fraction-accent)}
+#selection-open{min-height:24px}.selection-title{font-size:16px;line-height:24px}#editing-input{flex:1;display:flex;gap:6px;min-height:0;min-width:0}#editing-input #value{height:100%;width:0}#source-unit{align-self:center;color:var(--accent)}#editing-input #fraction-inputs{min-width:0;width:0}#editing-input #fraction-inputs:not([hidden])~#source-unit{color:var(--fraction-accent)}
 
 #results .measurement{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-inline:2px}#results .number,#results .measurement-unit{text-align:center}
 
