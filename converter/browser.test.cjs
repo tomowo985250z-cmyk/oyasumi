@@ -14,7 +14,9 @@ const server = http.createServer((request, response) => {
   const file = path.resolve(directory, match?.[2] || 'index.html');
   if (!match || !file.startsWith(directory + path.sep) || !fs.existsSync(file)) { response.writeHead(404).end(); return; }
   response.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
-  fs.createReadStream(file).pipe(response);
+  // Exercise the shared UI fixture; production entry redirects are tested in maintenance/browser.test.cjs.
+  if (file === path.join(__dirname, 'index.html')) response.end(fs.readFileSync(file, 'utf8').replace(/<script id="standalone-redirect">[\s\S]*?<\/script>/, ''));
+  else fs.createReadStream(file).pipe(response);
 });
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -213,7 +215,7 @@ const server = http.createServer((request, response) => {
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
-        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v26')));
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v27')));
         assert.deepEqual(errors, []);
         console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
         await context.close(); continue;
@@ -454,7 +456,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('0.083', false, true); await press('='); await state('0.083', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v26')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v27')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

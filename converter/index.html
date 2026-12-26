@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
+  <script id="standalone-redirect">
+    if (document.documentElement.dataset.embedded !== 'maintenance') {
+      document.documentElement.hidden = true;
+      location.replace(new URL('../maintenance/#converter', location.href));
+    }
+  </script>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#263a33">
   <meta name="apple-mobile-web-app-capable" content="yes">

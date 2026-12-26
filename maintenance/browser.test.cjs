@@ -12,7 +12,7 @@ const server = http.createServer((request, response) => {
   const browser = await chromium.launch({ executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless:true });
   try {
     const { categories } = await import('../converter/units.mjs');
-    for (const [width, height] of [[375,667], [390,844], [1280,900]]) {
+    for (const [width, height] of process.argv.includes('--redirect') ? [[390,844]] : [[375,667], [390,844], [1280,900]]) {
       const context = await browser.newContext({ viewport:{ width,height }, isMobile:width < 600, hasTouch:true });
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -105,17 +105,49 @@ const server = http.createServer((request, response) => {
       await context.setOffline(true); await page.reload(); await page.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state:'attached' }); frame = page.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v2')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v3')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
-      assert.equal(await standalone.locator('main > header').isVisible(), true); assert.equal(await standalone.locator('html').getAttribute('data-embedded'), null);
-      await standalone.locator('#settings-open').tap(); await standalone.locator('#appearance').selectOption('dark'); await standalone.locator('#settings-close').tap();
+      const redirected = async () => {
+        await standalone.waitForURL('**/maintenance/#converter');
+        await standalone.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state:'attached' });
+        assert.equal(await standalone.locator('main').getAttribute('data-mode'), 'converter');
+        assert.equal(await standalone.locator('.segments [data-mode="converter"]').getAttribute('aria-pressed'), 'true');
+        assert.match(await standalone.locator('meta[name="robots"]').getAttribute('content'), /noindex/);
+        const shared = standalone.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
+        assert.equal(await shared.locator('html').getAttribute('data-embedded'), 'maintenance');
+        assert.equal(await shared.locator('html').getAttribute('hidden'), null);
+        assert.match(await shared.locator('meta[name="robots"]').getAttribute('content'), /noindex/);
+        assert.equal(standalone.frames().length, 2);
+        return shared;
+      };
+      let shared = await redirected();
+      await standalone.locator('#settings-open').tap(); await shared.locator('#appearance').selectOption('dark'); await shared.locator('#settings-close').tap();
       await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark'); await frame.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
       await standalone.evaluate(async () => { await navigator.serviceWorker.ready; }); await standalone.waitForFunction(() => !!navigator.serviceWorker.controller);
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v26')));
-      await context.setOffline(true); await standalone.reload(); assert.equal(await standalone.locator('main > header').isVisible(), true);
+      await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/index.html?legacy=1#old`); await redirected();
+      // Preserve an existing standalone PWA registration and verify its cached entry also redirects offline.
+      await standalone.evaluate(async () => {
+        const registration = await navigator.serviceWorker.register('../converter/sw.js');
+        if (registration.active) return;
+        await new Promise(resolve => { const worker = registration.installing || registration.waiting; worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); }); });
+      });
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v27')));
+      await context.setOffline(true);
+      for (const entry of ['converter/', 'converter/index.html?legacy=1#old']) {
+        await standalone.goto(`http://127.0.0.1:${server.address().port}/${entry}`); shared = await redirected();
+        await shared.locator('#selection-open').tap();
+        for (const [id,index] of [['category-wheel',0],['unit-wheel',1],['target-wheel',1]]) {
+          await shared.locator('#' + id).evaluate((node,index) => { node.scrollTop = index * 44; node.dispatchEvent(new Event('scroll')); }, index);
+          await shared.waitForFunction(() => !document.getElementById('picker-done').disabled);
+        }
+        await shared.locator('#picker-done').tap();
+        for (const key of ['1','2','=']) await shared.locator(`[data-key="${key}"]`).tap();
+        assert.equal(await shared.locator('#primary-result').textContent(), '1');
+        assert.equal(await shared.locator('[data-key="AC"]').isDisabled(), true);
+      }
       assert.deepEqual(errors, []);
-      console.log(`PASS ${width}x${height}: equal four-mode menu/44px plain gear, time/date/decimal calculator, shared converter geometry/precision/fractions/pressure/lock/details/settings, auto/light/dark sync, maintenance cold offline reload and standalone offline retained`);
+      console.log(`PASS ${width}x${height}: four modes, shared converter precision/fractions/pressure/lock/details/settings, themes, cold maintenance offline, legacy directory/index/query URLs redirect directly to converter online/offline, noindex and existing PWA retained`);
       await context.close();
     }
   } finally { await browser.close(); server.close(); }
