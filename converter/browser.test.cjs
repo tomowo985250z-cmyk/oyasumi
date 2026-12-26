@@ -27,6 +27,75 @@ const server = http.createServer((request, response) => {
       await page.getByRole('button', { name: '1', exact: true }).click();
       await page.getByRole('button', { name: '2', exact: true }).click();
       assert.equal(await page.locator('.result-row').nth(1).locator('.number').textContent(), '1');
+      if (process.argv.includes('--details')) {
+        const paste = text => page.evaluate(text => {
+          const clipboardData = new DataTransfer(); clipboardData.setData('text', text);
+          document.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }));
+        }, text);
+        const choose = async index => {
+          await page.locator('#category-open').click();
+          await page.locator('#category-wheel').evaluate((node, index) => { node.scrollTop = index * 44; node.dispatchEvent(new Event('scroll')); }, index);
+          await page.waitForFunction(() => !document.getElementById('picker-done').disabled);
+          await page.locator('#picker-done').click();
+        };
+        for (const theme of ['light', 'dark']) {
+          await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+          for (const input of ['0.00000000000001', '999999999999999', '-1234567.8901234', '0']) {
+            await paste(input);
+            const before = await page.locator('#value').inputValue();
+            const texts = await page.locator('.number').allTextContents();
+            assert.ok(texts.every(text => !text.includes('≈')));
+            if (Number(input)) assert.ok(texts.every(text => numeric(text) !== 0));
+            const sizes = await page.locator('.number').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
+            assert.equal(new Set(sizes).size, 1);
+            await page.locator('.result-row').nth(1).click();
+            assert.equal(await page.locator('#detail-input').textContent(), before);
+            assert.equal(await page.locator('#detail-source').textContent(), 'in-lb');
+            assert.equal(await page.locator('#detail-unit').textContent(), 'ft-lb');
+            assert.ok(Math.abs(numeric(await page.locator('#detail-value').textContent()) - Number(input) / 12) <= Math.abs(Number(input)) * 1e-15);
+            assert.ok(await page.locator('#detail').evaluate(node => {
+              const rect = node.getBoundingClientRect();
+              return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight && node.scrollWidth <= node.clientWidth;
+            }));
+            if (input.startsWith('-')) await page.screenshot({ path: path.join(__dirname, `.verify-dialog-${width}-${height}-${theme}.png`) });
+            await page.keyboard.type('9'); await paste('5');
+            assert.equal(await page.locator('#value').inputValue(), before);
+            await page.locator('#detail-close').click();
+            assert.equal(await page.locator('#value').inputValue(), before);
+          }
+          await paste('1'); await page.locator('.result-row').nth(1).click();
+          assert.match(await page.locator('#detail-value').textContent(), /^≈/);
+          await page.mouse.click(2, 2);
+          assert.equal(await page.locator('#detail').evaluate(node => node.open), false);
+          const layout = await page.evaluate(() => {
+            const keypad = document.querySelector('.keypad').getBoundingClientRect();
+            return { overflow: document.documentElement.scrollWidth > innerWidth,
+              bottom: keypad.bottom, top: keypad.top, resultsBottom: document.getElementById('results').getBoundingClientRect().bottom,
+              heights: [...document.querySelectorAll('.keypad button')].map(node => node.getBoundingClientRect().height),
+              clipped: [...document.querySelectorAll('.number,.unit')].some(node => node.scrollWidth > node.clientWidth + 1) };
+          });
+          assert.ok(!layout.overflow && !layout.clipped && layout.bottom <= height && layout.resultsBottom < layout.top);
+          assert.ok(layout.heights.every(value => value >= 60 && value <= 65));
+          await page.screenshot({ path: path.join(__dirname, `.verify-details-${width}-${height}-${theme}.png`) });
+        }
+        await choose(2); await paste('-1 1/4');
+        const fractionBefore = await page.locator('#fraction-inputs').textContent();
+        await page.locator('.result-row').nth(3).click();
+        assert.equal(await page.locator('#detail-input').textContent(), '−1 1/4');
+        assert.equal(numeric(await page.locator('#detail-value').textContent()), -31.75);
+        await page.locator('#detail-close').click();
+        assert.equal(await page.locator('#fraction-inputs').textContent(), fractionBefore);
+        await choose(1); await page.locator('[data-reference="gauge"]').click(); await paste('1');
+        await page.locator('.result-row').nth(3).click();
+        assert.equal(await page.locator('#detail-source').textContent(), 'psig');
+        assert.match(await page.locator('#detail-reference').textContent(), /ゲージ圧.*大気圧補正なし/);
+        await page.locator('#detail-close').click();
+        await page.locator('[data-key="AC"]').click();
+        assert.ok((await page.locator('.result-row').evaluateAll(nodes => nodes.map(node => node.disabled))).every(Boolean));
+        assert.deepEqual(errors, []);
+        console.log(`PASS ${width}x${height}: detail values, rounding, input preservation, backdrop, tiny/large/negative/zero/fraction, pressure, light/dark, uniform fonts, fixed keypad`);
+        await context.close(); continue;
+      }
       if (process.argv.includes('--wheels')) {
         await page.locator('#category-open').click();
         await page.evaluate(() => {
@@ -147,7 +216,7 @@ const server = http.createServer((request, response) => {
             assert.equal(await page.locator('#value').inputValue(), display);
             const values = await page.locator('.number').allTextContents();
             assert.ok(values.every(value => Number.isFinite(numeric(value)) && numeric(value) !== 0));
-            if (input.startsWith('1234567')) assert.ok(values.some(value => value.startsWith('≈')));
+            if (input.startsWith('1234567')) assert.ok(values.every(value => !value.includes('≈')));
             assert.ok(await page.locator('.number, .unit').evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1 && !node.textContent.includes('…'))));
           }
           await page.locator('[data-mode="fraction"]').click(); await cleared();

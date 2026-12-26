@@ -46,12 +46,18 @@ export function formatInput(text) {
   const digits = (integer || (decimal !== undefined ? '0' : '')).replace(/^0+(?=\d)/, '');
   return (negative ? '−' : '') + digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (decimal === undefined ? '' : '.' + decimal);
 }
-const formatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12, useGrouping: true });
+const formatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12, useGrouping: false });
 export function formatValue(value) {
   if (Object.is(value, -0)) value = 0;
-  let text = formatter.format(value);
+  return (value !== 0 && (Math.abs(value) < 1e-6 || Math.abs(value) >= 1e12)
+    ? value.toExponential(11).replace(/\.?0+e/, 'e') : formatter.format(value)).replace(/-/g, '−');
+}
+const detailFormatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 15, useGrouping: true });
+export function formatDetail(value) {
+  if (Object.is(value, -0)) value = 0;
+  let text = detailFormatter.format(value);
   // Prefer ordinary decimals; use scientific notation only for very long values.
-  if (text.length > 28) text = value.toExponential(11).replace(/\.?0+e/, 'e');
+  if (text.length > 28) text = value.toExponential(14).replace(/\.?0+e/, 'e');
   const rounded = Number(text.replace(/,/g, '')) !== value;
   return (rounded ? '≈' : '') + text.replace(/-/g, '−');
 }

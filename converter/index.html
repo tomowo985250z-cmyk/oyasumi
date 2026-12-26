@@ -34,6 +34,7 @@
     </div>
   </section>
   <section id="results" aria-label="換算結果" aria-live="polite" aria-atomic="true"></section>
+  <p id="results-note">丸め表示・タップで詳細</p>
   <p id="status" role="status">数値を入力してください</p>
   <div class="keypad" aria-label="数値キー">
     <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="AC" class="utility">AC</button>
@@ -48,6 +49,12 @@
   <div class="wheels"><div id="category-wheel" class="wheel" role="listbox" tabindex="0" aria-label="カテゴリー"></div><div id="unit-wheel" class="wheel" role="listbox" tabindex="0" aria-label="入力単位"></div></div>
   <button id="picker-done" class="primary">完了</button>
 </dialog>
+<dialog id="detail" aria-labelledby="detail-title">
+  <h2 id="detail-title">換算の詳細</h2>
+  <dl><dt>入力値</dt><dd id="detail-input"></dd><dt>入力単位</dt><dd id="detail-source"></dd><dt>高精度換算値</dt><dd id="detail-value"></dd><dt>換算先単位</dt><dd id="detail-unit"></dd></dl>
+  <p id="detail-reference" hidden></p>
+  <button id="detail-close" class="primary">閉じる</button>
+</dialog>
 <dialog id="settings" aria-labelledby="settings-title">
   <h2 id="settings-title">設定</h2>
   <label class="appearance">外観 <select id="appearance"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
@@ -55,7 +62,7 @@
   <p>in-lb / ft-lb / in-oz は重量ポンド・重量オンスによるトルク。lb・oz は国際ポンドに基づく質量、US gal・US qt・US pt・US fl oz は米液量単位です。質量 oz と液量 US fl oz は別の量です。同値の cN·m / N·cm、mL / cc / cm³、hPa / mbar はまとめて表示します。mil は 0.001 in、IPS は in/s です。振動のPeak・RMS等の測定条件は変更しません。</p>
   <p>圧力単位のpsiは一項目に統合しています。圧力基準は初期状態で「基準未指定」です。ゲージ圧を選ぶとpsi入力をpsig、絶対圧を選ぶとpsiaと表示し、全結果にも選択基準を明示します。基準切替は入力値の意味を指定する操作で、数値を変更しません。ゲージ圧と絶対圧の相互換算・標準大気圧の自動加減算は行わず、同じ基準内の単位換算のみ実施します。</p>
   <p>液柱圧は慣用換算値（Pa）を使用：inHg = 3386.389、inH₂O = 249.0889、mmHg = 133.3224、mmH₂O = 9.80665。実際の温度・密度による補正は行いません。</p>
-  <p>計算途中は丸めず、表示時のみ最大12桁の有効数字に丸め、丸め値に≈を付けます。通常の小数・3桁区切りを優先し、非常に長い値のみ指数表記にします。カテゴリー・入力単位・小数／分数モードの変更とACは全入力を消去します。</p>
+  <p>計算途中は丸めず、一覧は最大12桁、タップで開く詳細は最大15桁の有効数字で表示します。詳細の丸め値には≈を付けます。非常に小さい値・大きい値は指数表記にします。カテゴリー・入力単位・小数／分数モードの変更とACは全入力を消去します。</p>
   <p><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" target="_blank" rel="noopener noreferrer">換算基準：NIST SP 811</a></p>
   <button id="settings-close" class="primary">閉じる</button>
 </dialog>

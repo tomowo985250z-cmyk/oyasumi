@@ -1,4 +1,4 @@
-import { categories, convert, parseValue, parseFraction, formatInput, formatValue } from './units.mjs';
+import { categories, convert, parseValue, parseFraction, formatInput, formatValue, formatDetail } from './units.mjs';
 const $ = id => document.getElementById(id);
 let category = categories[0];
 let source = category.units[0].id;
@@ -54,6 +54,8 @@ function fitNumbers() {
       while (element.scrollWidth > available && size > minimum) element.style.fontSize = `${--size}px`;
     }
   }
+  const sizes = rows.map(row => parseFloat(row.number.style.fontSize)).filter(Number.isFinite);
+  if (sizes.length) for (const row of rows) row.number.style.fontSize = `${Math.min(...sizes)}px`;
 }
 function render() {
   $('value').value = formatInput(raw);
@@ -81,16 +83,23 @@ function render() {
   let error = false;
   for (const row of rows) {
     row.element.classList.toggle('source', row.id === source);
-    try { row.number.textContent = value === null ? '―' : formatValue(convert(value, category.id, source, row.id)); }
+    row.result = null;
+    try {
+      row.result = value === null ? null : convert(value, category.id, source, row.id);
+      row.number.textContent = row.result === null ? '―' : formatValue(row.result);
+    }
     catch { row.number.textContent = '範囲外'; error = true; }
+    row.element.disabled = row.result === null;
   }
-  $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : category.id === 'pressure' ? `結果の圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）` : active && value === null ? '欄を選び、整数部・分子・分母を入力' : value === null ? '数値を入力してください' : '最大12桁の有効数字（≈は丸め値）';
+  $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : category.id === 'pressure' ? `結果の圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）` : active && value === null ? '欄を選び、整数部・分子・分母を入力' : value === null ? '数値を入力してください' : '最大12桁の有効数字';
   fitNumbers();
 }
 function rebuild() {
   $('category-name').textContent = category.name;
   rows = category.units.map(unit => {
-    const element = document.createElement('div');
+    const element = document.createElement('button');
+    element.type = 'button';
+    element.setAttribute('aria-haspopup', 'dialog');
     element.className = 'result-row';
     const label = document.createElement('span');
     label.className = 'unit';
@@ -98,7 +107,20 @@ function rebuild() {
     const number = document.createElement('span');
     number.className = 'number';
     element.append(label, number);
-    return { id: unit.id, element, number };
+    const row = { id: unit.id, element, number, result: null };
+    element.addEventListener('click', () => {
+      if (row.result === null) return;
+      $('detail-input').textContent = fractionActive()
+        ? `${fractionNegative ? '−' : ''}${formatInput(fraction.whole || '0')} ${formatInput(fraction.numerator)}/${formatInput(fraction.denominator)}`
+        : formatInput(raw);
+      $('detail-source').textContent = $('input-unit').textContent;
+      $('detail-value').textContent = formatDetail(row.result);
+      $('detail-unit').textContent = label.textContent;
+      $('detail-reference').hidden = category.id !== 'pressure';
+      $('detail-reference').textContent = `圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）`;
+      $('detail').showModal();
+    });
+    return row;
   });
   $('results').replaceChildren(...rows.map(row => row.element));
   render();
@@ -138,11 +160,11 @@ $('fraction-inputs').addEventListener('click', event => {
   if (button) { fractionPart = button.dataset.part; render(); }
 });
 document.addEventListener('keydown', event => {
-  if ($('picker').open || $('settings').open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if ($('picker').open || $('settings').open || $('detail').open || event.ctrlKey || event.metaKey || event.altKey) return;
   if (/^[\d.\-]$/.test(event.key) || ['Backspace', 'Delete'].includes(event.key)) { event.preventDefault(); key(event.key); }
 });
 document.addEventListener('paste', event => {
-  if ($('picker').open || $('settings').open) return;
+  if ($('picker').open || $('settings').open || $('detail').open) return;
   event.preventDefault();
   const text = event.clipboardData.getData('text').trim().replace(/−/g, '-');
   if (category.id === 'length' && source === 'in' && parseFraction(text) !== null) {
@@ -271,6 +293,11 @@ $('picker-done').addEventListener('click', () => {
 });
 $('settings-open').addEventListener('click', () => $('settings').showModal());
 $('settings-close').addEventListener('click', () => $('settings').close());
+$('detail-close').addEventListener('click', () => $('detail').close());
+$('detail').addEventListener('click', event => {
+  const rect = $('detail').getBoundingClientRect();
+  if (event.target === $('detail') && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) $('detail').close();
+});
 new ResizeObserver(fitNumbers).observe($('results'));
 document.fonts.ready.then(fitNumbers);
 rebuild();
