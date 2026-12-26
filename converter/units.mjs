@@ -54,10 +54,11 @@ export function formatValue(value) {
   const half = Math.floor(scaled) + .5;
   const boundary = scaled < Number.MAX_SAFE_INTEGER / 2 && Math.abs(scaled - half) <= Number.EPSILON * Math.max(1, scaled) * 2;
   let text = formatter.format(boundary ? Math.sign(value) * (Math.floor(scaled) + 1) / 1000 : value);
+  if (Math.abs(Number(text)) >= 1000000) return '表示範囲外';
   if (value !== 0 && Number(text) === 0) {
     const digits = Math.ceil(-Math.log10(Math.abs(value)));
     text = digits > 20 ? value.toExponential(0) : new Intl.NumberFormat('en-US', { maximumFractionDigits: digits, useGrouping: false }).format(value);
-  } else if (text.length > 28) text = value.toExponential();
+  }
   return text.replace(/-/g, '−');
 }
 const detailFormatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12, useGrouping: true });

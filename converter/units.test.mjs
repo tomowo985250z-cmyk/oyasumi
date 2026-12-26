@@ -54,12 +54,12 @@ for (const [text, inches, millimeters] of [['1/8', 0.125, 3.175], ['3/16', 0.187
 }
 for (const text of ['', '1/', '/8', '1/0', '1/00', '1 1/0', '1.5/2', '1/-2', '1 2 3/4', '9007199254740992/1']) assert.equal(parseFraction(text), null);
 assert.equal(formatValue(-0), '0');
-assert.equal(formatValue(1e15), '1000000000000000');
+assert.equal(formatValue(1e15), '表示範囲外');
 assert.equal(formatValue(1e-9), '0.000000001');
 assert.equal(formatValue(-1e-24), '−1e−24');
 assert.equal(formatValue(1 / 3), '0.333');
 assert.equal(formatValue(1.23456789012345), '1.235');
-assert.equal(formatValue(1e100), '1e+100');
+assert.equal(formatValue(1e100), '表示範囲外');
 assert.equal(formatValue(1e-100), '1e−100');
 for (const value of [Number.MIN_VALUE, 1e-100, 1e-24, -1e-24, -0.123456789012345, 123456789012345, Number.MAX_VALUE]) {
   const text = formatValue(value);
@@ -83,10 +83,18 @@ for (const value of [1.23, -0.00123, 100, 1e-24]) {
   assert.ok(!formatValue(value).includes('≈'));
   assert.ok(!/\.\d*0(?:e|$)/.test(formatValue(value)));
 }
-for (const [value, display] of [[1.2344, '1.234'], [1.2345, '1.235'], [-1.2344, '−1.234'], [-1.2345, '−1.235'], [999.9995, '1000'], [0.0004999, '0.0005'], [0.0005, '0.001'], [-0.0005, '−0.001'], [-0.0004, '−0.0004'], [1234567.8912, '1234567.891'], [4.7625, '4.763'], [0.375, '0.375']]) assert.equal(formatValue(value), display);
-console.log('PASS three-decimal rounding, half boundaries, tiny nonzero values, negative values, no six-significant-digit cap; detail precision unchanged');
+for (const [value, display] of [[1.2344, '1.234'], [1.2345, '1.235'], [-1.2344, '−1.234'], [-1.2345, '−1.235'], [999.9995, '1000'], [0.0004999, '0.0005'], [0.0005, '0.001'], [-0.0005, '−0.001'], [-0.0004, '−0.0004'], [1234567.8912, '表示範囲外'], [4.7625, '4.763'], [0.375, '0.375']]) assert.equal(formatValue(value), display);
+console.log('PASS three-decimal rounding, half boundaries, tiny nonzero values, negative values; detail precision unchanged');
 for (const [fraction, display] of [['3/16', '4.763'], ['7/16', '11.113'], ['-3/16', '−4.763']]) {
   const value = convert(parseFraction(fraction), 'length', 'in', 'mm');
   assert.equal(formatValue(value), display);
 }
 assert.equal(formatValue(1.23449999999999), '1.234');
+
+for (const sign of [1, -1]) {
+  for (const [value, display] of [[999999, '999999'], [999999.9994, '999999.999'], [999999.99949, '999999.999'], [999999.9995, '表示範囲外'], [999999.9996, '表示範囲外'], [1000000, '表示範囲外']]) {
+    assert.equal(formatValue(sign * value), display === '表示範囲外' ? display : (sign < 0 ? '−' : '') + display);
+  }
+  assert.notEqual(formatDetail(sign * 1000000), '表示範囲外');
+}
+console.log('PASS positive/negative six-integer-digit limits after rounding, carry boundaries, unrestricted details');

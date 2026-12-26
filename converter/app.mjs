@@ -63,24 +63,35 @@ function fitNumbers() {
       if (width) size = Math.min(size, (element.clientWidth - 4) * 100 / width);
     } else {
       const parent = element.parentElement, parentStyle = getComputedStyle(parent);
-      size = Math.min(size, (parent.clientHeight - element.previousElementSibling.offsetHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.2);
+      size = Math.min(size, (parent.clientHeight - parent.querySelector('small').offsetHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.2);
       context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
       const width = context.measureText(element.textContent).width;
       if (width) size = Math.min(size, (element.clientWidth - 2) * 100 / width);
     }
     element.style.fontSize = `${Math.max(4, size)}px`;
+    if (element.tagName !== 'INPUT') {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      for (let i = 0; i < 2; i++) {
+        const width = range.getBoundingClientRect().width;
+        if (width <= element.clientWidth - 2) break;
+        size *= (element.clientWidth - 2) / width;
+        element.style.fontSize = `${Math.max(4, size)}px`;
+      }
+    }
   }
   const applySize = (element, size) => {
     element.querySelector('.number').style.fontSize = `${size}px`;
     element.querySelector('.measurement-unit').style.fontSize = `${Math.max(10, size * .38)}px`;
   };
   for (const element of document.querySelectorAll('.measurement')) {
-    if (!element.getClientRects().length) continue;
+    if (!element.getClientRects().length || element.closest('#results')) continue;
     const number = element.querySelector('.number'), unit = element.querySelector('.measurement-unit');
     const style = getComputedStyle(number), parentStyle = getComputedStyle(element.parentElement);
     context.font = `700 100px ${style.fontFamily}`;
     const numberWidth = context.measureText(number.textContent).width / 100;
     const unitWidth = context.measureText(unit.textContent).width / 100;
+    const measureRendered = element.id === 'primary-measurement' || (element.id === 'confirmed-input' && fractionActive());
     let height = element.clientHeight;
     if (!element.closest('#detail') && element.id !== 'confirmed-input') {
       height = element.parentElement.clientHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom);
@@ -89,15 +100,31 @@ function fitNumbers() {
     let low = 4, high = Math.max(low, (height - 2) / 1.1);
     for (let i = 0; i < 16; i++) {
       const size = (low + high) / 2;
-      if (numberWidth * size + unitWidth * Math.max(10, size * .38) + 6 > element.clientWidth - 2) high = size;
+      if (measureRendered) applySize(element, size);
+      const width = measureRendered ? number.getBoundingClientRect().width + unit.getBoundingClientRect().width
+        : numberWidth * size + unitWidth * Math.max(10, size * .38);
+      if (width + 6 > element.clientWidth - 2 || (measureRendered && number.getBoundingClientRect().height > height - 2)) high = size;
       else low = size;
     }
     applySize(element, low);
   }
   const visible = rows.filter(row => row.number.getClientRects().length);
   if (visible.length) {
-    const size = Math.min(...visible.map(row => parseFloat(row.number.style.fontSize)));
-    for (const row of visible) applySize(row.number.parentElement, size);
+    const measurements = visible.map(row => {
+      const element = row.number.parentElement, style = getComputedStyle(row.element);
+      const height = row.element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      return { element, number: row.number, unit: element.querySelector('.measurement-unit'), height };
+    });
+    // Measure rendered glyphs, including font fallback, and retain a shared size.
+    let low = 4, high = Math.min(64, ...measurements.map(item => (item.height - 6) / 1.518));
+    for (let i = 0; i < 16; i++) {
+      const size = (low + high) / 2;
+      for (const item of measurements) applySize(item.element, size);
+      const fits = measurements.every(item => Math.max(item.number.getBoundingClientRect().width, item.unit.getBoundingClientRect().width) <= item.element.clientWidth - 5 && item.element.getBoundingClientRect().height <= item.height - 2);
+      if (fits) low = size;
+      else high = size;
+    }
+    for (const item of measurements) applySize(item.element, low);
   }
 }
 function render() {
@@ -122,6 +149,18 @@ function render() {
   $('confirmed-input').hidden = !confirmed;
   $('editing-input').hidden = confirmed;
   $('confirmed-value').textContent = inputText();
+  $('confirmed-value').classList.toggle('mixed-number', active);
+  if (active) {
+    const whole = document.createElement('span');
+    whole.textContent = `${fractionNegative ? '−' : ''}${fraction.whole ? formatInput(fraction.whole) + ' ' : ''}`;
+    const part = document.createElement('span');
+    part.className = 'mixed-fraction';
+    for (const [text, className] of [[formatInput(fraction.numerator), ''], ['/', 'mixed-divider'], [formatInput(fraction.denominator), '']]) {
+      const span = document.createElement('span');
+      span.textContent = text; span.className = className; part.append(span);
+    }
+    $('confirmed-value').replaceChildren(...(whole.textContent ? [whole, part] : [part]));
+  }
   $('confirmed-unit').textContent = unitLabel(source);
   $('fraction-sign').hidden = !fractionNegative;
   for (const button of document.querySelectorAll('[data-key]')) button.disabled = !['AC', 'select'].includes(button.dataset.key) && (!selectionValid() || (button.dataset.key === '.' && active));
