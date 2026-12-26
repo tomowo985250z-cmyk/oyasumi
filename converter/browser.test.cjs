@@ -140,7 +140,7 @@ const server = http.createServer((request, response) => {
             heights: [...document.querySelectorAll('.keypad button')].map(node => node.getBoundingClientRect().height)
           }));
           assert.ok(layout.results > 200 && !layout.clipped && !layout.overflow);
-          assert.ok(layout.bold && !layout.overlap && layout.sizes[0] > layout.sizes[1] && layout.sizes[0] > 30);
+          assert.ok(layout.bold && !layout.overlap && new Set(layout.sizes).size === 1 && layout.sizes[0] > 20);
           assert.ok(layout.heights.every(value => value >= 60 && value <= 65));
           await page.screenshot({ path: path.join(__dirname, `.verify-taps-${width}-${height}-${theme}.png`) });
         }
@@ -192,12 +192,20 @@ const server = http.createServer((request, response) => {
           await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
           for (const input of ['0.00000000000001', '999999999999999', '-1234567.8901234', '0']) {
             await paste(input);
+            await page.evaluate(() => new Promise(requestAnimationFrame));
             const before = await page.locator('#value').inputValue();
             const texts = await page.locator('.number').allTextContents();
             assert.ok(texts.every(text => !text.includes('≈')));
             if (Number(input)) assert.ok(texts.every(text => numeric(text) !== 0));
             const sizes = await page.locator('.number').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
-            assert.ok(sizes.every(size => parseFloat(size) >= 8));
+            assert.equal(new Set(sizes).size, 1);
+            assert.ok(await page.locator('.number').evaluateAll(nodes => nodes.every(node => {
+              const rect = node.getBoundingClientRect();
+              return node.scrollWidth <= node.clientWidth + 1 && getComputedStyle(node).fontWeight === '700'
+                && getComputedStyle(node).whiteSpace === 'nowrap' && !node.textContent.includes('…')
+                && rect.top >= node.previousElementSibling.getBoundingClientRect().bottom
+                && rect.bottom <= node.parentElement.getBoundingClientRect().bottom;
+            })));
             await page.locator('.result-row').nth(1).click();
             assert.equal(await page.locator('#detail-input').textContent(), before);
             assert.equal(await page.locator('#detail-source').textContent(), 'in-lb');

@@ -68,6 +68,8 @@ function fitNumbers() {
       while (element.scrollWidth > available && size > minimum) element.style.fontSize = `${--size}px`;
     }
   }
+  const sizes = rows.map(row => parseFloat(row.number.style.fontSize)).filter(Number.isFinite);
+  if (sizes.length) for (const row of rows) row.number.style.fontSize = `${Math.min(...sizes)}px`;
 }
 function render() {
   $('value').value = formatInput(raw);

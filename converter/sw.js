@@ -1,4 +1,4 @@
-const CACHE = 'oyasumi-converter-v11';
+const CACHE = 'oyasumi-converter-v12';
 const ASSETS = ['./', './index.html', './style.css', './app.mjs', './units.mjs', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './Inter-SemiBold.woff2'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
