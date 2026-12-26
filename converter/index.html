@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#263a33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="整備単位換算">
+  <title>整備 単位換算</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main>
+  <header><h1>整備 単位換算</h1><button id="settings-open" aria-label="設定を開く">設定</button></header>
+  <div class="selectors">
+    <button id="category-open"><small>カテゴリー</small><span id="category-name">トルク</span><span class="arrow">⌄</span></button>
+    <button id="unit-open"><small>入力単位</small><span id="unit-name">in-lb</span><span class="arrow">⌄</span></button>
+  </div>
+  <section class="input-panel" aria-label="入力値">
+    <label for="value">入力 <span id="input-unit">in-lb</span></label>
+    <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="0" autocomplete="off">
+  </section>
+  <section id="results" aria-label="換算結果" aria-live="polite" aria-atomic="true"></section>
+  <p id="status" role="status">数値を入力してください</p>
+  <div class="keypad" aria-label="数値キー">
+    <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="AC" class="utility">AC</button>
+    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="Backspace" class="utility" aria-label="1文字削除">⌫</button>
+    <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="sign" class="utility" aria-label="正負を切り替え">＋/−</button>
+    <button data-key="0" class="zero">0</button><button data-key=".">.</button>
+  </div>
+</main>
+<dialog id="picker" aria-labelledby="picker-title">
+  <h2 id="picker-title">単位を選択</h2>
+  <div class="wheel-labels"><span>カテゴリー</span><span>入力単位</span></div>
+  <div class="wheels"><div id="category-wheel" class="wheel" role="listbox" tabindex="0" aria-label="カテゴリー"></div><div id="unit-wheel" class="wheel" role="listbox" tabindex="0" aria-label="入力単位"></div></div>
+  <button id="picker-done" class="primary">完了</button>
+</dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">設定</h2>
+  <label class="appearance">外観 <select id="appearance"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
+  <p>本アプリは換算の補助用です。正式な整備用測定器・承認済み整備マニュアルの代替ではありません。作業時は指定単位・条件・許容差を必ず確認してください。</p>
+  <p>in-lb / ft-lb は重量ポンドによるトルク（lbf）。質量の lb は国際ポンド。US gal は米液量ガロンです。inHg は慣用値 1 inHg = 3386.389 Pa を使用します。</p>
+  <p>計算途中は丸めず、表示時のみ最大12桁の有効数字に丸めます。圧力は単位のみ換算し、絶対圧・ゲージ圧の補正はしません。</p>
+  <p><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" target="_blank" rel="noopener noreferrer">換算基準：NIST SP 811</a></p>
+  <button id="settings-close" class="primary">閉じる</button>
+</dialog>
+</body>
+</html>
