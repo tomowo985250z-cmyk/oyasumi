@@ -1,4 +1,4 @@
-import { categories, convert, parseValue, parseFraction, formatValue } from './units.mjs';
+import { categories, convert, parseValue, parseFraction, formatInput, formatValue } from './units.mjs';
 const $ = id => document.getElementById(id);
 let category = categories[0];
 let source = category.units[0].id;
@@ -11,9 +11,14 @@ const fraction = { whole: '', numerator: '', denominator: '' };
 let pressureReference = 'unspecified';
 const pressureReferences = { unspecified: '基準未指定', gauge: 'ゲージ圧', absolute: '絶対圧' };
 const fractionActive = () => category.id === 'length' && source === 'in' && fractionMode;
+function resetInputs() {
+  raw = '';
+  Object.keys(fraction).forEach(part => { fraction[part] = ''; });
+  fractionNegative = false;
+  fractionPart = 'numerator';
+}
 function fractionValue() {
   const sign = fractionNegative ? '-' : '';
-  if (!fraction.numerator && !fraction.denominator) return fraction.whole ? parseValue(sign + fraction.whole) : null;
   return fraction.numerator && fraction.denominator ? parseFraction(`${sign}${fraction.whole || '0'} ${fraction.numerator}/${fraction.denominator}`) : null;
 }
 const appearanceKey = 'oyasumi.converter.appearance.v1';
@@ -38,22 +43,25 @@ function fitNumbers() {
       const context = canvas.getContext('2d');
       while (size > 14) {
         context.font = `${getComputedStyle(element).fontWeight} ${size}px ${getComputedStyle(element).fontFamily}`;
-        if (context.measureText(element.value || '0').width <= available - 4) break;
+        if (context.measureText(element.value || element.placeholder).width <= available - 4) break;
         element.style.fontSize = `${--size}px`;
       }
     } else {
       const label = element.previousElementSibling;
       size = Math.min(size, Math.max(14, (element.parentElement.clientHeight - label.offsetHeight - 12) / 1.2));
       element.style.fontSize = `${size}px`;
-      const minimum = element.classList.contains('fraction-digit') ? 8 : 14;
+      const minimum = element.classList.contains('fraction-digit') ? 6 : 8;
       while (element.scrollWidth > available && size > minimum) element.style.fontSize = `${--size}px`;
     }
   }
 }
 function render() {
-  $('value').value = raw;
+  $('value').value = formatInput(raw);
   const active = fractionActive();
-  $('inch-mode').hidden = category.id !== 'length' || source !== 'in';
+  const inchInput = category.id === 'length' && source === 'in';
+  $('inch-mode').hidden = !inchInput;
+  document.querySelector('.input-panel').dataset.inputMode = active ? 'fraction' : 'decimal';
+  $('input-kind').textContent = active ? '分数入力' : '小数入力';
   $('pressure-reference').hidden = category.id !== 'pressure';
   for (const button of document.querySelectorAll('[data-reference]')) button.setAttribute('aria-pressed', String(button.dataset.reference === pressureReference));
   const sourceDisplay = category.id === 'pressure' && source === 'psi' ? { unspecified: 'psi', gauge: 'psig', absolute: 'psia' }[pressureReference] : source;
@@ -67,16 +75,16 @@ function render() {
   for (const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String((button.dataset.mode === 'fraction') === fractionMode));
   for (const button of document.querySelectorAll('[data-part]')) {
     button.setAttribute('aria-pressed', String(button.dataset.part === fractionPart));
-    $(button.dataset.part + '-value').textContent = fraction[button.dataset.part] || (button.dataset.part === 'whole' ? '0' : '—');
+    $(button.dataset.part + '-value').textContent = fraction[button.dataset.part] ? formatInput(fraction[button.dataset.part]) : '―';
   }
   const value = active ? fractionValue() : parseValue(raw);
   let error = false;
   for (const row of rows) {
     row.element.classList.toggle('source', row.id === source);
-    try { row.number.textContent = value === null ? '—' : formatValue(convert(value, category.id, source, row.id)); }
+    try { row.number.textContent = value === null ? '―' : formatValue(convert(value, category.id, source, row.id)); }
     catch { row.number.textContent = '範囲外'; error = true; }
   }
-  $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : category.id === 'pressure' ? `結果の圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）` : active && value === null ? '欄を選び、整数部・分子・分母を入力' : value === null ? '数値を入力してください' : '表示は最大12桁の有効数字';
+  $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : category.id === 'pressure' ? `結果の圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）` : active && value === null ? '欄を選び、整数部・分子・分母を入力' : value === null ? '数値を入力してください' : '最大12桁の有効数字（≈は丸め値）';
   fitNumbers();
 }
 function rebuild() {
@@ -96,15 +104,14 @@ function rebuild() {
   render();
 }
 function key(key) {
+  if (key === 'AC' || key === 'Delete') { resetInputs(); render(); return; }
   if (fractionActive()) {
-    if (key === 'AC' || key === 'Delete') { Object.keys(fraction).forEach(part => { fraction[part] = ''; }); fractionNegative = false; fractionPart = 'numerator'; }
-    else if (key === 'Backspace') fraction[fractionPart] = fraction[fractionPart].slice(0, -1);
+    if (key === 'Backspace') fraction[fractionPart] = fraction[fractionPart].slice(0, -1);
     else if (key === 'sign' || key === '-') fractionNegative = !fractionNegative;
     else if (/^\d$/.test(key) && fraction[fractionPart].length < 15) fraction[fractionPart] = fraction[fractionPart] === '0' ? key : fraction[fractionPart] + key;
     render(); return;
   }
-  if (key === 'AC' || key === 'Delete') raw = '';
-  else if (key === 'Backspace') raw = raw.slice(0, -1);
+  if (key === 'Backspace') raw = raw.slice(0, -1);
   else if (key === 'sign' || key === '-') raw = raw.startsWith('-') ? raw.slice(1) : '-' + raw;
   else if (key === '.' && !raw.includes('.')) raw += raw === '' || raw === '-' ? '0.' : '.';
   else if (/^\d$/.test(key) && raw.replace(/[-.]/g, '').length < 15) raw = raw === '0' ? key : raw === '-0' ? '-' + key : raw + key;
@@ -116,7 +123,11 @@ document.querySelector('.keypad').addEventListener('click', event => {
 });
 $('inch-mode').addEventListener('click', event => {
   const button = event.target.closest('[data-mode]');
-  if (button) { fractionMode = button.dataset.mode === 'fraction'; render(); }
+  if (button) {
+    const nextMode = button.dataset.mode === 'fraction';
+    if (nextMode !== fractionMode) { resetInputs(); fractionMode = nextMode; }
+    render();
+  }
 });
 $('pressure-reference').addEventListener('click', event => {
   const button = event.target.closest('[data-reference]');
@@ -137,7 +148,7 @@ document.addEventListener('paste', event => {
   if (category.id === 'length' && source === 'in' && parseFraction(text) !== null) {
     const match = /^(-)?(?:(\d+)\s+)?(\d+)\/(\d+)$/.exec(text);
     if ([match[2] || '', match[3], match[4]].some(part => part.length > 15)) return;
-    fractionMode = true; fractionNegative = !!match[1];
+    resetInputs(); fractionMode = true; fractionNegative = !!match[1];
     [fraction.whole, fraction.numerator, fraction.denominator] = [match[2] || '', match[3], match[4]];
     render(); return;
   }
@@ -145,16 +156,22 @@ document.addEventListener('paste', event => {
   if (parseValue(text) !== null && text.replace(/[-.]/g, '').length <= 15) { raw = text; render(); }
 });
 const wheelState = new WeakMap();
+function updatePickerReady() {
+  $('picker-done').disabled = [...document.querySelectorAll('.wheel')].some(wheel => {
+    const state = wheelState.get(wheel);
+    return state && (state.moving || state.touching);
+  });
+}
 function populate(wheel, options, selected, onSelect) {
   const previous = wheelState.get(wheel);
   if (previous) clearTimeout(previous.timer);
-  const state = { options, index: selected, onSelect, timer: null };
+  const state = { options, index: selected, highlighted: selected, onSelect, timer: null, moving: !!previous?.touching, touching: !!previous?.touching };
   wheelState.set(wheel, state);
   wheel.replaceChildren(...options.map((label, index) => {
     const option = document.createElement('div');
     option.id = `${wheel.id}-${index}`; option.role = 'option'; option.textContent = label;
     option.setAttribute('aria-selected', String(index === selected));
-    option.addEventListener('click', () => select(wheel, index, true));
+    option.addEventListener('click', () => select(wheel, index));
     return option;
   }));
   for (const option of wheel.children) {
@@ -163,27 +180,65 @@ function populate(wheel, options, selected, onSelect) {
   }
   wheel.setAttribute('aria-activedescendant', `${wheel.id}-${selected}`);
   wheel.scrollTop = selected * 44;
+  updatePickerReady();
 }
-function select(wheel, index, scroll = false) {
+function highlight(wheel, index) {
   const state = wheelState.get(wheel);
   index = Math.max(0, Math.min(state.options.length - 1, index));
-  if (scroll) wheel.scrollTo({ top: index * 44, behavior: 'instant' });
-  if (index === state.index) return;
-  state.index = index;
+  if (index === state.highlighted) return;
+  state.highlighted = index;
   [...wheel.children].forEach((option, i) => option.setAttribute('aria-selected', String(i === index)));
   wheel.setAttribute('aria-activedescendant', `${wheel.id}-${index}`);
-  state.onSelect(index);
+}
+function scheduleSettlement(wheel) {
+  const state = wheelState.get(wheel);
+  clearTimeout(state.timer);
+  state.moving = true;
+  state.timer = setTimeout(() => settleWheel(wheel), 160);
+  updatePickerReady();
+}
+function settleWheel(wheel) {
+  const state = wheelState.get(wheel);
+  clearTimeout(state.timer);
+  if (!state.moving || state.touching) return;
+  const index = Math.max(0, Math.min(state.options.length - 1, Math.round(wheel.scrollTop / 44)));
+  if (Math.abs(wheel.scrollTop - index * 44) > 1) { scheduleSettlement(wheel); return; }
+  highlight(wheel, index);
+  state.moving = false;
+  if (index !== state.index) { state.index = index; state.onSelect(index); }
+  updatePickerReady();
+}
+function select(wheel, index) {
+  const state = wheelState.get(wheel);
+  index = Math.max(0, Math.min(state.options.length - 1, index));
+  wheel.scrollTo({ top: index * 44, behavior: 'instant' });
+  highlight(wheel, index);
+  scheduleSettlement(wheel);
 }
 for (const wheel of document.querySelectorAll('.wheel')) {
   wheel.addEventListener('scroll', () => {
     const state = wheelState.get(wheel);
-    clearTimeout(state.timer);
-    state.timer = setTimeout(() => select(wheel, Math.round(wheel.scrollTop / 44)), 100);
+    const index = Math.round(wheel.scrollTop / 44);
+    highlight(wheel, index);
+    if (!state.moving && !state.touching && index === state.index && Math.abs(wheel.scrollTop - index * 44) < 0.5) return;
+    scheduleSettlement(wheel);
   });
+  wheel.addEventListener('scrollend', () => settleWheel(wheel));
+  wheel.addEventListener('touchstart', () => {
+    const state = wheelState.get(wheel);
+    state.touching = true;
+    state.moving = true;
+    clearTimeout(state.timer);
+    updatePickerReady();
+  }, { passive: true });
+  for (const type of ['touchend', 'touchcancel']) wheel.addEventListener(type, event => {
+    wheelState.get(wheel).touching = event.targetTouches.length > 0;
+    scheduleSettlement(wheel);
+  }, { passive: true });
   wheel.addEventListener('keydown', event => {
     const state = wheelState.get(wheel);
-    const target = { ArrowDown: state.index + 1, ArrowUp: state.index - 1, Home: 0, End: state.options.length - 1 }[event.key];
-    if (target !== undefined) { event.preventDefault(); select(wheel, target, true); }
+    const target = { ArrowDown: state.highlighted + 1, ArrowUp: state.highlighted - 1, Home: 0, End: state.options.length - 1 }[event.key];
+    if (target !== undefined) { event.preventDefault(); select(wheel, target); }
   });
 }
 let draftCategory, draftSource;
@@ -201,10 +256,16 @@ function openPicker(focus) {
 }
 $('category-open').addEventListener('click', () => openPicker('category-wheel'));
 $('unit-open').addEventListener('click', () => openPicker('unit-wheel'));
+$('picker').addEventListener('close', () => {
+  for (const wheel of document.querySelectorAll('.wheel')) {
+    const state = wheelState.get(wheel);
+    clearTimeout(state.timer); state.moving = false; state.touching = false;
+  }
+  updatePickerReady();
+});
 $('picker-done').addEventListener('click', () => {
-  // Commit the current wheel positions even if tapped before scroll debounce.
-  select($('category-wheel'), Math.round($('category-wheel').scrollTop / 44));
-  select($('unit-wheel'), Math.round($('unit-wheel').scrollTop / 44));
+  if ($('picker-done').disabled) return;
+  if (category !== draftCategory || source !== draftSource) resetInputs();
   category = draftCategory; source = draftSource;
   $('picker').close(); rebuild();
 });

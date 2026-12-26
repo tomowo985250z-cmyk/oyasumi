@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { categories, convert, parseValue, parseFraction, formatValue } from './units.mjs';
+import { categories, convert, parseValue, parseFraction, formatInput, formatValue } from './units.mjs';
 // Independently tabulated base-unit references (N·m, Pa, m, kg, °C, mm/s, L).
 const references = {
   torque: { 'in-lb': 0.1129848290276167, 'ft-lb': 1.3558179483314004, 'in-oz': 0.007061551814226043, 'N·m': 1, 'cN·m': 0.01, 'kgf·cm': 0.0980665, 'kgf·m': 9.80665 },
@@ -54,9 +54,21 @@ for (const [text, inches, millimeters] of [['1/8', 0.125, 3.175], ['3/16', 0.187
 }
 for (const text of ['', '1/', '/8', '1/0', '1/00', '1 1/0', '1.5/2', '1/-2', '1 2 3/4', '9007199254740992/1']) assert.equal(parseFraction(text), null);
 assert.equal(formatValue(-0), '0');
-assert.equal(formatValue(1e15), '1e+15');
-assert.equal(formatValue(1e-9), '1e-9');
-assert.equal(formatValue(-1e-24), '-1e-24');
+assert.equal(formatValue(1e15), '1,000,000,000,000,000');
+assert.equal(formatValue(1e-9), '0.000000001');
+assert.equal(formatValue(-1e-24), '−0.000000000000000000000001');
+assert.equal(formatValue(1 / 3), '≈0.333333333333');
+assert.equal(formatValue(1.23456789012345), '≈1.23456789012');
+assert.equal(formatValue(1e100), '1e+100');
+assert.equal(formatValue(1e-100), '1e−100');
+for (const value of [Number.MIN_VALUE, 1e-100, 1e-24, -1e-24, -0.123456789012345, 123456789012345, Number.MAX_VALUE]) {
+  const text = formatValue(value);
+  assert.ok(Number(text.replace(/[≈,]/g, '').replace(/−/g, '-')) !== 0);
+  assert.ok(!text.includes('…'));
+  assert.ok(text.startsWith('≈') === (Number(text.replace(/[≈,]/g, '').replace(/−/g, '-')) !== value));
+}
+for (const [input, display] of [['', ''], ['-', '−'], ['.5', '0.5'], ['-.5', '−0.5'], ['1234567.8900', '1,234,567.8900'], ['-1234567', '−1,234,567'], ['0', '0']]) assert.equal(formatInput(input), display);
+assert.throws(() => convert(Number.MIN_VALUE, 'length', 'mm', 'm'), RangeError);
 assert.throws(() => convert(Infinity, 'length', 'in', 'm'), RangeError);
 assert.throws(() => convert(Number.MAX_VALUE, 'length', 'm', 'mm'), RangeError);
 assert.throws(() => convert(1, 'length', 'in', 'kg'), RangeError);

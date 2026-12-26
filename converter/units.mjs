@@ -24,7 +24,7 @@ export function convert(value, categoryId, fromId, toId) {
   const result = categoryId === 'temperature'
     ? (fromId === '°F' ? (value - 32) * 5 / 9 : value * 9 / 5 + 32)
     : value * (from.factor / to.factor);
-  if (!Number.isFinite(result)) throw new RangeError('Conversion overflow');
+  if (!Number.isFinite(result) || (categoryId !== 'temperature' && value !== 0 && result === 0)) throw new RangeError('Conversion outside numeric range');
   return result;
 }
 export function parseValue(text) {
@@ -39,9 +39,19 @@ export function parseFraction(text) {
   if (![whole, numerator, denominator].every(Number.isSafeInteger) || denominator === 0) return null;
   return (match[1] ? -1 : 1) * (whole + numerator / denominator);
 }
-const formatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12, useGrouping: false });
+export function formatInput(text) {
+  if (!text) return '';
+  const negative = text.startsWith('-');
+  const [integer, decimal] = (negative ? text.slice(1) : text).split('.');
+  const digits = (integer || (decimal !== undefined ? '0' : '')).replace(/^0+(?=\d)/, '');
+  return (negative ? '−' : '') + digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (decimal === undefined ? '' : '.' + decimal);
+}
+const formatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12, useGrouping: true });
 export function formatValue(value) {
   if (Object.is(value, -0)) value = 0;
-  if (value !== 0 && (Math.abs(value) < 1e-6 || Math.abs(value) >= 1e12)) return value.toExponential(11).replace(/\.?0+e/, 'e');
-  return formatter.format(value);
+  let text = formatter.format(value);
+  // Prefer ordinary decimals; use scientific notation only for very long values.
+  if (text.length > 28) text = value.toExponential(11).replace(/\.?0+e/, 'e');
+  const rounded = Number(text.replace(/,/g, '')) !== value;
+  return (rounded ? '≈' : '') + text.replace(/-/g, '−');
 }
