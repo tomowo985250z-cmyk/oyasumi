@@ -19,6 +19,7 @@ const server = http.createServer((request, response) => {
       await page.goto(`http://127.0.0.1:${server.address().port}/maintenance/`);
       await page.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state:'attached' });
       let frame = page.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
+      assert.equal(await frame.locator('#heading-unit').isVisible(), false);
       const mode = name => page.locator(`.segments [data-mode="${name}"]`).tap();
       const time = key => page.locator(`#time-panel [data-key="${key}"]`).tap();
       const calc = key => page.locator(`#calculator-panel [data-calc-key="${key}"]`).tap();
@@ -39,6 +40,17 @@ const server = http.createServer((request, response) => {
         assert.ok(title.y >= nav.y + nav.height); await frame.locator('#picker-done').tap();
       };
       const paste = text => frame.evaluate(text => { const data = new DataTransfer(); data.setData('text', text); document.dispatchEvent(new ClipboardEvent('paste', { clipboardData:data, bubbles:true })); }, text);
+      const numberCenter = view => view.locator(view === page ? '#result' : '#primary-result').evaluate(node => { const r = node.getBoundingClientRect(); return { center:r.y + r.height / 2, size:parseFloat(getComputedStyle(node).fontSize) }; });
+      const inputAlignment = async () => {
+        await settle(frame);
+        const data = await frame.locator('.input-panel').evaluate(panel => {
+          const box = panel.getBoundingClientRect(), center = box.y + box.height / 2;
+          const nodes = [...panel.querySelectorAll('#value,.fraction-digit,.fraction-slash,#fraction-sign,#source-unit')].filter(node => node.getClientRects().length);
+          return nodes.map(node => { const r = node.getBoundingClientRect(); return { id:node.id, x:r.x, y:r.y, width:r.width, height:r.height, size:getComputedStyle(node).fontSize, centered:Math.abs(r.y + r.height / 2 - center) < .15, fits:r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom && node.scrollWidth <= node.clientWidth + 1 }; });
+        });
+        assert.ok(data.every(item => item.centered && item.fits), JSON.stringify(data));
+        return data;
+      };
       const unlock = async () => {
         const box = await frame.locator('[data-key="="]').boundingBox();
         await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down();
@@ -62,6 +74,7 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('#result').textContent(), '0001:30'); assert.equal(await page.locator('#result').getAttribute('data-confirmed'), 'true');
         await settle(page);
         const reference = await page.evaluate(() => ['.result','#time-panel','#hour-keys [data-key="7"]','#hour-keys [data-key="00"]'].map(selector => { const r = document.querySelector(selector).getBoundingClientRect(); return [r.x,r.y,r.width,r.height]; }));
+        const timeNumber = await numberCenter(page);
         await page.screenshot({ path:path.join(__dirname, `.verify-integration-time-${width}-${theme}.png`) });
         await mode('date'); await page.locator('#start-date').fill('2024/01/31'); await page.locator('#years').fill(''); await page.locator('#months').fill('1'); await page.locator('#days').fill('1'); await page.locator('#days').blur();
         assert.equal(await page.locator('#result').textContent(), '2024/03/01'); assert.equal(await page.locator('#result').getAttribute('data-confirmed'), 'true');
@@ -69,16 +82,25 @@ const server = http.createServer((request, response) => {
         await mode('calculator'); assert.equal(await page.locator('#calculator-panel [data-calc-key="00"]').count(), 0); assert.equal(await page.locator('#hour-keys [data-key="00"]').textContent(), '00');
         await calc('clear'); for (const key of ['0','.','1','+','0','.','2','=']) await calc(key);
         assert.equal(await page.locator('#result').textContent(), '0.3'); assert.equal(await page.locator('#result').getAttribute('data-confirmed'), 'true');
+        const calculatorNumber = await numberCenter(page); assert.ok(Math.abs(calculatorNumber.center - timeNumber.center) < .15);
         const prior = await page.locator('#result').textContent(); await page.locator('#settings-open').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('Escape'); assert.equal(await page.locator('#result').textContent(), prior);
         await page.screenshot({ path:path.join(__dirname, `.verify-integration-calculator-${width}-${theme}.png`) });
         await mode('converter'); await settle(frame);
         assert.equal(await frame.locator('html').getAttribute('data-embedded'), 'maintenance'); assert.equal(await frame.locator('main > header').isVisible(), false);
         const box = await page.locator('#converter-frame').boundingBox();
+        const beforeSelection = await frame.locator('#heading-unit').isVisible() ? null : await frame.evaluate(() => ['#result-open','.input-panel','#editing-input','#result-placeholder'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON()));
         const integrated = await frame.evaluate(() => ['#result-open','.keypad','[data-key="7"]','[data-key="."]'].map(selector => { const r = document.querySelector(selector).getBoundingClientRect(); return [r.x,r.y,r.width,r.height]; }));
         integrated.forEach((rect,index) => rect.forEach((value,key) => assert.ok(Math.abs(value + (key === 0 ? box.x : key === 1 ? box.y : 0) - reference[index][key]) < .15, `geometry ${index}.${key}`)));
         assert.equal(await frame.locator('body').evaluate(n => getComputedStyle(n).backgroundColor), await page.locator('body').evaluate(n => getComputedStyle(n).backgroundColor));
-        await choose(0,0,1); await press('AC'); await page.keyboard.type('12');
-        assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('=');
+        await choose(0,0,1); assert.equal(await frame.locator('#heading-unit').isVisible(), true); assert.equal(await frame.locator('#primary-result').textContent(), '');
+        assert.equal(await frame.locator('#heading-unit').textContent(), categories[0].units[1].label);
+        if (beforeSelection) assert.deepEqual(await frame.evaluate(() => ['#result-open','.input-panel','#editing-input','#result-placeholder'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON())), beforeSelection);
+        await press('AC'); assert.equal(await frame.locator('#heading-unit').isVisible(), true); await inputAlignment(); await page.keyboard.type('12');
+        assert.equal(await frame.locator('#heading-unit').textContent(), await frame.locator('#target-name').textContent());
+        assert.equal(await frame.locator('#primary-result').textContent(), '1'); const decimalInput = await inputAlignment();
+        const converterNumber = await numberCenter(frame); assert.ok(Math.abs(converterNumber.center + box.y - timeNumber.center) < .6, JSON.stringify({ converterNumber,timeNumber,box })); assert.ok(Math.abs(converterNumber.size - calculatorNumber.size) < .1, JSON.stringify({ converterNumber,calculatorNumber }));
+        assert.ok(await frame.locator('#heading-unit').evaluate(node => { const label = document.querySelector('.result-caption').getBoundingClientRect(), r = node.getBoundingClientRect(), state = document.getElementById('result-state').getBoundingClientRect(); return !node.hidden && node.closest('#result-open') && Math.abs(label.y - r.y) < .1 && r.left >= label.right + 7.9 && r.right <= state.left; }));
+        await press('='); assert.deepEqual(await inputAlignment(), decimalInput);
         assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
         await frame.locator('#result-open').tap();
         const listTitle = await frame.locator('.list-heading').boundingBox(), nav = await page.locator('header').boundingBox(); assert.ok(listTitle.y >= nav.y + nav.height);
@@ -86,7 +108,8 @@ const server = http.createServer((request, response) => {
         await mode('time'); assert.equal(await page.locator('#result').textContent(), '0001:30'); await mode('converter');
         assert.equal(await frame.locator('#all-results').isVisible(), false); assert.equal(await frame.locator('#result-open').getAttribute('data-confirmed'), 'true');
         await unlock(); assert.equal(await frame.locator('#value').inputValue(), '12');
-        await choose(2,0,3,true); await paste('1 1/4'); assert.equal(await frame.locator('#primary-result').textContent(), '31.75');
+        await choose(2,0,3,true); await inputAlignment(); await paste('1 1/4'); assert.equal(await frame.locator('#primary-result').textContent(), '31.75');
+        const fractionInput = await inputAlignment(); await press('='); assert.deepEqual(await inputAlignment(), fractionInput); await unlock(); assert.deepEqual(await inputAlignment(), fractionInput);
         await choose(2,0,0,true); await paste('3/8'); assert.equal(await frame.locator('#primary-result').textContent(), '0.375');
         await choose(1,0,3); await frame.locator('#selection-open').tap(); await frame.locator('[data-reference="gauge"]').tap(); await frame.locator('#picker-done').tap(); await press('1');
         assert.equal(await frame.locator('#primary-result').textContent(), '6894.757'); assert.match(await frame.locator('#result-reference').textContent(), /ゲージ圧/);
@@ -105,7 +128,7 @@ const server = http.createServer((request, response) => {
       await context.setOffline(true); await page.reload(); await page.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state:'attached' }); frame = page.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v3')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v4')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       const redirected = async () => {
@@ -132,7 +155,7 @@ const server = http.createServer((request, response) => {
         if (registration.active) return;
         await new Promise(resolve => { const worker = registration.installing || registration.waiting; worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); }); });
       });
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v27')));
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v28')));
       await context.setOffline(true);
       for (const entry of ['converter/', 'converter/index.html?legacy=1#old']) {
         await standalone.goto(`http://127.0.0.1:${server.address().port}/${entry}`); shared = await redirected();

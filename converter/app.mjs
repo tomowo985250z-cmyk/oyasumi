@@ -64,7 +64,7 @@ function fitNumbers() {
       if (width) size = Math.min(size, (element.clientWidth - 4) * 100 / width);
     } else {
       const parent = element.parentElement, parentStyle = getComputedStyle(parent);
-      size = Math.min(size, (parent.clientHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.1);
+      size = Math.min(size, (parent.clientHeight - 2 * (parent.querySelector('small').offsetHeight + 2) - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.1);
       context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
       const width = context.measureText(element.textContent).width;
       if (width) size = Math.min(size, (element.clientWidth - 2) * 100 / width);
@@ -99,12 +99,16 @@ function fitNumbers() {
       for (const sibling of element.parentElement.children) if (sibling !== element && getComputedStyle(sibling).position !== 'absolute') height -= sibling.offsetHeight;
     }
     let low = 4, high = Math.max(low, (height - 2) / 1.1);
+    if (element.id === 'primary-measurement') {
+      number.style.fontSize = '';
+      high = Math.max(low, Math.min(parseFloat(getComputedStyle(number).fontSize), $('result-reference').hidden ? height + 1 : height - 32));
+    }
     for (let i = 0; i < 16; i++) {
       const size = (low + high) / 2;
       if (measureRendered) applySize(element, size);
       const width = measureRendered ? number.getBoundingClientRect().width + unit.getBoundingClientRect().width
         : numberWidth * size + unitWidth * Math.max(10, size * .38);
-      if (width + 6 > element.clientWidth - 2 || (measureRendered && number.getBoundingClientRect().height > height - 2)) high = size;
+      if (width + 6 > element.clientWidth - 2 || (measureRendered && number.getBoundingClientRect().height > height + (element.id === 'primary-measurement' ? 1 : -2))) high = size;
       else low = size;
     }
     applySize(element, low);
@@ -130,6 +134,8 @@ function fitNumbers() {
 }
 function render() {
   $('value').value = formatInput(raw);
+  $('heading-unit').hidden = !selectionValid();
+  $('heading-unit').textContent = target ? unitLabel(target) : '';
   const active = fractionActive();
   const inchInput = category.id === 'length' && source === 'in';
   $('inch-mode').hidden = !inchInput;
@@ -197,7 +203,6 @@ function render() {
   scheduleFit();
 }
 function rebuild() {
-  $('category-name').textContent = category.name;
   rows = category.units.map(unit => {
     const element = document.createElement('button');
     element.type = 'button';
