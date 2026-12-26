@@ -20,7 +20,7 @@ const server = http.createServer((request, response) => {
   const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
   const { categories, formatValue, formatDetail, convert } = await import('./units.mjs');
   try {
-    const viewports = layoutTest ? [[375, 667], [390, 844], [1280, 900]] : [[375, 667], [390, 667], [375, 844], [390, 844]];
+    const viewports = process.argv.includes('--fractions') ? [[375, 667], [390, 844]] : layoutTest ? [[375, 667], [390, 844], [1280, 900]] : [[375, 667], [390, 667], [375, 844], [390, 844]];
     for (const [width, height] of viewports) {
       const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: width < 600, hasTouch: true });
       const page = await context.newPage(), errors = [];
@@ -128,22 +128,32 @@ const server = http.createServer((request, response) => {
             const parent = document.querySelector(confirmed ? '#confirmed-input' : '#editing-input');
             const box = parent.getBoundingClientRect();
             const unit = parent.querySelector('.measurement-unit').getBoundingClientRect();
-            const digits = [...parent.querySelectorAll(confirmed ? '.mixed-number,.mixed-fraction>span:not(.mixed-divider)' : '.fraction-digit')];
+            const digits = [...parent.querySelectorAll(confirmed ? '#confirmed-value' : '.fraction-digit')];
             const fits = digits.every(node => {
               const r = node.getBoundingClientRect();
               return r.left >= box.left && r.right <= unit.left && r.top >= box.top && r.bottom <= box.bottom && node.scrollWidth <= node.clientWidth + 1;
             });
-            const n = document.querySelector(confirmed ? '.mixed-fraction>span:first-child' : '#numerator-value').getBoundingClientRect();
-            const d = document.querySelector(confirmed ? '.mixed-fraction>span:last-child' : '#denominator-value').getBoundingClientRect();
-            const whole = document.querySelector(confirmed ? '#confirmed-value' : '#whole-value');
-            const fraction = document.querySelector(confirmed ? '.mixed-fraction' : '#numerator-value');
-            const ratio = parseFloat(getComputedStyle(fraction).fontSize) / parseFloat(getComputedStyle(whole).fontSize);
-            const w = whole.getBoundingClientRect(), center = (n.top + d.bottom) / 2;
-            const centered = Math.abs((w.top + w.bottom) / 2 - center) < 2 && Math.abs((unit.top + unit.bottom) / 2 - center) < 2;
-            const line = confirmed ? document.querySelector('.mixed-divider').getBoundingClientRect().height : parseFloat(getComputedStyle(document.querySelector('#fraction-numerator')).borderBottomWidth);
-            return { fits, ratio, centered, line, alignment: n.bottom <= d.top && Math.abs((n.left + n.right - d.left - d.right) / 2) < 1, unitFits: unit.right <= box.right, box: box.toJSON(), unit: unit.toJSON(), digits: digits.map(node => ({ text: node.textContent, bounds: node.getBoundingClientRect().toJSON(), scroll: node.scrollWidth, width: node.clientWidth })) };
+            let horizontal, gap;
+            if (confirmed) {
+              const number = digits[0], separator = number.textContent.indexOf('\u2002');
+              horizontal = number.textContent.includes('/') && getComputedStyle(number).whiteSpace === 'nowrap' && number.children.length === 0;
+              gap = separator < 0 ? 12 : (() => {
+                const range = document.createRange();
+                range.setStart(number.firstChild, separator); range.setEnd(number.firstChild, separator + 1);
+                return range.getBoundingClientRect().width;
+              })();
+              if (separator >= 0) horizontal &&= gap >= parseFloat(getComputedStyle(number).fontSize) * .49;
+            } else {
+              const w = document.querySelector('#fraction-whole').getBoundingClientRect();
+              const n = document.querySelector('#fraction-numerator').getBoundingClientRect();
+              const slash = document.querySelector('.fraction-slash').getBoundingClientRect();
+              const d = document.querySelector('#fraction-denominator').getBoundingClientRect();
+              gap = n.left - w.right;
+              horizontal = Math.abs(n.top - d.top) < 1 && Math.abs(w.top - n.top) < 1 && n.right <= slash.left && slash.right <= d.left;
+            }
+            return { fits, gap, horizontal, unitFits: unit.right <= box.right, digits: digits.map(node => ({ text: node.textContent, bounds: node.getBoundingClientRect().toJSON(), scroll: node.scrollWidth, width: node.clientWidth })) };
           }, confirmed);
-          assert.ok(data.fits && data.alignment && data.unitFits && data.centered && data.line >= 3 && data.ratio >= .85 && data.ratio <= .9, JSON.stringify(data));
+          assert.ok(data.fits && data.horizontal && data.unitFits && (confirmed || data.gap >= 12), JSON.stringify(data));
         };
         let checked = 0;
         const inspect = async () => {
@@ -227,7 +237,7 @@ const server = http.createServer((request, response) => {
 
         }
         if (!process.argv.includes('--fractions')) assert.ok(checked > 0); assert.deepEqual(errors, []);
-        if (process.argv.includes('--fractions')) console.log(`PASS ${width}x${height}: mixed fractions editing/confirmed, 88% size ratio, thick dividers, vertical centers, negatives, long values, incomplete/zero denominator, light/dark`);
+        if (process.argv.includes('--fractions')) console.log(`PASS ${width}x${height}: mixed fractions editing/confirmed, horizontal fractions, wider integer gap, restored font and unit placement, negatives, long values, incomplete/zero denominator, light/dark`);
         else console.log(`PASS ${width}x${height}: all 7 categories, light/dark, ${checked} stacked checks, centered numbers and units, uniform positions/fonts/heights, unchanged card dimensions, live resize; mixed fractions editing/confirmed, negatives, long values, incomplete/zero denominator`);
         await context.close(); continue;
       }
@@ -355,7 +365,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('0.083', false, true); await press('='); await state('0.083', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v17')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v18')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

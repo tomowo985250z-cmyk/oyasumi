@@ -25,8 +25,10 @@
     <div id="editing-input">
     <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="―" autocomplete="off">
     <div id="fraction-inputs" hidden aria-label="インチの分数入力">
-      <button id="fraction-whole" data-part="whole" aria-label="整数部" aria-describedby="whole-value" aria-pressed="false"><small>整数部</small><span id="fraction-sign" hidden aria-label="マイナス">−</span><span id="whole-value" class="fraction-digit">―</span></button>
+      <span id="fraction-sign" hidden aria-label="マイナス">−</span>
+      <button id="fraction-whole" data-part="whole" aria-label="整数部" aria-describedby="whole-value" aria-pressed="false"><small>整数部</small><span id="whole-value" class="fraction-digit">―</span></button>
       <button id="fraction-numerator" data-part="numerator" aria-label="分子" aria-describedby="numerator-value" aria-pressed="true"><small>分子</small><span id="numerator-value" class="fraction-digit">―</span></button>
+      <span class="fraction-slash" aria-hidden="true">/</span>
       <button id="fraction-denominator" data-part="denominator" aria-label="分母" aria-describedby="denominator-value" aria-pressed="false"><small>分母</small><span id="denominator-value" class="fraction-digit">―</span></button>
     </div>
     <span id="source-unit" class="measurement-unit" hidden></span>

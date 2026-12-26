@@ -63,7 +63,7 @@ function fitNumbers() {
       if (width) size = Math.min(size, (element.clientWidth - 4) * 100 / width);
     } else {
       const parent = element.parentElement, parentStyle = getComputedStyle(parent);
-      size = Math.min(size, (parent.clientHeight - parent.querySelector('small').offsetHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.1);
+      size = Math.min(size, (parent.clientHeight - parent.querySelector('small').offsetHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.2);
       context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
       const width = context.measureText(element.textContent).width;
       if (width) size = Math.min(size, (element.clientWidth - 2) * 100 / width);
@@ -79,12 +79,6 @@ function fitNumbers() {
         element.style.fontSize = `${Math.max(4, size)}px`;
       }
     }
-  }
-  if ($('fraction-inputs').getClientRects().length) {
-    const whole = $('whole-value'), numerator = $('numerator-value'), denominator = $('denominator-value');
-    const size = Math.min(parseFloat(whole.style.fontSize), parseFloat(numerator.style.fontSize) / .88, parseFloat(denominator.style.fontSize) / .88);
-    whole.style.fontSize = `${size}px`;
-    numerator.style.fontSize = denominator.style.fontSize = `${size * .88}px`;
   }
   const applySize = (element, size) => {
     element.querySelector('.number').style.fontSize = `${size}px`;
@@ -154,19 +148,7 @@ function render() {
   $('fraction-inputs').hidden = !active || confirmed;
   $('confirmed-input').hidden = !confirmed;
   $('editing-input').hidden = confirmed;
-  $('confirmed-value').textContent = inputText();
-  $('confirmed-value').classList.toggle('mixed-number', active);
-  if (active) {
-    const whole = document.createElement('span');
-    whole.textContent = `${fractionNegative ? '−' : ''}${fraction.whole ? formatInput(fraction.whole) + ' ' : ''}`;
-    const part = document.createElement('span');
-    part.className = 'mixed-fraction';
-    for (const [text, className] of [[formatInput(fraction.numerator), ''], ['/', 'mixed-divider'], [formatInput(fraction.denominator), '']]) {
-      const span = document.createElement('span');
-      span.textContent = text; span.className = className; part.append(span);
-    }
-    $('confirmed-value').replaceChildren(...(whole.textContent ? [whole, part] : [part]));
-  }
+  $('confirmed-value').textContent = active && fraction.whole ? inputText().replace(' ', '\u2002') : inputText();
   $('confirmed-unit').textContent = unitLabel(source);
   $('fraction-sign').hidden = !fractionNegative;
   for (const button of document.querySelectorAll('[data-key]')) button.disabled = !['AC', 'select'].includes(button.dataset.key) && (!selectionValid() || (button.dataset.key === '.' && active));
