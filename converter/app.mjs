@@ -67,8 +67,12 @@ function fitNumbers() {
         const context = document.createElement('canvas').getContext('2d');
         context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
         const width = context.measureText(element.textContent).width;
-        size = Math.max(8, Math.min((element.parentElement.clientHeight - label.offsetHeight - (element.nextElementSibling?.offsetHeight || 0) - 12) / 1.1, width ? (available - 2) * 100 / width : 100));
-      } else size = Math.min(size, Math.max(14, (element.parentElement.clientHeight - label.offsetHeight - 12) / 1.2));
+        const extraHeight = [...element.parentElement.children].filter(node => node !== element && node !== label).reduce((sum, node) => sum + node.offsetHeight, 0);
+        size = Math.max(8, Math.min((element.parentElement.clientHeight - label.offsetHeight - extraHeight - 12) / 1.1, width ? (available - 2) * 100 / width : 100));
+      } else {
+        const parentStyle = getComputedStyle(element.parentElement);
+        size = Math.min(size, Math.max(6, (element.parentElement.clientHeight - label.offsetHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.2));
+      }
       element.style.fontSize = `${size}px`;
       const minimum = element.classList.contains('fraction-digit') ? 6 : 8;
       while (element.scrollWidth > available && size > minimum) element.style.fontSize = `${--size}px`;
@@ -121,7 +125,7 @@ function render() {
   $('primary-result').textContent = result == null ? '' : formatValue(result);
   $('result-open').dataset.confirmed = String(confirmed);
   document.querySelector('.input-panel').dataset.editing = String(!confirmed && (active ? Object.values(fraction).some(Boolean) || fractionNegative : raw !== ''));
-  $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : category.id === 'pressure' ? `結果の圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）` : active && value === null ? '欄を選び、整数部・分子・分母を入力' : '';
+  $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : '';
   scheduleFit();
 }
 function rebuild() {
@@ -157,18 +161,13 @@ function rebuild() {
 }
 function key(key) {
   if (key === 'select') { openPicker('category-wheel'); return; }
-  if (key === 'swap') {
-    if (source !== target) { [source, target] = [target, source]; resetInputs(); rebuild(); }
-    return;
-  }
   if (key === '=') {
     confirmed = rows.find(row => row.id === target)?.result != null;
     render(); return;
   }
   if (key === 'AC' || key === 'Delete') { resetInputs(); render(); return; }
-  if (confirmed && /^(?:\d|00|\.)$/.test(key)) resetInputs();
+  if (confirmed && /^(?:\d|\.)$/.test(key)) resetInputs();
   confirmed = false;
-  if (key === '00') { keyInputZero(); return; }
   if (fractionActive()) {
     if (key === 'Backspace') fraction[fractionPart] = fraction[fractionPart].slice(0, -1);
     else if (key === 'sign' || key === '-') fractionNegative = !fractionNegative;
@@ -180,9 +179,6 @@ function key(key) {
   else if (key === '.' && !raw.includes('.')) raw += raw === '' || raw === '-' ? '0.' : '.';
   else if (/^\d$/.test(key) && raw.replace(/[-.]/g, '').length < 15) raw = raw === '0' ? key : raw === '-0' ? '-' + key : raw + key;
   render();
-}
-function keyInputZero() {
-  key('0'); key('0');
 }
 function bindTap(container, selector, action) {
   const handled = new WeakSet();
@@ -211,13 +207,17 @@ $('inch-mode').addEventListener('click', event => {
   const button = event.target.closest('[data-mode]');
   if (button) {
     const nextMode = button.dataset.mode === 'fraction';
+    if ($('picker').open) { draftFractionMode = nextMode; updatePickerOptions(); return; }
     if (nextMode !== fractionMode) { resetInputs(); fractionMode = nextMode; }
     render();
   }
 });
 $('pressure-reference').addEventListener('click', event => {
   const button = event.target.closest('[data-reference]');
-  if (button) { pressureReference = button.dataset.reference; confirmed = false; render(); }
+  if (button) {
+    if ($('picker').open) { draftPressureReference = button.dataset.reference; updatePickerOptions(); return; }
+    pressureReference = button.dataset.reference; confirmed = false; render();
+  }
 });
 bindTap($('fraction-inputs'), '[data-part]', button => {
   fractionPart = button.dataset.part;
@@ -329,13 +329,21 @@ for (const wheel of document.querySelectorAll('.wheel')) {
     if (target !== undefined) { event.preventDefault(); select(wheel, target); }
   });
 }
-let draftCategory, draftSource, draftTarget;
+let draftCategory, draftSource, draftTarget, draftFractionMode, draftPressureReference;
+function updatePickerOptions() {
+  $('inch-mode').hidden = draftCategory.id !== 'length' || draftSource !== 'in';
+  $('pressure-reference').hidden = draftCategory.id !== 'pressure';
+  for (const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String((button.dataset.mode === 'fraction') === draftFractionMode));
+  for (const button of document.querySelectorAll('[data-reference]')) button.setAttribute('aria-pressed', String(button.dataset.reference === draftPressureReference));
+}
 function unitWheel() {
-  populate($('unit-wheel'), draftCategory.units.map(unit => unit.label), draftCategory.units.findIndex(unit => unit.id === draftSource), index => { draftSource = draftCategory.units[index].id; });
+  populate($('unit-wheel'), draftCategory.units.map(unit => unit.label), draftCategory.units.findIndex(unit => unit.id === draftSource), index => { draftSource = draftCategory.units[index].id; updatePickerOptions(); });
   populate($('target-wheel'), draftCategory.units.map(unit => unit.label), draftCategory.units.findIndex(unit => unit.id === draftTarget), index => { draftTarget = draftCategory.units[index].id; });
+  updatePickerOptions();
 }
 function openPicker(focus) {
   draftCategory = category; draftSource = source; draftTarget = target;
+  draftFractionMode = fractionMode; draftPressureReference = pressureReference;
   $('picker').showModal();
   populate($('category-wheel'), categories.map(item => item.name), categories.indexOf(category), index => {
     draftCategory = categories[index]; draftSource = draftCategory.units[0].id; draftTarget = draftCategory.units[1].id; unitWheel();
@@ -354,8 +362,10 @@ $('picker').addEventListener('close', () => {
 });
 $('picker-done').addEventListener('click', () => {
   if ($('picker-done').disabled) return;
-  if (category !== draftCategory || source !== draftSource || target !== draftTarget) resetInputs();
+  if (category !== draftCategory || source !== draftSource || target !== draftTarget || fractionMode !== draftFractionMode) resetInputs();
+  if (pressureReference !== draftPressureReference) confirmed = false;
   category = draftCategory; source = draftSource; target = draftTarget;
+  fractionMode = draftFractionMode; pressureReference = draftPressureReference;
   $('picker').close(); rebuild();
 });
 $('settings-open').addEventListener('click', () => $('settings').showModal());
@@ -370,5 +380,21 @@ $('detail').addEventListener('click', event => {
 const resizeObserver = new ResizeObserver(scheduleFit);
 for (const element of [$('results'), $('result-open'), document.querySelector('.input-panel')]) resizeObserver.observe(element);
 document.fonts.ready.then(scheduleFit);
+let viewportFrame;
+function syncViewport() {
+  cancelAnimationFrame(viewportFrame);
+  viewportFrame = requestAnimationFrame(() => {
+    const viewport = window.visualViewport, height = viewport?.height || innerHeight;
+    document.documentElement.style.setProperty('--viewport-top', `${viewport?.offsetTop || 0}px`);
+    document.documentElement.style.setProperty('--viewport-height', `${height}px`);
+    document.querySelector('main').classList.toggle('compact', height <= 520);
+    document.querySelector('main').classList.toggle('tiny', height <= 370);
+    scheduleFit();
+  });
+}
+window.visualViewport?.addEventListener('resize', syncViewport, { passive: true });
+window.visualViewport?.addEventListener('scroll', syncViewport, { passive: true });
+window.addEventListener('resize', syncViewport, { passive: true });
+syncViewport();
 rebuild();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});

@@ -18,10 +18,10 @@
 <body>
 <main>
   <header><h1>整備 単位換算</h1><button id="settings-open" aria-label="設定を開く">設定</button></header>
-  <button id="result-open" class="result-panel" aria-label="全単位の換算結果を表示" aria-haspopup="dialog" data-confirmed="false"><span id="target-name"></span><output id="primary-result" class="number" aria-live="polite"></output><span id="result-reference" hidden></span></button>
+  <button id="result-open" class="result-panel" aria-label="全単位の換算結果を表示" aria-haspopup="dialog" data-confirmed="false"><span id="target-name"></span><output id="primary-result" class="number" aria-live="polite"></output><span id="result-reference" hidden></span><span id="status" role="status"></span></button>
+  <div class="keypad" aria-label="数値キー">
   <section class="input-panel" aria-label="入力値">
-    <button id="selection-open" aria-label="カテゴリー・変換元・変換先を選択" aria-haspopup="dialog"><span class="selection-title"><span id="category-name">トルク</span><span class="arrow" aria-hidden="true">⌄</span></span><span class="selected-units"><span id="unit-name" aria-label="変換元">in-lb</span><span aria-hidden="true">→</span><span id="destination-name" aria-label="変換先">ft-lb</span></span></button>
-    <div class="input-heading"><label for="value" id="input-kind">小数入力</label><div id="inch-mode" hidden aria-label="インチの入力形式"><button data-mode="decimal" aria-pressed="true">小数</button><button data-mode="fraction" aria-pressed="false">分数</button></div><div id="pressure-reference" hidden role="group" aria-label="圧力基準"><button data-reference="unspecified" aria-pressed="true">基準未指定</button><button data-reference="gauge" aria-pressed="false">ゲージ圧</button><button data-reference="absolute" aria-pressed="false">絶対圧</button></div></div>
+    <button id="selection-open" aria-label="カテゴリー・変換元・変換先を選択" aria-haspopup="dialog"><span class="selection-title"><span id="category-name">トルク</span><span id="input-kind">小数入力</span><span class="arrow" aria-hidden="true">⌄</span></span><span class="selected-units"><span id="unit-name" aria-label="変換元">in-lb</span><span aria-hidden="true">→</span><span id="destination-name" aria-label="変換先">ft-lb</span></span></button>
     <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="―" autocomplete="off">
     <div id="fraction-inputs" hidden aria-label="インチの分数入力">
       <span id="fraction-sign" hidden aria-label="マイナス">−</span>
@@ -31,21 +31,19 @@
       <button id="fraction-denominator" data-part="denominator" aria-label="分母" aria-describedby="denominator-value" aria-pressed="false"><small>分母</small><span id="denominator-value" class="fraction-digit">―</span></button>
     </div>
   </section>
-  <p id="status" role="status"></p>
-  <div class="keypad" aria-label="数値キー">
     <div class="number-keys">
-      <div class="calculator-extra"><button data-key="sign" class="control" aria-label="正負を切り替え">＋/−</button><button data-key="." class="control">.</button></div>
       <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
       <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
       <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
-      <button data-key="0" class="zero">0</button><button data-key="00" class="zero">00</button>
+      <button data-key="0" class="zero">0</button><button data-key="." class="zero">.</button>
     </div>
-    <div class="time-actions"><button data-key="Backspace" aria-label="1文字削除">戻る</button><button data-key="AC">AC</button><button data-key="select" class="control" aria-label="換算設定">単位</button><button data-key="swap" class="control" aria-label="変換元と変換先を入れ替え">⇄</button><button data-key="=" class="equals">=</button></div>
+    <div class="time-actions"><button data-key="AC">AC</button><button data-key="select" class="control" aria-label="換算設定">単位</button><button data-key="sign" class="control" aria-label="正負を切り替え">+/−</button><button data-key="=" class="equals">確定</button></div>
   </div>
 </main>
 <dialog id="picker" aria-labelledby="picker-title">
   <h2 id="picker-title">単位を選択</h2>
   <div class="wheels"><div class="category-picker"><div id="category-wheel" class="wheel" role="listbox" tabindex="0" aria-label="カテゴリー"></div></div><div><small>変換元</small><div id="unit-wheel" class="wheel" role="listbox" tabindex="0" aria-label="変換元単位"></div></div><div><small>変換先</small><div id="target-wheel" class="wheel" role="listbox" tabindex="0" aria-label="変換先単位"></div></div></div>
+  <div class="picker-options"><div id="inch-mode" hidden aria-label="インチの入力形式"><button data-mode="decimal" aria-pressed="true">小数</button><button data-mode="fraction" aria-pressed="false">分数</button></div><div id="pressure-reference" hidden role="group" aria-label="圧力基準"><button data-reference="unspecified" aria-pressed="true">基準未指定</button><button data-reference="gauge" aria-pressed="false">ゲージ圧</button><button data-reference="absolute" aria-pressed="false">絶対圧</button></div></div>
   <button id="picker-done" class="primary">完了</button>
 </dialog>
 <dialog id="all-results" aria-labelledby="all-results-title">

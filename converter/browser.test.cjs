@@ -7,9 +7,10 @@ const { chromium } = require(path.resolve(__dirname, '../../webkit-tools/core/pa
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
-  const relative = url.pathname.replace(/^\/converter\//, '') || 'index.html';
-  const file = path.resolve(__dirname, relative);
-  if (!url.pathname.startsWith('/converter/') || !file.startsWith(__dirname + path.sep) || !fs.existsSync(file)) { response.writeHead(404).end(); return; }
+  const match = /^\/(converter|maintenance)\/(.*)$/.exec(url.pathname);
+  const directory = match?.[1] === 'maintenance' ? path.resolve(__dirname, '../maintenance') : __dirname;
+  const file = path.resolve(directory, match?.[2] || 'index.html');
+  if (!match || !file.startsWith(directory + path.sep) || !fs.existsSync(file)) { response.writeHead(404).end(); return; }
   response.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
   fs.createReadStream(file).pipe(response);
 });
@@ -23,12 +24,38 @@ const server = http.createServer((request, response) => {
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       await page.evaluate(() => document.fonts.ready);
+      const reference = await context.newPage();
+      await reference.goto(`http://127.0.0.1:${server.address().port}/maintenance/`);
+      await reference.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
+      const metrics = (view, maintenance) => view.evaluate(maintenance => {
+        const selectors = { main: 'main', result: maintenance ? '.result' : '#result-open', input: maintenance ? '.time-entry' : '.input-panel', deck: maintenance ? '#time-panel' : '.keypad' };
+        for (const digit of ['7', '8', '9', '4', '5', '6', '1', '2', '3', '0']) selectors[digit] = `${maintenance ? '#hour-keys ' : ''}[data-key="${digit}"]`;
+        selectors.dot = maintenance ? '#hour-keys [data-key="00"]' : '[data-key="."]';
+        return Object.fromEntries(Object.entries(selectors).map(([name, selector]) => {
+          const node = document.querySelector(selector), rect = node.getBoundingClientRect(), style = getComputedStyle(node);
+          return [name, { x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+            ...(['main', 'result', 'input', 'deck'].includes(name) ? {} : { fontSize: style.fontSize, fontWeight: style.fontWeight, radius: style.borderRadius, color: style.color, background: style.backgroundColor }) }];
+        }));
+      }, maintenance);
+      const referenceMetrics = {};
+      for (const theme of ['light', 'dark']) {
+        await reference.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+        referenceMetrics[theme] = await metrics(reference, true);
+        referenceMetrics[theme].input.width = referenceMetrics[theme].deck.width;
+        await reference.screenshot({ path: path.join(__dirname, `.verify-time-reference-${width}-${height}-${theme}.png`) });
+      }
+      await reference.close();
+      await page.bringToFront();
+      page.setDefaultTimeout(10000);
       const press = key => page.locator(`[data-key="${key}"]`).tap();
       const paste = text => page.evaluate(text => {
         const clipboardData = new DataTransfer(); clipboardData.setData('text', text);
         document.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }));
       }, text);
       const frame = () => page.evaluate(() => new Promise(requestAnimationFrame));
+      const option = async selector => {
+        await page.locator('#selection-open').tap(); await page.locator(selector).tap(); await page.locator('#picker-done').tap();
+      };
       const wheel = async (id, index) => {
         const state = await page.locator(id).evaluate((node, index) => {
           node.scrollTop = index * 44; node.dispatchEvent(new Event('scroll'));
@@ -60,9 +87,9 @@ const server = http.createServer((request, response) => {
           const field = document.getElementById('value'), fieldStyle = getComputedStyle(field);
           const canvas = document.createElement('canvas').getContext('2d');
           canvas.font = `${fieldStyle.fontWeight} ${fieldStyle.fontSize} ${fieldStyle.fontFamily}`;
-          return { order: result.bottom <= input.top && input.bottom <= keys.top, bottom: keys.bottom,
+          return { order: result.bottom <= input.top && input.bottom <= document.querySelector('.number-keys').getBoundingClientRect().top, bottom: keys.bottom,
             width: document.documentElement.scrollWidth, gap: style.gap,
-            keyHeights: [...document.querySelectorAll('.keypad button')].map(node => node.getBoundingClientRect().height),
+            keyHeights: [...document.querySelectorAll('.keypad [data-key]')].map(node => node.getBoundingClientRect().height),
             radius: getComputedStyle(document.querySelector('[data-key="7"]')).borderRadius,
             inputFits: field.hidden || (canvas.measureText(field.value).width <= field.clientWidth && parseFloat(fieldStyle.fontSize) * 1.05 <= field.clientHeight),
             numbersFit: numbers.every(node => node.scrollWidth <= node.clientWidth + 1 && node.getBoundingClientRect().bottom <= node.parentElement.getBoundingClientRect().bottom),
@@ -71,6 +98,12 @@ const server = http.createServer((request, response) => {
         assert.ok(data.order && data.bottom <= height && data.width <= width && data.inputFits && data.numbersFit && data.labelsFit, JSON.stringify(data));
         assert.equal(data.gap, '8px'); assert.equal(data.radius, '16px');
         assert.ok(data.keyHeights.every(value => value >= 44));
+        const actual = await metrics(page, false);
+        const theme = await page.evaluate(() => document.documentElement.dataset.theme);
+        for (const [name, expected] of Object.entries(referenceMetrics[theme])) for (const [key, value] of Object.entries(expected)) {
+          if (typeof value === 'number') assert.ok(Math.abs(actual[name][key] - value) <= 0.1, `${name}.${key}: converter=${actual[name][key]}, maintenance=${value}`);
+          else assert.equal(actual[name][key], value, `${name}.${key}`);
+        }
       };
       await state('', false, false); await press('='); await state('', false, false);
       for (const theme of ['light', 'dark']) {
@@ -80,7 +113,7 @@ const server = http.createServer((request, response) => {
         await press('='); await state('1', true, false);
         await choose(0, 0, 1); await state('1', true, false);
         await press('3'); await state('0.25', false, true);
-        await press('='); await press('Backspace'); await state('', false, false);
+        await press('='); await page.keyboard.press('Backspace'); await state('', false, false);
         await press('0'); await press('='); await state('0', true, false);
         await press('AC'); await press('sign'); await state('', false, true);
         await press('AC'); await press('.'); await press('5'); await press('=');
@@ -107,7 +140,7 @@ const server = http.createServer((request, response) => {
         await choose(1, 0, 3); await state('', false, false);
         await page.keyboard.type('1');
         for (const reference of ['unspecified', 'gauge', 'absolute']) {
-          await page.locator(`[data-reference="${reference}"]`).tap();
+          await option(`[data-reference="${reference}"]`);
           assert.equal(await page.locator('#primary-result').textContent(), '6894.76');
           await press('='); await state('6894.76', true, false); await layout();
         }
@@ -118,10 +151,8 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('#detail-source').textContent(), 'psia');
         assert.match(await page.locator('#detail-reference').textContent(), /絶対圧.*大気圧補正なし/);
         await page.locator('#detail-close').tap(); await page.locator('#all-results-close').tap();
-        await press('swap'); await state('', false, false);
-        assert.equal(await page.locator('#unit-name').textContent(), 'Pa');
-        assert.equal(await page.locator('#destination-name').textContent(), 'psia');
-        await choose(2, 0, 3); await page.locator('[data-mode="fraction"]').tap();
+        await press('sign'); await state('−6894.76', false, true);
+        await choose(2, 0, 3); await option('[data-mode="fraction"]');
         for (const [part, digits] of [['whole', '1'], ['numerator', '1'], ['denominator', '4']]) {
           await page.locator(`[data-part="${part}"]`).tap();
           for (const digit of digits) await press(digit);
@@ -130,12 +161,12 @@ const server = http.createServer((request, response) => {
         await layout();
         await page.screenshot({ path: path.join(__dirname, `.verify-fraction-${width}-${height}-${theme}.png`) });
         await page.locator('[data-part="denominator"]').tap();
-        await press('Backspace'); await press('0'); await press('='); await state('', false, true);
+        await page.keyboard.press('Backspace'); await press('0'); await press('='); await state('', false, true);
         assert.match(await page.locator('#status').textContent(), /分母に0/);
         await press('AC');
         assert.ok((await page.locator('.fraction-digit').allTextContents()).every(value => value === '―'));
         await paste('-1 1/4'); await state('−31.75', false, true); await press('='); await state('−31.75', true, false);
-        await page.locator('[data-mode="decimal"]').tap(); await state('', false, false);
+        await option('[data-mode="decimal"]'); await state('', false, false);
         await choose(5, 0, 1); await paste('-40'); await press('='); await state('−40', true, false);
         await choose(4, 5, 0); await paste('123'); await layout();
       }
@@ -150,16 +181,18 @@ const server = http.createServer((request, response) => {
         await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       }
       assert.equal(numeric(await page.locator('#value').inputValue()), 123456789123456);
-      await press('AC'); await press('1'); await press('00');
-      assert.equal(await page.locator('#value').inputValue(), '100');
-      await press('='); await state('8.33333', true, false);
+      await press('AC'); await press('1'); await press('.'); await press('0');
+      assert.equal(await page.locator('#value').inputValue(), '1.0');
+      assert.deepEqual(await page.locator('.time-actions [data-key]').allTextContents(), ['AC', '単位', '+/−', '確定']);
+      assert.equal(await page.locator('[data-key="00"],[data-key="swap"],[data-key="Backspace"],.calculator-extra').count(), 0);
+      await press('='); await state('0.0833333', true, false);
       await page.evaluate(async () => { await navigator.serviceWorker.ready; });
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await press('1');
       await state('0.0833333', false, true); await press('='); await state('0.0833333', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v13')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v14')));
       assert.deepEqual(errors, []);
-      console.log(`PASS ${width}x${height}: 3-panel layout, maintenance keypad, source/target picker, live conversion/confirmation, blank/zero/errors, uniform list/details, fractions, pressure, light/dark, rapid touch, offline`);
+      console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();
     }
   } finally { await browser.close(); server.close(); }
