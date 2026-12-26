@@ -210,12 +210,12 @@ const server = http.createServer((request, response) => {
           await choose(1, 0, 3); await option('[data-reference="gauge"]'); await press('1'); await press('='); await locked();
           assert.match(await page.locator('#result-reference').textContent(), /ゲージ圧/);
           await page.screenshot({ path: path.join(__dirname, `.verify-lock-${width}-${height}-${theme}.png`) });
-          await unlock(); await state('6894.757', false, true);
+          await unlock(); await state('≈6894.757', false, true);
         }
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
-        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v34')));
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v35')));
         assert.deepEqual(errors, []);
         console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
         await context.close(); continue;
@@ -349,7 +349,7 @@ const server = http.createServer((request, response) => {
         await press('0'); await press('='); await state('0', true, false);
         await unlock(); await press('AC'); await press('sign'); await state('', false, true);
         await press('AC'); await press('.'); await press('5'); await press('=');
-        await state('0.0417', true, false);
+        await state('≈0.04167', true, false);
         await page.locator('#result-open').tap(); await frame();
         await page.locator('#precision-open').tap();
         assert.match(await page.locator('#precision-info').textContent(), /小数点以下最大3桁.*有効数字12桁.*≈/s);
@@ -387,8 +387,8 @@ const server = http.createServer((request, response) => {
         await page.keyboard.type('1');
         for (const reference of ['unspecified', 'gauge', 'absolute']) {
           await option(`[data-reference="${reference}"]`);
-          assert.equal(await page.locator('#primary-result').textContent(), '6894.757');
-          await press('='); await state('6894.757', true, false); await layout();
+          assert.equal(await page.locator('#primary-result').textContent(), '≈6894.757');
+          await press('='); await state('≈6894.757', true, false); await layout();
         }
         await page.locator('#result-open').tap();
         assert.match(await page.locator('#list-reference').textContent(), /絶対圧/);
@@ -397,7 +397,7 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('#detail-source').textContent(), 'psia');
         assert.match(await page.locator('#detail-reference').textContent(), /絶対圧.*大気圧補正なし/);
         await page.locator('#detail-close').tap(); await page.locator('#all-results-close').tap();
-        await unlock(); await press('sign'); await state('−6894.757', false, true);
+        await unlock(); await press('sign'); await state('≈−6894.757', false, true);
         await choose(2, 0, 3); await option('[data-mode="fraction"]');
         await page.locator('#selection-open').tap();
         assert.ok(await page.locator('[data-mode="fraction"]').evaluate(node => node.getBoundingClientRect().height >= 44 && parseFloat(getComputedStyle(node).fontSize) >= 20));
@@ -417,7 +417,7 @@ const server = http.createServer((request, response) => {
         assert.match(await page.locator('#status').textContent(), /分母に0/);
         await press('AC');
         assert.ok((await page.locator('.fraction-digit').allTextContents()).every(value => value === '未入力'));
-        await paste('3/16'); await state('4.763', false, true);
+        await paste('3/16'); await state('≈4.763', false, true);
         await paste('-1 1/4'); await state('−31.75', false, true); await press('='); await state('−31.75', true, false);
         await option('[data-mode="decimal"]'); await state('', false, false);
         await choose(2, 0, 0, 'fraction');
@@ -451,12 +451,12 @@ const server = http.createServer((request, response) => {
       assert.equal(await page.locator('#value').inputValue(), '1.0');
       assert.deepEqual(await page.locator('.time-actions [data-key]').allTextContents(), ['AC', '単位', '+/−', '確定']);
       assert.equal(await page.locator('[data-key="00"],[data-key="swap"],[data-key="Backspace"],.calculator-extra').count(), 0);
-      await press('='); await state('0.0833', true, false);
+      await press('='); await state('≈0.08333', true, false);
       await page.evaluate(async () => { await navigator.serviceWorker.ready; });
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
-      await state('0.0833', false, true); await press('='); await state('0.0833', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v34')));
+      await state('≈0.08333', false, true); await press('='); await state('≈0.08333', true, false);
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v35')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

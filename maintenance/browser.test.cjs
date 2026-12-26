@@ -116,7 +116,7 @@ const server = http.createServer((request, response) => {
         await choose(1,3,0); await frame.locator('#selection-open').tap(); await frame.locator('[data-reference="unspecified"]').tap(); await frame.locator('#picker-done').tap(); assert.equal(await frame.locator('#target-name').textContent(), 'psi'); assert.equal(await frame.locator('#target-name').isVisible(), true);
         for (const [reference,label] of [['gauge','psig'],['absolute','psia']]) { await frame.locator('#selection-open').tap(); await frame.locator(`[data-reference="${reference}"]`).tap(); await frame.locator('#picker-done').tap(); await press('AC'); assert.equal(await frame.locator('#target-name').textContent(), label); assert.equal(await frame.locator('#target-name').isVisible(), true); assert.equal(await frame.locator('#primary-result').textContent(), ''); }
         await choose(1,0,3); await frame.locator('#selection-open').tap(); await frame.locator('[data-reference="gauge"]').tap(); await frame.locator('#picker-done').tap(); await press('1');
-        assert.equal(await frame.locator('#primary-result').textContent(), '6894.757'); assert.match(await frame.locator('#result-reference').textContent(), /ゲージ圧/);
+        assert.equal(await frame.locator('#primary-result').textContent(), '≈6894.757'); assert.match(await frame.locator('#result-reference').textContent(), /ゲージ圧/);
         await page.locator('#settings-open').tap(); assert.match(await frame.locator('#settings').textContent(), /代替/);
         const settingBox = await frame.locator('#settings').boundingBox(); assert.ok(settingBox.y >= nav.y + nav.height);
         await frame.locator('#settings-close').tap();
@@ -133,7 +133,7 @@ const server = http.createServer((request, response) => {
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
       assert.ok(await page.locator('#calculator-panel .calculator-keys').evaluate(node => getComputedStyle(node).gridTemplateRows.startsWith('subgrid')));
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v10')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v11')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       const redirected = async () => {
@@ -160,7 +160,7 @@ const server = http.createServer((request, response) => {
         if (registration.active) return;
         await new Promise(resolve => { const worker = registration.installing || registration.waiting; worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); }); });
       });
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v34')));
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v35')));
       await context.setOffline(true);
       for (const entry of ['converter/', 'converter/index.html?legacy=1#old']) {
         await standalone.goto(`http://127.0.0.1:${server.address().port}/${entry}`); shared = await redirected();
