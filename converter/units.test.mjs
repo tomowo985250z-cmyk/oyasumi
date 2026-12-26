@@ -57,8 +57,8 @@ assert.equal(formatValue(-0), '0');
 assert.equal(formatValue(1e15), '1e+15');
 assert.equal(formatValue(1e-9), '1e−9');
 assert.equal(formatValue(-1e-24), '−1e−24');
-assert.equal(formatValue(1 / 3), '0.333333333333');
-assert.equal(formatValue(1.23456789012345), '1.23456789012');
+assert.equal(formatValue(1 / 3), '0.333333');
+assert.equal(formatValue(1.23456789012345), '1.23457');
 assert.equal(formatValue(1e100), '1e+100');
 assert.equal(formatValue(1e-100), '1e−100');
 for (const value of [Number.MIN_VALUE, 1e-100, 1e-24, -1e-24, -0.123456789012345, 123456789012345, Number.MAX_VALUE]) {
@@ -76,5 +76,10 @@ assert.throws(() => convert(Number.MAX_VALUE, 'length', 'm', 'mm'), RangeError);
 assert.throws(() => convert(1, 'length', 'in', 'kg'), RangeError);
 console.log(`PASS ${pairs} unit pairs; inverse conversions, aliases, inch fractions, zero denominator, tiny values, negative temperatures, invalid/overflow handling`);
 
-assert.equal(formatDetail(1 / 3), '≈0.333333333333333');
-assert.equal(formatDetail(1.23456789012345), '1.23456789012345');
+assert.equal(formatDetail(1 / 3), '≈0.333333333333');
+assert.equal(formatDetail(1.23456789012345), '≈1.23456789012');
+
+for (const value of [1.23, -0.00123, 100, 1e-24]) {
+  assert.ok(!formatValue(value).includes('≈'));
+  assert.ok(!/\.\d*0(?:e|$)/.test(formatValue(value)));
+}

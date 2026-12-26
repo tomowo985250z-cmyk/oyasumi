@@ -27,6 +27,86 @@ const server = http.createServer((request, response) => {
       await page.getByRole('button', { name: '1', exact: true }).click();
       await page.getByRole('button', { name: '2', exact: true }).click();
       assert.equal(await page.locator('.result-row').nth(1).locator('.number').textContent(), '1');
+      if (process.argv.includes('--taps')) {
+        const session = await context.newCDPSession(page);
+        const centers = {};
+        for (const button of await page.locator('[data-key]').all()) {
+          const box = await button.boundingBox();
+          centers[await button.getAttribute('data-key')] = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        }
+        const touch = (type, point) => session.send('Input.dispatchTouchEvent', { type, touchPoints: ['touchEnd', 'touchCancel'].includes(type) ? [] : [point] });
+        const tap = async key => { await touch('touchStart', centers[key]); await touch('touchEnd'); };
+        await tap('AC');
+        const sequence = '123456789123456';
+        for (const digit of sequence) await tap(digit);
+        await page.waitForTimeout(150);
+        assert.equal(numeric(await page.locator('#value').inputValue()), Number(sequence));
+        await tap('AC');
+        for (let i = 0; i < 12; i++) await tap('7');
+        assert.equal(numeric(await page.locator('#value').inputValue()), 777777777777);
+        await tap('Backspace'); await tap('sign');
+        assert.equal(numeric(await page.locator('#value').inputValue()), -77777777777);
+        await tap('AC'); await tap('.'); await tap('0'); await tap('5');
+        assert.equal(await page.locator('#value').inputValue(), '0.05');
+        await touch('touchStart', centers['9']); await touch('touchCancel');
+        assert.equal(await page.locator('#value').inputValue(), '0.05');
+        await touch('touchStart', centers['1']); await touch('touchMove', centers['9']); await touch('touchEnd');
+        assert.equal(await page.locator('#value').inputValue(), '0.05');
+        await page.locator('[data-key="6"]').click(); await page.keyboard.type('8');
+        assert.equal(await page.locator('#value').inputValue(), '0.0568');
+        assert.equal(await page.locator('#results-note').count(), 0);
+        assert.equal(await page.locator('#status').isVisible(), false);
+        const keypadBefore = await page.locator('.keypad').boundingBox();
+        for (const theme of ['light', 'dark']) {
+          await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+          await page.evaluate(() => new Promise(requestAnimationFrame));
+          const layout = await page.evaluate(() => ({
+            results: document.getElementById('results').getBoundingClientRect().height,
+            clipped: [...document.querySelectorAll('.number,.unit')].some(node => node.scrollWidth > node.clientWidth + 1),
+            overflow: document.documentElement.scrollWidth > innerWidth,
+            sizes: [...document.querySelectorAll('.number')].map(node => parseFloat(getComputedStyle(node).fontSize)),
+            bold: [...document.querySelectorAll('.number')].every(node => getComputedStyle(node).fontWeight === '700'),
+            overlap: [...document.querySelectorAll('.number')].some(node => node.previousElementSibling.getBoundingClientRect().bottom > node.getBoundingClientRect().top || node.getBoundingClientRect().bottom > node.parentElement.getBoundingClientRect().bottom),
+            heights: [...document.querySelectorAll('.keypad button')].map(node => node.getBoundingClientRect().height)
+          }));
+          assert.ok(layout.results > 200 && !layout.clipped && !layout.overflow);
+          assert.ok(layout.bold && !layout.overlap && layout.sizes[0] > layout.sizes[1] && layout.sizes[0] > 30);
+          assert.ok(layout.heights.every(value => value >= 60 && value <= 65));
+          await page.screenshot({ path: path.join(__dirname, `.verify-taps-${width}-${height}-${theme}.png`) });
+        }
+        assert.equal(await page.locator('.number').nth(1).textContent(), '0.00473333');
+        await page.locator('.result-row').nth(1).click();
+        assert.match(await page.locator('#detail').textContent(), /最大6桁.*最大12桁/s);
+        assert.equal(await page.locator('#detail-value').textContent(), '≈0.00473333333333');
+        assert.equal(await page.locator('#value').inputValue(), '0.0568');
+        await page.locator('#detail-close').click();
+        await page.locator('#category-open').click();
+        await page.locator('#category-wheel').evaluate(node => { node.scrollTop = 88; node.dispatchEvent(new Event('scroll')); });
+        await page.waitForFunction(() => !document.getElementById('picker-done').disabled);
+        await page.locator('#picker-done').click(); await page.locator('[data-mode="fraction"]').click();
+        for (const [part, digits] of [['whole', '1'], ['numerator', '3'], ['denominator', '16']]) {
+          const box = await page.locator(`[data-part="${part}"]`).boundingBox();
+          await touch('touchStart', { x: box.x + box.width / 2, y: box.y + box.height / 2 }); await touch('touchEnd');
+          assert.equal(await page.locator(`[data-part="${part}"]`).getAttribute('aria-pressed'), 'true');
+          for (const digit of digits) await tap(digit);
+        }
+        assert.equal(numeric(await page.locator('.number').first().textContent()), 1.1875);
+        assert.equal(numeric(await page.locator('.number').nth(3).textContent()), 30.1625);
+        const keypadAfter = await page.locator('.keypad').boundingBox();
+        assert.deepEqual(keypadAfter, keypadBefore);
+        await tap('AC');
+        assert.ok((await page.locator('.fraction-digit').allTextContents()).every(text => text === '―'));
+        assert.ok((await page.locator('.number').allTextContents()).every(text => text === '―'));
+        await page.locator('[data-mode="decimal"]').click();
+        await page.evaluate(() => {
+          const clipboardData = new DataTransfer(); clipboardData.setData('text', '0.00000000000001');
+          document.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }));
+        });
+        assert.ok((await page.locator('.number').allTextContents()).every(text => numeric(text) !== 0));
+        assert.deepEqual(errors, []);
+        console.log(`PASS ${width}x${height}: rapid/repeated native touch, no duplicates/misses, cancel/slide, mouse/keyboard, fraction selection, expanded results, fixed keypad, light/dark`);
+        await context.close(); continue;
+      }
       if (process.argv.includes('--details')) {
         const paste = text => page.evaluate(text => {
           const clipboardData = new DataTransfer(); clipboardData.setData('text', text);
@@ -47,12 +127,12 @@ const server = http.createServer((request, response) => {
             assert.ok(texts.every(text => !text.includes('≈')));
             if (Number(input)) assert.ok(texts.every(text => numeric(text) !== 0));
             const sizes = await page.locator('.number').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
-            assert.equal(new Set(sizes).size, 1);
+            assert.ok(sizes.every(size => parseFloat(size) >= 8));
             await page.locator('.result-row').nth(1).click();
             assert.equal(await page.locator('#detail-input').textContent(), before);
             assert.equal(await page.locator('#detail-source').textContent(), 'in-lb');
             assert.equal(await page.locator('#detail-unit').textContent(), 'ft-lb');
-            assert.ok(Math.abs(numeric(await page.locator('#detail-value').textContent()) - Number(input) / 12) <= Math.abs(Number(input)) * 1e-15);
+            assert.ok(Math.abs(numeric(await page.locator('#detail-value').textContent()) - Number(input) / 12) <= Math.abs(Number(input)) * 1e-12);
             assert.ok(await page.locator('#detail').evaluate(node => {
               const rect = node.getBoundingClientRect();
               return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight && node.scrollWidth <= node.clientWidth;
@@ -246,7 +326,7 @@ const server = http.createServer((request, response) => {
           const expected = [inches, inches / 12, inches * 1000, inches * 25.4, inches * 2.54, inches * 0.0254, inches * 25400];
           const values = await page.locator('.number').allTextContents();
           assert.equal(values.length, 7);
-          values.forEach((value, index) => assert.ok(Math.abs(numeric(value) - expected[index]) <= Math.abs(expected[index]) * 1e-11));
+          values.forEach((value, index) => assert.ok(Math.abs(numeric(value) - expected[index]) <= Math.abs(expected[index]) * 5e-6));
           assert.equal(await page.locator('.keypad').evaluate(node => node.getBoundingClientRect().top), keyTop);
         }
         const bounds = await page.locator('#fraction-inputs button, .fraction-digit, .keypad button').evaluateAll(nodes => nodes.map(node => {
@@ -400,7 +480,7 @@ const server = http.createServer((request, response) => {
           await page.locator('[data-key="AC"]').click(); await page.keyboard.type(input);
           const expected = await page.locator('.number').allTextContents();
           assert.ok(expected.every(value => Number.isFinite(numeric(value)) && (input === '0' ? value === '0' : numeric(value) > 0)));
-          if (input === '1') assert.equal(numeric(expected[3]), 6894.75729317);
+          if (input === '1') assert.equal(numeric(expected[3]), 6894.76);
           for (const [reference, label, unit] of [['unspecified', '基準未指定', 'psi'], ['gauge', 'ゲージ圧', 'psig'], ['absolute', '絶対圧', 'psia']]) {
             await page.locator(`[data-reference="${reference}"]`).click();
             assert.equal(await page.locator('#input-unit').textContent(), unit);
@@ -429,7 +509,7 @@ const server = http.createServer((request, response) => {
       assert.equal(await page.locator('#input-unit').textContent(), 'inH₂O');
       assert.match(await page.locator('#status').textContent(), /絶対圧/);
       await page.locator('[data-key="AC"]').click(); await page.keyboard.type('1');
-      assert.equal(await page.locator('.number').nth(3).textContent(), '249.0889');
+      assert.equal(await page.locator('.number').nth(3).textContent(), '249.089');
       await page.screenshot({ path: path.join(__dirname, `.verify-${width}-${height}.png`) });
       const scroll = await page.locator('#results').evaluate(node => { node.scrollTop = node.scrollHeight; return { top: node.scrollTop, height: node.scrollHeight, client: node.clientHeight }; });
       assert.ok(scroll.top > 0 && scroll.height > scroll.client);

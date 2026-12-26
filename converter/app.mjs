@@ -32,6 +32,10 @@ $('appearance').addEventListener('change', event => {
   applyAppearance(event.target.value);
   try { localStorage.setItem(appearanceKey, event.target.value); } catch { /* Storage is optional. */ }
 });
+let fitFrame = 0;
+function scheduleFit() {
+  if (!fitFrame) fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitNumbers(); });
+}
 function fitNumbers() {
   for (const element of [$('value'), ...document.querySelectorAll('.fraction-digit'), ...rows.map(row => row.number)]) {
     if (!element.getClientRects().length) continue;
@@ -48,14 +52,18 @@ function fitNumbers() {
       }
     } else {
       const label = element.previousElementSibling;
-      size = Math.min(size, Math.max(14, (element.parentElement.clientHeight - label.offsetHeight - 12) / 1.2));
+      if (element.classList.contains('number')) {
+        const style = getComputedStyle(element);
+        const context = document.createElement('canvas').getContext('2d');
+        context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
+        const width = context.measureText(element.textContent).width;
+        size = Math.max(8, Math.min((element.parentElement.clientHeight - label.offsetHeight - 10) / 1.1, width ? (available - 2) * 100 / width : 100));
+      } else size = Math.min(size, Math.max(14, (element.parentElement.clientHeight - label.offsetHeight - 12) / 1.2));
       element.style.fontSize = `${size}px`;
       const minimum = element.classList.contains('fraction-digit') ? 6 : 8;
       while (element.scrollWidth > available && size > minimum) element.style.fontSize = `${--size}px`;
     }
   }
-  const sizes = rows.map(row => parseFloat(row.number.style.fontSize)).filter(Number.isFinite);
-  if (sizes.length) for (const row of rows) row.number.style.fontSize = `${Math.min(...sizes)}px`;
 }
 function render() {
   $('value').value = formatInput(raw);
@@ -91,8 +99,8 @@ function render() {
     catch { row.number.textContent = '範囲外'; error = true; }
     row.element.disabled = row.result === null;
   }
-  $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : category.id === 'pressure' ? `結果の圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）` : active && value === null ? '欄を選び、整数部・分子・分母を入力' : value === null ? '数値を入力してください' : '最大12桁の有効数字';
-  fitNumbers();
+  $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : category.id === 'pressure' ? `結果の圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）` : active && value === null ? '欄を選び、整数部・分子・分母を入力' : '';
+  scheduleFit();
 }
 function rebuild() {
   $('category-name').textContent = category.name;
@@ -139,10 +147,29 @@ function key(key) {
   else if (/^\d$/.test(key) && raw.replace(/[-.]/g, '').length < 15) raw = raw === '0' ? key : raw === '-0' ? '-' + key : raw + key;
   render();
 }
-document.querySelector('.keypad').addEventListener('click', event => {
-  const button = event.target.closest('[data-key]');
-  if (button) key(button.dataset.key);
-});
+function bindTap(container, selector, action) {
+  const handled = new WeakSet();
+  container.addEventListener('pointerdown', event => {
+    const button = event.target.closest(selector);
+    if (button) handled.delete(button);
+  });
+  container.addEventListener('pointerup', event => {
+    if (!['touch', 'pen'].includes(event.pointerType)) return;
+    const button = event.target.closest(selector);
+    if (!button) return;
+    // Handle the release immediately and consume its following compatibility click.
+    handled.add(button);
+    event.preventDefault();
+    if (!button.disabled && document.elementFromPoint(event.clientX, event.clientY)?.closest(selector) === button) action(button);
+  });
+  container.addEventListener('click', event => {
+    const button = event.target.closest(selector);
+    if (!button || button.disabled) return;
+    if (event.detail !== 0 && handled.has(button)) { handled.delete(button); return; }
+    action(button);
+  });
+}
+bindTap(document.querySelector('.keypad'), '[data-key]', button => key(button.dataset.key));
 $('inch-mode').addEventListener('click', event => {
   const button = event.target.closest('[data-mode]');
   if (button) {
@@ -155,9 +182,9 @@ $('pressure-reference').addEventListener('click', event => {
   const button = event.target.closest('[data-reference]');
   if (button) { pressureReference = button.dataset.reference; render(); }
 });
-$('fraction-inputs').addEventListener('click', event => {
-  const button = event.target.closest('[data-part]');
-  if (button) { fractionPart = button.dataset.part; render(); }
+bindTap($('fraction-inputs'), '[data-part]', button => {
+  fractionPart = button.dataset.part;
+  for (const part of document.querySelectorAll('[data-part]')) part.setAttribute('aria-pressed', String(part === button));
 });
 document.addEventListener('keydown', event => {
   if ($('picker').open || $('settings').open || $('detail').open || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -298,7 +325,7 @@ $('detail').addEventListener('click', event => {
   const rect = $('detail').getBoundingClientRect();
   if (event.target === $('detail') && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) $('detail').close();
 });
-new ResizeObserver(fitNumbers).observe($('results'));
-document.fonts.ready.then(fitNumbers);
+new ResizeObserver(scheduleFit).observe($('results'));
+document.fonts.ready.then(scheduleFit);
 rebuild();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
