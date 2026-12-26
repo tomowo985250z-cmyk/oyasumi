@@ -18,10 +18,11 @@
 <body>
 <main>
   <header><h1>整備 単位換算</h1><button id="settings-open" aria-label="設定を開く">設定</button></header>
-  <button id="result-open" class="result-panel" aria-label="全単位の換算結果を表示" aria-haspopup="dialog" data-confirmed="false"><span id="target-name"></span><output id="primary-result" class="number" aria-live="polite"></output><span id="result-reference" hidden></span><span id="status" role="status"></span></button>
+  <button id="result-open" class="result-panel" aria-label="全単位の換算結果を表示" aria-haspopup="dialog" data-confirmed="false"><span class="result-caption">変換結果</span><span class="measurement" id="primary-measurement" hidden><output id="primary-result" class="number" aria-live="polite"></output> <span id="target-name" class="measurement-unit"></span></span><span id="result-reference" hidden></span><span id="status" role="status"></span></button>
   <div class="keypad" aria-label="数値キー">
   <section class="input-panel" aria-label="入力値">
-    <button id="selection-open" aria-label="カテゴリー・変換元・変換先を選択" aria-haspopup="dialog"><span class="selection-title"><span id="category-name">トルク</span><span id="input-kind">小数入力</span><span class="arrow" aria-hidden="true">⌄</span></span><span class="selected-units"><span id="unit-name" aria-label="変換元">in-lb</span><span aria-hidden="true">→</span><span id="destination-name" aria-label="変換先">ft-lb</span></span></button>
+    <button id="selection-open" aria-label="カテゴリー・変換元・変換先を選択" aria-haspopup="dialog"><span class="selection-title"><span id="category-name">トルク</span><span class="arrow" aria-hidden="true">⌄</span></span></button>
+    <div id="editing-input">
     <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="―" autocomplete="off">
     <div id="fraction-inputs" hidden aria-label="インチの分数入力">
       <span id="fraction-sign" hidden aria-label="マイナス">−</span>
@@ -30,6 +31,9 @@
       <span class="fraction-slash" aria-hidden="true">/</span>
       <button id="fraction-denominator" data-part="denominator" aria-label="分母" aria-describedby="denominator-value" aria-pressed="false"><small>分母</small><span id="denominator-value" class="fraction-digit">―</span></button>
     </div>
+    <span id="source-unit" class="measurement-unit" hidden></span>
+    </div>
+    <div id="confirmed-input" class="measurement" hidden><span id="confirmed-value" class="number"></span> <span id="confirmed-unit" class="measurement-unit"></span></div>
   </section>
     <div class="number-keys">
       <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
@@ -47,16 +51,23 @@
   <button id="picker-done" class="primary">完了</button>
 </dialog>
 <dialog id="all-results" aria-labelledby="all-results-title">
-  <h2 id="all-results-title">換算結果一覧</h2>
+  <div class="list-heading"><h2 id="all-results-title">換算結果一覧</h2><button id="precision-open" aria-label="桁数と丸め表示について" aria-haspopup="dialog">ⓘ</button></div>
   <p id="list-reference" hidden></p>
   <section id="results" aria-label="全単位の換算結果" aria-live="polite" aria-atomic="true"></section>
   <button id="all-results-close" class="primary">閉じる</button>
 </dialog>
 <dialog id="detail" aria-labelledby="detail-title">
   <h2 id="detail-title">換算の詳細</h2>
-  <dl><dt>入力値</dt><dd id="detail-input"></dd><dt>入力単位</dt><dd id="detail-source"></dd><dt>高精度換算値</dt><dd id="detail-value"></dd><dt>換算先単位</dt><dd id="detail-unit"></dd></dl>
+  <dl><dt>入力値</dt><dd class="measurement"><span id="detail-input" class="number"></span> <span id="detail-source" class="measurement-unit"></span></dd><dt>換算結果</dt><dd class="measurement"><span id="detail-value" class="number"></span> <span id="detail-unit" class="measurement-unit"></span></dd></dl>
   <p id="detail-reference" hidden></p>
   <button id="detail-close" class="primary">閉じる</button>
+</dialog>
+<dialog id="precision-info" aria-labelledby="precision-title">
+  <h2 id="precision-title">桁数と丸め表示</h2>
+  <p>通常の換算結果と一覧は小数点以下最大3桁に四捨五入し、不要な末尾の0と小数点は省略します。非ゼロの微小値が0になる場合だけ、非ゼロと分かる桁まで表示します。</p>
+  <p>詳細は有効数字12桁で表示します。入力値と内部の計算値は丸めません。</p>
+  <p>詳細の「≈」は内部の計算値を丸めて表示していることを示します。非常に小さい値・長い値は指数表記を用います。</p>
+  <button id="precision-close" class="primary">閉じる</button>
 </dialog>
 <dialog id="settings" aria-labelledby="settings-title">
   <h2 id="settings-title">設定</h2>
