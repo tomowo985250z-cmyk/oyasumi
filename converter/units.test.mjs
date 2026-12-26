@@ -76,15 +76,19 @@ assert.throws(() => convert(Number.MAX_VALUE, 'length', 'm', 'mm'), RangeError);
 assert.throws(() => convert(1, 'length', 'in', 'kg'), RangeError);
 console.log(`PASS ${pairs} unit pairs; inverse conversions, aliases, inch fractions, zero denominator, tiny values, negative temperatures, invalid/overflow handling`);
 
-assert.equal(formatDetail(1 / 3), '≈0.333333333333');
-assert.equal(formatDetail(1.23456789012345), '≈1.23456789012');
+assert.equal(formatDetail(1 / 3), '≈0.33333333');
+assert.equal(formatDetail(1.23456789012345), '≈1.2345679');
+assert.equal(formatDetail(-0.123456789), '≈−0.12345679');
+assert.equal(formatDetail(123456789.123), '≈123,456,790');
+assert.equal(formatDetail(0.009525), '0.009525');
+assert.equal(formatDetail(-0), '0');
 
 for (const value of [1.23, -0.00123, 100, 1e-24]) {
   assert.ok(!formatValue(value).includes('≈'));
   assert.ok(!/\.\d*0(?:e|$)/.test(formatValue(value)));
 }
 for (const [value, display] of [[1.2344, '≈1.234'], [1.2345, '≈1.235'], [-1.2344, '≈−1.234'], [-1.2345, '≈−1.235'], [999.9995, '≈1000'], [0.0004999, '0.0004999'], [0.0005, '0.0005'], [-0.0005, '−0.0005'], [-0.0004, '−0.0004'], [1234567.8912, '表示範囲外'], [4.7625, '≈4.763'], [0.375, '0.375']]) assert.equal(formatValue(value), display);
-console.log('PASS three-decimal rounding, half boundaries, tiny nonzero values, negative values; detail precision unchanged');
+console.log('PASS three-decimal rounding, half boundaries, tiny nonzero values, negative values; eight-digit detail precision');
 for (const [fraction, display] of [['3/16', '≈4.763'], ['7/16', '≈11.113'], ['-3/16', '≈−4.763']]) {
   const value = convert(parseFraction(fraction), 'length', 'in', 'mm');
   assert.equal(formatValue(value), display);
@@ -112,7 +116,7 @@ for (const category of categories) for (const unit of category.units) {
 }
 assert.equal(formatValue(convert(parseFraction('3/16'), 'length', 'in', 'm')), '≈0.004763');
 assert.equal(formatValue(convert(parseFraction('-3/16'), 'length', 'in', 'm')), '≈−0.004763');
-console.log('PASS all-category small-value four-significant-digit rounding, signs, zero, subnormals, half/carry boundaries, fractions and unchanged detail precision');
+console.log('PASS all-category small-value four-significant-digit rounding, signs, zero, subnormals, half/carry boundaries, fractions and eight-digit detail precision');
 
 assert.equal(formatValue(convert(parseFraction('3/8'), 'length', 'in', 'm')), '0.009525');
 assert.equal(formatValue(convert(parseFraction('-3/8'), 'length', 'in', 'm')), '−0.009525');

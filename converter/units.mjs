@@ -66,12 +66,12 @@ export function formatValue(value) {
   const approximate = Math.abs(Number(text) - value) > Number.EPSILON * Math.max(Math.abs(value), Math.abs(Number(text))) * 2;
   return (approximate ? '≈' : '') + text.replace(/-/g, '−');
 }
-const detailFormatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12, useGrouping: true });
+const detailFormatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 8, useGrouping: true });
 export function formatDetail(value) {
   if (Object.is(value, -0)) value = 0;
   let text = detailFormatter.format(value);
   // Prefer ordinary decimals; use scientific notation only for very long values.
-  if (text.length > 28) text = value.toExponential(11).replace(/\.?0+e/, 'e');
+  if (text.length > 28) text = value.toExponential(7).replace(/\.?0+e/, 'e');
   const rounded = Number(text.replace(/,/g, '')) !== value;
   return (rounded ? '≈' : '') + text.replace(/-/g, '−');
 }

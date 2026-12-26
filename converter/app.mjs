@@ -99,7 +99,7 @@ function fitNumbers() {
   context.font = `${pendingStyle.fontWeight} ${pendingStyle.fontSize} ${pendingStyle.fontFamily}`;
   const pendingWidth = context.measureText($('result-placeholder').textContent).width;
   for (const element of document.querySelectorAll('.measurement')) {
-    if (!element.getClientRects().length || element.closest('#results')) continue;
+    if (!element.getClientRects().length || element.closest('#results') || element.closest('#detail')) continue;
     const number = element.querySelector('.number'), unit = element.querySelector('.measurement-unit');
     const style = getComputedStyle(number), parentStyle = getComputedStyle(element.parentElement);
     context.font = `700 100px ${style.fontFamily}`;
@@ -128,6 +128,27 @@ function fitNumbers() {
       else low = size;
     }
     applySize(element, low, fixedUnitSize);
+  }
+  const details = [...document.querySelectorAll('#detail .measurement')].filter(element => element.getClientRects().length);
+  if (details.length) {
+    const measurements = details.map(element => {
+      const style = getComputedStyle(element);
+      return { element, number: element.querySelector('.number'), unit: element.querySelector('.measurement-unit'),
+        width: element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+        height: element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) };
+    });
+    const unitSize = Math.floor(Math.min(...measurements.map(item => Math.min((item.width - 5) / widestUnit(item.unit), item.height * .4 / 1.1))) * 100) / 100;
+    for (const item of measurements) {
+      item.unit.style.fontSize = `${unitSize}px`;
+      let low = 4, high = Math.min(64, (item.height - item.unit.getBoundingClientRect().height - 8) / 1.1);
+      for (let i = 0; i < 16; i++) {
+        const size = (low + high) / 2;
+        item.number.style.fontSize = `${size}px`;
+        if (item.number.getBoundingClientRect().width > item.width - 4) high = size;
+        else low = size;
+      }
+      item.number.style.fontSize = `${low}px`;
+    }
   }
   const visible = rows.filter(row => row.number.getClientRects().length);
   if (visible.length) {

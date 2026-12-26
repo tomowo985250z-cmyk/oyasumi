@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
       await page.goto(process.env.OYASUMI_TEST_URL || `http://127.0.0.1:${server.address().port}/maintenance/#converter`);
       await page.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state: 'attached' });
       const frame = page.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
-      const unitSizes = new Set(), primaryUnitSizes = new Set(), numberSizes = new Set();
+      const unitSizes = new Set(), primaryUnitSizes = new Set(), detailUnitSizes = new Set(), numberSizes = new Set();
       const primary = async () => {
         await settle();
         const data = await frame.locator('#primary-measurement').evaluate(node => {
@@ -53,6 +53,7 @@ const server = http.createServer((req, res) => {
           const pairs = [[category.units.at(-1), category.units[Math.floor(category.units.length / 2) - 1]], [category.units[0], category.units.at(-1)]];
           const longest = category.units.reduce((a, b) => a.label.length > b.label.length ? a : b);
           if (longest !== category.units[0] && !pairs.some(pair => pair[0] === category.units[0] && pair[1] === longest)) pairs.push([category.units[0], longest]);
+          if (process.env.DETAIL_ONLY) { pairs.splice(0, pairs.length, [category.units[0] === longest ? category.units[1] : category.units[0], longest]); }
           if (category.id === 'length') pairs.push([category.units[0], category.units[0]]);
           for (const [source, target] of pairs) {
             const same = source === target;
@@ -89,13 +90,27 @@ const server = http.createServer((req, res) => {
               assert.equal(left[1], right[1]); assert.ok(left[0] < right[0]);
               await click('.result-row:nth-child(2)');
               assert.equal(await frame.locator('#detail-value').textContent(), formatDetail(convert(value, category.id, source.id, expected[1].id)));
+              await settle();
+              const detail = await frame.locator('#detail').evaluate(dialog => {
+                const arrow = dialog.querySelector('.detail-arrow').getBoundingClientRect(), blocks = [...dialog.querySelectorAll('.measurement')], close = dialog.querySelector('#detail-close').getBoundingClientRect(), result = blocks[1], style = getComputedStyle(result);
+                return { units: blocks.map(block => parseFloat(getComputedStyle(block.querySelector('.measurement-unit')).fontSize)),
+                  fits: blocks.every(block => { const box = block.getBoundingClientRect(), number = block.querySelector('.number'), unit = block.querySelector('.measurement-unit'), n = number.getBoundingClientRect(), u = unit.getBoundingClientRect(); return n.bottom + 5 <= u.top && n.left >= box.left && n.right <= box.right && u.left >= box.left && u.right <= box.right && n.top >= box.top && u.bottom <= box.bottom && Math.abs(n.x + n.width / 2 - u.x - u.width / 2) < .2 && number.scrollWidth <= number.clientWidth + 1 && unit.scrollWidth <= unit.clientWidth + 1; }),
+                  arrow: arrow.width >= 120 && arrow.height >= 44 && blocks[0].getBoundingClientRect().bottom <= arrow.top && arrow.bottom <= blocks[1].getBoundingClientRect().top,
+                  visible: dialog.getBoundingClientRect().top >= 0 && close.bottom <= innerHeight && dialog.scrollHeight <= dialog.clientHeight + 1,
+                  outline: { width: style.outlineWidth, offset: style.outlineOffset, color: style.outlineColor }, color: getComputedStyle(result.querySelector('.number')).color };
+              });
+              assert.ok(detail.fits && detail.arrow && detail.visible, JSON.stringify(detail));
+              for (const size of detail.units) detailUnitSizes.add(size);
+              assert.equal(detailUnitSizes.size, 1, 'Upper/lower detail units must have the same fixed size for all values and categories');
+              assert.deepEqual(detail.outline, reference); assert.equal(detail.color, reference.color);
+              if (process.env.DETAIL_ONLY && (category.id === 'volume' || same) && input !== '0') await page.screenshot({ path: path.join(__dirname, `.verify-detail-${width}-${theme}-${category.id}-${same ? 'fraction' : input.length > 8 ? 'long' : 'short'}.png`) });
               await click('#detail-close');
               if (category.id === 'length' && source === category.units[0] && target === category.units.at(-1) && input === '-0.009525') await page.screenshot({ path: path.join(__dirname, `.verify-list-order-${width}-${theme}.png`) });
               await frame.locator('#all-results-close').tap();
             }
           }
         }
-        console.log(`PASS WebKit ${width}x${height} ${theme}: fixed main/list units ${[...primaryUnitSizes][0]}/${[...unitSizes][0]}px, all categories/input lengths, no clipping/overlap, one 2px green target outline without size changes, preserved ordering/fractions/rounding/details`);
+        console.log(`PASS WebKit ${width}x${height} ${theme}: stacked input/arrow/result, fixed detail units ${[...detailUnitSizes][0]}px, green result, 8-digit precision, no clipping/overlap; normal/list units and input/conversion behavior preserved`);
       }
       assert.ok(numberSizes.size > 1, 'Numbers must still adapt to the displayed digits');
       assert.deepEqual(errors, []); await context.close();

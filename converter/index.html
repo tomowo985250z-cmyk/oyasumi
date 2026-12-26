@@ -64,14 +64,16 @@
 </dialog>
 <dialog id="detail" aria-labelledby="detail-title">
   <h2 id="detail-title">換算の詳細</h2>
-  <dl><dt>入力値</dt><dd class="measurement"><span id="detail-input" class="number"></span> <span id="detail-source" class="measurement-unit"></span></dd><dt>換算結果</dt><dd class="measurement"><span id="detail-value" class="number"></span> <span id="detail-unit" class="measurement-unit"></span></dd></dl>
+  <dl><dt>入力値</dt><dd class="measurement"><span id="detail-input" class="number"></span><span id="detail-source" class="measurement-unit"></span></dd></dl>
+  <svg class="detail-arrow" viewBox="0 0 160 52" aria-hidden="true"><path fill="currentColor" d="M58 2H102V24H145L80 50L15 24H58Z"/></svg>
+  <dl><dt>換算結果</dt><dd class="measurement detail-result"><span id="detail-value" class="number"></span><span id="detail-unit" class="measurement-unit"></span></dd></dl>
   <p id="detail-reference" hidden></p>
   <button id="detail-close" class="primary">閉じる</button>
 </dialog>
 <dialog id="precision-info" aria-labelledby="precision-title">
   <h2 id="precision-title">桁数と丸め表示</h2>
   <p>通常の換算結果と一覧は、絶対値1以上では小数点以下最大3桁、0より大きく1未満では有効数字4桁に四捨五入します。不要な末尾の0と小数点は省略し、非ゼロの微小値を0とは表示しません。</p>
-  <p>詳細は有効数字12桁で表示します。入力値と内部の計算値は丸めません。</p>
+  <p>詳細の換算結果は有効数字最大8桁で表示します。入力値と内部の計算値は丸めません。</p>
   <p>「≈」は内部の計算値を丸めて表示していることを示します。非常に小さい値・長い値は指数表記を用います。</p>
   <button id="precision-close" class="primary">閉じる</button>
 </dialog>

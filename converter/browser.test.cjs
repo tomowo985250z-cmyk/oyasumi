@@ -215,7 +215,7 @@ const server = http.createServer((request, response) => {
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
-        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v37')));
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v38')));
         assert.deepEqual(errors, []);
         console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
         await context.close(); continue;
@@ -352,7 +352,7 @@ const server = http.createServer((request, response) => {
         await state('≈0.04167', true, false);
         await page.locator('#result-open').tap(); await frame();
         await page.locator('#precision-open').tap();
-        assert.match(await page.locator('#precision-info').textContent(), /小数点以下最大3桁.*有効数字12桁.*≈/s);
+        assert.match(await page.locator('#precision-info').textContent(), /小数点以下最大3桁.*有効数字最大8桁.*≈/s);
         await page.locator('#precision-close').tap();
         assert.equal(await page.locator('.result-row').count(), 7);
         const list = await page.locator('.number').evaluateAll(nodes => {
@@ -361,10 +361,10 @@ const server = http.createServer((request, response) => {
         });
         assert.equal(new Set(list.sizes).size, 1); assert.ok(list.fits);
         await page.locator('.result-row').nth(1).tap();
-        assert.equal(await page.locator('#detail-value').textContent(), '≈0.0416666666667');
+        assert.equal(await page.locator('#detail-value').textContent(), '≈0.041666667');
         assert.ok(await page.locator('#detail').evaluate(node => [...node.querySelectorAll('.measurement')].every(row => {
           const number = row.querySelector('.number').getBoundingClientRect(), unit = row.querySelector('.measurement-unit').getBoundingClientRect();
-          return number.right <= unit.left && row.scrollWidth <= row.clientWidth + 1;
+          return number.bottom + 5 <= unit.top && row.scrollWidth <= row.clientWidth + 1;
         })));
         await page.keyboard.type('9'); await paste('7');
         assert.equal(await page.locator('#value').inputValue(), '0.5');
@@ -393,7 +393,7 @@ const server = http.createServer((request, response) => {
         await page.locator('#result-open').tap();
         assert.match(await page.locator('#list-reference').textContent(), /絶対圧/);
         await page.locator('.result-row').nth(1).tap();
-        assert.equal(await page.locator('#detail-value').textContent(), '≈6,894.75729317');
+        assert.equal(await page.locator('#detail-value').textContent(), '≈6,894.7573');
         assert.equal(await page.locator('#detail-source').textContent(), 'psia');
         assert.match(await page.locator('#detail-reference').textContent(), /絶対圧.*大気圧補正なし/);
         await page.locator('#detail-close').tap(); await page.locator('#all-results-close').tap();
@@ -456,7 +456,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('≈0.08333', false, true); await press('='); await state('≈0.08333', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v37')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v38')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();
