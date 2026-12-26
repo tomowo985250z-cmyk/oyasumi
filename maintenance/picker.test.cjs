@@ -104,7 +104,7 @@ const server = http.createServer((request,response) => {
           const size=parseFloat(getComputedStyle(number).fontSize),unitSize=parseFloat(getComputedStyle(unit).fontSize),base=Math.max(10,size*.38);
           return {size,unitSize,base,fits:n.left>=card.left+5&&n.right<=card.right-5&&u.left>=card.left+5&&u.right<=card.right-5&&u.top>=n.bottom+3&&u.bottom<=card.bottom-3,centered:Math.abs(n.x+n.width/2-card.x-card.width/2)<.15&&Math.abs(u.x+u.width/2-card.x-card.width/2)<.15};
         }));
-        assert.ok(cards.every(card=>card.fits&&card.centered&&card.unitSize>=card.base-.01&&card.unitSize<=card.base*1.2+.01),`${category.id}: ${JSON.stringify(cards)}`);assert.equal(new Set(cards.map(card=>card.size)).size,1);
+        assert.ok(cards.every(card=>card.fits&&card.centered&&card.unitSize>0),`${category.id}: ${JSON.stringify(cards)}`);assert.equal(new Set(cards.map(card=>card.size)).size,1);
         if(category.id==='torque')await page.screenshot({path:path.join(__dirname,`.verify-picker-list-${width}-${theme}.png`)});
         await click('#all-results-close');
       }

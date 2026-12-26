@@ -13,6 +13,7 @@ let fractionNegative = false;
 const fraction = { whole: '', numerator: '', denominator: '' };
 let pressureReference = 'unspecified';
 const pressureReferences = { unspecified: '基準未指定', gauge: 'ゲージ圧', absolute: '絶対圧' };
+const allUnitLabels = [...categories.flatMap(item => item.units.map(unit => unit.label)), 'psig', 'psia'];
 const fractionActive = () => category.id === 'length' && source === 'in' && fractionMode;
 const sameUnitAllowed = (item, from, mode) => item.id === 'length' && from === 'in' && mode;
 const selectionValid = () => source && target && (source !== target || sameUnitAllowed(category, source, fractionMode));
@@ -43,11 +44,17 @@ $('appearance').addEventListener('change', event => {
   try { localStorage.setItem(appearanceKey, event.target.value); } catch { /* Storage is optional. */ }
 });
 let fitFrame = 0;
+let listScrollbarWidth;
 function scheduleFit() {
   if (!fitFrame) fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitNumbers(); });
 }
 function fitNumbers() {
   const context = document.createElement('canvas').getContext('2d');
+  const widestUnit = element => {
+    const style = getComputedStyle(element);
+    context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
+    return Math.max(...allUnitLabels.map(label => context.measureText(label).width)) / 100;
+  };
   const sourceUnit = $('source-unit');
   context.font = `700 100px ${getComputedStyle(sourceUnit).fontFamily}`;
   const unitWidth = context.measureText(sourceUnit.textContent).width;
@@ -81,13 +88,16 @@ function fitNumbers() {
       }
     }
   }
-  const applySize = (element, size) => {
+  const applySize = (element, size, fixedUnitSize) => {
     element.querySelector('.number').style.fontSize = `${size}px`;
-    element.querySelector('.measurement-unit').style.fontSize = `${Math.max(10, size * .38)}px`;
+    element.querySelector('.measurement-unit').style.fontSize = `${fixedUnitSize ?? Math.max(10, size * .38)}px`;
   };
   const pendingLabel = document.createRange();
   pendingLabel.selectNodeContents($('result-placeholder'));
   const pendingRight = pendingLabel.getBoundingClientRect().right + 6;
+  const pendingStyle = getComputedStyle($('result-placeholder'));
+  context.font = `${pendingStyle.fontWeight} ${pendingStyle.fontSize} ${pendingStyle.fontFamily}`;
+  const pendingWidth = context.measureText($('result-placeholder').textContent).width;
   for (const element of document.querySelectorAll('.measurement')) {
     if (!element.getClientRects().length || element.closest('#results')) continue;
     const number = element.querySelector('.number'), unit = element.querySelector('.measurement-unit');
@@ -101,6 +111,8 @@ function fitNumbers() {
       height = element.parentElement.clientHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom);
       for (const sibling of element.parentElement.children) if (sibling !== element && getComputedStyle(sibling).position !== 'absolute') height -= sibling.offsetHeight;
     }
+    const fixedUnitSize = element.id === 'primary-measurement'
+      ? Math.floor(Math.min(((element.clientWidth - pendingWidth) / 2 - 8) / widestUnit(unit), (height - ($('result-reference').hidden ? 16 : 0)) / 1.1) * 100) / 100 : undefined;
     let low = 4, high = Math.max(low, (height - 2) / 1.1);
     if (element.id === 'primary-measurement') {
       number.style.fontSize = '';
@@ -108,14 +120,14 @@ function fitNumbers() {
     }
     for (let i = 0; i < 16; i++) {
       const size = (low + high) / 2;
-      if (measureRendered) applySize(element, size);
+      if (measureRendered) applySize(element, size, fixedUnitSize);
       const width = measureRendered ? number.getBoundingClientRect().width + unit.getBoundingClientRect().width
         : numberWidth * size + unitWidth * Math.max(10, size * .38);
       const pendingOverlap = element.id === 'primary-measurement' && !number.textContent && unit.getBoundingClientRect().left < pendingRight;
       if (pendingOverlap || width + 6 > element.clientWidth - 2 || (measureRendered && number.getBoundingClientRect().height > height + (element.id === 'primary-measurement' ? 1 : -2))) high = size;
       else low = size;
     }
-    applySize(element, low);
+    applySize(element, low, fixedUnitSize);
   }
   const visible = rows.filter(row => row.number.getClientRects().length);
   if (visible.length) {
@@ -127,24 +139,31 @@ function fitNumbers() {
       const height = row.element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
       return { element, number: row.number, unit: element.querySelector('.measurement-unit'), height };
     });
-    // Measure rendered glyphs, including font fallback, and retain a shared size.
-    let low = 4, high = Math.min(64, ...measurements.map(item => (item.height - 6) / 1.518));
+    // One unit size for every category; reserve the narrowest card's width.
+    if (listScrollbarWidth === undefined) {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;visibility:hidden;width:100px;height:100px;overflow:scroll';
+      document.body.append(probe);
+      listScrollbarWidth = probe.offsetWidth - probe.clientWidth;
+      probe.remove();
+    }
+    const rowStyle = getComputedStyle(visible[0].element);
+    const cardWidth = (grid.getBoundingClientRect().width - listScrollbarWidth - parseFloat(getComputedStyle(grid).columnGap)) / 2;
+    const width = Math.floor(cardWidth - parseFloat(rowStyle.paddingLeft) - parseFloat(rowStyle.paddingRight) - parseFloat(rowStyle.borderLeftWidth) - parseFloat(rowStyle.borderRightWidth)) - 5;
+    const widest = widestUnit(measurements[0].unit);
+    const minHeight = parseFloat(rowStyle.minHeight) - parseFloat(rowStyle.paddingTop) - parseFloat(rowStyle.paddingBottom) - parseFloat(rowStyle.borderTopWidth) - parseFloat(rowStyle.borderBottomWidth);
+    const unitSize = Math.floor(Math.min(width / widest, (minHeight - 4 * 1.1 - 6) / 1.1) * 100) / 100;
+    for (const item of measurements) item.unit.style.fontSize = `${unitSize}px`;
+    // Only numbers respond to the displayed digits and available cell height.
+    let low = 4, high = Math.min(64, ...measurements.map(item => (item.height - item.unit.getBoundingClientRect().height - 6) / 1.1));
     for (let i = 0; i < 16; i++) {
       const size = (low + high) / 2;
-      for (const item of measurements) applySize(item.element, size);
-      const fits = measurements.every(item => Math.max(item.number.getBoundingClientRect().width, item.unit.getBoundingClientRect().width) <= item.element.clientWidth - 5 && item.element.getBoundingClientRect().height <= item.height - 2);
+      for (const item of measurements) item.number.style.fontSize = `${size}px`;
+      const fits = measurements.every(item => item.number.getBoundingClientRect().width <= item.element.clientWidth - 5 && item.element.getBoundingClientRect().height <= item.height - 2);
       if (fits) low = size;
       else high = size;
     }
-    for (const item of measurements) applySize(item.element, low);
-    // Enlarge only list units; preserve the existing shared numeric size.
-    const unitSize = Math.max(10, low * .38) * 1.5;
-    for (const item of measurements) item.unit.style.fontSize = `${unitSize}px`;
-    const unitScale = Math.min(1, ...measurements.map(item => Math.min(
-      (item.element.clientWidth - 5) / item.unit.getBoundingClientRect().width,
-      (item.height - item.number.getBoundingClientRect().height - 6) / item.unit.getBoundingClientRect().height
-    )));
-    for (const item of measurements) item.unit.style.fontSize = `${Math.max(unitSize / 1.5, unitSize * unitScale)}px`;
+    for (const item of measurements) item.number.style.fontSize = `${low}px`;
   }
 }
 function render() {
@@ -186,6 +205,7 @@ function render() {
   for (const row of rows) {
     row.number.parentElement.querySelector('.measurement-unit').textContent = unitLabel(row.id);
     row.element.classList.toggle('source', row.id === source);
+    row.element.classList.toggle('target', row.id === target && !!selectionValid());
     row.result = null;
     try {
       row.result = value === null ? null : convert(value, category.id, source, row.id);
