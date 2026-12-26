@@ -8,6 +8,6 @@
 
 psiはホイール・結果とも一項目に統合。圧力カテゴリーだけで「基準未指定／ゲージ圧／絶対圧」を切替可能（初期値は未指定）。psi入力は選択基準に応じpsi／psig／psiaと表示し、全結果の基準を固定表示します。基準切替で数値は変更せず、大気圧の加減算やゲージ圧・絶対圧の相互換算は行いません。同値のcN·m / N·cm、mL / cc / cm³、hPa / mbarはホイール・結果とも一項目にまとめます。`browser.test.cjs --pressure`で切替・表示・数値維持を検証します。
 
-参考：[NIST SP 811 Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)。JavaScript倍精度で計算し、表示時のみ最大12桁の有効数字へ丸めます。正式な測定器・承認済み整備マニュアルの代替ではありません。
+参考：[NIST SP 811 Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)。JavaScript倍精度で計算します。正式な測定器・承認済み整備マニュアルの代替ではありません。
 
 `node converter/units.test.mjs` で全組合せ・逆換算・温度・範囲外を検証します。`browser.test.cjs` はこの作業環境に既存のPlaywright/Edgeを使用し、375/390px・両外観・ホイール・オフラインを検証します（アプリへの依存追加なし）。

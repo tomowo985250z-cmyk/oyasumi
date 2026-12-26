@@ -2,6 +2,8 @@ import { categories, convert, parseValue, parseFraction, formatInput, formatValu
 const $ = id => document.getElementById(id);
 let category = categories[0];
 let source = category.units[0].id;
+let target = category.units[1].id;
+let confirmed = false;
 let raw = '';
 let rows = [];
 let fractionMode = false;
@@ -12,6 +14,7 @@ let pressureReference = 'unspecified';
 const pressureReferences = { unspecified: '基準未指定', gauge: 'ゲージ圧', absolute: '絶対圧' };
 const fractionActive = () => category.id === 'length' && source === 'in' && fractionMode;
 function resetInputs() {
+  confirmed = false;
   raw = '';
   Object.keys(fraction).forEach(part => { fraction[part] = ''; });
   fractionNegative = false;
@@ -37,16 +40,19 @@ function scheduleFit() {
   if (!fitFrame) fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitNumbers(); });
 }
 function fitNumbers() {
-  const selectedUnit = $('unit-name');
-  selectedUnit.style.fontSize = '';
-  let unitSize = parseFloat(getComputedStyle(selectedUnit).fontSize);
-  while (selectedUnit.scrollWidth > selectedUnit.clientWidth && unitSize > 12) selectedUnit.style.fontSize = `${--unitSize}px`;
-  for (const element of [$('value'), ...document.querySelectorAll('.fraction-digit'), ...rows.map(row => row.number)]) {
+  for (const selectedUnit of [$('unit-name'), $('destination-name'), $('target-name')]) {
+    selectedUnit.style.fontSize = '';
+    let unitSize = parseFloat(getComputedStyle(selectedUnit).fontSize);
+    while (selectedUnit.scrollWidth > selectedUnit.clientWidth && unitSize > 12) selectedUnit.style.fontSize = `${--unitSize}px`;
+  }
+  for (const element of [$('value'), $('primary-result'), ...document.querySelectorAll('.fraction-digit'), ...rows.map(row => row.number)]) {
     if (!element.getClientRects().length) continue;
     element.style.fontSize = '';
     let size = parseFloat(getComputedStyle(element).fontSize);
     const available = element.clientWidth;
     if (element.tagName === 'INPUT') {
+      size = Math.min(size, (element.clientHeight - 2) / 1.05);
+      element.style.fontSize = `${size}px`;
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('2d');
       while (size > 14) {
@@ -61,14 +67,14 @@ function fitNumbers() {
         const context = document.createElement('canvas').getContext('2d');
         context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
         const width = context.measureText(element.textContent).width;
-        size = Math.max(8, Math.min((element.parentElement.clientHeight - label.offsetHeight - 10) / 1.1, width ? (available - 2) * 100 / width : 100));
+        size = Math.max(8, Math.min((element.parentElement.clientHeight - label.offsetHeight - (element.nextElementSibling?.offsetHeight || 0) - 12) / 1.1, width ? (available - 2) * 100 / width : 100));
       } else size = Math.min(size, Math.max(14, (element.parentElement.clientHeight - label.offsetHeight - 12) / 1.2));
       element.style.fontSize = `${size}px`;
       const minimum = element.classList.contains('fraction-digit') ? 6 : 8;
       while (element.scrollWidth > available && size > minimum) element.style.fontSize = `${--size}px`;
     }
   }
-  const sizes = rows.map(row => parseFloat(row.number.style.fontSize)).filter(Number.isFinite);
+  const sizes = rows.filter(row => row.number.getClientRects().length).map(row => parseFloat(row.number.style.fontSize)).filter(Number.isFinite);
   if (sizes.length) for (const row of rows) row.number.style.fontSize = `${Math.min(...sizes)}px`;
 }
 function render() {
@@ -80,8 +86,14 @@ function render() {
   $('input-kind').textContent = active ? '分数入力' : '小数入力';
   $('pressure-reference').hidden = category.id !== 'pressure';
   for (const button of document.querySelectorAll('[data-reference]')) button.setAttribute('aria-pressed', String(button.dataset.reference === pressureReference));
-  const sourceDisplay = category.id === 'pressure' && source === 'psi' ? { unspecified: 'psi', gauge: 'psig', absolute: 'psia' }[pressureReference] : source;
-  $('unit-name').textContent = category.id === 'pressure' ? sourceDisplay : category.units.find(unit => unit.id === source).label;
+  const label = id => category.id === 'pressure' && id === 'psi'
+    ? { unspecified: 'psi', gauge: 'psig', absolute: 'psia' }[pressureReference] : category.units.find(unit => unit.id === id).label;
+  $('unit-name').textContent = label(source);
+  $('destination-name').textContent = $('target-name').textContent = label(target);
+  for (const id of ['result-reference', 'list-reference']) {
+    $(id).hidden = category.id !== 'pressure';
+    $(id).textContent = pressureReferences[pressureReference];
+  }
   $('results').setAttribute('aria-label', category.id === 'pressure' ? `換算結果：${pressureReferences[pressureReference]}` : '換算結果');
   $('value').hidden = active;
   $('fraction-inputs').hidden = !active;
@@ -104,6 +116,11 @@ function render() {
     catch { row.number.textContent = '範囲外'; error = true; }
     row.element.disabled = row.result === null;
   }
+  const result = rows.find(row => row.id === target)?.result;
+  if (result == null || error) confirmed = false;
+  $('primary-result').textContent = result == null ? '' : formatValue(result);
+  $('result-open').dataset.confirmed = String(confirmed);
+  document.querySelector('.input-panel').dataset.editing = String(!confirmed && (active ? Object.values(fraction).some(Boolean) || fractionNegative : raw !== ''));
   $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : category.id === 'pressure' ? `結果の圧力基準：${pressureReferences[pressureReference]}（大気圧補正なし）` : active && value === null ? '欄を選び、整数部・分子・分母を入力' : '';
   scheduleFit();
 }
@@ -139,7 +156,19 @@ function rebuild() {
   render();
 }
 function key(key) {
+  if (key === 'select') { openPicker('category-wheel'); return; }
+  if (key === 'swap') {
+    if (source !== target) { [source, target] = [target, source]; resetInputs(); rebuild(); }
+    return;
+  }
+  if (key === '=') {
+    confirmed = rows.find(row => row.id === target)?.result != null;
+    render(); return;
+  }
   if (key === 'AC' || key === 'Delete') { resetInputs(); render(); return; }
+  if (confirmed && /^(?:\d|00|\.)$/.test(key)) resetInputs();
+  confirmed = false;
+  if (key === '00') { keyInputZero(); return; }
   if (fractionActive()) {
     if (key === 'Backspace') fraction[fractionPart] = fraction[fractionPart].slice(0, -1);
     else if (key === 'sign' || key === '-') fractionNegative = !fractionNegative;
@@ -151,6 +180,9 @@ function key(key) {
   else if (key === '.' && !raw.includes('.')) raw += raw === '' || raw === '-' ? '0.' : '.';
   else if (/^\d$/.test(key) && raw.replace(/[-.]/g, '').length < 15) raw = raw === '0' ? key : raw === '-0' ? '-' + key : raw + key;
   render();
+}
+function keyInputZero() {
+  key('0'); key('0');
 }
 function bindTap(container, selector, action) {
   const handled = new WeakSet();
@@ -185,18 +217,20 @@ $('inch-mode').addEventListener('click', event => {
 });
 $('pressure-reference').addEventListener('click', event => {
   const button = event.target.closest('[data-reference]');
-  if (button) { pressureReference = button.dataset.reference; render(); }
+  if (button) { pressureReference = button.dataset.reference; confirmed = false; render(); }
 });
 bindTap($('fraction-inputs'), '[data-part]', button => {
   fractionPart = button.dataset.part;
-  for (const part of document.querySelectorAll('[data-part]')) part.setAttribute('aria-pressed', String(part === button));
+  confirmed = false;
+  render();
 });
 document.addEventListener('keydown', event => {
-  if ($('picker').open || $('settings').open || $('detail').open || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (/^[\d.\-]$/.test(event.key) || ['Backspace', 'Delete'].includes(event.key)) { event.preventDefault(); key(event.key); }
+  if ($('picker').open || $('settings').open || $('detail').open || $('all-results').open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === 'Enter' || event.key === '=') { event.preventDefault(); key('='); }
+  else if (/^[\d.\-]$/.test(event.key) || ['Backspace', 'Delete'].includes(event.key)) { event.preventDefault(); key(event.key); }
 });
 document.addEventListener('paste', event => {
-  if ($('picker').open || $('settings').open || $('detail').open) return;
+  if ($('picker').open || $('settings').open || $('detail').open || $('all-results').open) return;
   event.preventDefault();
   const text = event.clipboardData.getData('text').trim().replace(/−/g, '-');
   if (category.id === 'length' && source === 'in' && parseFraction(text) !== null) {
@@ -207,7 +241,7 @@ document.addEventListener('paste', event => {
     render(); return;
   }
   if (fractionActive()) return;
-  if (parseValue(text) !== null && text.replace(/[-.]/g, '').length <= 15) { raw = text; render(); }
+  if (parseValue(text) !== null && text.replace(/[-.]/g, '').length <= 15) { raw = text; confirmed = false; render(); }
 });
 const wheelState = new WeakMap();
 function updatePickerReady() {
@@ -295,24 +329,22 @@ for (const wheel of document.querySelectorAll('.wheel')) {
     if (target !== undefined) { event.preventDefault(); select(wheel, target); }
   });
 }
-let draftCategory, draftSource;
+let draftCategory, draftSource, draftTarget;
 function unitWheel() {
   populate($('unit-wheel'), draftCategory.units.map(unit => unit.label), draftCategory.units.findIndex(unit => unit.id === draftSource), index => { draftSource = draftCategory.units[index].id; });
+  populate($('target-wheel'), draftCategory.units.map(unit => unit.label), draftCategory.units.findIndex(unit => unit.id === draftTarget), index => { draftTarget = draftCategory.units[index].id; });
 }
 function openPicker(focus) {
-  draftCategory = category; draftSource = source;
+  draftCategory = category; draftSource = source; draftTarget = target;
   $('picker').showModal();
   populate($('category-wheel'), categories.map(item => item.name), categories.indexOf(category), index => {
-    draftCategory = categories[index]; draftSource = draftCategory.units[0].id; unitWheel();
+    draftCategory = categories[index]; draftSource = draftCategory.units[0].id; draftTarget = draftCategory.units[1].id; unitWheel();
   });
   unitWheel();
   $(focus).focus();
 }
-document.querySelector('.input-panel').addEventListener('click', event => {
-  if (event.target.closest('#inch-mode,#pressure-reference,#fraction-inputs')) return;
-  event.preventDefault();
-  openPicker('category-wheel');
-});
+$('selection-open').addEventListener('click', () => openPicker('category-wheel'));
+$('value').addEventListener('click', () => { confirmed = false; render(); });
 $('picker').addEventListener('close', () => {
   for (const wheel of document.querySelectorAll('.wheel')) {
     const state = wheelState.get(wheel);
@@ -322,18 +354,21 @@ $('picker').addEventListener('close', () => {
 });
 $('picker-done').addEventListener('click', () => {
   if ($('picker-done').disabled) return;
-  if (category !== draftCategory || source !== draftSource) resetInputs();
-  category = draftCategory; source = draftSource;
+  if (category !== draftCategory || source !== draftSource || target !== draftTarget) resetInputs();
+  category = draftCategory; source = draftSource; target = draftTarget;
   $('picker').close(); rebuild();
 });
 $('settings-open').addEventListener('click', () => $('settings').showModal());
 $('settings-close').addEventListener('click', () => $('settings').close());
+$('result-open').addEventListener('click', () => { $('all-results').showModal(); scheduleFit(); });
+$('all-results-close').addEventListener('click', () => $('all-results').close());
 $('detail-close').addEventListener('click', () => $('detail').close());
 $('detail').addEventListener('click', event => {
   const rect = $('detail').getBoundingClientRect();
   if (event.target === $('detail') && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) $('detail').close();
 });
-new ResizeObserver(scheduleFit).observe($('results'));
+const resizeObserver = new ResizeObserver(scheduleFit);
+for (const element of [$('results'), $('result-open'), document.querySelector('.input-panel')]) resizeObserver.observe(element);
 document.fonts.ready.then(scheduleFit);
 rebuild();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
