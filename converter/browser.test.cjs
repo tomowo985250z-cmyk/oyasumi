@@ -80,7 +80,7 @@ const server = http.createServer((request, response) => {
           return node.getAttribute('aria-activedescendant');
         }, index);
         assert.equal(state, `${id.slice(1)}-${index}`);
-        await page.waitForFunction(() => !document.getElementById('picker-done').disabled);
+        await page.waitForFunction(() => document.getElementById('picker-done').getAttribute('aria-busy') !== 'true');
       };
       const pickUnit = async (id, label) => {
         const index = (await page.locator(id + ' [role="option"]').allTextContents()).indexOf(label);
@@ -215,7 +215,7 @@ const server = http.createServer((request, response) => {
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
-        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v31')));
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v32')));
         assert.deepEqual(errors, []);
         console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
         await context.close(); continue;
@@ -456,7 +456,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('0.083', false, true); await press('='); await state('0.083', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v31')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v32')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

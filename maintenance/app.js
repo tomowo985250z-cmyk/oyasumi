@@ -181,7 +181,7 @@
     else if (button.dataset.mode) { mode = button.dataset.mode; for (const item of document.querySelectorAll('button[data-mode]')) item.setAttribute('aria-pressed', String(item.dataset.mode === mode)); document.querySelector('main').dataset.mode = mode; $('time-panel').hidden = mode !== 'time'; $('date-panel').hidden = mode !== 'date'; $('calculator-panel').hidden = mode !== 'calculator'; converterFrame.hidden = mode !== 'converter'; document.querySelector('.result').hidden = mode === 'converter'; syncConverter(); if (mode === 'converter') converterFrame.contentWindow.focus(); else calculate(); }
     else if (button.id === 'settings-open') { if (mode === 'converter' && converterReady) converterFrame.contentWindow.postMessage({ type:'maintenance-converter-settings' }, location.origin); else $('settings').showModal(); }
     else if (button.id === 'settings-close') $('settings').close();
-    else if (button.id === 'today' || button.id === 'date-clear') { if (button.id === 'date-clear') { for (const id of ['years', 'months', 'days']) $(id).value = ''; document.activeElement?.blur(); } $('start-date').value = today(); calculate(); }
+    else if (button.id === 'today' || button.id === 'date-clear') { if (button.id === 'today') { event.preventDefault(); $('calendar-date').blur(); } if (button.id === 'date-clear') { for (const id of ['years', 'months', 'days']) $(id).value = ''; document.activeElement?.blur(); } $('start-date').value = today(); calculate(); }
   });
   document.addEventListener('keydown', event => {
     if (mode !== 'time' || $('settings').open || event.target.closest('#settings-open') || event.target instanceof HTMLSelectElement || event.ctrlKey || event.metaKey || event.altKey) return;

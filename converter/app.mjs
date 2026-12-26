@@ -64,7 +64,7 @@ function fitNumbers() {
       if (width) size = Math.min(size, (element.clientWidth - 4) * 100 / width);
     } else {
       const parent = element.parentElement, parentStyle = getComputedStyle(parent);
-      size = Math.min(size, (parent.clientHeight - 2 * (parent.querySelector('small').offsetHeight + 2) - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.1);
+      size = Math.min(size, (parent.clientHeight - 4 - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.1);
       context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
       const width = context.measureText(element.textContent).width;
       if (width) size = Math.min(size, (element.clientWidth - 2) * 100 / width);
@@ -134,6 +134,14 @@ function fitNumbers() {
       else high = size;
     }
     for (const item of measurements) applySize(item.element, low);
+    // Enlarge only list units; preserve the existing shared numeric size.
+    const unitSize = Math.max(10, low * .38) * 1.2;
+    for (const item of measurements) item.unit.style.fontSize = `${unitSize}px`;
+    const unitScale = Math.min(1, ...measurements.map(item => Math.min(
+      (item.element.clientWidth - 5) / item.unit.getBoundingClientRect().width,
+      (item.height - item.number.getBoundingClientRect().height - 6) / item.unit.getBoundingClientRect().height
+    )));
+    for (const item of measurements) item.unit.style.fontSize = `${Math.max(unitSize / 1.2, unitSize * unitScale)}px`;
   }
 }
 function render() {
@@ -375,10 +383,11 @@ document.addEventListener('paste', event => {
 });
 const wheelState = new WeakMap();
 function updatePickerReady() {
-  $('picker-done').disabled = [...document.querySelectorAll('.wheel')].some(wheel => {
+  $('picker-done').disabled = confirmed;
+  $('picker-done').setAttribute('aria-busy', String([...document.querySelectorAll('.wheel')].some(wheel => {
     const state = wheelState.get(wheel);
     return state && (state.moving || state.touching);
-  });
+  })));
 }
 function populate(wheel, options, selected, onSelect) {
   const previous = wheelState.get(wheel);
@@ -470,7 +479,10 @@ function unitWheel() {
   if (draftSource === draftTarget && !sameUnitAllowed(draftCategory, draftSource, draftFractionMode)) draftTarget = '';
   const from = [{ id: '', label: '未選択' }, ...draftCategory.units];
   const to = from.filter(unit => !unit.id || unit.id !== draftSource || sameUnitAllowed(draftCategory, draftSource, draftFractionMode));
-  populate($('unit-wheel'), from.map(unit => unit.label), from.findIndex(unit => unit.id === draftSource), index => { draftSource = from[index].id; unitWheel(); });
+  populate($('unit-wheel'), from.map(unit => unit.label), from.findIndex(unit => unit.id === draftSource), index => {
+    draftTarget = to[Math.max(0, Math.min(to.length - 1, Math.round($('target-wheel').scrollTop / 44)))].id;
+    draftSource = from[index].id; unitWheel();
+  });
   populate($('target-wheel'), to.map(unit => unit.label), to.findIndex(unit => unit.id === draftTarget), index => { draftTarget = to[index].id; });
   updatePickerOptions();
 }
@@ -495,7 +507,21 @@ $('picker').addEventListener('close', () => {
   updatePickerReady();
 });
 $('picker-done').addEventListener('click', () => {
-  if (confirmed || $('picker-done').disabled) return;
+  if (confirmed || !$('picker').open) return;
+  // Snapshot all visible choices before source/category settlement rebuilds other wheels.
+  const choices = ['category-wheel','unit-wheel','target-wheel'].map(id => {
+    const wheel = $(id), state = wheelState.get(wheel);
+    const index = Math.max(0, Math.min(state.options.length - 1, Math.round(wheel.scrollTop / 44)));
+    clearTimeout(state.timer); state.moving = false; state.touching = false;
+    wheel.scrollTo({ top:index * 44, behavior:'instant' });
+    return { index, label:state.options[index] };
+  });
+  const nextCategory = categories[choices[0].index];
+  const unitId = choice => nextCategory === draftCategory ? draftCategory.units.find(unit => unit.label === choice.label)?.id || '' : '';
+  const nextSource = unitId(choices[1]), nextTarget = unitId(choices[2]);
+  draftSource = nextSource;
+  draftTarget = nextTarget === nextSource && !sameUnitAllowed(nextCategory, nextSource, draftFractionMode) ? '' : nextTarget;
+  draftCategory = nextCategory;
   if (category !== draftCategory || source !== draftSource || target !== draftTarget || fractionMode !== draftFractionMode) resetInputs();
   if (pressureReference !== draftPressureReference) confirmed = false;
   category = draftCategory; source = draftSource; target = draftTarget;
