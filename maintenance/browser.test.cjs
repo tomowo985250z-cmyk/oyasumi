@@ -63,7 +63,8 @@ const server = http.createServer((request, response) => {
         await page.waitForFunction(value => (document.documentElement.dataset.theme || 'auto') === value, value);
         await frame.waitForFunction(value => (document.documentElement.dataset.theme || 'auto') === value, value);
       };
-      assert.deepEqual(await page.locator('.segments button').allTextContents(), ['時間','日付','電卓','換算']);
+      assert.deepEqual(await page.locator('.segments button').allTextContents(), ['時間','電卓','換算','日付']);
+      assert.equal(await page.locator('main').getAttribute('data-mode'), 'time');
       assert.ok(await page.locator('.segments button').evaluateAll(nodes => Math.max(...nodes.map(n => n.getBoundingClientRect().width)) - Math.min(...nodes.map(n => n.getBoundingClientRect().width)) < .1));
       assert.ok(await page.locator('#settings-open').evaluate(n => { const r = n.getBoundingClientRect(), s = getComputedStyle(n); return r.width === 44 && r.height === 44 && s.borderTopWidth === '0px' && s.backgroundColor === 'rgba(0, 0, 0, 0)' && n.querySelector('svg').getBoundingClientRect().width === 18; }));
       for (const theme of ['light','dark']) {
@@ -99,7 +100,7 @@ const server = http.createServer((request, response) => {
         assert.equal(await frame.locator('#heading-category').textContent(), categories[0].name);
         assert.equal(await frame.locator('#primary-result').textContent(), '1'); const decimalInput = await inputAlignment();
         const converterNumber = await numberCenter(frame); assert.ok(Math.abs(converterNumber.center + box.y - timeNumber.center) < .6, JSON.stringify({ converterNumber,timeNumber,box })); assert.ok(Math.abs(converterNumber.size - calculatorNumber.size) < .1, JSON.stringify({ converterNumber,calculatorNumber }));
-        assert.ok(await frame.locator('#heading-category').evaluate(node => { const label = document.querySelector('.result-caption').getBoundingClientRect(), r = node.getBoundingClientRect(), state = document.getElementById('result-state').getBoundingClientRect(); return !node.hidden && node.closest('#result-open') && Math.abs(label.y - r.y) < .1 && r.left >= label.right + 7.9 && r.right <= state.left; }));
+        assert.ok(await frame.locator('#heading-category').evaluate(node => { const panel = node.closest('#result-open').getBoundingClientRect(), label = document.querySelector('.result-caption').getBoundingClientRect(), r = node.getBoundingClientRect(), state = document.getElementById('result-state').getBoundingClientRect(); return !node.hidden && Math.abs(label.y - r.y) < .1 && Math.abs(r.x + r.width / 2 - panel.x - panel.width / 2) < .1 && r.left >= label.right && r.right <= state.left; }));
         await press('='); assert.deepEqual(await inputAlignment(), decimalInput);
         assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
         await frame.locator('#result-open').tap();
@@ -128,7 +129,8 @@ const server = http.createServer((request, response) => {
       await context.setOffline(true); await page.reload(); await page.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state:'attached' }); frame = page.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v5')));
+      assert.ok(await page.locator('#calculator-panel .calculator-keys').evaluate(node => getComputedStyle(node).gridTemplateRows.startsWith('subgrid')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v6')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       const redirected = async () => {
@@ -155,7 +157,7 @@ const server = http.createServer((request, response) => {
         if (registration.active) return;
         await new Promise(resolve => { const worker = registration.installing || registration.waiting; worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); }); });
       });
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v29')));
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v30')));
       await context.setOffline(true);
       for (const entry of ['converter/', 'converter/index.html?legacy=1#old']) {
         await standalone.goto(`http://127.0.0.1:${server.address().port}/${entry}`); shared = await redirected();

@@ -1,0 +1,12 @@
+/* Share track boundaries instead of rounding nested row divisions separately. */
+main { --calculator-gap:8px; --calculator-result-height:clamp(112px,20vh,164px); }
+main.compact { --calculator-gap:4px; --calculator-result-height:80px; }
+main.tiny { --calculator-result-height:68px; }
+main:not([data-mode="date"]) > .result,.result-panel { flex-basis:var(--calculator-result-height); }
+#time-panel,#calculator-panel,.keypad {
+  grid-template-columns:minmax(0,3fr) minmax(66px,1fr);
+  grid-template-rows:repeat(5,minmax(44px,1fr));
+  gap:var(--calculator-gap);
+}
+#calculator-panel > .calculator-keys,#calculator-panel > .time-actions { grid-row:1 / 6; grid-template-rows:subgrid; }
+.number-keys,.time-actions { grid-template-rows:subgrid; gap:var(--calculator-gap); }

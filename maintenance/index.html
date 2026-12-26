@@ -16,10 +16,11 @@
   <link rel="preload" href="BIZUDGothic-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=integrated-converter-20261226">
+  <link rel="stylesheet" href="keypad-layout.css?v=shared-grid-20261226">
 </head>
 <body>
   <main data-mode="time">
-    <header><nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="date" aria-pressed="false">日付</button><button type="button" data-mode="calculator" aria-pressed="false">電卓</button><button type="button" data-mode="converter" aria-pressed="false">換算</button></nav><button type="button" id="settings-open" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-2 3.5 1.7 1.7v2.4L2.2 15l2 3.5 2.2-.7 2 .9L9 21h4l.6-2.3 2-.9 2.2.7 2-3.5-1.7-1.8v-2.4L19.8 9l-2-3.5-2.2.8-2-.9L13 3Z"/><circle cx="11" cy="12" r="3"/></svg></button></header>
+    <header><nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="calculator" aria-pressed="false">電卓</button><button type="button" data-mode="converter" aria-pressed="false">換算</button><button type="button" data-mode="date" aria-pressed="false">日付</button></nav><button type="button" id="settings-open" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-2 3.5 1.7 1.7v2.4L2.2 15l2 3.5 2.2-.7 2 .9L9 21h4l.6-2.3 2-.9 2.2.7 2-3.5-1.7-1.8v-2.4L19.8 9l-2-3.5-2.2.8-2-.9L13 3Z"/><circle cx="11" cy="12" r="3"/></svg></button></header>
     <iframe id="converter-frame" src="converter.html" title="単位換算" hidden></iframe>
     <section class="result" aria-label="計算結果"><span class="result-caption">計算結果</span><div id="expression" aria-label="計算式"></div><output id="result" aria-live="polite">0000:00</output><div id="result-meta"></div><div id="error" role="status"></div></section>
     <section id="time-panel" aria-label="時間電卓">
