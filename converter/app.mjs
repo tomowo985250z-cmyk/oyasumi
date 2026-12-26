@@ -134,8 +134,8 @@ function fitNumbers() {
 }
 function render() {
   $('value').value = formatInput(raw);
-  $('heading-unit').hidden = !selectionValid();
-  $('heading-unit').textContent = target ? unitLabel(target) : '';
+  $('heading-category').hidden = !selectionValid();
+  $('heading-category').textContent = category.name;
   const active = fractionActive();
   const inchInput = category.id === 'length' && source === 'in';
   $('inch-mode').hidden = !inchInput;

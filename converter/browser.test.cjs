@@ -145,7 +145,7 @@ const server = http.createServer((request, response) => {
         };
         const up = () => touch ? touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) : page.mouse.up();
         const move = point => touch ? touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] }) : page.mouse.move(point.x, point.y);
-        const snapshot = () => page.evaluate(() => ['value', 'confirmed-value', 'heading-unit', 'source-unit', 'target-name', 'primary-result', 'result-reference'].map(id => {
+        const snapshot = () => page.evaluate(() => ['value', 'confirmed-value', 'heading-category', 'source-unit', 'target-name', 'primary-result', 'result-reference'].map(id => {
           const node = document.getElementById(id); return id === 'value' ? node.value : node.textContent;
         }));
         const geometry = () => page.evaluate(() => ['#result-open', '.input-panel', '#value', '#source-unit', '.keypad', ...Array.from(document.querySelectorAll('[data-key]'), node => `[data-key="${node.dataset.key}"]`)].map(selector => {
@@ -215,7 +215,7 @@ const server = http.createServer((request, response) => {
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
-        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v28')));
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v29')));
         assert.deepEqual(errors, []);
         console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
         await context.close(); continue;
@@ -456,7 +456,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('0.083', false, true); await press('='); await state('0.083', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v28')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v29')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

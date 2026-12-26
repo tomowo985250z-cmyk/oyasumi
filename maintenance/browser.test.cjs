@@ -19,7 +19,7 @@ const server = http.createServer((request, response) => {
       await page.goto(`http://127.0.0.1:${server.address().port}/maintenance/`);
       await page.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state:'attached' });
       let frame = page.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
-      assert.equal(await frame.locator('#heading-unit').isVisible(), false);
+      assert.equal(await frame.locator('#heading-category').isVisible(), false);
       const mode = name => page.locator(`.segments [data-mode="${name}"]`).tap();
       const time = key => page.locator(`#time-panel [data-key="${key}"]`).tap();
       const calc = key => page.locator(`#calculator-panel [data-calc-key="${key}"]`).tap();
@@ -88,18 +88,18 @@ const server = http.createServer((request, response) => {
         await mode('converter'); await settle(frame);
         assert.equal(await frame.locator('html').getAttribute('data-embedded'), 'maintenance'); assert.equal(await frame.locator('main > header').isVisible(), false);
         const box = await page.locator('#converter-frame').boundingBox();
-        const beforeSelection = await frame.locator('#heading-unit').isVisible() ? null : await frame.evaluate(() => ['#result-open','.input-panel','#editing-input','#result-placeholder'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON()));
+        const beforeSelection = await frame.locator('#heading-category').isVisible() ? null : await frame.evaluate(() => ['#result-open','.input-panel','#editing-input','#result-placeholder'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON()));
         const integrated = await frame.evaluate(() => ['#result-open','.keypad','[data-key="7"]','[data-key="."]'].map(selector => { const r = document.querySelector(selector).getBoundingClientRect(); return [r.x,r.y,r.width,r.height]; }));
         integrated.forEach((rect,index) => rect.forEach((value,key) => assert.ok(Math.abs(value + (key === 0 ? box.x : key === 1 ? box.y : 0) - reference[index][key]) < .15, `geometry ${index}.${key}`)));
         assert.equal(await frame.locator('body').evaluate(n => getComputedStyle(n).backgroundColor), await page.locator('body').evaluate(n => getComputedStyle(n).backgroundColor));
-        await choose(0,0,1); assert.equal(await frame.locator('#heading-unit').isVisible(), true); assert.equal(await frame.locator('#primary-result').textContent(), '');
-        assert.equal(await frame.locator('#heading-unit').textContent(), categories[0].units[1].label);
+        await choose(0,0,1); assert.equal(await frame.locator('#heading-category').isVisible(), true); assert.equal(await frame.locator('#primary-result').textContent(), '');
+        assert.equal(await frame.locator('#heading-category').textContent(), categories[0].name);
         if (beforeSelection) assert.deepEqual(await frame.evaluate(() => ['#result-open','.input-panel','#editing-input','#result-placeholder'].map(selector => document.querySelector(selector).getBoundingClientRect().toJSON())), beforeSelection);
-        await press('AC'); assert.equal(await frame.locator('#heading-unit').isVisible(), true); await inputAlignment(); await page.keyboard.type('12');
-        assert.equal(await frame.locator('#heading-unit').textContent(), await frame.locator('#target-name').textContent());
+        await press('AC'); assert.equal(await frame.locator('#heading-category').isVisible(), true); await inputAlignment(); await page.keyboard.type('12');
+        assert.equal(await frame.locator('#heading-category').textContent(), categories[0].name);
         assert.equal(await frame.locator('#primary-result').textContent(), '1'); const decimalInput = await inputAlignment();
         const converterNumber = await numberCenter(frame); assert.ok(Math.abs(converterNumber.center + box.y - timeNumber.center) < .6, JSON.stringify({ converterNumber,timeNumber,box })); assert.ok(Math.abs(converterNumber.size - calculatorNumber.size) < .1, JSON.stringify({ converterNumber,calculatorNumber }));
-        assert.ok(await frame.locator('#heading-unit').evaluate(node => { const label = document.querySelector('.result-caption').getBoundingClientRect(), r = node.getBoundingClientRect(), state = document.getElementById('result-state').getBoundingClientRect(); return !node.hidden && node.closest('#result-open') && Math.abs(label.y - r.y) < .1 && r.left >= label.right + 7.9 && r.right <= state.left; }));
+        assert.ok(await frame.locator('#heading-category').evaluate(node => { const label = document.querySelector('.result-caption').getBoundingClientRect(), r = node.getBoundingClientRect(), state = document.getElementById('result-state').getBoundingClientRect(); return !node.hidden && node.closest('#result-open') && Math.abs(label.y - r.y) < .1 && r.left >= label.right + 7.9 && r.right <= state.left; }));
         await press('='); assert.deepEqual(await inputAlignment(), decimalInput);
         assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
         await frame.locator('#result-open').tap();
@@ -128,7 +128,7 @@ const server = http.createServer((request, response) => {
       await context.setOffline(true); await page.reload(); await page.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state:'attached' }); frame = page.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v4')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v5')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       const redirected = async () => {
@@ -155,7 +155,7 @@ const server = http.createServer((request, response) => {
         if (registration.active) return;
         await new Promise(resolve => { const worker = registration.installing || registration.waiting; worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); }); });
       });
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v28')));
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v29')));
       await context.setOffline(true);
       for (const entry of ['converter/', 'converter/index.html?legacy=1#old']) {
         await standalone.goto(`http://127.0.0.1:${server.address().port}/${entry}`); shared = await redirected();
