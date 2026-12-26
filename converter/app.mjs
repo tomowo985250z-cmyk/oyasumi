@@ -138,13 +138,13 @@ function fitNumbers() {
     }
     for (const item of measurements) applySize(item.element, low);
     // Enlarge only list units; preserve the existing shared numeric size.
-    const unitSize = Math.max(10, low * .38) * 1.2;
+    const unitSize = Math.max(10, low * .38) * 1.5;
     for (const item of measurements) item.unit.style.fontSize = `${unitSize}px`;
     const unitScale = Math.min(1, ...measurements.map(item => Math.min(
       (item.element.clientWidth - 5) / item.unit.getBoundingClientRect().width,
       (item.height - item.number.getBoundingClientRect().height - 6) / item.unit.getBoundingClientRect().height
     )));
-    for (const item of measurements) item.unit.style.fontSize = `${Math.max(unitSize / 1.2, unitSize * unitScale)}px`;
+    for (const item of measurements) item.unit.style.fontSize = `${Math.max(unitSize / 1.5, unitSize * unitScale)}px`;
   }
 }
 function render() {
@@ -246,7 +246,8 @@ function rebuild() {
     });
     return row;
   });
-  $('results').replaceChildren(...rows.map(row => row.element));
+  const selected = [...new Set([source, target])].flatMap(id => rows.filter(row => row.id === id));
+  $('results').replaceChildren(...[...selected, ...rows.filter(row => !selected.includes(row))].map(row => row.element));
   $('results').style.setProperty('--result-grid-rows', Math.ceil(rows.length / 2));
   render();
 }
