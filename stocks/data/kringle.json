@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "rubricVersion": 5,
   "window": {
-    "start": "2026-12-25",
-    "end": "2027-01-24",
+    "start": "2026-12-26",
+    "end": "2027-01-25",
     "days": 30
   },
   "total": null,
-  "subtotal": 15,
+  "subtotal": 13,
   "assessed": 1,
   "assessedMax": 15,
-  "percent": 100,
+  "percent": 87,
   "provisional": true,
-  "delta": null,
-  "deltaDay": null,
-  "updatedAt": "2026-12-24T16:38:14.759Z",
-  "lastCheckedAt": "2026-12-25T11:49:17.644Z",
+  "delta": -13,
+  "deltaDay": "2026-12-25",
+  "updatedAt": "2026-12-26T11:17:53.858Z",
+  "lastCheckedAt": "2026-12-26T11:17:53.858Z",
   "status": "failed",
   "metrics": {
     "overseas": {
@@ -37,21 +37,21 @@
       "status": "insufficient"
     },
     "development": {
-      "score": 15,
+      "score": 13,
       "evidence": [
         {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
           "page": "Yahoo Finance chart API",
-          "original": "{\"ticker\":\"4884.T\",\"last\":660,\"first20\":567,\"ma20\":631.85,\"avgVol20\":511570,\"lastVolume\":914600,\"points\":62}",
-          "publishedAt": "2026-12-23T00:00:00.000Z"
+          "original": "{\"ticker\":\"4884.T\",\"last\":647,\"first20\":562,\"ma20\":638.35,\"avgVol20\":576095,\"lastVolume\":484200,\"points\":63}",
+          "publishedAt": "2026-12-25T00:00:00.000Z"
         }
       ],
       "reason": "最新の無料日次データを使用。直近20営業日の騰落を最大6点、20日線との位置を最大5点、直近出来高と直前20日平均の比較を最大4点。高値圏の急騰は過熱分を減点。",
       "status": "evaluated",
-      "marketAsOf": "2026-12-23T00:00:00.000Z",
-      "change20": 0.16402116402116396,
-      "volumeRatio": 1.7878296225345505
+      "marketAsOf": "2026-12-25T00:00:00.000Z",
+      "change20": 0.1512455516014235,
+      "volumeRatio": 0.8404863781147207
     },
     "novelty": {
       "score": null,
@@ -81,12 +81,32 @@
         "development": 15,
         "novelty": null
       }
+    },
+    {
+      "day": "2026-12-26",
+      "at": "2026-12-26T11:17:53.858Z",
+      "rubricVersion": 5,
+      "percent": 87,
+      "total": null,
+      "subtotal": 13,
+      "assessed": 1,
+      "assessedMax": 15,
+      "assessedKeys": [
+        "development"
+      ],
+      "metricScores": {
+        "overseas": null,
+        "industry": null,
+        "partnership": null,
+        "development": 13,
+        "novelty": null
+      }
     }
   ],
   "latest": {
-    "percent": 100,
-    "delta": null,
-    "at": "2026-12-25T11:49:17.644Z",
+    "percent": 87,
+    "delta": -13,
+    "at": "2026-12-26T11:17:53.858Z",
     "rubricVersion": 5,
     "provisional": true
   },
@@ -100,8 +120,8 @@
         "url": "https://www.biopharmadive.com/feeds/news/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-25T11:49:17.644Z",
-        "lastSuccessAt": "2026-12-25T11:49:17.644Z",
+        "lastAttemptAt": "2026-12-26T11:17:53.858Z",
+        "lastSuccessAt": "2026-12-26T11:17:53.858Z",
         "etag": null,
         "lastModified": "Wed, 23 Dec 2026 16:01:00 GMT",
         "hash": "d49f5ff3d8a86f52b488f7fa08321fb2f21e6dd30c7ff1bbb04973539152132f",
@@ -116,8 +136,8 @@
         "url": "https://www.clarisbio.com/news/press-releases/",
         "result": "success",
         "parserVersion": 3,
-        "lastAttemptAt": "2026-12-25T11:49:17.644Z",
-        "lastSuccessAt": "2026-12-25T11:49:17.644Z",
+        "lastAttemptAt": "2026-12-26T11:17:53.858Z",
+        "lastSuccessAt": "2026-12-26T11:17:53.858Z",
         "etag": null,
         "lastModified": "Tue, 08 Dec 2026 23:06:31 GMT",
         "hash": "6dc5ca15369a885f2fb7db1357c768f4b686f740de2a6dbeb7f667d463378d37",
@@ -187,8 +207,8 @@
         "kind": "regulator",
         "url": "https://clinicaltrials.gov/",
         "result": "success",
-        "lastAttemptAt": "2026-12-25T11:49:11.640Z",
-        "lastSuccessAt": "2026-12-25T11:49:11.640Z",
+        "lastAttemptAt": "2026-12-26T11:17:48.950Z",
+        "lastSuccessAt": "2026-12-26T11:17:48.950Z",
         "error": null,
         "items": [],
         "coverage": "既存の毎日取得を再利用。CTISの国別決定・募集・施設を含む。登録一覧だけでは反応と判定しない。",
@@ -200,11 +220,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Kringle+Pharma%22+OR+%22Kringle+Pharmaceuticals%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-25T11:49:17.644Z",
-        "lastSuccessAt": "2026-12-25T11:49:17.644Z",
+        "lastAttemptAt": "2026-12-26T11:17:53.858Z",
+        "lastSuccessAt": "2026-12-26T11:17:53.858Z",
         "etag": null,
         "lastModified": null,
-        "hash": "96515d613c4693967ad04e894b32fbca2fb560bfd83f964e9af915c8f1b0eaea",
+        "hash": "83bd4eab3af32fbbbc48c26f09877b6dea5a92a30a7e23fcb4273af06d592268",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -236,11 +256,11 @@
         "url": "https://news.google.com/rss/search?q=%28%28HGF+OR+%22hepatocyte+growth+factor%22+OR+%22KP-100%22%29+%28Kringle+OR+Claris+OR+%22CSB-001%22%29%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-25T11:49:17.644Z",
-        "lastSuccessAt": "2026-12-25T11:49:17.644Z",
+        "lastAttemptAt": "2026-12-26T11:17:53.858Z",
+        "lastSuccessAt": "2026-12-26T11:17:53.858Z",
         "etag": null,
         "lastModified": null,
-        "hash": "18b5ea9650537fcf1b0799ff7140465d11833817a2e82966756d66efa6484f4b",
+        "hash": "595df7be4af1660befad80c9472d58a170fbc6216b11e94e43f4814443a0a73d",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -272,11 +292,11 @@
         "url": "https://news.google.com/rss/search?q=%28%22Claris+Bio%22+OR+%22Claris+Biotherapeutics%22+OR+%22CSB-001%22%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-25T11:49:17.644Z",
-        "lastSuccessAt": "2026-12-25T11:49:17.644Z",
+        "lastAttemptAt": "2026-12-26T11:17:53.858Z",
+        "lastSuccessAt": "2026-12-26T11:17:53.858Z",
         "etag": null,
         "lastModified": null,
-        "hash": "d15421e8c93f6a21b5cac9d50c37614ec50404889a4eb1e9f4b11844beb74b83",
+        "hash": "ae001ebf05206cf90e6b5d7d643d4593eb1ebf4669b017c43bacd3535fa03499",
         "items": [],
         "details": {},
         "matchCount": 0,
@@ -308,37 +328,32 @@
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "result": "success",
         "parserVersion": 4,
-        "lastAttemptAt": "2026-12-24T16:38:14.759Z",
-        "lastSuccessAt": "2026-12-24T16:38:14.759Z",
+        "lastAttemptAt": "2026-12-26T11:17:53.858Z",
+        "lastSuccessAt": "2026-12-26T11:17:53.858Z",
         "etag": null,
         "lastModified": null,
-        "hash": "59aa5c7925dbe7b0a6a98fd9dd3f4204adec58ee6bcf31e2f4f2a7d2963f0513",
+        "hash": "50d7a1da987816796f0835db9f235ae2798fdf515f812bee23d1f179378ddcc3",
         "items": [
           {
             "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
             "title": "無料市場データ（Yahoo Finance chart）",
-            "original": "{\"ticker\":\"4884.T\",\"last\":660,\"first20\":567,\"ma20\":631.85,\"avgVol20\":511570,\"lastVolume\":914600,\"points\":62}",
+            "original": "{\"ticker\":\"4884.T\",\"last\":647,\"first20\":562,\"ma20\":638.35,\"avgVol20\":576095,\"lastVolume\":484200,\"points\":63}",
             "page": "Yahoo Finance chart API",
             "publisher": "Yahoo Finance",
             "kind": "market",
             "foreign": false,
-            "publishedAt": "2026-12-23T00:00:00.000Z",
+            "publishedAt": "2026-12-25T00:00:00.000Z",
             "market": {
-              "last": 660,
-              "first": 511,
-              "first20": 567,
-              "ma20": 631.85,
-              "avgVol": 457359.67741935485,
-              "vol": 543390,
-              "avgVol20": 511570,
-              "lastVolume": 914600,
-              "points": 62,
+              "last": 647,
+              "first": 507,
+              "first20": 562,
+              "ma20": 638.35,
+              "avgVol": 467969.84126984124,
+              "vol": 584150,
+              "avgVol20": 576095,
+              "lastVolume": 484200,
+              "points": 63,
               "history": [
-                {
-                  "date": "2026-09-24T00:00:00.000Z",
-                  "close": 511,
-                  "volume": 382300
-                },
                 {
                   "date": "2026-09-25T00:00:00.000Z",
                   "close": 507,
@@ -643,6 +658,16 @@
                   "date": "2026-12-23T00:00:00.000Z",
                   "close": 660,
                   "volume": 914600
+                },
+                {
+                  "date": "2026-12-24T00:00:00.000Z",
+                  "close": 650,
+                  "volume": 1023900
+                },
+                {
+                  "date": "2026-12-25T00:00:00.000Z",
+                  "close": 647,
+                  "volume": 484200
                 }
               ]
             }
@@ -657,28 +682,23 @@
       {
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
         "title": "無料市場データ（Yahoo Finance chart）",
-        "original": "{\"ticker\":\"4884.T\",\"last\":660,\"first20\":567,\"ma20\":631.85,\"avgVol20\":511570,\"lastVolume\":914600,\"points\":62}",
+        "original": "{\"ticker\":\"4884.T\",\"last\":647,\"first20\":562,\"ma20\":638.35,\"avgVol20\":576095,\"lastVolume\":484200,\"points\":63}",
         "page": "Yahoo Finance chart API",
         "publisher": "Yahoo Finance",
         "kind": "market",
         "foreign": false,
-        "publishedAt": "2026-12-23T00:00:00.000Z",
+        "publishedAt": "2026-12-25T00:00:00.000Z",
         "market": {
-          "last": 660,
-          "first": 511,
-          "first20": 567,
-          "ma20": 631.85,
-          "avgVol": 457359.67741935485,
-          "vol": 543390,
-          "avgVol20": 511570,
-          "lastVolume": 914600,
-          "points": 62,
+          "last": 647,
+          "first": 507,
+          "first20": 562,
+          "ma20": 638.35,
+          "avgVol": 467969.84126984124,
+          "vol": 584150,
+          "avgVol20": 576095,
+          "lastVolume": 484200,
+          "points": 63,
           "history": [
-            {
-              "date": "2026-09-24T00:00:00.000Z",
-              "close": 511,
-              "volume": 382300
-            },
             {
               "date": "2026-09-25T00:00:00.000Z",
               "close": 507,
@@ -983,6 +1003,16 @@
               "date": "2026-12-23T00:00:00.000Z",
               "close": 660,
               "volume": 914600
+            },
+            {
+              "date": "2026-12-24T00:00:00.000Z",
+              "close": 650,
+              "volume": 1023900
+            },
+            {
+              "date": "2026-12-25T00:00:00.000Z",
+              "close": 647,
+              "volume": 484200
             }
           ]
         },
@@ -997,28 +1027,23 @@
         "evidence": {
           "url": "https://query1.finance.yahoo.com/v8/finance/chart/4884.T?range=3mo&interval=1d&events=history",
           "title": "無料市場データ（Yahoo Finance chart）",
-          "original": "{\"ticker\":\"4884.T\",\"last\":660,\"first20\":567,\"ma20\":631.85,\"avgVol20\":511570,\"lastVolume\":914600,\"points\":62}",
+          "original": "{\"ticker\":\"4884.T\",\"last\":647,\"first20\":562,\"ma20\":638.35,\"avgVol20\":576095,\"lastVolume\":484200,\"points\":63}",
           "page": "Yahoo Finance chart API",
           "publisher": "Yahoo Finance",
           "kind": "market",
           "foreign": false,
-          "publishedAt": "2026-12-23T00:00:00.000Z",
+          "publishedAt": "2026-12-25T00:00:00.000Z",
           "market": {
-            "last": 660,
-            "first": 511,
-            "first20": 567,
-            "ma20": 631.85,
-            "avgVol": 457359.67741935485,
-            "vol": 543390,
-            "avgVol20": 511570,
-            "lastVolume": 914600,
-            "points": 62,
+            "last": 647,
+            "first": 507,
+            "first20": 562,
+            "ma20": 638.35,
+            "avgVol": 467969.84126984124,
+            "vol": 584150,
+            "avgVol20": 576095,
+            "lastVolume": 484200,
+            "points": 63,
             "history": [
-              {
-                "date": "2026-09-24T00:00:00.000Z",
-                "close": 511,
-                "volume": 382300
-              },
               {
                 "date": "2026-09-25T00:00:00.000Z",
                 "close": 507,
@@ -1323,12 +1348,22 @@
                 "date": "2026-12-23T00:00:00.000Z",
                 "close": 660,
                 "volume": 914600
+              },
+              {
+                "date": "2026-12-24T00:00:00.000Z",
+                "close": 650,
+                "volume": 1023900
+              },
+              {
+                "date": "2026-12-25T00:00:00.000Z",
+                "close": 647,
+                "volume": 484200
               }
             ]
           },
           "sourceId": "market",
           "retrievalStatus": "success",
-          "asOf": "2026-12-23T00:00:00.000Z"
+          "asOf": "2026-12-25T00:00:00.000Z"
         }
       }
     ],
@@ -1365,9 +1400,9 @@
     "sources": {
       "ir": {
         "result": "success",
-        "dataResult": "changed",
-        "lastAttemptAt": "2026-12-25T11:49:11.640Z",
-        "lastSuccessAt": "2026-12-25T11:49:11.640Z",
+        "dataResult": "unchanged",
+        "lastAttemptAt": "2026-12-26T11:17:48.950Z",
+        "lastSuccessAt": "2026-12-26T11:17:48.950Z",
         "snapshotHash": "56b15b072a207250bb18859b7b07b25acfa5ebae05b27f569226b483e51370b6",
         "error": null,
         "coverage": "2025年以降の公式IR公開一覧"
@@ -1375,16 +1410,16 @@
       "tdnet": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-25T11:49:11.640Z",
-        "lastSuccessAt": "2026-12-25T11:49:11.640Z",
+        "lastAttemptAt": "2026-12-26T11:17:48.950Z",
+        "lastSuccessAt": "2026-12-26T11:17:48.950Z",
         "snapshotHash": "bed570740c3b4bbb598035c841b074e44da65b3f73e86fa2d952be87b68e58eb",
         "error": null,
-        "coverage": "20261223〜20261225（全ページ確認・過去取得分を保持）"
+        "coverage": "20261224〜20261226（全ページ確認・過去取得分を保持）"
       },
       "jrct": {
         "result": "failed",
         "dataResult": null,
-        "lastAttemptAt": "2026-12-25T11:49:11.640Z",
+        "lastAttemptAt": "2026-12-26T11:17:48.950Z",
         "lastSuccessAt": "2026-12-04T05:35:50.166Z",
         "snapshotHash": "09d9b426247c15ca0b36dc067c5f7a051b2f590e16bcb67227d2e3f139088e29",
         "error": "公式情報源がHTTP 503を返しました。",
@@ -1393,8 +1428,8 @@
       "ctgov": {
         "result": "success",
         "dataResult": "unchanged",
-        "lastAttemptAt": "2026-12-25T11:49:11.640Z",
-        "lastSuccessAt": "2026-12-25T11:49:11.640Z",
+        "lastAttemptAt": "2026-12-26T11:17:48.950Z",
+        "lastSuccessAt": "2026-12-26T11:17:48.950Z",
         "snapshotHash": "c5a62d7e96253f8f9292437437eee6730d6ff2b4be7d9a3cf5afd9e17fdc7168",
         "error": null,
         "coverage": "対象2試験の公開JSON"
@@ -1402,17 +1437,17 @@
     },
     "automation": {
       "result": "success",
-      "lastAttemptAt": "2026-12-25T11:49:11.640Z",
+      "lastAttemptAt": "2026-12-26T11:17:48.950Z",
       "checks": {
         "https://ssl4.eir-parts.net/doc/4884/tdnet/2926643/00.pdf": "2026-12-25T11:49:11.640Z",
-        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-24T11:57:54.980Z",
+        "https://www.release.tdnet.info/inbs/140120261207592553.pdf": "2026-12-26T11:17:48.950Z",
         "https://ssl4.eir-parts.net/doc/4884/tdnet/2928849/00.pdf": "2026-12-25T11:49:11.640Z",
         "https://www.release.tdnet.info/inbs/140120261213595707.pdf": "2026-12-25T11:49:11.640Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-24T11:57:54.980Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf": "2026-12-25T11:49:11.640Z",
-        "https://www.release.tdnet.info/inbs/140120261223501464.pdf": "2026-12-24T11:57:54.980Z",
-        "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf": "2026-12-25T11:49:11.640Z",
-        "https://www.release.tdnet.info/inbs/140120261224502497.pdf": "2026-12-25T11:49:11.640Z"
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2929462/00.pdf": "2026-12-26T11:17:48.950Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2932964/00.pdf": "2026-12-26T11:17:48.950Z",
+        "https://www.release.tdnet.info/inbs/140120261223501464.pdf": "2026-12-26T11:17:48.950Z",
+        "https://ssl4.eir-parts.net/doc/4884/tdnet/2933369/00.pdf": "2026-12-26T11:17:48.950Z",
+        "https://www.release.tdnet.info/inbs/140120261224502497.pdf": "2026-12-26T11:17:48.950Z"
       },
       "error": null
     }
