@@ -6,4 +6,5 @@ html[data-embedded="maintenance"] main { position:absolute; top:0; left:0; trans
 html[data-embedded="maintenance"] main > header { flex-basis:var(--maintenance-header-height,44px); }
 html[data-embedded="maintenance"] .result-panel { flex-basis:var(--maintenance-result-height,var(--calculator-result-height)); }
 html[data-embedded="maintenance"] :is(#picker,#all-results) { padding-top:calc(max(20px,env(safe-area-inset-top)) + 52px); }
+html[data-embedded="maintenance"] #picker { padding-top:calc(var(--maintenance-padding-top,8px) + var(--maintenance-header-height,44px) + 12px); height:var(--maintenance-height,100dvh); max-height:var(--maintenance-height,100dvh); }
 html[data-embedded="maintenance"] dialog:not(#picker):not(#all-results) { max-height:calc(100dvh - 76px); }

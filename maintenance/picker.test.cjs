@@ -60,7 +60,19 @@ const server = http.createServer((request,response) => {
       assert.equal(await frame.locator('#picker').isVisible(),false);assert.equal(await frame.locator('[data-key="1"]').isDisabled(),true);
       await open();await wheel('unit-wheel','in');await wheel('target-wheel','mm');await done();assert.equal(await frame.locator('#target-name').textContent(),'mm');
       const boxes=()=>frame.evaluate(()=>['#result-open','.input-panel','[data-key="7"]','[data-key="0"]'].map(selector=>document.querySelector(selector).getBoundingClientRect().toJSON()));
-      const originalBoxes=await boxes();await open();await frame.locator('[data-mode=fraction]').tap();await done();
+      const originalBoxes=await boxes();await open();
+      const checkPicker=async()=>{
+        const data=await frame.evaluate(()=>{
+          const panel=document.getElementById('picker'),style=getComputedStyle(panel),rect=panel.getBoundingClientRect();
+          const buttons=[...panel.querySelectorAll('#picker-done,#inch-mode button')].map(button=>{const box=button.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(button);const text=range.getBoundingClientRect();return{height:box.height,fits:box.bottom<=rect.bottom-parseFloat(style.paddingBottom)+.1,centered:Math.abs(box.x+box.width/2-text.x-text.width/2)<1&&Math.abs(box.y+box.height/2-text.y-text.height/2)<2};});
+          return{buttons,top:document.getElementById('picker-title').getBoundingClientRect().top,padding:parseFloat(style.paddingTop),wheelHeight:document.getElementById('unit-wheel').getBoundingClientRect().height};
+        });assert.ok(data.buttons.every(button=>button.height===64&&button.fits&&button.centered),JSON.stringify(data));assert.equal(data.top,data.padding);assert.equal(data.wheelHeight,176);
+      };
+      await checkPicker();
+      const safe=await page.addStyleTag({content:`main{padding-top:${width===375?20:47}px!important;padding-bottom:34px!important}`});
+      await frame.waitForTimeout(80);await checkPicker();await safe.evaluate(node=>node.remove());await frame.waitForTimeout(80);
+      await page.screenshot({path:path.join(__dirname,`.verify-picker-controls-${width}-${theme}.png`)});
+      await frame.locator('[data-mode=fraction]').tap();await done();
       assert.equal(await frame.locator('#fraction-inputs small').count(),0);
       const checkFraction=async()=>{
         await frame.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);});
@@ -76,8 +88,12 @@ const server = http.createServer((request,response) => {
       const empty=await checkFraction();assert.ok(empty.filter(item=>item.empty).every(item=>item.size===16));
       for(const[part,digit]of[['whole','1'],['numerator','3'],['denominator','8']]){await frame.locator(`[data-part="${part}"]`).tap();await frame.locator(`[data-key="${digit}"]`).tap();assert.equal(await frame.locator(`[data-part="${part}"]`).getAttribute('aria-pressed'),'true');}
       const entered=await checkFraction();assert.ok(entered.filter(item=>item.digit).every(item=>item.size>=28));assert.equal(await frame.locator('#primary-result').textContent(),'34.925');
+      const fractionFocus=()=>frame.locator('#fraction-inputs [data-part]').evaluateAll(buttons=>buttons.map(button=>({selected:button.getAttribute('aria-pressed')==='true',disabled:button.disabled,highlight:getComputedStyle(button).boxShadow!=='none'})));
+      assert.ok((await fractionFocus()).every(button=>button.highlight===button.selected&&!button.disabled));
       await frame.locator('[data-key="="]').tap();assert.deepEqual(await checkFraction(),entered);
+      assert.ok((await fractionFocus()).every(button=>button.disabled&&!button.highlight));
       const confirm=await frame.locator('[data-key="="]').boundingBox();await page.mouse.move(confirm.x+confirm.width/2,confirm.y+confirm.height/2);await page.mouse.down();await frame.waitForFunction(()=>document.querySelector('main').dataset.locked==='false');await page.mouse.up();
+      assert.ok((await fractionFocus()).every(button=>button.highlight===button.selected&&!button.disabled));assert.deepEqual(await checkFraction(),entered);
       for(const category of categories){
         await open();await wheel('category-wheel',category.name);await wheel('unit-wheel',category.units[0].label);
         if(await frame.locator('[data-mode=decimal]').isVisible())await frame.locator('[data-mode=decimal]').tap();

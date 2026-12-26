@@ -11,15 +11,37 @@ const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://loc
    await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
    await page.locator('#start-date').fill('2000/01/31');for(const[id,value]of[['years','1'],['months','1'],['days','1']])await page.locator('#'+id).fill(value);
    await page.clock.setFixedTime(new Date('2026-12-25T15:01:00Z'));
-   await page.evaluate(()=>{window.datePickerOpened=0;document.getElementById('calendar-date').showPicker=()=>window.datePickerOpened++;document.getElementById('calendar-date').focus();});
+   await page.evaluate(()=>{
+    window.dateEvents=[];window.todayEvents=[];
+    if(window.dateTraceInstalled)return;window.dateTraceInstalled=true;
+    for(const type of ['pointerdown','pointerup','touchstart','touchend','mousedown','click','focusin'])document.addEventListener(type,event=>{
+     if(event.target.closest?.('#calendar-date,.calendar-trigger'))window.dateEvents.push({type,target:event.target.id,trusted:event.isTrusted});
+     if(event.target.closest?.('#today'))window.todayEvents.push({type,prevented:event.defaultPrevented,trusted:event.isTrusted});
+    },true);
+   });
    const before=await page.evaluate(()=>({mode:document.querySelector('main').dataset.mode,url:location.href,period:['years','months','days'].map(id=>document.getElementById(id).value)}));
    await page.locator('#today').tap();
    assert.equal(await page.locator('#start-date').inputValue(),'2026/12/26');assert.equal(await page.locator('#calendar-date').inputValue(),'2026-12-26');assert.equal(await page.locator('#result').textContent(),'2028/01/27');
    assert.deepEqual(await page.evaluate(()=>({mode:document.querySelector('main').dataset.mode,url:location.href,period:['years','months','days'].map(id=>document.getElementById(id).value)})),before);
-   assert.equal(await page.evaluate(()=>window.datePickerOpened),0);assert.notEqual(await page.evaluate(()=>document.activeElement.id),'calendar-date');
+   assert.deepEqual(await page.evaluate(()=>window.dateEvents),[]);assert.notEqual(await page.evaluate(()=>document.activeElement.id),'calendar-date');
+   const pointer=await page.evaluate(()=>window.todayEvents.find(event=>event.type==='pointerdown'&&event.trusted));
+   assert.equal(pointer?.prevented,true,'Today must cancel native activation at pointerdown, before click/focus');
+   assert.equal(await page.evaluate(()=>window.todayEvents.filter(event=>event.type==='click').length),1,'one tap must update once, with no duplicate compatibility click');
    await page.clock.setFixedTime(new Date('2026-12-26T15:01:00Z'));await page.locator('#today').tap();assert.equal(await page.locator('#start-date').inputValue(),'2026/12/27');assert.equal(await page.locator('#result').textContent(),'2028/01/28');
    await page.locator('#start-date').fill('invalid');await page.locator('#today').tap();assert.equal(await page.locator('#error').textContent(),'');assert.equal(await page.locator('#result').textContent(),'2028/01/28');
-   console.log(`PASS WebKit ${width}x${height} ${theme}: today at tap time, immediate result, period/screen preserved, no calendar activation`);
+   // A wide transparent date control must not steal the Today button's tap area.
+   const overlap=await page.addStyleTag({content:'.calendar-trigger input{width:240px!important}'});
+   const box=await page.locator('#today').boundingBox();
+   for(const[x,y]of[[.5,.5],[.15,.5],[.85,.5],[.5,.15],[.5,.85]]){
+    assert.equal(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.id,{x:box.x+box.width*x,y:box.y+box.height*y}),'today','transparent picker must not cover Today');
+    await page.touchscreen.tap(box.x+box.width*x,box.y+box.height*y);
+   }
+   await overlap.evaluate(node=>node.remove());assert.deepEqual(await page.evaluate(()=>window.dateEvents),[]);
+   // Positive control: monitor real native-input activation without replacing showPicker.
+   await page.locator('#calendar-date').tap();assert.ok((await page.evaluate(()=>window.dateEvents)).some(event=>event.type==='focusin'&&event.trusted));
+   await page.evaluate(()=>window.dateEvents=[]);await page.locator('#today').tap();assert.deepEqual(await page.evaluate(()=>window.dateEvents),[]);assert.notEqual(await page.evaluate(()=>document.activeElement.id),'calendar-date');
+   await page.locator('#start-date').fill('2000/01/01');await page.locator('#today').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#start-date').inputValue(),'2026/12/27');assert.equal(await page.locator('#result').textContent(),'2028/01/28');
+   console.log(`PASS WebKit ${width}x${height} ${theme}: early native-event cancellation, real tap targets including overlap, zero calendar events on Today, direct calendar activation, unchanged period/screen`);
   }await context.close();
  }
 }finally{await browser.close();server.close();}})().catch(error=>{console.error(error);server.close();process.exitCode=1;});

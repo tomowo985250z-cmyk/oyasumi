@@ -29,7 +29,7 @@
   converterFrame.addEventListener('load', syncConverter);
   window.addEventListener('message', event => { if (event.source === converterFrame.contentWindow && event.origin === location.origin && event.data?.type === 'converter-ready') { converterReady = true; syncConverter(); } });
   window.addEventListener('storage', event => { if (event.key === appearanceKey) applyAppearance(event.newValue); });
-  const keyButton = target => target instanceof Element ? target.closest('#time-panel button, #calculator-panel button') : null;
+  const keyButton = target => target instanceof Element ? target.closest('#time-panel button, #calculator-panel button, #today') : null;
   const pressedKeys = new Map();
   const releaseKey = event => { pressedKeys.get(event.pointerId)?.classList.remove('key-pressed'); pressedKeys.delete(event.pointerId); };
   if ('PointerEvent' in window) {
@@ -37,7 +37,7 @@
       const button = keyButton(event.target);
       if (!button || button.disabled || event.button !== 0 || pressedKeys.has(event.pointerId)) return;
       event.preventDefault(); pressedKeys.set(event.pointerId, button); button.classList.add('key-pressed');
-      try { navigator.vibrate?.(10); } catch {}
+      try { if (button.id !== 'today') navigator.vibrate?.(10); } catch {}
       button.click();
     }, { capture:true, passive:false });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) document.addEventListener(type, releaseKey, true);
