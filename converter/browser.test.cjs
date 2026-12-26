@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const layoutTest = process.argv.includes('--list-layout') || process.argv.includes('--fractions');
 const numeric = text => Number(text.replace(/[≈,]/g, '').replace(/−/g, '-'));
 const { chromium } = require(path.resolve(__dirname, '../../webkit-tools/core/package'));
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -19,14 +20,14 @@ const server = http.createServer((request, response) => {
   const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
   const { categories, formatValue, formatDetail, convert } = await import('./units.mjs');
   try {
-    const viewports = process.argv.includes('--list-layout') ? [[375, 667], [390, 844], [1280, 900]] : [[375, 667], [390, 667], [375, 844], [390, 844]];
+    const viewports = layoutTest ? [[375, 667], [390, 844], [1280, 900]] : [[375, 667], [390, 667], [375, 844], [390, 844]];
     for (const [width, height] of viewports) {
       const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: width < 600, hasTouch: true });
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       await page.evaluate(() => document.fonts.ready);
-      const reference = process.argv.includes('--list-layout') ? null : await context.newPage();
+      const reference = layoutTest ? null : await context.newPage();
       if (reference) {
         await reference.goto(`http://127.0.0.1:${server.address().port}/maintenance/`);
         await reference.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); });
@@ -120,7 +121,7 @@ const server = http.createServer((request, response) => {
           else assert.equal(actual[name][key], value, `${name}.${key}`);
         }
       };
-      if (process.argv.includes('--list-layout')) {
+      if (layoutTest) {
         const fractionLayout = async confirmed => {
           await frame(); await frame();
           const data = await page.evaluate(confirmed => {
@@ -134,9 +135,15 @@ const server = http.createServer((request, response) => {
             });
             const n = document.querySelector(confirmed ? '.mixed-fraction>span:first-child' : '#numerator-value').getBoundingClientRect();
             const d = document.querySelector(confirmed ? '.mixed-fraction>span:last-child' : '#denominator-value').getBoundingClientRect();
-            return { fits, alignment: n.bottom <= d.top && Math.abs((n.left + n.right - d.left - d.right) / 2) < 1, unitFits: unit.right <= box.right, box: box.toJSON(), unit: unit.toJSON(), digits: digits.map(node => ({ text: node.textContent, bounds: node.getBoundingClientRect().toJSON(), scroll: node.scrollWidth, width: node.clientWidth })) };
+            const whole = document.querySelector(confirmed ? '#confirmed-value' : '#whole-value');
+            const fraction = document.querySelector(confirmed ? '.mixed-fraction' : '#numerator-value');
+            const ratio = parseFloat(getComputedStyle(fraction).fontSize) / parseFloat(getComputedStyle(whole).fontSize);
+            const w = whole.getBoundingClientRect(), center = (n.top + d.bottom) / 2;
+            const centered = Math.abs((w.top + w.bottom) / 2 - center) < 2 && Math.abs((unit.top + unit.bottom) / 2 - center) < 2;
+            const line = confirmed ? document.querySelector('.mixed-divider').getBoundingClientRect().height : parseFloat(getComputedStyle(document.querySelector('#fraction-numerator')).borderBottomWidth);
+            return { fits, ratio, centered, line, alignment: n.bottom <= d.top && Math.abs((n.left + n.right - d.left - d.right) / 2) < 1, unitFits: unit.right <= box.right, box: box.toJSON(), unit: unit.toJSON(), digits: digits.map(node => ({ text: node.textContent, bounds: node.getBoundingClientRect().toJSON(), scroll: node.scrollWidth, width: node.clientWidth })) };
           }, confirmed);
-          assert.ok(data.fits && data.alignment && data.unitFits, JSON.stringify(data));
+          assert.ok(data.fits && data.alignment && data.unitFits && data.centered && data.line >= 3 && data.ratio >= .85 && data.ratio <= .9, JSON.stringify(data));
         };
         let checked = 0;
         const inspect = async () => {
@@ -189,7 +196,7 @@ const server = http.createServer((request, response) => {
           assert.equal(await page.locator('#primary-result').textContent(), '');
           await page.keyboard.press('Backspace'); await press('4'); await fractionLayout(false);
           assert.equal(await page.locator('#primary-result').textContent(), '31.75');
-          for (let category = 0; category < categories.length; category++) {
+          if (!process.argv.includes('--fractions')) for (let category = 0; category < categories.length; category++) {
             await choose(category, 0, 1, category === 2 ? 'decimal' : undefined);
             let dimensions;
             for (const value of ['0', '1.23456', '-999999.9994', '999999999999999', '0.00000000000001']) {
@@ -219,8 +226,9 @@ const server = http.createServer((request, response) => {
           }
 
         }
-        assert.ok(checked > 0); assert.deepEqual(errors, []);
-        console.log(`PASS ${width}x${height}: all 7 categories, light/dark, ${checked} stacked checks, centered numbers and units, uniform positions/fonts/heights, unchanged card dimensions, live resize; mixed fractions editing/confirmed, negatives, long values, incomplete/zero denominator`);
+        if (!process.argv.includes('--fractions')) assert.ok(checked > 0); assert.deepEqual(errors, []);
+        if (process.argv.includes('--fractions')) console.log(`PASS ${width}x${height}: mixed fractions editing/confirmed, 88% size ratio, thick dividers, vertical centers, negatives, long values, incomplete/zero denominator, light/dark`);
+        else console.log(`PASS ${width}x${height}: all 7 categories, light/dark, ${checked} stacked checks, centered numbers and units, uniform positions/fonts/heights, unchanged card dimensions, live resize; mixed fractions editing/confirmed, negatives, long values, incomplete/zero denominator`);
         await context.close(); continue;
       }
       await state('', false, false);
@@ -347,7 +355,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('0.083', false, true); await press('='); await state('0.083', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v16')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v17')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

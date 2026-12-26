@@ -63,7 +63,7 @@ function fitNumbers() {
       if (width) size = Math.min(size, (element.clientWidth - 4) * 100 / width);
     } else {
       const parent = element.parentElement, parentStyle = getComputedStyle(parent);
-      size = Math.min(size, (parent.clientHeight - parent.querySelector('small').offsetHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.2);
+      size = Math.min(size, (parent.clientHeight - parent.querySelector('small').offsetHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.1);
       context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
       const width = context.measureText(element.textContent).width;
       if (width) size = Math.min(size, (element.clientWidth - 2) * 100 / width);
@@ -79,6 +79,12 @@ function fitNumbers() {
         element.style.fontSize = `${Math.max(4, size)}px`;
       }
     }
+  }
+  if ($('fraction-inputs').getClientRects().length) {
+    const whole = $('whole-value'), numerator = $('numerator-value'), denominator = $('denominator-value');
+    const size = Math.min(parseFloat(whole.style.fontSize), parseFloat(numerator.style.fontSize) / .88, parseFloat(denominator.style.fontSize) / .88);
+    whole.style.fontSize = `${size}px`;
+    numerator.style.fontSize = denominator.style.fontSize = `${size * .88}px`;
   }
   const applySize = (element, size) => {
     element.querySelector('.number').style.fontSize = `${size}px`;
