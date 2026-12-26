@@ -29,7 +29,8 @@ function fitNumbers() {
         element.style.fontSize = `${--size}px`;
       }
     } else {
-      size = Math.min(size, Math.max(14, (element.parentElement.clientHeight - 4) / 1.2));
+      const label = element.previousElementSibling;
+      size = Math.min(size, Math.max(14, (element.parentElement.clientHeight - label.offsetHeight - 12) / 1.2));
       element.style.fontSize = `${size}px`;
       while (element.scrollWidth > available && size > 14) element.style.fontSize = `${--size}px`;
     }
@@ -44,18 +45,21 @@ function render() {
     try { row.number.textContent = value === null ? '—' : formatValue(convert(value, category.id, source, row.id)); }
     catch { row.number.textContent = '範囲外'; error = true; }
   }
-  $('status').textContent = error ? '換算可能な数値範囲を超えています' : value === null ? '数値を入力してください' : '表示は最大12桁の有効数字';
+  $('status').textContent = error ? '換算可能な数値範囲を超えています' : category.id === 'pressure' ? 'psigはゲージ圧のみ・絶対圧への補正なし' : value === null ? '数値を入力してください' : '表示は最大12桁の有効数字';
   fitNumbers();
 }
 function rebuild() {
   $('category-name').textContent = category.name;
   $('unit-name').textContent = source;
-  $('input-unit').textContent = source;
+  $('input-unit').textContent = source === 'psig' ? 'psig（ゲージ圧）' : source;
   rows = category.units.map(unit => {
     const element = document.createElement('div');
     element.className = 'result-row';
     const label = document.createElement('span');
-    label.className = 'unit'; label.textContent = unit.id;
+    label.className = 'unit';
+    label.textContent = category.id === 'pressure'
+      ? unit.id + (source === 'psig' ? '（ゲージ圧）' : unit.id === 'psig' ? '（ゲージ圧時）' : '')
+      : unit.id === 'oz' ? 'oz（質量）' : unit.id === 'US fl oz' ? 'US fl oz（液量）' : unit.id;
     const number = document.createElement('span');
     number.className = 'number';
     element.append(label, number);
