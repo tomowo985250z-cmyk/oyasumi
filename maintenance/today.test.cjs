@@ -37,9 +37,10 @@ const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://loc
     await page.touchscreen.tap(box.x+box.width*x,box.y+box.height*y);
    }
    await overlap.evaluate(node=>node.remove());assert.deepEqual(await page.evaluate(()=>window.dateEvents),[]);
-   // Positive control: monitor real native-input activation without replacing showPicker.
-   await page.locator('#calendar-date').tap();assert.ok((await page.evaluate(()=>window.dateEvents)).some(event=>event.type==='focusin'&&event.trusted));
-   await page.evaluate(()=>window.dateEvents=[]);await page.locator('#today').tap();assert.deepEqual(await page.evaluate(()=>window.dateEvents),[]);assert.notEqual(await page.evaluate(()=>document.activeElement.id),'calendar-date');
+   // Only the explicit calendar button opens the app calendar.
+   await page.locator('#calendar-open').tap();assert.equal(await page.locator('#calendar-dialog').isVisible(),true);
+   await page.locator('#calendar-close').tap();assert.equal(await page.locator('#calendar-dialog').isVisible(),false);
+   await page.evaluate(()=>window.dateEvents=[]);await page.locator('#today').tap();assert.deepEqual(await page.evaluate(()=>window.dateEvents),[]);assert.notEqual(await page.evaluate(()=>document.activeElement.id),'calendar-date');assert.equal(await page.locator('#calendar-dialog').isVisible(),false);
    await page.locator('#start-date').fill('2000/01/01');await page.locator('#today').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#start-date').inputValue(),'2026/12/27');assert.equal(await page.locator('#result').textContent(),'2028/01/28');
    console.log(`PASS WebKit ${width}x${height} ${theme}: early native-event cancellation, real tap targets including overlap, zero calendar events on Today, direct calendar activation, unchanged period/screen`);
   }await context.close();

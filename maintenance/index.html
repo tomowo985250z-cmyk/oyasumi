@@ -17,6 +17,7 @@
   <link rel="preload" href="Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=today-tap-20261226">
   <link rel="stylesheet" href="keypad-layout.css?v=shared-grid-20261226">
+  <link rel="stylesheet" href="date-calendar.css">
 </head>
 <body>
   <main data-mode="time">
@@ -41,14 +42,23 @@
       <div class="time-actions"><button type="button" data-calc-key="backspace" aria-label="1文字削除">戻る</button><button type="button" data-calc-key="clear">AC</button><button type="button" data-calc-key="+">+</button><button type="button" data-calc-key="-">−</button><button type="button" data-calc-key="=" class="calculator-equals">=</button></div>
     </section>
     <form id="date-panel" autocomplete="off" novalidate hidden>
-      <section class="start-panel"><label for="start-date">開始日</label><div class="start-row"><input id="start-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY/MM/DD" aria-label="開始日（西暦年月日）"><label class="calendar-trigger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg><input id="calendar-date" type="date" min="0001-01-01" max="9999-12-31" aria-label="カレンダーで開始日を選択"></label><button type="button" id="today">今日</button></div><div id="start-meta"></div></section>
+      <section class="start-panel"><label for="start-date">開始日</label><div class="start-row"><input id="start-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY/MM/DD" aria-label="開始日（西暦年月日）"><button type="button" id="calendar-open" class="calendar-trigger" aria-label="カレンダーで開始日を選択" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg></button><button type="button" id="today">今日</button></div><input id="calendar-date" type="hidden"><div id="start-meta"></div></section>
       <div class="date-add" aria-hidden="true">+</div>
       <div class="date-parts"><label><span>年</span><input id="years" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" enterkeyhint="next" aria-label="加算する年"></label><label><span>ヶ月</span><input id="months" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" enterkeyhint="next" aria-label="加算するヶ月"></label><label><span>日</span><input id="days" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" enterkeyhint="done" aria-label="加算する日"></label></div>
       <button type="button" id="date-clear">全クリア</button>
     </form>
   </main>
   <dialog id="settings" aria-labelledby="settings-title"><h2 id="settings-title">設定</h2><label class="appearance" for="appearance">外観<select id="appearance" aria-label="外観"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label><button type="button" id="settings-close">閉じる</button></dialog>
+  <dialog id="calendar-dialog" aria-labelledby="calendar-title">
+    <h2 id="calendar-title">開始日を選択</h2>
+    <div class="calendar-nav"><button type="button" id="calendar-prev" aria-label="前の月">‹</button><select id="calendar-year" aria-label="年"></select><select id="calendar-month" aria-label="月"></select><button type="button" id="calendar-next" aria-label="次の月">›</button></div>
+    <div class="calendar-week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+    <div id="calendar-content"><div id="calendar-track"></div></div>
+    <span id="calendar-announcement" class="calendar-announcement" aria-live="polite"></span>
+    <button type="button" id="calendar-close">閉じる</button>
+  </dialog>
   <script src="app.js?v=today-tap-20261226"></script>
   <script src="calculator.js?v=integrated-converter-20261226"></script>
+  <script src="date-calendar.js"></script>
 </body>
 </html>

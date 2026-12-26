@@ -1,0 +1,27 @@
+/* The year/month navigation and seven-column calendar follow leave/. */
+.calendar-trigger { padding:0; background:transparent; }
+#calendar-dialog { --calendar-blue:#175cd3; --calendar-red:var(--negative); --calendar-circle:32px; --calendar-stroke:2px; width:min(680px,100%); max-width:none; height:100dvh; max-height:100dvh; margin:auto; padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom)); overflow:hidden; background:var(--page); }
+#calendar-dialog[open] { display:flex; flex-direction:column; gap:6px; }
+#calendar-dialog h2 { flex:none; margin:0; text-align:center; font-size:22px; }
+#calendar-dialog .calendar-nav { flex:none; display:grid; grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) 48px; gap:6px; margin:4px 0; }
+#calendar-dialog .calendar-nav :is(button,select) { width:100%; min-width:0; min-height:48px; padding:3px; font-size:18px; }
+#calendar-dialog .calendar-nav button { border-radius:999px; }
+#calendar-dialog .calendar-week { flex:none; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); padding:5px 0; text-align:center; font-size:16px; }
+#calendar-dialog .calendar-week span:first-child { color:var(--calendar-red); }
+#calendar-dialog .calendar-week span:last-child { color:var(--calendar-blue); }
+#calendar-content { flex:1; min-height:0; overflow:hidden; border-radius:24px; background:var(--panel); touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+#calendar-track { display:flex; width:100%; height:100%; transform:translate3d(-100%,0,0); }
+#calendar-dialog .calendar-grid { flex:0 0 100%; min-width:0; height:100%; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:repeat(6,minmax(0,1fr)); }
+#calendar-dialog .calendar-day { min-width:0; min-height:0; padding:2px 1px; border:1px solid transparent; border-radius:0; background:var(--panel); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:20px; }
+#calendar-dialog .calendar-day small { flex:none; height:18px; width:100%; line-height:18px; text-align:center; white-space:nowrap; font-size:12px; font-weight:700; color:var(--calendar-red); }
+#calendar-dialog .calendar-day > span { flex:none; display:grid; place-items:center; width:var(--calendar-circle); height:var(--calendar-circle); border:var(--calendar-stroke) solid transparent; border-radius:50%; line-height:1; }
+#calendar-dialog .calendar-day[data-sunday=true] > span { color:var(--calendar-red); }
+#calendar-dialog .calendar-day[data-saturday=true] > span { color:var(--calendar-blue); }
+#calendar-dialog .calendar-day[aria-current=date] > span { border-color:var(--calendar-blue); background:#175cd3; color:#fff; }
+#calendar-dialog .calendar-day[data-offset] > span { border-color:var(--calendar-red); background:transparent; }
+#calendar-dialog .calendar-day[aria-pressed=true] { background:var(--active); box-shadow:inset 0 0 0 2px var(--accent); }
+#calendar-close { flex:none; width:100%; min-height:52px; font-size:18px; color:var(--accent); }
+#calendar-dialog .calendar-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@media(max-width:680px) { #calendar-dialog { margin:0; border:0; border-radius:0; } }
+@media(prefers-color-scheme:dark) { :root:not([data-theme=light]) #calendar-dialog { --calendar-blue:#8ebcff; } }
+:root[data-theme=dark] #calendar-dialog { --calendar-blue:#8ebcff; }
