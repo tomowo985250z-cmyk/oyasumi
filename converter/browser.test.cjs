@@ -56,6 +56,12 @@ const server = http.createServer((request, response) => {
           await page.locator('#results').evaluate(node => { node.scrollTop = node.scrollHeight; });
           assert.equal(await page.locator('.keypad').evaluate(node => node.getBoundingClientRect().top), keypadTop);
           await page.locator('#results').evaluate(node => { node.scrollTop = 0; });
+          if (theme === 'light' && [0, 4].includes(category)) {
+            await page.locator('#unit-open').click();
+            assert.ok(await page.locator('#unit-wheel [role=option]').evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)));
+            assert.match(await page.locator('#unit-wheel').textContent(), category === 0 ? /cN·m \/ N·cm/ : /mL \/ cc \/ cm³/);
+            await page.keyboard.press('Escape');
+          }
         }
       }
       // Touch/click wheel selection, negative temperature, clear, long values.
@@ -83,15 +89,30 @@ const server = http.createServer((request, response) => {
       await page.locator('#category-wheel').focus();
       await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown');
       await page.locator('#picker-done').click();
-      assert.equal(await page.locator('.result-row').count(), 9);
-      assert.match(await page.locator('.unit').nth(1).textContent(), /ゲージ圧時/);
+      assert.equal(await page.locator('.result-row').count(), 13);
+      assert.match(await page.locator('#input-unit').textContent(), /基準不明/);
+      assert.equal(await page.locator('.number').nth(1).textContent(), '換算不可');
+      assert.equal(await page.locator('.number').nth(2).textContent(), '換算不可');
+      assert.ok((await page.locator('.unit').allTextContents()).filter((_, index) => ![1, 2].includes(index)).every(text => text.includes('基準不明')));
       await page.locator('#unit-open').click();
       await page.locator('#unit-wheel [role=option]').nth(1).click();
       await page.locator('#picker-done').click();
-      assert.ok((await page.locator('.unit').allTextContents()).every(text => text.includes('ゲージ圧')));
+      assert.ok((await page.locator('.unit').allTextContents()).filter((_, index) => index !== 2).every(text => text.includes('ゲージ圧')));
+      assert.equal(await page.locator('.number').nth(2).textContent(), '換算不可');
       await page.getByRole('button', { name: 'AC', exact: true }).click();
       await page.keyboard.type('0.000000000001');
-      assert.ok((await page.locator('.number').allTextContents()).every(text => Number(text) > 0));
+      assert.ok((await page.locator('.number').allTextContents()).filter((_, index) => index !== 2).every(text => Number(text) > 0));
+      await page.locator('#unit-open').click();
+      await page.locator('#unit-wheel').focus();
+      await page.keyboard.press('ArrowDown');
+      assert.ok(await page.locator('#unit-wheel [role=option]').evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)));
+      await page.locator('#picker-done').click();
+      assert.match(await page.locator('#input-unit').textContent(), /絶対圧/);
+      assert.ok((await page.locator('.unit').allTextContents()).filter((_, index) => index !== 1).every(text => text.includes('絶対圧')));
+      assert.equal(await page.locator('.number').nth(1).textContent(), '換算不可');
+      await page.getByRole('button', { name: 'AC', exact: true }).click();
+      await page.keyboard.type('0');
+      assert.ok((await page.locator('.number').allTextContents()).filter((_, index) => index !== 1).every(text => text === '0'));
       await page.screenshot({ path: path.join(__dirname, `.verify-${width}-${height}.png`) });
       const scroll = await page.locator('#results').evaluate(node => { node.scrollTop = node.scrollHeight; return { top: node.scrollTop, height: node.scrollHeight, client: node.clientHeight }; });
       assert.ok(scroll.top > 0 && scroll.height > scroll.client);
@@ -101,11 +122,11 @@ const server = http.createServer((request, response) => {
       await page.reload();
       await page.getByRole('button', { name: '1', exact: true }).click();
       assert.equal(await page.locator('#value').inputValue(), '1');
-      assert.equal(await page.locator('.result-row').count(), 5);
+      assert.equal(await page.locator('.result-row').count(), 7);
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: path.join(__dirname, `.verify-${width}.png`) });
       assert.deepEqual(errors, []);
-      console.log(`PASS ${width}x${height}: 7 categories, light/dark, two columns, fixed 60–65px keypad, results scrolling, gauge labels, tiny/long values, negative temperature, wheels, AC, offline`);
+      console.log(`PASS ${width}x${height}: added units/alias wheels, light/dark, two columns, fixed keypad, scrolling, unknown/gauge/absolute pressure protection, tiny values, offline`);
       await context.close();
     }
   } finally { await browser.close(); server.close(); }

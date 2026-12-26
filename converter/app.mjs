@@ -1,4 +1,4 @@
-import { categories, convert, parseValue, formatValue } from './units.mjs';
+import { categories, convert, parseValue, formatValue, pressureBasis, canConvertPressure } from './units.mjs';
 const $ = id => document.getElementById(id);
 let category = categories[0];
 let source = category.units[0].id;
@@ -42,24 +42,25 @@ function render() {
   let error = false;
   for (const row of rows) {
     row.element.classList.toggle('source', row.id === source);
+    if (category.id === 'pressure' && !canConvertPressure(source, row.id)) { row.number.textContent = '換算不可'; continue; }
     try { row.number.textContent = value === null ? '—' : formatValue(convert(value, category.id, source, row.id)); }
     catch { row.number.textContent = '範囲外'; error = true; }
   }
-  $('status').textContent = error ? '換算可能な数値範囲を超えています' : category.id === 'pressure' ? 'psigはゲージ圧のみ・絶対圧への補正なし' : value === null ? '数値を入力してください' : '表示は最大12桁の有効数字';
+  $('status').textContent = error ? '換算可能な数値範囲を超えています' : category.id === 'pressure' ? `入力：${pressureBasis(source)}・圧力基準の相互換算なし` : value === null ? '数値を入力してください' : '表示は最大12桁の有効数字';
   fitNumbers();
 }
 function rebuild() {
   $('category-name').textContent = category.name;
   $('unit-name').textContent = source;
-  $('input-unit').textContent = source === 'psig' ? 'psig（ゲージ圧）' : source;
+  $('input-unit').textContent = category.id === 'pressure' ? `${source}（${pressureBasis(source)}）` : category.units.find(unit => unit.id === source).label;
   rows = category.units.map(unit => {
     const element = document.createElement('div');
     element.className = 'result-row';
     const label = document.createElement('span');
     label.className = 'unit';
     label.textContent = category.id === 'pressure'
-      ? unit.id + (source === 'psig' ? '（ゲージ圧）' : unit.id === 'psig' ? '（ゲージ圧時）' : '')
-      : unit.id === 'oz' ? 'oz（質量）' : unit.id === 'US fl oz' ? 'US fl oz（液量）' : unit.id;
+      ? `${unit.label}（${pressureBasis(['psig', 'psia'].includes(unit.id) ? unit.id : source)}）`
+      : unit.id === 'oz' ? 'oz（質量）' : unit.id === 'US fl oz' ? 'US fl oz（液量）' : unit.label;
     const number = document.createElement('span');
     number.className = 'number';
     element.append(label, number);
@@ -102,6 +103,10 @@ function populate(wheel, options, selected, onSelect) {
     option.addEventListener('click', () => select(wheel, index, true));
     return option;
   }));
+  for (const option of wheel.children) {
+    let size = parseFloat(getComputedStyle(option).fontSize);
+    while (option.scrollWidth > option.clientWidth && size > 14) option.style.fontSize = `${--size}px`;
+  }
   wheel.setAttribute('aria-activedescendant', `${wheel.id}-${selected}`);
   wheel.scrollTop = selected * 44;
 }
@@ -129,7 +134,7 @@ for (const wheel of document.querySelectorAll('.wheel')) {
 }
 let draftCategory, draftSource;
 function unitWheel() {
-  populate($('unit-wheel'), draftCategory.units.map(unit => unit.id), draftCategory.units.findIndex(unit => unit.id === draftSource), index => { draftSource = draftCategory.units[index].id; });
+  populate($('unit-wheel'), draftCategory.units.map(unit => ['psig', 'psia'].includes(unit.id) ? `${unit.label}（${pressureBasis(unit.id)}）` : unit.label), draftCategory.units.findIndex(unit => unit.id === draftSource), index => { draftSource = draftCategory.units[index].id; });
 }
 function openPicker(focus) {
   draftCategory = category; draftSource = source;
