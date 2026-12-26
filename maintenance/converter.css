@@ -1,0 +1,6 @@
+@font-face { font-family:"BIZ UDGothic"; src:url("./BIZUDGothic-Regular.woff") format("woff"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"BIZ UDGothic"; src:url("./BIZUDGothic-Bold.woff") format("woff"); font-style:normal; font-weight:700; font-display:swap; }
+html[data-embedded="maintenance"] { font-synthesis:none; }
+html[data-embedded="maintenance"] main > header { visibility:hidden; }
+html[data-embedded="maintenance"] :is(#picker,#all-results) { padding-top:calc(max(20px,env(safe-area-inset-top)) + 52px); }
+html[data-embedded="maintenance"] dialog:not(#picker):not(#all-results) { max-height:calc(100dvh - 76px); }

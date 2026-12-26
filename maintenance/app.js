@@ -3,6 +3,18 @@
   const $ = id => document.getElementById(id), root = document.documentElement, result = $('result');
   let mode = 'time', expression = '', evaluated = false, total = 0, hours = '', minutes = null, minuteInput = '', phase = 'hours';
   let timeConfirmed = false;
+  const converterFrame = $('converter-frame'), appearanceKey = 'oyasumi.converter.appearance.v1';
+  let converterReady = false;
+  function syncConverter() { converterFrame.contentWindow?.postMessage({ type:'maintenance-converter', appearance:$('appearance').value, active:mode === 'converter' }, location.origin); }
+  function applyAppearance(value) {
+    value = ['auto', 'light', 'dark'].includes(value) ? value : 'auto';
+    $('appearance').value = value;
+    if (value === 'auto') delete root.dataset.theme; else root.dataset.theme = value;
+    syncConverter(); fitResult();
+  }
+  converterFrame.addEventListener('load', syncConverter);
+  window.addEventListener('message', event => { if (event.source === converterFrame.contentWindow && event.origin === location.origin && event.data?.type === 'converter-ready') { converterReady = true; syncConverter(); } });
+  window.addEventListener('storage', event => { if (event.key === appearanceKey) applyAppearance(event.newValue); });
   const keyButton = target => target instanceof Element ? target.closest('#time-panel button, #calculator-panel button') : null;
   const pressedKeys = new Map();
   const releaseKey = event => { pressedKeys.get(event.pointerId)?.classList.remove('key-pressed'); pressedKeys.delete(event.pointerId); };
@@ -122,6 +134,7 @@
   document.addEventListener('maintenance-fit', fitResult);
   document.fonts.ready.then(fitResult);
   function calculate() {
+    if (mode === 'converter') return;
     if (mode === 'calculator') { document.dispatchEvent(new Event('calculator-render')); return; }
     $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false'; result.dataset.confirmed = 'false';
     try {
@@ -151,11 +164,13 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('button'); if (!button) return;
     if (button.dataset.key) timeKey(button.dataset.key);
-    else if (button.dataset.mode) { mode = button.dataset.mode; for (const item of document.querySelectorAll('button[data-mode]')) item.setAttribute('aria-pressed', String(item.dataset.mode === mode)); document.querySelector('main').dataset.mode = mode; $('time-panel').hidden = mode !== 'time'; $('date-panel').hidden = mode !== 'date'; $('calculator-panel').hidden = mode !== 'calculator'; calculate(); }
+    else if (button.dataset.mode) { mode = button.dataset.mode; for (const item of document.querySelectorAll('button[data-mode]')) item.setAttribute('aria-pressed', String(item.dataset.mode === mode)); document.querySelector('main').dataset.mode = mode; $('time-panel').hidden = mode !== 'time'; $('date-panel').hidden = mode !== 'date'; $('calculator-panel').hidden = mode !== 'calculator'; converterFrame.hidden = mode !== 'converter'; document.querySelector('.result').hidden = mode === 'converter'; syncConverter(); if (mode === 'converter') converterFrame.contentWindow.focus(); else calculate(); }
+    else if (button.id === 'settings-open') { if (mode === 'converter' && converterReady) converterFrame.contentWindow.postMessage({ type:'maintenance-converter-settings' }, location.origin); else $('settings').showModal(); }
+    else if (button.id === 'settings-close') $('settings').close();
     else if (button.id === 'today' || button.id === 'date-clear') { if (button.id === 'date-clear') { for (const id of ['years', 'months', 'days']) $(id).value = ''; document.activeElement?.blur(); } $('start-date').value = today(); calculate(); }
   });
   document.addEventListener('keydown', event => {
-    if (mode !== 'time' || event.target instanceof HTMLSelectElement || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (mode !== 'time' || $('settings').open || event.target.closest('#settings-open') || event.target instanceof HTMLSelectElement || event.ctrlKey || event.metaKey || event.altKey) return;
     const key = event.key === 'Enter' ? '=' : event.key === 'Backspace' ? 'backspace' : event.key === ':' ? 'minutes' : event.key === 'Escape' || event.key === 'Delete' ? 'clear' : event.key;
     if (/^[0-9+\-=]$/.test(key) || key === 'minutes' || key === 'backspace' || key === 'clear') { event.preventDefault(); timeKey(key); }
   });
@@ -166,7 +181,9 @@
   $('calendar-date').addEventListener('change', () => { if ($('calendar-date').value) $('start-date').value = $('calendar-date').value.replace(/-/g, '/'); calculate(); });
   $('start-date').addEventListener('blur', () => { try { $('start-date').value = westernDate(parseDate($('start-date').value)); } catch {} });
   $('date-panel').addEventListener('keydown', event => { if (event.key !== 'Enter' || event.isComposing) return; const ids = ['start-date', 'years', 'months', 'days'], index = ids.indexOf(event.target.id); if (index < 0) return; event.preventDefault(); if (index < 3) $(ids[index + 1]).focus(); else event.target.blur(); });
-  $('appearance').addEventListener('change', () => { const value = $('appearance').value; if (value === 'auto') delete root.dataset.theme; else root.dataset.theme = value; fitResult(); });
+  $('appearance').addEventListener('change', () => { const value = $('appearance').value; try { localStorage.setItem(appearanceKey, value); } catch {} applyAppearance(value); });
+  $('settings').addEventListener('close', () => { if (mode === 'converter') converterFrame.contentWindow.focus(); });
+  try { applyAppearance(localStorage.getItem(appearanceKey)); } catch { applyAppearance('auto'); }
   let viewportFrame;
   function syncViewport() { cancelAnimationFrame(viewportFrame); viewportFrame = requestAnimationFrame(() => { const viewport = window.visualViewport, height = viewport?.height || innerHeight, main = document.querySelector('main'); root.style.setProperty('--viewport-top', (viewport?.offsetTop || 0) + 'px'); root.style.setProperty('--viewport-height', height + 'px'); main.classList.toggle('compact', height <= 520); main.classList.toggle('tiny', height <= 370); fitResult(); }); }
   window.visualViewport?.addEventListener('resize', syncViewport, { passive:true }); window.visualViewport?.addEventListener('scroll', syncViewport, { passive:true }); window.addEventListener('resize', syncViewport, { passive:true });

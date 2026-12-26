@@ -77,7 +77,7 @@
   document.addEventListener('calculator-render', () => render());
   document.addEventListener('click', event => { const button = event.target.closest('[data-calc-key]'); if (button && active()) key(button.dataset.calcKey); });
   document.addEventListener('keydown', event => {
-    if (!active() || event.target instanceof HTMLSelectElement || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!active() || $('settings').open || event.target.closest('#settings-open') || event.target instanceof HTMLSelectElement || event.ctrlKey || event.metaKey || event.altKey) return;
     const value = event.key === 'Enter' ? '=' : event.key === 'Backspace' ? 'backspace' : event.key === 'Escape' || event.key === 'Delete' ? 'clear' : event.key;
     if (/^[0-9.+*/=-]$/.test(value) || value === 'backspace' || value === 'clear') { event.preventDefault(); key(value); }
   });

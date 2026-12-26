@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#263a33">
-  <title>整備 時間・日付計算機</title>
+  <title>整備計算機</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="整備計算機">
   <link rel="manifest" href="manifest.webmanifest?v=green-gold-20261223">
@@ -15,11 +15,12 @@
   <link rel="preload" href="BIZUDGothic-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="BIZUDGothic-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=confirmed-result-20261223">
+  <link rel="stylesheet" href="style.css?v=integrated-converter-20261226">
 </head>
 <body>
   <main data-mode="time">
-    <header><nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="date" aria-pressed="false">日付</button><button type="button" data-mode="calculator" aria-pressed="false">電卓</button></nav><select id="appearance" aria-label="外観"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></header>
+    <header><nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="date" aria-pressed="false">日付</button><button type="button" data-mode="calculator" aria-pressed="false">電卓</button><button type="button" data-mode="converter" aria-pressed="false">換算</button></nav><button type="button" id="settings-open" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-2 3.5 1.7 1.7v2.4L2.2 15l2 3.5 2.2-.7 2 .9L9 21h4l.6-2.3 2-.9 2.2.7 2-3.5-1.7-1.8v-2.4L19.8 9l-2-3.5-2.2.8-2-.9L13 3Z"/><circle cx="11" cy="12" r="3"/></svg></button></header>
+    <iframe id="converter-frame" src="converter.html" title="単位換算" hidden></iframe>
     <section class="result" aria-label="計算結果"><span class="result-caption">計算結果</span><div id="expression" aria-label="計算式"></div><output id="result" aria-live="polite">0000:00</output><div id="result-meta"></div><div id="error" role="status"></div></section>
     <section id="time-panel" aria-label="時間電卓">
       <div class="time-entry" aria-label="入力中"><button type="button" data-key="hours" aria-pressed="true"><span>入力・時間</span><strong id="entry-hours">0</strong></button><button type="button" data-key="minutes" aria-pressed="false"><span>入力・分</span><strong id="entry-minutes">--</strong></button></div>
@@ -34,7 +35,7 @@
         <button type="button" data-calc-key="7">7</button><button type="button" data-calc-key="8">8</button><button type="button" data-calc-key="9">9</button>
         <button type="button" data-calc-key="4">4</button><button type="button" data-calc-key="5">5</button><button type="button" data-calc-key="6">6</button>
         <button type="button" data-calc-key="1">1</button><button type="button" data-calc-key="2">2</button><button type="button" data-calc-key="3">3</button>
-        <button type="button" data-calc-key="0" class="calculator-zero">0</button><button type="button" data-calc-key="00">00</button>
+        <button type="button" data-calc-key="0" class="calculator-zero">0</button><button type="button" data-calc-key=".">.</button>
       </div>
       <div class="time-actions"><button type="button" data-calc-key="backspace" aria-label="1文字削除">戻る</button><button type="button" data-calc-key="clear">AC</button><button type="button" data-calc-key="+">+</button><button type="button" data-calc-key="-">−</button><button type="button" data-calc-key="=" class="calculator-equals">=</button></div>
     </section>
@@ -45,7 +46,8 @@
       <button type="button" id="date-clear">全クリア</button>
     </form>
   </main>
-  <script src="app.js?v=time-arithmetic-result-20261223"></script>
-  <script src="calculator.js?v=confirmed-result-20261223"></script>
+  <dialog id="settings" aria-labelledby="settings-title"><h2 id="settings-title">設定</h2><label class="appearance" for="appearance">外観<select id="appearance" aria-label="外観"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label><button type="button" id="settings-close">閉じる</button></dialog>
+  <script src="app.js?v=integrated-converter-20261226"></script>
+  <script src="calculator.js?v=integrated-converter-20261226"></script>
 </body>
 </html>

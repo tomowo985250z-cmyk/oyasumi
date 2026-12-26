@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noarchive"><title>単位換算</title></head>
+<body>
+<script>
+  const shared = new URL('../converter/', location.href), style = new URL('./converter.css', location.href);
+  fetch(new URL('index.html', shared)).then(response => {
+    if (!response.ok) throw Error('load');
+    return response.text();
+  }).then(html => {
+    document.open();
+    document.write(html.replace(/<html\b/, '<html data-embedded="maintenance"').replace('<head>', `<head><base href="${shared.href}"><link rel="stylesheet" href="${style.href}">`));
+    document.close();
+  }).catch(() => { document.body.textContent = '換算画面を読み込めませんでした。再読み込みしてください。'; });
+</script>
+</body>
+</html>

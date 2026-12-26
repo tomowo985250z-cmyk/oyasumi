@@ -524,4 +524,16 @@ window.visualViewport?.addEventListener('scroll', syncViewport, { passive: true 
 window.addEventListener('resize', syncViewport, { passive: true });
 syncViewport();
 rebuild();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+if (parent !== window && document.documentElement.dataset.embedded === 'maintenance') {
+  window.addEventListener('message', event => {
+    if (event.source !== parent || event.origin !== location.origin) return;
+    if (event.data?.type === 'maintenance-converter-settings') { if (!$('settings').open) $('settings').showModal(); return; }
+    if (event.data?.type !== 'maintenance-converter') return;
+    if (['auto', 'light', 'dark'].includes(event.data.appearance)) applyAppearance(event.data.appearance);
+    if (!event.data.active) {
+      cancelUnlock();
+      for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+    }
+  });
+  parent.postMessage({ type:'converter-ready' }, location.origin);
+} else if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
