@@ -1,5 +1,6 @@
 import { categories, convert, parseValue, parseFraction, formatInput, formatValue, formatDetail } from './units.mjs';
 const $ = id => document.getElementById(id);
+const confirmButton = document.querySelector('[data-key="="]');
 let category = categories[0];
 let source = '';
 let target = '';
@@ -144,19 +145,20 @@ function render() {
   }
   $('results').setAttribute('aria-label', category.id === 'pressure' ? `換算結果：${pressureReferences[pressureReference]}` : '換算結果');
   $('value').hidden = active || confirmed;
-  $('value').disabled = !selectionValid();
+  $('value').disabled = confirmed || !selectionValid();
   $('fraction-inputs').hidden = !active || confirmed;
   $('confirmed-input').hidden = !confirmed;
   $('editing-input').hidden = confirmed;
   $('confirmed-value').textContent = active && fraction.whole ? inputText().replace(' ', '\u2002') : inputText();
   $('confirmed-unit').textContent = unitLabel(source);
   $('fraction-sign').hidden = !fractionNegative;
-  for (const button of document.querySelectorAll('[data-key]')) button.disabled = !['AC', 'select'].includes(button.dataset.key) && (!selectionValid() || (button.dataset.key === '.' && active));
   for (const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String((button.dataset.mode === 'fraction') === fractionMode));
   for (const button of document.querySelectorAll('[data-part]')) {
-    button.disabled = !selectionValid();
+    button.disabled = confirmed || !selectionValid();
     button.setAttribute('aria-pressed', String(button.dataset.part === fractionPart));
-    $(button.dataset.part + '-value').textContent = fraction[button.dataset.part] ? formatInput(fraction[button.dataset.part]) : '―';
+    const digit = $(button.dataset.part + '-value');
+    digit.dataset.empty = String(!fraction[button.dataset.part]);
+    digit.textContent = fraction[button.dataset.part] ? formatInput(fraction[button.dataset.part]) : '未入力';
   }
   const value = !selectionValid() ? null : active ? fractionValue() : parseValue(raw);
   let error = false;
@@ -173,6 +175,19 @@ function render() {
   }
   const result = rows.find(row => row.id === target)?.result;
   if (result == null || error) confirmed = false;
+  const canConfirm = result != null && !error;
+  document.querySelector('main').dataset.locked = String(confirmed);
+  $('selection-open').disabled = confirmed;
+  $('confirmed-input').setAttribute('aria-disabled', String(confirmed));
+  for (const button of document.querySelectorAll('[data-mode],[data-reference]')) button.disabled = confirmed;
+  for (const button of document.querySelectorAll('[data-key]')) {
+    button.disabled = button === confirmButton ? !confirmed && !canConfirm : confirmed || (!['AC', 'select'].includes(button.dataset.key) && (!selectionValid() || (button.dataset.key === '.' && active)));
+  }
+  confirmButton.querySelector('.confirm-label').textContent = confirmed ? '長押しで解除' : '確定';
+  if (confirmed) confirmButton.querySelector('.confirm-label').replaceChildren('長押しで', document.createElement('br'), '解除');
+  confirmButton.setAttribute('aria-label', confirmed ? '長押しで解除' : '確定');
+  confirmButton.querySelector('.hold-progress').hidden = !confirmed;
+  $('result-state').textContent = confirmed ? '確定済' : '入力中';
   $('primary-result').textContent = result == null ? '' : formatValue(result);
   $('primary-measurement').hidden = result == null;
   $('result-open').dataset.confirmed = String(confirmed);
@@ -214,14 +229,15 @@ function rebuild() {
   render();
 }
 function key(key) {
+  if (confirmed) return;
   if (key === 'select') { openPicker('category-wheel'); return; }
   if (key === 'AC' || key === 'Delete') { resetInputs(); render(); return; }
   if (!selectionValid()) return;
   if (key === '=') {
-    confirmed = rows.find(row => row.id === target)?.result != null;
+    if (confirmButton.disabled) return;
+    confirmed = true;
     render(); return;
   }
-  if (confirmed && /^(?:\d|\.)$/.test(key)) resetInputs();
   confirmed = false;
   if (fractionActive()) {
     if (key === 'Backspace') fraction[fractionPart] = fraction[fractionPart].slice(0, -1);
@@ -258,7 +274,53 @@ function bindTap(container, selector, action) {
   });
 }
 bindTap(document.querySelector('.keypad'), '[data-key]', button => key(button.dataset.key));
+let unlockFrame = 0, unlockStarted = null, unlockPointer = null, suppressConfirmClick = false;
+function cancelUnlock() {
+  cancelAnimationFrame(unlockFrame);
+  unlockStarted = null;
+  confirmButton.style.setProperty('--unlock-progress', '0%');
+  confirmButton.querySelector('.hold-progress').setAttribute('aria-valuenow', '0');
+}
+confirmButton.addEventListener('pointerdown', event => {
+  if (!confirmed) { suppressConfirmClick = false; return; }
+  if (!event.isPrimary || event.button !== 0) { cancelUnlock(); return; }
+  event.preventDefault();
+  event.stopPropagation();
+  unlockPointer = event.pointerId;
+  suppressConfirmClick = true;
+  confirmButton.setPointerCapture(event.pointerId);
+  unlockStarted = performance.now();
+  const tick = now => {
+    if (unlockStarted === null || !confirmed) return;
+    const progress = Math.min(100, (now - unlockStarted) / 10);
+    confirmButton.style.setProperty('--unlock-progress', `${progress}%`);
+    confirmButton.querySelector('.hold-progress').setAttribute('aria-valuenow', String(Math.floor(progress)));
+    if (progress < 100) unlockFrame = requestAnimationFrame(tick);
+    else { cancelUnlock(); confirmed = false; render(); }
+  };
+  unlockFrame = requestAnimationFrame(tick);
+});
+confirmButton.addEventListener('pointermove', event => {
+  if (event.pointerId !== unlockPointer) return;
+  const rect = confirmButton.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) cancelUnlock();
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) confirmButton.addEventListener(type, event => {
+  if (event.pointerId !== unlockPointer) return;
+  event.preventDefault();
+  event.stopPropagation();
+  cancelUnlock();
+  unlockPointer = null;
+});
+confirmButton.addEventListener('click', event => {
+  if (!suppressConfirmClick) return;
+  event.preventDefault(); event.stopImmediatePropagation(); suppressConfirmClick = false;
+});
+confirmButton.addEventListener('contextmenu', event => event.preventDefault());
+window.addEventListener('blur', cancelUnlock);
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelUnlock(); });
 $('inch-mode').addEventListener('click', event => {
+  if (confirmed) return;
   const button = event.target.closest('[data-mode]');
   if (button) {
     const nextMode = button.dataset.mode === 'fraction';
@@ -268,6 +330,7 @@ $('inch-mode').addEventListener('click', event => {
   }
 });
 $('pressure-reference').addEventListener('click', event => {
+  if (confirmed) return;
   const button = event.target.closest('[data-reference]');
   if (button) {
     if ($('picker').open) { draftPressureReference = button.dataset.reference; updatePickerOptions(); return; }
@@ -275,6 +338,7 @@ $('pressure-reference').addEventListener('click', event => {
   }
 });
 bindTap($('fraction-inputs'), '[data-part]', button => {
+  if (confirmed) return;
   fractionPart = button.dataset.part;
   confirmed = false;
   render();
@@ -287,7 +351,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('paste', event => {
   if ($('picker').open || $('settings').open || $('detail').open || $('all-results').open) return;
   event.preventDefault();
-  if (!selectionValid()) return;
+  if (confirmed || !selectionValid()) return;
   const text = event.clipboardData.getData('text').trim().replace(/−/g, '-');
   if (category.id === 'length' && source === 'in' && parseFraction(text) !== null) {
     const match = /^(-)?(?:(\d+)\s+)?(\d+)\/(\d+)$/.exec(text);
@@ -401,6 +465,7 @@ function unitWheel() {
   updatePickerOptions();
 }
 function openPicker(focus) {
+  if (confirmed) return;
   draftCategory = category; draftSource = source; draftTarget = target;
   draftFractionMode = fractionMode; draftPressureReference = pressureReference;
   $('picker').showModal();
@@ -411,8 +476,7 @@ function openPicker(focus) {
   $(focus).focus();
 }
 $('selection-open').addEventListener('click', () => openPicker('category-wheel'));
-$('value').addEventListener('click', () => { confirmed = false; render(); });
-$('confirmed-input').addEventListener('click', () => { confirmed = false; render(); });
+$('value').addEventListener('click', () => { if (!confirmed) render(); });
 $('picker').addEventListener('close', () => {
   for (const wheel of document.querySelectorAll('.wheel')) {
     const state = wheelState.get(wheel);
@@ -421,7 +485,7 @@ $('picker').addEventListener('close', () => {
   updatePickerReady();
 });
 $('picker-done').addEventListener('click', () => {
-  if ($('picker-done').disabled) return;
+  if (confirmed || $('picker-done').disabled) return;
   if (category !== draftCategory || source !== draftSource || target !== draftTarget || fractionMode !== draftFractionMode) resetInputs();
   if (pressureReference !== draftPressureReference) confirmed = false;
   category = draftCategory; source = draftSource; target = draftTarget;

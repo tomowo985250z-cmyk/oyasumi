@@ -2,7 +2,8 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const layoutTest = process.argv.includes('--list-layout') || process.argv.includes('--fractions');
+const confirmationTest = process.argv.includes('--confirmation');
+const layoutTest = process.argv.includes('--list-layout') || process.argv.includes('--fractions') || confirmationTest;
 const numeric = text => Number(text.replace(/[≈,]/g, '').replace(/−/g, '-'));
 const { chromium } = require(path.resolve(__dirname, '../../webkit-tools/core/package'));
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -58,7 +59,15 @@ const server = http.createServer((request, response) => {
         document.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }));
       }, text);
       const frame = () => page.evaluate(() => new Promise(requestAnimationFrame));
+      const unlock = async () => {
+        if (await page.locator('#result-open').getAttribute('data-confirmed') !== 'true') return;
+        const box = await page.locator('[data-key="="]').boundingBox();
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down();
+        await page.waitForFunction(() => document.getElementById('result-open').dataset.confirmed === 'false');
+        await page.mouse.up();
+      };
       const option = async selector => {
+        await unlock();
         await page.locator('#selection-open').tap();
         assert.ok(await page.locator(selector).evaluate(node => node.getBoundingClientRect().height >= 44 && parseFloat(getComputedStyle(node).fontSize) >= 16));
         await page.locator(selector).tap(); await page.locator('#picker-done').tap();
@@ -76,6 +85,7 @@ const server = http.createServer((request, response) => {
         assert.ok(index >= 0, `${id}: ${label}`); await wheel(id, index);
       };
       const choose = async (category, source, target, mode) => {
+        await unlock();
         await page.locator('#selection-open').tap();
         const before = await page.locator('#value').inputValue();
         await wheel('#category-wheel', category);
@@ -117,10 +127,97 @@ const server = http.createServer((request, response) => {
         const actual = await metrics(page, false);
         const theme = await page.evaluate(() => document.documentElement.dataset.theme);
         for (const [name, expected] of Object.entries(referenceMetrics[theme])) for (const [key, value] of Object.entries(expected)) {
+          if (['color', 'background'].includes(key) && await page.locator('#result-open').getAttribute('data-confirmed') === 'true') continue;
           if (typeof value === 'number') assert.ok(Math.abs(actual[name][key] - value) <= 0.1, `${name}.${key}: converter=${actual[name][key]}, maintenance=${value}`);
           else assert.equal(actual[name][key], value, `${name}.${key}`);
         }
       };
+      if (confirmationTest) {
+        const button = page.locator('[data-key="="]'), progress = page.locator('.hold-progress');
+        const touch = width < 600 ? await context.newCDPSession(page) : null;
+        let center;
+        const down = async () => {
+          const box = await button.boundingBox(); center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+          if (touch) await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [center] });
+          else { await page.mouse.move(center.x, center.y); await page.mouse.down(); }
+        };
+        const up = () => touch ? touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) : page.mouse.up();
+        const move = point => touch ? touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] }) : page.mouse.move(point.x, point.y);
+        const snapshot = () => page.evaluate(() => ['value', 'confirmed-value', 'category-name', 'source-unit', 'target-name', 'primary-result', 'result-reference'].map(id => {
+          const node = document.getElementById(id); return id === 'value' ? node.value : node.textContent;
+        }));
+        const geometry = () => page.evaluate(() => ['#result-open', '.input-panel', '.keypad', ...Array.from(document.querySelectorAll('[data-key]'), node => `[data-key="${node.dataset.key}"]`)].map(selector => {
+          const r = document.querySelector(selector).getBoundingClientRect(); return [r.x, r.y, r.width, r.height];
+        }));
+        const locked = async () => {
+          assert.equal(await page.locator('#result-state').textContent(), '確定済');
+          assert.equal(await button.textContent(), '長押しで解除');
+          assert.equal(await page.locator('#result-open').getAttribute('data-confirmed'), 'true');
+          assert.ok(await page.locator('.keypad [data-key],#selection-open,[data-mode],[data-reference],[data-part],#value').evaluateAll(nodes => nodes.every(node => node.dataset.key === '=' ? !node.disabled : node.disabled)));
+          assert.ok(await page.evaluate(() => {
+            const result = document.getElementById('result-open'), status = document.getElementById('result-state'), button = document.querySelector('[data-key="="]'), label = button.querySelector('.confirm-label');
+            const s = status.getBoundingClientRect(), caption = result.querySelector('.result-caption').getBoundingClientRect(), b = button.getBoundingClientRect(), l = label.getBoundingClientRect();
+            return getComputedStyle(result).outlineWidth === '2px' && getComputedStyle(status).color === getComputedStyle(result).outlineColor && caption.right < s.left && label.scrollWidth <= label.clientWidth + 1 && l.left >= b.left && l.right <= b.right && l.bottom <= b.bottom && getComputedStyle(document.querySelector('[data-key="AC"]')).filter === 'brightness(0.75)';
+          }));
+        };
+        for (const theme of ['light', 'dark']) {
+          await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+          await choose(0, 0, 1); await press('AC');
+          assert.equal(await page.locator('#value').getAttribute('placeholder'), '未入力');
+          assert.equal(await button.isDisabled(), true);
+          assert.equal(await page.locator('#result-state').textContent(), '入力中');
+          await press('sign'); assert.equal(await page.locator('#value').inputValue(), '−');
+          assert.equal(await button.isDisabled(), true); await page.keyboard.press('Enter');
+          assert.equal(await page.locator('#result-open').getAttribute('data-confirmed'), 'false');
+          assert.ok(await page.locator('#value').evaluate(node => getComputedStyle(node).color !== getComputedStyle(node, '::placeholder').color));
+          await press('AC'); assert.equal(await page.locator('#value').inputValue(), '');
+          await paste('12'); await frame(); const before = await snapshot(), rects = await geometry();
+          const yellow = await page.locator('#result-state').evaluate(node => getComputedStyle(node).color);
+          await press('='); await locked(); assert.deepEqual(await geometry(), rects);
+          assert.notEqual(await page.locator('#result-state').evaluate(node => getComputedStyle(node).color), yellow);
+          await page.keyboard.type('99.-'); await page.keyboard.press('Delete'); await page.keyboard.press('Backspace'); await page.keyboard.press('Enter'); await paste('88');
+          await page.evaluate(() => {
+            for (const node of document.querySelectorAll('[data-key],#selection-open,#confirmed-input,[data-mode],[data-reference],[data-part]')) node.click();
+          });
+          await locked(); assert.deepEqual(await snapshot(), before); assert.equal(await page.locator('#picker').evaluate(node => node.open), false);
+          await page.locator('#result-open').tap(); await page.locator('.result-row').nth(1).tap();
+          assert.equal(await page.locator('#detail-value').textContent(), '1');
+          await page.locator('#detail-close').tap(); await page.locator('#precision-open').tap();
+          await page.locator('#precision-close').tap(); await page.locator('#all-results-close').tap(); await locked();
+          await down(); await page.waitForTimeout(350);
+          assert.ok(Number(await progress.getAttribute('aria-valuenow')) > 0 && Number(await progress.getAttribute('aria-valuenow')) < 100);
+          await up(); await page.waitForTimeout(750); await locked();
+          assert.equal(await progress.getAttribute('aria-valuenow'), '0');
+          await down(); await page.waitForTimeout(250); await move({ x: center.x - 100, y: center.y });
+          await page.waitForTimeout(850); await move(center); await page.waitForTimeout(200); await up(); await locked();
+          assert.equal(await progress.getAttribute('aria-valuenow'), '0');
+          const began = Date.now(); await down();
+          await page.waitForFunction(() => document.getElementById('result-open').dataset.confirmed === 'false');
+          assert.ok(Date.now() - began >= 1000); await up(); await frame();
+          await state('1', false, true); assert.deepEqual(await snapshot(), before);
+          await press('3'); await state('10.25', false, true); await press('AC');
+          assert.equal(await page.locator('#value').inputValue(), ''); assert.equal(await button.isDisabled(), true);
+          await press('0'); await press('='); await locked(); await unlock(); await state('0', false, true);
+          await choose(2, 0, 3, 'fraction'); await press('AC');
+          assert.ok((await page.locator('.fraction-digit').allTextContents()).every(text => text === '未入力'));
+          assert.ok(await page.locator('.fraction-digit').evaluateAll(nodes => nodes.every(node => getComputedStyle(node).color === getComputedStyle(document.getElementById('value'), '::placeholder').color)));
+          await page.locator('[data-part="numerator"]').tap(); await press('1'); assert.equal(await button.isDisabled(), true);
+          await page.locator('[data-part="denominator"]').tap(); await press('0'); assert.equal(await button.isDisabled(), true);
+          await paste('1 1/4'); await press('='); await locked(); await unlock(); await state('31.75', false, true);
+          assert.deepEqual(await page.locator('.fraction-digit').allTextContents(), ['1', '1', '4']);
+          await choose(1, 0, 3); await option('[data-reference="gauge"]'); await press('1'); await press('='); await locked();
+          assert.match(await page.locator('#result-reference').textContent(), /ゲージ圧/);
+          await page.screenshot({ path: path.join(__dirname, `.verify-lock-${width}-${height}-${theme}.png`) });
+          await unlock(); await state('6894.757', false, true);
+        }
+        await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+        await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+        await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v20')));
+        assert.deepEqual(errors, []);
+        console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
+        await context.close(); continue;
+      }
       if (layoutTest) {
         const fractionLayout = async confirmed => {
           await frame(); await frame();
@@ -195,7 +292,7 @@ const server = http.createServer((request, response) => {
               assert.equal(result, '31.75');
               await page.screenshot({ path: path.join(__dirname, `.verify-mixed-${width}-${height}-${theme}.png`) });
             }
-            await page.locator('#confirmed-input').tap(); await fractionLayout(false);
+            await unlock(); await fractionLayout(false);
           }
           await press('AC'); await fractionLayout(false);
           for (const [part, digit] of [['whole', '1'], ['numerator', '1']]) {
@@ -254,11 +351,12 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('#confirmed-value').textContent(), '12');
         assert.equal(await page.locator('#confirmed-unit').textContent(), 'in-lb');
         assert.equal(await page.locator('#target-name').textContent(), 'ft-lb');
-        await choose(0, 0, 1); await state('1', true, false);
+        await choose(0, 0, 1); await state('1', false, true); await press('AC');
         await press('3'); await state('0.25', false, true);
-        await press('='); await page.keyboard.press('Backspace'); await state('', false, false);
+        await press('='); await page.keyboard.press('Backspace'); await state('0.25', true, false);
+        await unlock(); await page.keyboard.press('Backspace'); await state('', false, false);
         await press('0'); await press('='); await state('0', true, false);
-        await press('AC'); await press('sign'); await state('', false, true);
+        await unlock(); await press('AC'); await press('sign'); await state('', false, true);
         await press('AC'); await press('.'); await press('5'); await press('=');
         await state('0.042', true, false);
         await page.locator('#result-open').tap(); await frame();
@@ -283,7 +381,7 @@ const server = http.createServer((request, response) => {
         await layout();
         await page.screenshot({ path: path.join(__dirname, `.verify-calculator-${width}-${height}-${theme}.png`) });
         for (const input of ['999999999999999', '0.00000000000001', '-1234567.8901234']) {
-          await paste(input); await layout();
+          await unlock(); await paste(input); await layout();
           assert.notEqual(numeric(await page.locator('#primary-result').textContent()), 0);
           await page.locator('#result-open').tap(); await frame();
           const listFits = await page.locator('#results .measurement').evaluateAll(nodes => ({
@@ -308,7 +406,7 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('#detail-source').textContent(), 'psia');
         assert.match(await page.locator('#detail-reference').textContent(), /絶対圧.*大気圧補正なし/);
         await page.locator('#detail-close').tap(); await page.locator('#all-results-close').tap();
-        await press('sign'); await state('−6894.757', false, true);
+        await unlock(); await press('sign'); await state('−6894.757', false, true);
         await choose(2, 0, 3); await option('[data-mode="fraction"]');
         await page.locator('#selection-open').tap();
         assert.ok(await page.locator('[data-mode="fraction"]').evaluate(node => node.getBoundingClientRect().height >= 44 && parseFloat(getComputedStyle(node).fontSize) >= 20));
@@ -320,12 +418,14 @@ const server = http.createServer((request, response) => {
         await state('31.75', false, true); await press('='); await state('31.75', true, false);
         await layout();
         await page.screenshot({ path: path.join(__dirname, `.verify-fraction-${width}-${height}-${theme}.png`) });
-        await page.locator('#confirmed-input').tap();
+        await unlock();
         await page.locator('[data-part="denominator"]').tap();
-        await page.keyboard.press('Backspace'); await press('0'); await press('='); await state('', false, true);
+        await page.keyboard.press('Backspace'); await press('0');
+        assert.equal(await page.locator('[data-key="="]').isDisabled(), true);
+        await page.keyboard.press('Enter'); await state('', false, true);
         assert.match(await page.locator('#status').textContent(), /分母に0/);
         await press('AC');
-        assert.ok((await page.locator('.fraction-digit').allTextContents()).every(value => value === '―'));
+        assert.ok((await page.locator('.fraction-digit').allTextContents()).every(value => value === '未入力'));
         await paste('3/16'); await state('4.763', false, true);
         await paste('-1 1/4'); await state('−31.75', false, true); await press('='); await state('−31.75', true, false);
         await option('[data-mode="decimal"]'); await state('', false, false);
@@ -365,7 +465,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('0.083', false, true); await press('='); await state('0.083', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v19')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v20')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

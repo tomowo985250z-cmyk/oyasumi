@@ -18,18 +18,18 @@
 <body>
 <main>
   <header><h1>整備 単位換算</h1><button id="settings-open" aria-label="設定を開く">設定</button></header>
-  <button id="result-open" class="result-panel" aria-label="全単位の換算結果を表示" aria-haspopup="dialog" data-confirmed="false"><span class="result-caption">変換結果</span><span class="measurement" id="primary-measurement" hidden><output id="primary-result" class="number" aria-live="polite"></output> <span id="target-name" class="measurement-unit"></span></span><span id="result-reference" hidden></span><span id="status" role="status"></span></button>
+  <button id="result-open" class="result-panel" aria-label="全単位の換算結果を表示" aria-haspopup="dialog" data-confirmed="false"><span class="result-caption">変換結果</span><span id="result-state" aria-live="polite">入力中</span><span class="measurement" id="primary-measurement" hidden><output id="primary-result" class="number" aria-live="polite"></output> <span id="target-name" class="measurement-unit"></span></span><span id="result-reference" hidden></span><span id="status" role="status"></span></button>
   <div class="keypad" aria-label="数値キー">
   <section class="input-panel" aria-label="入力値">
     <button id="selection-open" aria-label="カテゴリー・変換元・変換先を選択" aria-haspopup="dialog"><span class="selection-title"><span id="category-name">トルク</span><span class="arrow" aria-hidden="true">⌄</span></span></button>
     <div id="editing-input">
-    <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="―" autocomplete="off">
+    <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="未入力" autocomplete="off">
     <div id="fraction-inputs" hidden aria-label="インチの分数入力">
       <span id="fraction-sign" hidden aria-label="マイナス">−</span>
-      <button id="fraction-whole" data-part="whole" aria-label="整数部" aria-describedby="whole-value" aria-pressed="false"><small>整数部</small><span id="whole-value" class="fraction-digit">―</span></button>
-      <button id="fraction-numerator" data-part="numerator" aria-label="分子" aria-describedby="numerator-value" aria-pressed="true"><small>分子</small><span id="numerator-value" class="fraction-digit">―</span></button>
+      <button id="fraction-whole" data-part="whole" aria-label="整数部" aria-describedby="whole-value" aria-pressed="false"><small>整数部</small><span id="whole-value" class="fraction-digit" data-empty="true">未入力</span></button>
+      <button id="fraction-numerator" data-part="numerator" aria-label="分子" aria-describedby="numerator-value" aria-pressed="true"><small>分子</small><span id="numerator-value" class="fraction-digit" data-empty="true">未入力</span></button>
       <span class="fraction-slash" aria-hidden="true">/</span>
-      <button id="fraction-denominator" data-part="denominator" aria-label="分母" aria-describedby="denominator-value" aria-pressed="false"><small>分母</small><span id="denominator-value" class="fraction-digit">―</span></button>
+      <button id="fraction-denominator" data-part="denominator" aria-label="分母" aria-describedby="denominator-value" aria-pressed="false"><small>分母</small><span id="denominator-value" class="fraction-digit" data-empty="true">未入力</span></button>
     </div>
     <span id="source-unit" class="measurement-unit" hidden></span>
     </div>
@@ -41,7 +41,7 @@
       <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
       <button data-key="0" class="zero">0</button><button data-key="." class="zero">.</button>
     </div>
-    <div class="time-actions"><button data-key="AC">AC</button><button data-key="select" class="control" aria-label="換算設定">単位</button><button data-key="sign" class="control" aria-label="正負を切り替え">+/−</button><button data-key="=" class="equals">確定</button></div>
+    <div class="time-actions"><button data-key="AC">AC</button><button data-key="select" class="control" aria-label="換算設定">単位</button><button data-key="sign" class="control" aria-label="正負を切り替え">+/−</button><button data-key="=" class="equals" disabled><span class="confirm-label">確定</span><span class="hold-progress" role="progressbar" aria-label="確定解除までの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden></span></button></div>
   </div>
 </main>
 <dialog id="picker" aria-labelledby="picker-title">

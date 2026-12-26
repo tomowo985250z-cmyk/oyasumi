@@ -24,3 +24,7 @@ dialog{width:min(calc(100% - 24px),460px);max-height:calc(100dvh - 24px);overflo
 #results .measurement{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-inline:2px}#results .number,#results .measurement-unit{text-align:center}
 
 #fraction-whole{margin-right:8px}
+
+:root{--pending:#8a6200}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pending:#ffd45c}}:root[data-theme=dark]{--pending:#ffd45c}#result-state{position:absolute;top:8px;right:12px;font-size:14px;line-height:20px;font-weight:700;color:var(--pending)}.result-panel[data-confirmed=true] #result-state{color:var(--accent)}main[data-locked=true] .keypad [data-key]:disabled,#selection-open:disabled{background:var(--field);color:var(--muted);filter:brightness(.75);opacity:.65}#confirmed-input[aria-disabled=true]{cursor:default}.keypad .time-actions [data-key="="]{position:relative;overflow:hidden;touch-action:none}main[data-locked=true] .time-actions [data-key="="]{font-size:clamp(14px,4vw,18px);line-height:1.15}.confirm-label{max-width:100%;pointer-events:none}.hold-progress{position:absolute;left:0;bottom:0;height:4px;width:var(--unlock-progress,0%);background:currentColor;pointer-events:none}
+
+.fraction-digit[data-empty=true]{color:var(--muted)}
