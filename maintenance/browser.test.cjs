@@ -133,7 +133,7 @@ const server = http.createServer((request, response) => {
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
       assert.ok(await page.locator('#calculator-panel .calculator-keys').evaluate(node => getComputedStyle(node).gridTemplateRows.startsWith('subgrid')));
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v15')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v16')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       const redirected = async () => {
@@ -160,7 +160,7 @@ const server = http.createServer((request, response) => {
         if (registration.active) return;
         await new Promise(resolve => { const worker = registration.installing || registration.waiting; worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); }); });
       });
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v39')));
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v40')));
       await context.setOffline(true);
       for (const entry of ['converter/', 'converter/index.html?legacy=1#old']) {
         await standalone.goto(`http://127.0.0.1:${server.address().port}/${entry}`); shared = await redirected();

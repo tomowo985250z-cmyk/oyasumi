@@ -46,4 +46,10 @@ dialog{width:min(calc(100% - 24px),460px);max-height:calc(100dvh - 24px);overflo
 #primary-result{flex:1;width:0;font-size:var(--normal-number-size);line-height:1.05}
 #editing-input #value{font-size:var(--normal-number-size)}
 #source-unit,#primary-measurement>.measurement-unit{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:baseline;line-height:1.05}
-#source-unit::before,#primary-measurement>.measurement-unit::before{content:"0";width:0;visibility:hidden;font-size:var(--normal-number-size);line-height:1.05}
+#source-unit::before,#primary-measurement>.measurement-unit::before{content:"0";width:0;overflow:hidden;visibility:hidden;font-size:var(--normal-number-size);line-height:1.05}
+
+/* Local Arial-family typography for conversion values and units only. */
+#value,.number,.fraction-digit:not([data-empty=true]),.fraction-slash,#fraction-sign,.measurement-unit,#unit-wheel [role=option],#target-wheel [role=option]{font-family:Arial,"Helvetica Neue",Helvetica,"BIZ UDGothic",sans-serif}
+#value,.number,.fraction-digit:not([data-empty=true]),.fraction-slash,#fraction-sign{font-variant-numeric:tabular-nums}
+.measurement-unit,#unit-wheel [role=option],#target-wheel [role=option]{font-variant-numeric:proportional-nums;font-kerning:normal;letter-spacing:normal}
+#value::placeholder{font-family:"Maintenance Inter","BIZ UDGothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}

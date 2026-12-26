@@ -23,13 +23,22 @@ const server = http.createServer((req, res) => {
         await settle();
         const data = await frame.locator('#primary-measurement').evaluate(node => {
           const number = node.querySelector('.number'), unit = node.querySelector('.measurement-unit'), box = node.getBoundingClientRect(), n = number.getBoundingClientRect(), u = unit.getBoundingClientRect();
-          return { size: parseFloat(getComputedStyle(unit).fontSize), fits: n.left >= box.left - 1 && u.right <= box.right + 1 && n.right + 5 <= u.left && unit.scrollWidth <= unit.clientWidth + 1 && number.scrollWidth <= number.clientWidth + 1 };
+          return { boxes:[box.toJSON(),n.toJSON(),u.toJSON()], scroll:[unit.scrollWidth,unit.clientWidth,number.scrollWidth,number.clientWidth], size: parseFloat(getComputedStyle(unit).fontSize), fits: n.left >= box.left - 1 && u.right <= box.right + 1 && n.right + 5 <= u.left && unit.scrollWidth <= unit.clientWidth + 1 && number.scrollWidth <= number.clientWidth + 1 };
         });
-        assert.ok(data.fits, 'Main result and unit must fit without overlap');
+        assert.ok(data.fits, 'Main result and unit must fit without overlap: ' + JSON.stringify(data));
         primaryUnitSizes.add(data.size); assert.equal(primaryUnitSizes.size, 1, 'Main unit size must stay fixed across categories and input lengths');
       };
       const click = selector => frame.locator(selector).evaluate(node => node.click());
-      const settle = () => frame.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame); });
+      const settle = async () => {
+        await frame.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame); });
+        const fonts = await frame.evaluate(() => {
+          const style = selector => [...document.querySelectorAll(selector)].filter(node => node.getClientRects().length).map(node => { const s = getComputedStyle(node); return [s.fontFamily, s.fontVariantNumeric]; });
+          return { numbers:style('#value,.number,.fraction-digit:not([data-empty=true])'), units:style('.measurement-unit,#unit-wheel [role=option],#target-wheel [role=option]'), other:style('.result-caption,.keypad [data-key],#category-wheel [role=option]') };
+        });
+        for (const [family, numeric] of fonts.numbers) { assert.match(family,/^Arial/); assert.equal(numeric,'tabular-nums'); }
+        for (const [family, numeric] of fonts.units) { assert.match(family,/^Arial/); assert.equal(numeric,'proportional-nums'); }
+        for (const [family] of fonts.other) assert.match(family,/^"Maintenance Inter"/);
+      };
       const wheel = async (id, label) => {
         const index = (await frame.locator(`#${id} [role=option]`).allTextContents()).indexOf(label); assert.ok(index >= 0);
         await frame.locator('#' + id).evaluate((node, index) => { node.scrollTop = index * 44; node.dispatchEvent(new Event('scroll')); }, index);
@@ -38,7 +47,7 @@ const server = http.createServer((req, res) => {
       const choose = async (category, source, target, fraction = false) => {
         await click('#selection-open'); await wheel('category-wheel', category.name); await wheel('unit-wheel', source.label);
         if (category.id === 'length') await click(`[data-mode="${fraction ? 'fraction' : 'decimal'}"]`);
-        await wheel('target-wheel', target.label); await frame.locator('#picker-done').tap();
+        await wheel('target-wheel', target.label); await settle(); await frame.locator('#picker-done').tap();
       };
       for (const theme of process.env.LIST_THEME ? [process.env.LIST_THEME] : ['light', 'dark']) {
         await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
