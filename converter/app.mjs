@@ -64,7 +64,7 @@ function fitNumbers() {
       if (width) size = Math.min(size, (element.clientWidth - 4) * 100 / width);
     } else {
       const parent = element.parentElement, parentStyle = getComputedStyle(parent);
-      size = Math.min(size, (parent.clientHeight - parent.querySelector('small').offsetHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.2);
+      size = Math.min(size, (parent.clientHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom)) / 1.1);
       context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
       const width = context.measureText(element.textContent).width;
       if (width) size = Math.min(size, (element.clientWidth - 2) * 100 / width);
@@ -144,11 +144,11 @@ function render() {
     $(id).textContent = pressureReferences[pressureReference];
   }
   $('results').setAttribute('aria-label', category.id === 'pressure' ? `換算結果：${pressureReferences[pressureReference]}` : '換算結果');
-  $('value').hidden = active || confirmed;
+  $('value').hidden = active;
   $('value').disabled = confirmed || !selectionValid();
-  $('fraction-inputs').hidden = !active || confirmed;
-  $('confirmed-input').hidden = !confirmed;
-  $('editing-input').hidden = confirmed;
+  $('fraction-inputs').hidden = !active;
+  $('confirmed-input').hidden = true;
+  $('editing-input').hidden = false;
   $('confirmed-value').textContent = active && fraction.whole ? inputText().replace(' ', '\u2002') : inputText();
   $('confirmed-unit').textContent = unitLabel(source);
   $('fraction-sign').hidden = !fractionNegative;

@@ -146,7 +146,7 @@ const server = http.createServer((request, response) => {
         const snapshot = () => page.evaluate(() => ['value', 'confirmed-value', 'category-name', 'source-unit', 'target-name', 'primary-result', 'result-reference'].map(id => {
           const node = document.getElementById(id); return id === 'value' ? node.value : node.textContent;
         }));
-        const geometry = () => page.evaluate(() => ['#result-open', '.input-panel', '.keypad', ...Array.from(document.querySelectorAll('[data-key]'), node => `[data-key="${node.dataset.key}"]`)].map(selector => {
+        const geometry = () => page.evaluate(() => ['#result-open', '.input-panel', '#value', '#source-unit', '.keypad', ...Array.from(document.querySelectorAll('[data-key]'), node => `[data-key="${node.dataset.key}"]`)].map(selector => {
           const r = document.querySelector(selector).getBoundingClientRect(); return [r.x, r.y, r.width, r.height];
         }));
         const locked = async () => {
@@ -213,7 +213,7 @@ const server = http.createServer((request, response) => {
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
-        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v25')));
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v26')));
         assert.deepEqual(errors, []);
         console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
         await context.close(); continue;
@@ -222,35 +222,24 @@ const server = http.createServer((request, response) => {
         const fractionLayout = async confirmed => {
           await frame(); await frame();
           const data = await page.evaluate(confirmed => {
-            const parent = document.querySelector(confirmed ? '#confirmed-input' : '#editing-input');
+            const parent = document.querySelector('#editing-input');
             const box = parent.getBoundingClientRect();
             const unit = parent.querySelector('.measurement-unit').getBoundingClientRect();
-            const digits = [...parent.querySelectorAll(confirmed ? '#confirmed-value' : '.fraction-digit')];
+            const digits = [...parent.querySelectorAll('.fraction-digit')];
             const fits = digits.every(node => {
               const r = node.getBoundingClientRect();
               return r.left >= box.left && r.right <= unit.left && r.top >= box.top && r.bottom <= box.bottom && node.scrollWidth <= node.clientWidth + 1;
             });
-            let horizontal, gap;
-            if (confirmed) {
-              const number = digits[0], separator = number.textContent.indexOf('\u2002');
-              horizontal = number.textContent.includes('/') && getComputedStyle(number).whiteSpace === 'nowrap' && number.children.length === 0;
-              gap = separator < 0 ? 12 : (() => {
-                const range = document.createRange();
-                range.setStart(number.firstChild, separator); range.setEnd(number.firstChild, separator + 1);
-                return range.getBoundingClientRect().width;
-              })();
-              if (separator >= 0) horizontal &&= gap >= parseFloat(getComputedStyle(number).fontSize) * .49;
-            } else {
-              const w = document.querySelector('#fraction-whole').getBoundingClientRect();
-              const n = document.querySelector('#fraction-numerator').getBoundingClientRect();
-              const slash = document.querySelector('.fraction-slash').getBoundingClientRect();
-              const d = document.querySelector('#fraction-denominator').getBoundingClientRect();
-              gap = n.left - w.right;
-              horizontal = Math.abs(n.top - d.top) < 1 && Math.abs(w.top - n.top) < 1 && n.right <= slash.left && slash.right <= d.left;
-            }
-            return { fits, gap, horizontal, unitFits: unit.right <= box.right, digits: digits.map(node => ({ text: node.textContent, bounds: node.getBoundingClientRect().toJSON(), scroll: node.scrollWidth, width: node.clientWidth })) };
+            const w = document.querySelector('#fraction-whole').getBoundingClientRect();
+            const n = document.querySelector('#fraction-numerator').getBoundingClientRect();
+            const slash = document.querySelector('.fraction-slash').getBoundingClientRect();
+            const d = document.querySelector('#fraction-denominator').getBoundingClientRect();
+            const gap = n.left - w.right;
+            const horizontal = Math.abs(n.top - d.top) < 1 && Math.abs(w.top - n.top) < 1 && n.right <= slash.left && slash.right <= d.left;
+            return { fits, gap, horizontal, locked: [...parent.querySelectorAll('button')].every(node => node.disabled === confirmed), unitFits: unit.right <= box.right, digits: digits.map(node => ({ text: node.textContent, bounds: node.getBoundingClientRect().toJSON(), scroll: node.scrollWidth, width: node.clientWidth })) };
           }, confirmed);
-          assert.ok(data.fits && data.horizontal && data.unitFits && (confirmed || data.gap >= 12), JSON.stringify(data));
+          assert.ok(data.fits && data.horizontal && data.locked && data.unitFits && data.gap >= 12, JSON.stringify(data));
+          return data.digits.map(digit => digit.bounds);
         };
         let checked = 0;
         const inspect = async () => {
@@ -284,15 +273,15 @@ const server = http.createServer((request, response) => {
           await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
           await choose(2, 0, 3, 'fraction');
           for (const text of ['1 1/4', '3/16', '-1 1/4', '123456789012345 123456789012345/999999999999999']) {
-            await paste(text); await fractionLayout(false);
+            await paste(text); const inputBounds = await fractionLayout(false);
             const result = await page.locator('#primary-result').textContent();
-            await press('='); await fractionLayout(true);
+            await press('='); assert.deepEqual(await fractionLayout(true), inputBounds);
             assert.equal(await page.locator('#primary-result').textContent(), result);
             if (text === '1 1/4') {
               assert.equal(result, '31.75');
               await page.screenshot({ path: path.join(__dirname, `.verify-mixed-${width}-${height}-${theme}.png`) });
             }
-            await unlock(); await fractionLayout(false);
+            await unlock(); assert.deepEqual(await fractionLayout(false), inputBounds);
           }
           await press('AC'); await fractionLayout(false);
           for (const [part, digit] of [['whole', '1'], ['numerator', '1']]) {
@@ -465,7 +454,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('0.083', false, true); await press('='); await state('0.083', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v25')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v26')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

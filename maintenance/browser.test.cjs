@@ -105,14 +105,14 @@ const server = http.createServer((request, response) => {
       await context.setOffline(true); await page.reload(); await page.frameLocator('#converter-frame').locator('main[data-locked]').waitFor({ state:'attached' }); frame = page.frames().find(frame => frame.url().includes('/maintenance/converter.html'));
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v1')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v2')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       assert.equal(await standalone.locator('main > header').isVisible(), true); assert.equal(await standalone.locator('html').getAttribute('data-embedded'), null);
       await standalone.locator('#settings-open').tap(); await standalone.locator('#appearance').selectOption('dark'); await standalone.locator('#settings-close').tap();
       await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark'); await frame.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
       await standalone.evaluate(async () => { await navigator.serviceWorker.ready; }); await standalone.waitForFunction(() => !!navigator.serviceWorker.controller);
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v25')));
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v26')));
       await context.setOffline(true); await standalone.reload(); assert.equal(await standalone.locator('main > header').isVisible(), true);
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: equal four-mode menu/44px plain gear, time/date/decimal calculator, shared converter geometry/precision/fractions/pressure/lock/details/settings, auto/light/dark sync, maintenance cold offline reload and standalone offline retained`);
