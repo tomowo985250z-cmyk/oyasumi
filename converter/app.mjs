@@ -37,6 +37,10 @@ function scheduleFit() {
   if (!fitFrame) fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitNumbers(); });
 }
 function fitNumbers() {
+  const selectedUnit = $('unit-name');
+  selectedUnit.style.fontSize = '';
+  let unitSize = parseFloat(getComputedStyle(selectedUnit).fontSize);
+  while (selectedUnit.scrollWidth > selectedUnit.clientWidth && unitSize > 12) selectedUnit.style.fontSize = `${--unitSize}px`;
   for (const element of [$('value'), ...document.querySelectorAll('.fraction-digit'), ...rows.map(row => row.number)]) {
     if (!element.getClientRects().length) continue;
     element.style.fontSize = '';
@@ -75,8 +79,7 @@ function render() {
   $('pressure-reference').hidden = category.id !== 'pressure';
   for (const button of document.querySelectorAll('[data-reference]')) button.setAttribute('aria-pressed', String(button.dataset.reference === pressureReference));
   const sourceDisplay = category.id === 'pressure' && source === 'psi' ? { unspecified: 'psi', gauge: 'psig', absolute: 'psia' }[pressureReference] : source;
-  $('unit-name').textContent = sourceDisplay;
-  $('input-unit').textContent = category.id === 'pressure' ? sourceDisplay : category.units.find(unit => unit.id === source).label;
+  $('unit-name').textContent = category.id === 'pressure' ? sourceDisplay : category.units.find(unit => unit.id === source).label;
   $('results').setAttribute('aria-label', category.id === 'pressure' ? `換算結果：${pressureReferences[pressureReference]}` : '換算結果');
   $('value').hidden = active;
   $('fraction-inputs').hidden = !active;
@@ -121,7 +124,7 @@ function rebuild() {
       $('detail-input').textContent = fractionActive()
         ? `${fractionNegative ? '−' : ''}${formatInput(fraction.whole || '0')} ${formatInput(fraction.numerator)}/${formatInput(fraction.denominator)}`
         : formatInput(raw);
-      $('detail-source').textContent = $('input-unit').textContent;
+      $('detail-source').textContent = $('unit-name').textContent;
       $('detail-value').textContent = formatDetail(row.result);
       $('detail-unit').textContent = label.textContent;
       $('detail-reference').hidden = category.id !== 'pressure';
@@ -303,8 +306,11 @@ function openPicker(focus) {
   unitWheel();
   $(focus).focus();
 }
-$('category-open').addEventListener('click', () => openPicker('category-wheel'));
-$('unit-open').addEventListener('click', () => openPicker('unit-wheel'));
+document.querySelector('.input-panel').addEventListener('click', event => {
+  if (event.target.closest('#inch-mode,#pressure-reference,#fraction-inputs')) return;
+  event.preventDefault();
+  openPicker('category-wheel');
+});
 $('picker').addEventListener('close', () => {
   for (const wheel of document.querySelectorAll('.wheel')) {
     const state = wheelState.get(wheel);

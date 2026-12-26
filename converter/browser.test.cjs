@@ -27,6 +27,76 @@ const server = http.createServer((request, response) => {
       await page.getByRole('button', { name: '1', exact: true }).click();
       await page.getByRole('button', { name: '2', exact: true }).click();
       assert.equal(await page.locator('.result-row').nth(1).locator('.number').textContent(), '1');
+      if (process.argv.includes('--selection')) {
+        const settle = () => page.waitForFunction(() => !document.getElementById('picker-done').disabled);
+        const wheel = async (id, index) => {
+          const highlighted = await page.locator(id).evaluate((node, index) => {
+            node.scrollTop = index * 44; node.dispatchEvent(new Event('scroll'));
+            return node.getAttribute('aria-activedescendant');
+          }, index);
+          assert.equal(highlighted, `${id.slice(1)}-${index}`);
+          await settle();
+        };
+        const choose = async (category, unit = 0) => {
+          await page.locator('#selection-open').click(); await wheel('#category-wheel', category);
+          await wheel('#unit-wheel', unit); await page.locator('#picker-done').click();
+        };
+        await page.locator('#value').click();
+        assert.equal(await page.locator('#picker').evaluate(node => node.open), true);
+        assert.equal(await page.locator('#picker').evaluate(node => Math.round(node.getBoundingClientRect().height)), height);
+        await page.locator('#picker-done').click();
+        assert.equal(await page.locator('#value').inputValue(), '12');
+        await page.locator('#selection-open').click(); await wheel('#category-wheel', 1); await wheel('#category-wheel', 0);
+        assert.equal(await page.locator('#value').inputValue(), '12');
+        await page.locator('#picker-done').click();
+        assert.equal(await page.locator('#value').inputValue(), '12');
+        const keypad = await page.locator('.keypad').boundingBox();
+        for (const theme of ['light', 'dark']) {
+          await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
+          await choose(1);
+          assert.equal(await page.locator('#value').inputValue(), '');
+          await page.locator('[data-reference="gauge"]').click(); await page.keyboard.type('1');
+          assert.equal(await page.locator('#unit-name').textContent(), 'psig');
+          assert.match(await page.locator('#status').textContent(), /ゲージ圧/);
+          assert.equal(await page.locator('.number').nth(3).textContent(), '6894.76');
+          await page.locator('.result-row').nth(3).click();
+          assert.equal(await page.locator('#detail-value').textContent(), '≈6,894.75729317');
+          await page.locator('#detail-close').click();
+          await page.locator('#selection-open').click(); await wheel('#unit-wheel', 1); await page.locator('#picker-done').click();
+          assert.equal(await page.locator('#value').inputValue(), '');
+          await choose(2); await page.locator('[data-mode="fraction"]').click();
+          await page.locator('[data-part="numerator"]').tap(); await page.locator('[data-key="3"]').tap();
+          await page.locator('[data-part="denominator"]').tap(); await page.locator('[data-key="1"]').tap(); await page.locator('[data-key="6"]').tap();
+          assert.equal(await page.locator('#picker').evaluate(node => node.open), false);
+          assert.equal(await page.locator('.number').nth(3).textContent(), '4.7625');
+          assert.equal(await page.locator('.input-panel').getAttribute('data-input-mode'), 'fraction');
+          await page.locator('#selection-open').tap(); await page.locator('#picker-done').tap();
+          assert.equal(await page.locator('#numerator-value').textContent(), '3');
+          assert.equal(await page.locator('#denominator-value').textContent(), '16');
+          assert.equal(await page.locator('.number').nth(3).textContent(), '4.7625');
+          await page.screenshot({ path: path.join(__dirname, `.verify-selection-fraction-${width}-${height}-${theme}.png`) });
+          await choose(4, 5); await page.keyboard.type('123');
+          await page.evaluate(() => new Promise(requestAnimationFrame));
+          const layout = await page.evaluate(() => {
+            const header = document.getElementById('selection-open').getBoundingClientRect();
+            const category = document.getElementById('category-name').getBoundingClientRect();
+            const unit = document.getElementById('unit-name').getBoundingClientRect();
+            return { labels: !document.querySelector('.selectors'), header: header.height, separated: category.right < unit.left,
+              unitFits: document.getElementById('unit-name').scrollWidth <= unit.width + 1,
+              fits: document.documentElement.scrollWidth <= innerWidth,
+              clipped: [...document.querySelectorAll('.number,.unit')].some(node => node.scrollWidth > node.clientWidth + 1),
+              results: document.getElementById('results').getBoundingClientRect().height,
+              heights: [...document.querySelectorAll('.keypad button')].map(node => node.getBoundingClientRect().height) };
+          });
+          assert.ok(layout.labels && layout.separated && layout.unitFits && layout.fits && !layout.clipped && layout.results > 220, JSON.stringify(layout));
+          assert.ok(layout.heights.every(value => value >= 60 && value <= 65));
+          assert.deepEqual(await page.locator('.keypad').boundingBox(), keypad);
+          await page.screenshot({ path: path.join(__dirname, `.verify-selection-${width}-${height}-${theme}.png`) });
+        }
+        assert.deepEqual(errors, []);
+        console.log(`PASS ${width}x${height}: dedicated picker, input tap, unchanged/changed selection, live wheel highlight, fraction isolation, pressure reference, 6/12 precision, light/dark, layout and fixed keypad`);
+        await context.close(); continue;
+      }
       if (process.argv.includes('--taps')) {
         const session = await context.newCDPSession(page);
         const centers = {};
@@ -80,7 +150,7 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('#detail-value').textContent(), '≈0.00473333333333');
         assert.equal(await page.locator('#value').inputValue(), '0.0568');
         await page.locator('#detail-close').click();
-        await page.locator('#category-open').click();
+        await page.locator('#selection-open').click();
         await page.locator('#category-wheel').evaluate(node => { node.scrollTop = 88; node.dispatchEvent(new Event('scroll')); });
         await page.waitForFunction(() => !document.getElementById('picker-done').disabled);
         await page.locator('#picker-done').click(); await page.locator('[data-mode="fraction"]').click();
@@ -113,7 +183,7 @@ const server = http.createServer((request, response) => {
           document.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }));
         }, text);
         const choose = async index => {
-          await page.locator('#category-open').click();
+          await page.locator('#selection-open').click();
           await page.locator('#category-wheel').evaluate((node, index) => { node.scrollTop = index * 44; node.dispatchEvent(new Event('scroll')); }, index);
           await page.waitForFunction(() => !document.getElementById('picker-done').disabled);
           await page.locator('#picker-done').click();
@@ -177,7 +247,7 @@ const server = http.createServer((request, response) => {
         await context.close(); continue;
       }
       if (process.argv.includes('--wheels')) {
-        await page.locator('#category-open').click();
+        await page.locator('#selection-open').click();
         await page.evaluate(() => {
           window.wheelSamples = [];
           for (const wheel of document.querySelectorAll('.wheel')) wheel.addEventListener('scroll', () => {
@@ -212,12 +282,12 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('#category-name').textContent(), settled.label);
         assert.equal(await page.locator('#value').inputValue(), '');
         assert.ok((await page.locator('.number').allTextContents()).every(value => value === '―'));
-        await page.locator('#category-open').click(); await page.locator('#category-wheel').focus();
+        await page.locator('#selection-open').click(); await page.locator('#category-wheel').focus();
         await page.keyboard.press('Home'); await page.keyboard.press('End');
         await page.locator('#picker-done').click();
         assert.equal(await page.locator('#category-name').textContent(), '振動速度');
         await page.keyboard.type('9');
-        await page.locator('#unit-open').click();
+        await page.locator('#selection-open').click();
         for (const index of [1, 2, 1, 3]) {
           const immediate = await page.locator('#unit-wheel').evaluate((node, target) => {
             node.scrollTop = target * 44; node.dispatchEvent(new Event('scroll'));
@@ -231,9 +301,9 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('#unit-name').textContent(), 'm/s');
         assert.equal(await page.locator('#value').inputValue(), '');
         await page.keyboard.type('5');
-        await page.locator('#unit-open').click(); await page.locator('#picker-done').click();
+        await page.locator('#selection-open').click(); await page.locator('#picker-done').click();
         assert.equal(await page.locator('#value').inputValue(), '5');
-        await page.locator('#unit-open').click();
+        await page.locator('#selection-open').click();
         await page.locator('#unit-wheel [role=option]').nth(2).click();
         await page.locator('#picker-done').click();
         assert.equal(await page.locator('#unit-name').textContent(), 'cm/s');
@@ -252,7 +322,7 @@ const server = http.createServer((request, response) => {
         const inputSize = await page.locator('#value').evaluate(node => getComputedStyle(node).fontSize);
         const keyTop = await page.locator('.keypad').evaluate(node => node.getBoundingClientRect().top);
         const chooseInches = async () => {
-          await page.locator('#category-open').click();
+          await page.locator('#selection-open').click();
           await page.locator('#category-wheel').focus();
           await page.keyboard.press('Home');
           await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
@@ -355,7 +425,7 @@ const server = http.createServer((request, response) => {
           }, text);
           assert.equal(numeric(await page.locator('.number').nth(3).textContent()), Number(mm));
         }
-        await page.locator('#unit-open').click(); await page.locator('#unit-wheel').focus();
+        await page.locator('#selection-open').click(); await page.locator('#unit-wheel').focus();
         await page.keyboard.press('Home');
         for (let index = 0; index < 3; index++) await page.keyboard.press('ArrowDown');
         await page.locator('#picker-done').click();
@@ -371,12 +441,12 @@ const server = http.createServer((request, response) => {
         assert.deepEqual(await page.locator('.fraction-digit').allTextContents(), ['―', '―', '―']);
         assert.equal(await page.locator('#unit-name').textContent(), 'mm');
         await digits('55');
-        await page.locator('#unit-open').click(); await page.locator('#unit-wheel').focus(); await page.keyboard.press('Home'); await page.locator('#picker-done').click();
+        await page.locator('#selection-open').click(); await page.locator('#unit-wheel').focus(); await page.keyboard.press('Home'); await page.locator('#picker-done').click();
         assert.equal(await page.locator('#value').inputValue(), '');
         await page.locator('[data-key="AC"]').click(); await cleared();
         // A category change clears completed fractional inputs and results.
         await digits('3'); await page.locator('[data-part="denominator"]').click(); await digits('16');
-        await page.locator('#category-open').click(); await page.locator('#category-wheel').focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.locator('#picker-done').click();
+        await page.locator('#selection-open').click(); await page.locator('#category-wheel').focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.locator('#picker-done').click();
         assert.equal(await page.locator('#category-name').textContent(), '圧力');
         assert.equal(await page.locator('#unit-name').textContent(), 'psi');
         assert.equal(await page.locator('#value').inputValue(), '');
@@ -390,7 +460,7 @@ const server = http.createServer((request, response) => {
           assert.ok((await page.locator('#status').textContent()).includes('大気圧補正なし'));
         }
         // Confirming an unchanged picker selection preserves the current input.
-        await page.locator('#unit-open').click(); await page.locator('#picker-done').click();
+        await page.locator('#selection-open').click(); await page.locator('#picker-done').click();
         assert.equal(await page.locator('#value').inputValue(), '1');
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
@@ -409,7 +479,7 @@ const server = http.createServer((request, response) => {
         await page.locator('#appearance').selectOption(theme);
         await page.locator('#settings-close').click();
         for (let category = 0; category < 7; category++) {
-          await page.locator('#category-open').click();
+          await page.locator('#selection-open').click();
           await page.locator('#category-wheel').focus();
           await page.keyboard.press('Home');
           for (let index = 0; index < category; index++) await page.keyboard.press('ArrowDown');
@@ -434,7 +504,7 @@ const server = http.createServer((request, response) => {
           assert.equal(await page.locator('.keypad').evaluate(node => node.getBoundingClientRect().top), keypadTop);
           await page.locator('#results').evaluate(node => { node.scrollTop = 0; });
           if (theme === 'light' && [0, 4].includes(category)) {
-            await page.locator('#unit-open').click();
+            await page.locator('#selection-open').click();
             assert.ok(await page.locator('#unit-wheel [role=option]').evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)));
             assert.match(await page.locator('#unit-wheel').textContent(), category === 0 ? /cN·m \/ N·cm/ : /mL \/ cc \/ cm³/);
             await page.keyboard.press('Escape');
@@ -442,7 +512,7 @@ const server = http.createServer((request, response) => {
         }
       }
       // Touch/click wheel selection, negative temperature, clear, long values.
-      await page.locator('#category-open').click();
+      await page.locator('#selection-open').click();
       await page.locator('#category-wheel').evaluate(node => { node.scrollTop = 5 * 44; });
       await page.waitForTimeout(180);
       await page.locator('#picker-done').click();
@@ -452,7 +522,7 @@ const server = http.createServer((request, response) => {
       await page.getByRole('button', { name: '0', exact: true }).click();
       await page.getByRole('button', { name: '正負を切り替え' }).click();
       assert.equal(await page.locator('.result-row').nth(1).locator('.number').textContent(), '−40');
-      await page.locator('#unit-open').click();
+      await page.locator('#selection-open').click();
       await page.locator('#unit-wheel [role=option]').nth(1).click();
       await page.locator('#picker-done').click();
       assert.equal(await page.locator('#unit-name').textContent(), '°C');
@@ -463,7 +533,7 @@ const server = http.createServer((request, response) => {
       assert.ok(await page.locator('.number').evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)));
       }
       // A single psi entry uses a separately selected reference; numbers never shift.
-      await page.locator('#category-open').click();
+      await page.locator('#selection-open').click();
       await page.locator('#category-wheel').focus();
       await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown');
       await page.locator('#picker-done').click();
@@ -471,7 +541,7 @@ const server = http.createServer((request, response) => {
       assert.equal(await page.locator('[data-reference="unspecified"]').getAttribute('aria-pressed'), 'true');
       assert.equal(await page.locator('#pressure-reference').isVisible(), true);
       assert.equal((await page.locator('.unit').allTextContents()).filter(text => /^psi[ga]?$/.test(text)).length, 1);
-      await page.locator('#unit-open').click();
+      await page.locator('#selection-open').click();
       assert.equal((await page.locator('#unit-wheel [role=option]').allTextContents()).filter(text => /^psi[ga]?$/.test(text)).length, 1);
       await page.locator('#picker-done').click();
       for (const theme of ['light', 'dark']) {
@@ -483,7 +553,7 @@ const server = http.createServer((request, response) => {
           if (input === '1') assert.equal(numeric(expected[3]), 6894.76);
           for (const [reference, label, unit] of [['unspecified', '基準未指定', 'psi'], ['gauge', 'ゲージ圧', 'psig'], ['absolute', '絶対圧', 'psia']]) {
             await page.locator(`[data-reference="${reference}"]`).click();
-            assert.equal(await page.locator('#input-unit').textContent(), unit);
+            assert.equal(await page.locator('#unit-name').textContent(), unit);
             assert.equal(await page.locator('#unit-name').textContent(), unit);
             assert.equal(await page.locator('#value').inputValue(), input);
             assert.deepEqual(await page.locator('.number').allTextContents(), expected);
@@ -502,11 +572,11 @@ const server = http.createServer((request, response) => {
         if (item.key) assert.ok(item.height >= 60 && item.height <= 65);
       }
       assert.equal(await page.locator('#results').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length), 2);
-      await page.locator('#unit-open').click();
+      await page.locator('#selection-open').click();
       await page.locator('#unit-wheel').focus();
       await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
       await page.locator('#picker-done').click();
-      assert.equal(await page.locator('#input-unit').textContent(), 'inH₂O');
+      assert.equal(await page.locator('#unit-name').textContent(), 'inH₂O');
       assert.match(await page.locator('#status').textContent(), /絶対圧/);
       await page.locator('[data-key="AC"]').click(); await page.keyboard.type('1');
       assert.equal(await page.locator('.number').nth(3).textContent(), '249.089');
@@ -522,7 +592,7 @@ const server = http.createServer((request, response) => {
       assert.equal(await page.locator('.result-row').count(), 7);
       assert.equal(await page.locator('#pressure-reference').isVisible(), false);
       // The shared input heading still supports fractional inches.
-      await page.locator('#category-open').click(); await page.locator('#category-wheel').focus();
+      await page.locator('#selection-open').click(); await page.locator('#category-wheel').focus();
       await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
       await page.locator('#picker-done').click(); await page.locator('[data-mode="fraction"]').click();
       await page.keyboard.type('3'); await page.locator('[data-part="denominator"]').click(); await page.keyboard.type('16');
