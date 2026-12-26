@@ -9,7 +9,7 @@ const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://loc
   assert.equal(await page.locator('#start-date').inputValue(),'2026/12/25');
   for(const theme of['light','dark']){
    await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
-   await page.locator('#start-date').fill('2000/01/31');for(const[id,value]of[['years','1'],['months','1'],['days','1']])await page.locator('#'+id).fill(value);
+   await page.locator('#start-date').fill('2000/01/31');for(const[id,value]of[['years','1'],['months','1'],['days','1']])await page.locator('#'+id).evaluate((input,value)=>{input.value=value.padStart(2,'0');input.dispatchEvent(new Event('change',{bubbles:true}));},value);
    await page.clock.setFixedTime(new Date('2026-12-25T15:01:00Z'));
    await page.evaluate(()=>{
     window.dateEvents=[];window.todayEvents=[];

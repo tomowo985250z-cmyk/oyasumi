@@ -8,7 +8,9 @@
   const today = () => { const now = new Date(); return dateAt(now.getFullYear(), now.getMonth(), now.getDate()); };
   const shifted = (date, offset) => dateAt(date.getUTCFullYear(), date.getUTCMonth() + offset);
   const valid = date => date.getUTCFullYear() >= 1 && date.getUTCFullYear() <= 9999;
-  let view, selected, gesture, motion, midnightTimer, suppressClick = false;
+  let view, selected, gesture, motion, midnightTimer, suppressClick = false, lastDeadline = '';
+  const deadline = () => ['years','months','days'].some(id => Number($(id).value) > 0) && /^\d{4}\/\d{2}\/\d{2}$/.test($('result').textContent)
+    ? $('result').textContent.replace(/\//g, '-') : '';
   function page(date, active) {
     const grid = document.createElement('div'); grid.className = 'calendar-grid';
     grid.inert = !active; grid.setAttribute('aria-hidden', String(!active));
@@ -26,7 +28,12 @@
       button.setAttribute('aria-pressed', String(value === selected));
       if (value === currentKey) button.setAttribute('aria-current', 'date');
       if (offset) { button.dataset.offset = offset; label.textContent = `${offset}日後`; }
-      button.setAttribute('aria-label', `${day.getUTCFullYear()}年${month + 1}月${day.getUTCDate()}日${offset ? `、今日から${offset}日後` : ''}`);
+      if (value === lastDeadline) {
+        button.dataset.deadline = 'true';
+        if (offset) { const offsetLabel = document.createElement('span'), deadlineLabel = document.createElement('span'); offsetLabel.textContent = `${offset}日後`; deadlineLabel.textContent = '期限日'; label.replaceChildren(offsetLabel, deadlineLabel); }
+        else label.textContent = '期限日';
+      }
+      button.setAttribute('aria-label', `${day.getUTCFullYear()}年${month + 1}月${day.getUTCDate()}日${offset ? `、今日から${offset}日後` : ''}${value === lastDeadline ? '、期限日' : ''}`);
       number.textContent = day.getUTCDate(); button.append(label, number); grid.append(button);
     }
     return grid;
@@ -36,6 +43,7 @@
     track.style.transform = `translate3d(calc(-100% + ${distance}px),0,0)`;
   }
   function render() {
+    lastDeadline = deadline();
     const year = view.getUTCFullYear(), month = view.getUTCMonth();
     $('calendar-year').replaceChildren(...Array.from({ length:101 }, (_, index) => year - 50 + index).filter(year => year >= 1 && year <= 9999).map(year => new Option(`${year}年`, year)));
     $('calendar-year').value = year;
@@ -121,4 +129,7 @@
   window.addEventListener('resize', () => { if (calendar.open) { finishMotion(); gesture = null; render(); } });
   window.addEventListener('focus', refreshToday);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshToday(); });
+  function refreshDeadline() { if (deadline() !== lastDeadline) { lastDeadline = deadline(); if (view) { finishMotion(); render(); } } }
+  for (const type of ['input','change']) $('date-panel').addEventListener(type, refreshDeadline);
+  document.addEventListener('click', event => { if (event.target.closest('#today,#date-clear')) refreshDeadline(); });
 })();

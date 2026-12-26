@@ -170,7 +170,7 @@
         $('start-meta').textContent = japaneseDate(start); $('calendar-date').value = isoDate(start);
         const date = addPeriod(start, integer('years'), integer('months'), integer('days'));
         result.textContent = westernDate(date); $('result-meta').textContent = japaneseDate(date);
-        result.dataset.confirmed = String(['years', 'months', 'days'].some(id => $(id).value !== ''));
+        result.dataset.confirmed = String(['years', 'months', 'days'].some(id => Number($(id).value) !== 0));
       }
     } catch (error) { result.textContent = '—'; $('error').textContent = error.message; }
     fitResult();
@@ -181,7 +181,7 @@
     else if (button.dataset.mode) { mode = button.dataset.mode; for (const item of document.querySelectorAll('button[data-mode]')) item.setAttribute('aria-pressed', String(item.dataset.mode === mode)); document.querySelector('main').dataset.mode = mode; $('time-panel').hidden = mode !== 'time'; $('date-panel').hidden = mode !== 'date'; $('calculator-panel').hidden = mode !== 'calculator'; converterFrame.hidden = mode !== 'converter'; document.querySelector('.result').hidden = mode === 'converter'; syncConverter(); if (mode === 'converter') converterFrame.contentWindow.focus(); else calculate(); }
     else if (button.id === 'settings-open') { if (mode === 'converter' && converterReady) converterFrame.contentWindow.postMessage({ type:'maintenance-converter-settings' }, location.origin); else $('settings').showModal(); }
     else if (button.id === 'settings-close') $('settings').close();
-    else if (button.id === 'today' || button.id === 'date-clear') { if (button.id === 'today') { event.preventDefault(); $('calendar-date').blur(); } if (button.id === 'date-clear') { for (const id of ['years', 'months', 'days']) $(id).value = ''; document.activeElement?.blur(); } $('start-date').value = today(); calculate(); }
+    else if (button.id === 'today' || button.id === 'date-clear') { if (button.id === 'today') { event.preventDefault(); $('calendar-date').blur(); } if (button.id === 'date-clear') { for (const id of ['years', 'months', 'days']) $(id).value = '00'; document.activeElement?.blur(); } $('start-date').value = today(); calculate(); }
   });
   document.addEventListener('keydown', event => {
     if (mode !== 'time' || $('settings').open || event.target.closest('#settings-open') || event.target instanceof HTMLSelectElement || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -194,7 +194,7 @@
   $('date-panel').addEventListener('change', () => calculate());
   $('calendar-date').addEventListener('change', () => { if ($('calendar-date').value) $('start-date').value = $('calendar-date').value.replace(/-/g, '/'); calculate(); });
   $('start-date').addEventListener('blur', () => { try { $('start-date').value = westernDate(parseDate($('start-date').value)); } catch {} });
-  $('date-panel').addEventListener('keydown', event => { if (event.key !== 'Enter' || event.isComposing) return; const ids = ['start-date', 'years', 'months', 'days'], index = ids.indexOf(event.target.id); if (index < 0) return; event.preventDefault(); if (index < 3) $(ids[index + 1]).focus(); else event.target.blur(); });
+  $('date-panel').addEventListener('keydown', event => { if (event.key !== 'Enter' || event.isComposing) return; const ids = ['start-date', 'years', 'months', 'days'], index = ids.indexOf(event.target.id); if (index < 0) return; event.preventDefault(); if (index < 3) (document.querySelector('[data-period="' + ids[index + 1] + '"] [role=spinbutton]') || $(ids[index + 1])).focus(); else event.target.blur(); });
   $('appearance').addEventListener('change', () => { const value = $('appearance').value; try { localStorage.setItem(appearanceKey, value); } catch {} applyAppearance(value); });
   $('settings').addEventListener('close', () => { if (mode === 'converter') converterFrame.contentWindow.focus(); });
   try { applyAppearance(localStorage.getItem(appearanceKey)); } catch { applyAppearance('auto'); }
