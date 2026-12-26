@@ -23,8 +23,15 @@
     <button id="unit-open"><small>入力単位</small><span id="unit-name">in-lb</span><span class="arrow">⌄</span></button>
   </div>
   <section class="input-panel" aria-label="入力値">
-    <label for="value">入力 <span id="input-unit">in-lb</span></label>
+    <div class="input-heading"><label for="value">入力 <span id="input-unit">in-lb</span></label><div id="inch-mode" hidden aria-label="インチの入力形式"><button data-mode="decimal" aria-pressed="true">小数</button><button data-mode="fraction" aria-pressed="false">分数</button></div><div id="pressure-reference" hidden role="group" aria-label="圧力基準"><button data-reference="unspecified" aria-pressed="true">基準未指定</button><button data-reference="gauge" aria-pressed="false">ゲージ圧</button><button data-reference="absolute" aria-pressed="false">絶対圧</button></div></div>
     <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="0" autocomplete="off">
+    <div id="fraction-inputs" hidden aria-label="インチの分数入力">
+      <span id="fraction-sign" hidden aria-label="マイナス">−</span>
+      <button id="fraction-whole" data-part="whole" aria-label="整数部" aria-describedby="whole-value" aria-pressed="false"><small>整数部</small><span id="whole-value" class="fraction-digit">0</span></button>
+      <button id="fraction-numerator" data-part="numerator" aria-label="分子" aria-describedby="numerator-value" aria-pressed="true"><small>分子</small><span id="numerator-value" class="fraction-digit">—</span></button>
+      <span class="fraction-slash" aria-hidden="true">/</span>
+      <button id="fraction-denominator" data-part="denominator" aria-label="分母" aria-describedby="denominator-value" aria-pressed="false"><small>分母</small><span id="denominator-value" class="fraction-digit">—</span></button>
+    </div>
   </section>
   <section id="results" aria-label="換算結果" aria-live="polite" aria-atomic="true"></section>
   <p id="status" role="status">数値を入力してください</p>
@@ -46,7 +53,7 @@
   <label class="appearance">外観 <select id="appearance"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
   <p>本アプリは換算の補助用です。正式な整備用測定器・承認済み整備マニュアルの代替ではありません。作業時は指定単位・条件・許容差を必ず確認してください。</p>
   <p>in-lb / ft-lb / in-oz は重量ポンド・重量オンスによるトルク。lb・oz は国際ポンドに基づく質量、US gal・US qt・US pt・US fl oz は米液量単位です。質量 oz と液量 US fl oz は別の量です。同値の cN·m / N·cm、mL / cc / cm³、hPa / mbar はまとめて表示します。mil は 0.001 in、IPS は in/s です。振動のPeak・RMS等の測定条件は変更しません。</p>
-  <p>psig はゲージ圧、psia は絶対圧です。入力の圧力基準を結果にも維持します。psi・Pa等の入力は基準不明のまま扱い、psig・psiaへは換算しません。ゲージ圧と絶対圧の相互換算・標準大気圧の自動加減算は行いません。</p>
+  <p>圧力単位のpsiは一項目に統合しています。圧力基準は初期状態で「基準未指定」です。ゲージ圧を選ぶとpsi入力をpsig、絶対圧を選ぶとpsiaと表示し、全結果にも選択基準を明示します。基準切替は入力値の意味を指定する操作で、数値を変更しません。ゲージ圧と絶対圧の相互換算・標準大気圧の自動加減算は行わず、同じ基準内の単位換算のみ実施します。</p>
   <p>液柱圧は慣用換算値（Pa）を使用：inHg = 3386.389、inH₂O = 249.0889、mmHg = 133.3224、mmH₂O = 9.80665。実際の温度・密度による補正は行いません。</p>
   <p>計算途中は丸めず、表示時のみ最大12桁の有効数字に丸めます。</p>
   <p><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" target="_blank" rel="noopener noreferrer">換算基準：NIST SP 811</a></p>

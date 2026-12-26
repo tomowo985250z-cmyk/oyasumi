@@ -8,21 +8,18 @@ const unit = (id, factor, aliases = []) => ({ id, factor, aliases, label: [id, .
 export const categories = [
   { id: 'torque', name: 'トルク', units: [unit('in-lb', force * inch), unit('ft-lb', force * foot), unit('in-oz', force * inch / 16), unit('N·m', 1), unit('cN·m', 0.01, ['N·cm']), unit('kgf·cm', gravity / 100), unit('kgf·m', gravity)] },
   // Pressure references are preserved, never inferred or offset by atmosphere.
-  { id: 'pressure', name: '圧力', units: [unit('psi', force / (inch * inch)), unit('psig', force / (inch * inch)), unit('psia', force / (inch * inch)), unit('inHg', 3386.389), unit('inH₂O', 249.0889), unit('Pa', 1), unit('kPa', 1000), unit('MPa', 1000000), unit('bar', 100000), unit('kgf/cm²', gravity * 10000), unit('hPa', 100, ['mbar']), unit('mmHg', 133.3224), unit('mmH₂O', gravity)] },
+  { id: 'pressure', name: '圧力', units: [unit('psi', force / (inch * inch)), unit('inHg', 3386.389), unit('inH₂O', 249.0889), unit('Pa', 1), unit('kPa', 1000), unit('MPa', 1000000), unit('bar', 100000), unit('kgf/cm²', gravity * 10000), unit('hPa', 100, ['mbar']), unit('mmHg', 133.3224), unit('mmH₂O', gravity)] },
   { id: 'length', name: '寸法', units: [unit('in', inch), unit('ft', foot), unit('mil', inch / 1000), unit('mm', 0.001), unit('cm', 0.01), unit('m', 1), unit('μm', 0.000001)] },
   { id: 'mass', name: '質量', units: [unit('lb', pound), unit('oz', pound / 16), unit('kg', 1), unit('g', 0.001), unit('mg', 0.000001)] },
   { id: 'volume', name: '液体容量', units: [unit('US gal', 3.785411784), unit('US qt', 3.785411784 / 4), unit('US pt', 3.785411784 / 8), unit('US fl oz', 3.785411784 / 128), unit('L', 1), unit('mL', 0.001, ['cc', 'cm³'])] },
   { id: 'temperature', name: '温度', units: [unit('°F', null), unit('°C', null)] },
   { id: 'vibration', name: '振動速度', units: [unit('IPS', 25.4), unit('mm/s', 1), unit('cm/s', 10), unit('m/s', 1000)] },
 ];
-export const pressureBasis = id => id === 'psig' ? 'ゲージ圧' : id === 'psia' ? '絶対圧' : '基準不明';
-export const canConvertPressure = (from, to) => !['psig', 'psia'].includes(to) || from === to;
 export function convert(value, categoryId, fromId, toId) {
   const category = categories.find(item => item.id === categoryId);
   const from = category?.units.find(item => item.id === fromId || item.aliases.includes(fromId));
   const to = category?.units.find(item => item.id === toId || item.aliases.includes(toId));
   if (!Number.isFinite(value) || !from || !to) throw new RangeError('Invalid conversion');
-  if (categoryId === 'pressure' && !canConvertPressure(from.id, to.id)) throw new RangeError('Pressure reference is not convertible');
   if (from === to) return value;
   const result = categoryId === 'temperature'
     ? (fromId === '°F' ? (value - 32) * 5 / 9 : value * 9 / 5 + 32)
@@ -34,6 +31,13 @@ export function parseValue(text) {
   if (!/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
   const value = Number(text);
   return Number.isFinite(value) ? value : null;
+}
+export function parseFraction(text) {
+  const match = /^(-)?(?:(\d+)\s+)?(\d+)\/(\d+)$/.exec(text.trim());
+  if (!match) return null;
+  const [whole, numerator, denominator] = [Number(match[2] || 0), Number(match[3]), Number(match[4])];
+  if (![whole, numerator, denominator].every(Number.isSafeInteger) || denominator === 0) return null;
+  return (match[1] ? -1 : 1) * (whole + numerator / denominator);
 }
 const formatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12, useGrouping: false });
 export function formatValue(value) {
