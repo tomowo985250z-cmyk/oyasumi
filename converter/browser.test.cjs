@@ -215,7 +215,7 @@ const server = http.createServer((request, response) => {
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
-        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v33')));
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v34')));
         assert.deepEqual(errors, []);
         console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
         await context.close(); continue;
@@ -349,7 +349,7 @@ const server = http.createServer((request, response) => {
         await press('0'); await press('='); await state('0', true, false);
         await unlock(); await press('AC'); await press('sign'); await state('', false, true);
         await press('AC'); await press('.'); await press('5'); await press('=');
-        await state('0.042', true, false);
+        await state('0.0417', true, false);
         await page.locator('#result-open').tap(); await frame();
         await page.locator('#precision-open').tap();
         assert.match(await page.locator('#precision-info').textContent(), /小数点以下最大3桁.*有効数字12桁.*≈/s);
@@ -451,12 +451,12 @@ const server = http.createServer((request, response) => {
       assert.equal(await page.locator('#value').inputValue(), '1.0');
       assert.deepEqual(await page.locator('.time-actions [data-key]').allTextContents(), ['AC', '単位', '+/−', '確定']);
       assert.equal(await page.locator('[data-key="00"],[data-key="swap"],[data-key="Backspace"],.calculator-extra').count(), 0);
-      await press('='); await state('0.083', true, false);
+      await press('='); await state('0.0833', true, false);
       await page.evaluate(async () => { await navigator.serviceWorker.ready; });
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
-      await state('0.083', false, true); await press('='); await state('0.083', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v33')));
+      await state('0.0833', false, true); await press('='); await state('0.0833', true, false);
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v34')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

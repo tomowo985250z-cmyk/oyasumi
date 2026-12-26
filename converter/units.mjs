@@ -47,18 +47,21 @@ export function formatInput(text) {
   return (negative ? '−' : '') + digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (decimal === undefined ? '' : '.' + decimal);
 }
 const formatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3, useGrouping: false });
+const smallFormatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 3, useGrouping: false });
 export function formatValue(value) {
   if (Object.is(value, -0)) value = 0;
+  const small = Math.abs(value) > 0 && Math.abs(value) < 1;
+  const [mantissa, exponent] = small ? Math.abs(value).toExponential().split('e') : [];
   // Resolve binary arithmetic noise at a display rounding boundary only.
-  const scaled = Math.abs(value) * 1000;
+  const scaled = small ? Number(mantissa) * 100 : Math.abs(value) * 1000;
   const half = Math.floor(scaled) + .5;
   const boundary = scaled < Number.MAX_SAFE_INTEGER / 2 && Math.abs(scaled - half) <= Number.EPSILON * Math.max(1, scaled) * 2;
-  let text = formatter.format(boundary ? Math.sign(value) * (Math.floor(scaled) + 1) / 1000 : value);
+  const rounded = boundary ? (small
+    ? Number(`${Math.sign(value) * (Math.floor(scaled) + 1) / 100}e${exponent}`)
+    : Math.sign(value) * (Math.floor(scaled) + 1) / 1000) : value;
+  let text = (small ? smallFormatter : formatter).format(rounded);
   if (Math.abs(Number(text)) >= 1000000) return '表示範囲外';
-  if (value !== 0 && Number(text) === 0) {
-    const digits = Math.ceil(-Math.log10(Math.abs(value)));
-    text = digits > 20 ? value.toExponential(0) : new Intl.NumberFormat('en-US', { maximumFractionDigits: digits, useGrouping: false }).format(value);
-  }
+  if (small && Math.ceil(-Math.log10(Math.abs(value))) > 20) text = rounded.toExponential(2).replace(/\.?0+e/, 'e');
   return text.replace(/-/g, '−');
 }
 const detailFormatter = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12, useGrouping: true });

@@ -119,6 +119,9 @@ function fitNumbers() {
   }
   const visible = rows.filter(row => row.number.getClientRects().length);
   if (visible.length) {
+    const grid = $('results'), count = Math.ceil(rows.length / 2);
+    // A newly needed scrollbar must not narrow cards and shrink their text.
+    grid.classList.toggle('list-overlay-scrollbar', count * 82 + (count - 1) * 6 <= grid.clientHeight + parseFloat(getComputedStyle(grid).scrollPaddingBottom));
     const measurements = visible.map(row => {
       const element = row.number.parentElement, style = getComputedStyle(row.element);
       const height = row.element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
@@ -244,6 +247,7 @@ function rebuild() {
     return row;
   });
   $('results').replaceChildren(...rows.map(row => row.element));
+  $('results').style.setProperty('--result-grid-rows', Math.ceil(rows.length / 2));
   render();
 }
 function key(key) {

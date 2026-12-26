@@ -83,7 +83,7 @@ for (const value of [1.23, -0.00123, 100, 1e-24]) {
   assert.ok(!formatValue(value).includes('≈'));
   assert.ok(!/\.\d*0(?:e|$)/.test(formatValue(value)));
 }
-for (const [value, display] of [[1.2344, '1.234'], [1.2345, '1.235'], [-1.2344, '−1.234'], [-1.2345, '−1.235'], [999.9995, '1000'], [0.0004999, '0.0005'], [0.0005, '0.001'], [-0.0005, '−0.001'], [-0.0004, '−0.0004'], [1234567.8912, '表示範囲外'], [4.7625, '4.763'], [0.375, '0.375']]) assert.equal(formatValue(value), display);
+for (const [value, display] of [[1.2344, '1.234'], [1.2345, '1.235'], [-1.2344, '−1.234'], [-1.2345, '−1.235'], [999.9995, '1000'], [0.0004999, '0.0005'], [0.0005, '0.0005'], [-0.0005, '−0.0005'], [-0.0004, '−0.0004'], [1234567.8912, '表示範囲外'], [4.7625, '4.763'], [0.375, '0.375']]) assert.equal(formatValue(value), display);
 console.log('PASS three-decimal rounding, half boundaries, tiny nonzero values, negative values; detail precision unchanged');
 for (const [fraction, display] of [['3/16', '4.763'], ['7/16', '11.113'], ['-3/16', '−4.763']]) {
   const value = convert(parseFraction(fraction), 'length', 'in', 'mm');
@@ -98,3 +98,18 @@ for (const sign of [1, -1]) {
   assert.notEqual(formatDetail(sign * 1000000), '表示範囲外');
 }
 console.log('PASS positive/negative six-integer-digit limits after rounding, carry boundaries, unrestricted details');
+
+const smallCases = [[0.009525, '0.00953'], [0.03125, '0.0313'], [0.0095249, '0.00952'], [0.0095251, '0.00953'], [0.03124999999999, '0.0312'], [0.9994, '0.999'], [0.9995, '1'], [0.00012345, '0.000123'], [0.0009995, '0.001'], [1.2345e-24, '1.23e−24'], [9.995e-24, '1e−23'], [Number.MIN_VALUE, '4.94e−324']];
+for (const sign of [1, -1]) for (const [value, expected] of smallCases) {
+  assert.equal(formatValue(sign * value), (sign < 0 ? '−' : '') + expected, `${sign * value}`);
+}
+for (const category of categories) for (const unit of category.units) {
+  for (const value of [0, -0, ...smallCases.map(([value]) => value), 1.2345, -1.2345]) {
+    // Same-unit conversion isolates display rounding in every supported category/unit.
+    assert.equal(formatValue(convert(value, category.id, unit.id, unit.id)), formatValue(value));
+    assert.equal(formatDetail(convert(value, category.id, unit.id, unit.id)), formatDetail(value));
+  }
+}
+assert.equal(formatValue(convert(parseFraction('3/16'), 'length', 'in', 'm')), '0.00476');
+assert.equal(formatValue(convert(parseFraction('-3/16'), 'length', 'in', 'm')), '−0.00476');
+console.log('PASS all-category small-value three-significant-digit rounding, signs, zero, subnormals, half/carry boundaries, fractions and unchanged detail precision');
