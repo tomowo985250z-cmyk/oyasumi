@@ -59,7 +59,16 @@ function fitNumbers() {
   context.font = `700 100px ${getComputedStyle(sourceUnit).fontFamily}`;
   const unitWidth = context.measureText(sourceUnit.textContent).width;
   sourceUnit.style.fontSize = `${Math.max(10, Math.min(20, unitWidth ? $('editing-input').clientWidth * 40 / unitWidth : 20))}px`;
-  for (const element of [$('value'), ...document.querySelectorAll('.fraction-digit')]) {
+  const input = $('value');
+  input.style.fontSize = '';
+  $('editing-input').style.removeProperty('--normal-number-size');
+  $('primary-measurement').style.removeProperty('--normal-number-size');
+  $('primary-result').style.fontSize = '';
+  const baseSize = Math.max(4, Math.min(parseFloat(getComputedStyle($('primary-result')).fontSize), ($('editing-input').clientHeight - 2) / 1.05));
+  $('primary-measurement').style.setProperty('--normal-number-size', `${baseSize}px`);
+  $('editing-input').style.setProperty('--normal-number-size', `${baseSize}px`);
+  $('editing-input').style.paddingRight = `${sourceUnit.hidden ? 0 : sourceUnit.getBoundingClientRect().width + 8}px`;
+  for (const element of [input, ...document.querySelectorAll('.fraction-digit')]) {
     if (!element.getClientRects().length) continue;
     element.style.fontSize = '';
     const style = getComputedStyle(element);
@@ -88,46 +97,28 @@ function fitNumbers() {
       }
     }
   }
-  const applySize = (element, size, fixedUnitSize) => {
-    element.querySelector('.number').style.fontSize = `${size}px`;
-    element.querySelector('.measurement-unit').style.fontSize = `${fixedUnitSize ?? Math.max(10, size * .38)}px`;
-  };
-  const pendingLabel = document.createRange();
-  pendingLabel.selectNodeContents($('result-placeholder'));
-  const pendingRight = pendingLabel.getBoundingClientRect().right + 6;
-  const pendingStyle = getComputedStyle($('result-placeholder'));
-  context.font = `${pendingStyle.fontWeight} ${pendingStyle.fontSize} ${pendingStyle.fontFamily}`;
-  const pendingWidth = context.measureText($('result-placeholder').textContent).width;
-  for (const element of document.querySelectorAll('.measurement')) {
-    if (!element.getClientRects().length || element.closest('#results') || element.closest('#detail')) continue;
-    const number = element.querySelector('.number'), unit = element.querySelector('.measurement-unit');
-    const style = getComputedStyle(number), parentStyle = getComputedStyle(element.parentElement);
-    context.font = `700 100px ${style.fontFamily}`;
-    const numberWidth = context.measureText(number.textContent).width / 100;
-    const unitWidth = context.measureText(unit.textContent).width / 100;
-    const measureRendered = element.id === 'primary-measurement' || (element.id === 'confirmed-input' && fractionActive());
-    let height = element.clientHeight;
-    if (!element.closest('#detail') && element.id !== 'confirmed-input') {
-      height = element.parentElement.clientHeight - parseFloat(parentStyle.paddingTop) - parseFloat(parentStyle.paddingBottom);
-      for (const sibling of element.parentElement.children) if (sibling !== element && getComputedStyle(sibling).position !== 'absolute') height -= sibling.offsetHeight;
+  const measurement = $('primary-measurement');
+  if (measurement.getClientRects().length) {
+    const number = $('primary-result'), unit = $('target-name');
+    const pendingStyle = getComputedStyle($('result-placeholder'));
+    context.font = pendingStyle.fontWeight + ' ' + pendingStyle.fontSize + ' ' + pendingStyle.fontFamily;
+    const pendingWidth = context.measureText($('result-placeholder').textContent).width;
+    const unitSize = Math.floor(((measurement.clientWidth - pendingWidth) / 2 - 8) / widestUnit(unit) * 100) / 100;
+    unit.style.fontSize = unitSize + 'px';
+    measurement.style.paddingRight = (unit.getBoundingClientRect().width + 8) + 'px';
+    number.style.fontSize = baseSize + 'px';
+    const range = document.createRange();
+    range.selectNodeContents(number);
+    if (range.getBoundingClientRect().width > number.clientWidth - 2) {
+      let low = 4, high = baseSize;
+      for (let i = 0; i < 16; i++) {
+        const size = (low + high) / 2;
+        number.style.fontSize = size + 'px';
+        if (range.getBoundingClientRect().width > number.clientWidth - 2) high = size;
+        else low = size;
+      }
+      number.style.fontSize = low + 'px';
     }
-    const fixedUnitSize = element.id === 'primary-measurement'
-      ? Math.floor(Math.min(((element.clientWidth - pendingWidth) / 2 - 8) / widestUnit(unit), (height - ($('result-reference').hidden ? 16 : 0)) / 1.1) * 100) / 100 : undefined;
-    let low = 4, high = Math.max(low, (height - 2) / 1.1);
-    if (element.id === 'primary-measurement') {
-      number.style.fontSize = '';
-      high = Math.max(low, Math.min(parseFloat(getComputedStyle(number).fontSize), $('result-reference').hidden ? height + 1 : height - 32));
-    }
-    for (let i = 0; i < 16; i++) {
-      const size = (low + high) / 2;
-      if (measureRendered) applySize(element, size, fixedUnitSize);
-      const width = measureRendered ? number.getBoundingClientRect().width + unit.getBoundingClientRect().width
-        : numberWidth * size + unitWidth * Math.max(10, size * .38);
-      const pendingOverlap = element.id === 'primary-measurement' && !number.textContent && unit.getBoundingClientRect().left < pendingRight;
-      if (pendingOverlap || width + 6 > element.clientWidth - 2 || (measureRendered && number.getBoundingClientRect().height > height + (element.id === 'primary-measurement' ? 1 : -2))) high = size;
-      else low = size;
-    }
-    applySize(element, low, fixedUnitSize);
   }
   const details = [...document.querySelectorAll('#detail .measurement')].filter(element => element.getClientRects().length);
   if (details.length) {
