@@ -1,5 +1,5 @@
-const PREFIX='gps-measure-ua3HYkjy1xpoM7Yz-',CACHE=PREFIX+'v7',TILES=PREFIX+'tiles-v1';
-const ASSETS=['./','./index.html','./style.css?v=7','./app.mjs?v=7','./core.mjs?v=7','./vendor/ol.js','./vendor/ol.css','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable.png'];
+const PREFIX='gps-measure-ua3HYkjy1xpoM7Yz-',CACHE=PREFIX+'v8',TILES=PREFIX+'tiles-v1';
+const ASSETS=['./','./index.html','./style.css?v=8','./app.mjs?v=8','./core.mjs?v=8','./vendor/ol.js','./vendor/ol.css','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE&&key!==TILES).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 let tileQueue=Promise.resolve();

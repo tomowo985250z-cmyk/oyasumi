@@ -1,4 +1,4 @@
-import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs?v=7';
+import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs?v=8';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 let numbering=null, adjustment=null;
@@ -119,6 +119,12 @@ for(const type of ['pointerup','pointercancel'])addEventListener(type,event=>{if
 addEventListener('blur',()=>{cancelHold();pointers.clear();endAdjustment(false);});
 viewport.addEventListener('contextmenu',event=>event.preventDefault()); map.on('movestart',cancelHold);
 const hitPoint=pixel=>map.forEachFeatureAtPixel(pixel,f=>f,{layerFilter:l=>l===pointLayer,hitTolerance:17});
+map.on('singleclick',event=>{
+  if(numbering!==null||adjustment||Date.now()<suppressClickUntil)return;
+  const feature=hitPoint(event.pixel),point=feature&&state.points.find(p=>p.id===feature.get('id'));if(!point)return;
+  const confirmed=!point.confirmed;
+  if(confirm(`${pointLabel(point)} を「${confirmed?'確認済':'未確認'}」に変更しますか？`)){point.confirmed=confirmed;entered.delete(point.id);persist();renderPoints();}
+});
 map.on('click',event=>{if(numbering===null)return;suppressClickUntil=Date.now()+350;const feature=hitPoint(event.pixel);if(feature&&!numbering.includes(feature.get('id'))){numbering.push(feature.get('id'));$('numbering-status').textContent=`次は ${numbering.length+1}：地点をタップ`;renderPoints();}});
 
 function renderList() {
@@ -164,7 +170,7 @@ $('coordinates-form').addEventListener('submit',event=>{
 });
 $('reset-confirmed').addEventListener('click',()=>{if(!confirm('全地点を未確認に戻しますか？'))return;for(const point of state.points)point.confirmed=false;entered.clear();persist();renderPoints();});
 
-let watchId=null, fix=null, gpsError='', firstFix=true, recenterOnFix=false, activeTab='gps';
+let watchId=null, gpsGeneration=0, fix=null, gpsError='', firstFix=true, recenterOnFix=false, activeTab='gps';
 const entered=new Set();
 function updateMarkerDistances() {
   const current=watchId!==null&&!gpsError&&usableFix(fix,state.prefs.accuracyLimit);
@@ -182,7 +188,6 @@ function gpsUI() {
   $('gps-status').textContent=watchId===null?(gpsError?'GPS取得失敗':'GPS停止中'):!fix?'測位中…':`GPS ±${Math.round(fix.accuracy)}m · ${age}秒前`;
   const warning=gpsError||(fix&&watchId!==null?(stale?'測位更新が停止しています。接近通知は停止中':fix.accuracy>state.prefs.accuracyLimit?`測位精度低下：±${Math.round(fix.accuracy)}m。接近通知は停止中`:''):'');
   $('gps-warning').textContent=warning;$('gps-warning').hidden=!warning;
-  $('gps-stop').disabled=watchId===null;
   $('gps-retry').hidden=!gpsError&&!(watchId!==null&&stale);
 }
 function checkApproach() {
@@ -202,11 +207,13 @@ function receivePosition(position) {
   if(!coordinate(lon,lat)||!Number.isFinite(accuracy)||accuracy<0||accuracy>1e7||!Number.isFinite(position.timestamp)){gpsError='有効な測位情報を取得できません';drawFix();gpsUI();checkApproach();return;}
   fix={lon,lat,accuracy,time:position.timestamp};gpsError='';drawFix();if(!adjustment&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){firstFix=false;recenterOnFix=false;centerFix();}gpsUI();checkApproach();
 }
-function stopGPS() {if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;fix=null;gpsSource.clear();entered.clear();gpsError='';updateMarkerDistances();gpsUI();checkApproach();}
+function stopGPS() {const id=watchId;watchId=null;gpsGeneration++;if(id!==null)navigator.geolocation.clearWatch(id);fix=null;gpsSource.clear();entered.clear();gpsError='';updateMarkerDistances();gpsUI();checkApproach();}
 function startGPS() {
-  stopGPS();
+  if(document.visibilityState!=='visible'||watchId!==null)return;
   if(!navigator.geolocation){gpsError='この環境ではGPSを利用できません';gpsUI();return;}
-  try {watchId=navigator.geolocation.watchPosition(receivePosition,error=>{gpsError=error.code===1?'位置情報が許可されていません。ブラウザ・端末の設定を確認してください':error.code===3?'測位がタイムアウトしました':'測位情報を取得できません';if(error.code===1){navigator.geolocation.clearWatch(watchId);watchId=null;}drawFix();gpsUI();checkApproach();},{enableHighAccuracy:true,maximumAge:1000,timeout:15000});}
+  const generation=++gpsGeneration;gpsError='';
+  const current=()=>generation===gpsGeneration&&document.visibilityState==='visible';
+  try {watchId=navigator.geolocation.watchPosition(position=>{if(current())receivePosition(position);},error=>{if(!current())return;gpsError=error.code===1?'位置情報が許可されていません。ブラウザ・端末の設定を確認してください':error.code===3?'測位がタイムアウトしました':'測位情報を取得できません';if(error.code===1){const id=watchId;watchId=null;gpsGeneration++;if(id!==null)navigator.geolocation.clearWatch(id);}drawFix();gpsUI();checkApproach();},{enableHighAccuracy:true,maximumAge:1000,timeout:15000});}
   catch {gpsError='測位を開始できません。位置情報の許可を確認してください';}
   gpsUI();requestWake();
 }
@@ -214,8 +221,7 @@ $('locate').addEventListener('click',()=>{
   if(watchId!==null){if(usableFix(fix,state.prefs.accuracyLimit))centerFix();else toast('有効な測位更新を待っています');return;}
   recenterOnFix=true;startGPS();
 });
-$('gps-retry').addEventListener('click',startGPS);
-$('gps-stop').addEventListener('click',stopGPS);
+$('gps-retry').addEventListener('click',()=>{stopGPS();startGPS();});
 setInterval(()=>{if(watchId!==null){gpsUI();drawFix();checkApproach();}},2000);
 
 let wake=null, wakePending=false;
@@ -227,8 +233,9 @@ async function requestWake() {
   catch {$('wake-status').textContent='スリープ防止：許可されていないか利用できません';}finally{wakePending=false;}
 }
 document.addEventListener('pointerdown',requestWake,{passive:true});
-document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();endAdjustment(false);if(document.visibilityState==='visible'){requestWake();drawFix();gpsUI();checkApproach();}else{wake?.release();checkApproach();}});
-addEventListener('pagehide',()=>{persist();cancelHold();wake?.release();});
+document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();endAdjustment(false);if(document.visibilityState==='visible'){startGPS();requestWake();drawFix();gpsUI();checkApproach();}else{stopGPS();wake?.release();}});
+addEventListener('pagehide',()=>{persist();cancelHold();stopGPS();wake?.release();});
+addEventListener('pageshow',startGPS);
 for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>{
   button.closest('dialog')?.close();
   activeTab=button.dataset.tab;$('gps-panel').hidden=activeTab!=='gps';$('measure-panel').hidden=activeTab!=='measure';
