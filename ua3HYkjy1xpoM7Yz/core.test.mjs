@@ -3,6 +3,10 @@ import {freshState,normalize,coordinate,parseCoordinates,distance,usableFix,rota
 const s=freshState();
 s.points=Array.from({length:25},(_,i)=>({id:i+1,lon:140.1+i*.001,lat:30.1,name:`仮地点 ${i+1}`,radius:30,confirmed:i===1}));
 const restored=normalize(JSON.parse(JSON.stringify(s)));assert.equal(restored.points.length,25);assert.equal(restored.nextId,26);assert.equal(restored.points[1].confirmed,true);
+assert.deepEqual(restored.points.map(p=>p.number),Array.from({length:25},(_,i)=>i+1),'Legacy display numbers are retained');
+const numbered=freshState();numbered.points=s.points.slice(0,3).map((p,i)=>({...p,number:[8,null,3][i]}));const compacted=normalize(numbered);assert.deepEqual(compacted.points.map(p=>p.number),[2,null,1]);assert.deepEqual(compacted.points.map(({number,...p})=>p),s.points.slice(0,3));assert.deepEqual(normalize(JSON.parse(JSON.stringify(compacted))).points,compacted.points);
+for(const value of [0,-1,1.5,2001,'1']){const bad=structuredClone(numbered);bad.points[0].number=value;assert.throws(()=>normalize(bad));}const duplicate=structuredClone(numbered);duplicate.points[0].number=3;assert.throws(()=>normalize(duplicate));
+const blank=structuredClone(numbered);blank.points.forEach(p=>p.number=null);assert.deepEqual(normalize(blank).points.map(p=>p.number),[null,null,null]);
 for(const mutate of [x=>x.points.push({...x.points[0]}),x=>x.points[0].lon=181,x=>x.points[0].lat=NaN,x=>x.points[0].radius=0,x=>x.points[0].confirmed='false',x=>x.points[0].name='x'.repeat(41),x=>x.view.zoom=22,x=>x.prefs.accuracyLimit=0,x=>x.version=2]){const bad=structuredClone(s);mutate(bad);assert.throws(()=>normalize(bad));}
 assert.throws(()=>normalize(null));assert.throws(()=>normalize({version:1,points:Array(2001).fill(s.points[0])}));
 assert.equal(coordinate(-180,-85),true);assert.equal(coordinate(180,85),true);assert.equal(coordinate(Infinity,0),false);

@@ -14,9 +14,9 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=3"></script>
+  <script type="module" src="app.mjs?v=4"></script>
 </head>
 <body>
   <button id="settings-open" class="icon-button" aria-label="設定">⚙</button>
@@ -29,6 +29,7 @@
       <button id="north" class="map-button" aria-label="北向きに戻す"><span id="north-arrow" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 0 18 20H6Z" fill="currentColor"/><path d="m6 20 6 20 6-20Z" fill="currentColor" opacity=".4"/></svg></span></button>
       <div class="map-status" aria-live="polite"><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>
       <div id="approach" role="status" hidden></div>
+      <div id="numbering-controls" hidden><span id="numbering-status" role="status"></span><button id="numbering-cancel" type="button">キャンセル</button><button id="numbering-done" class="primary" type="button">完了</button></div>
       <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot yellow"></span>未確認 <span class="dot green"></span>確認済</div><div class="map-tools"><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動">◎</button></div></div>
       <details class="attribution"><summary>出典：国土地理院<span id="photo-credit" hidden>（航空写真）</span> ⓘ</summary><div><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">地理院タイル・出典一覧</a><div id="photo-sources" hidden><p>一部：GRUS画像（© Axelspace）</p><p>ズーム9～13：データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）</p><p>ズーム2～8：Images on 世界衛星モザイク画像 obtained from https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota. Source of image data product.</p></div></div></details>
     </section>
@@ -46,7 +47,7 @@
     <p class="muted">実際の施設名・設備情報は登録しないでください。</p><p id="point-error" class="error" role="alert"></p>
     <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">保存</button></div><button id="point-delete" type="button" class="danger">この地点を削除</button>
   </form></dialog>
-  <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><button id="coordinates-open" type="button">座標から追加</button><div id="points-list"></div><div class="actions"><button data-close>閉じる</button><button id="reset-confirmed">確認状態を一括リセット</button></div></dialog>
+  <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><div class="actions"><button id="coordinates-open" type="button">座標から追加</button><button id="numbering-start" type="button">番号割り振り</button></div><div id="points-list"></div><div class="actions"><button data-close>閉じる</button><button id="reset-confirmed">確認状態を一括リセット</button></div></dialog>
   <dialog id="coordinates-dialog" aria-labelledby="coordinates-title"><form id="coordinates-form">
     <h2 id="coordinates-title">座標から追加</h2>
     <label for="coordinates-input">緯度, 経度（十進法・1行1地点）</label>

@@ -2,6 +2,10 @@ export const KEY = 'gps-measure:ua3HYkjy1xpoM7Yz:v1';
 export const freshState = () => ({version:1,nextId:1,points:[],view:{center:[138,37],zoom:5,rotation:0,base:'std'},prefs:{theme:'auto',accuracyLimit:25,approach:true,wake:true}});
 const number = (v,min,max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
 export const coordinate = (lon,lat) => number(lon,-180,180) && number(lat,-85,85);
+export function compactNumbers(points) {
+  points.filter(p=>p.number!==null).sort((a,b)=>a.number-b.number).forEach((p,index)=>p.number=index+1);
+  return points;
+}
 export function parseCoordinates(text,limit=2000) {
   const points=[],decimal=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
   for(const [index,line] of text.split(/\r?\n/).entries()) {
@@ -18,10 +22,15 @@ export function parseCoordinates(text,limit=2000) {
 }
 export function normalize(raw) {
   if (!raw || raw.version !== 1 || !Array.isArray(raw.points) || raw.points.length > 2000) throw Error('対応するバックアップではありません（最大2,000地点）。');
-  const ids = new Set(), points = raw.points.map(p => {
+  const legacyNumbers=raw.points.every(p=>p&&!Object.hasOwn(p,'number'));
+  const ids = new Set(), numbers=new Set(), points = raw.points.map((p,index) => {
     if (!p || !Number.isSafeInteger(p.id) || p.id < 1 || p.id >= Number.MAX_SAFE_INTEGER || ids.has(p.id) || !coordinate(p.lon,p.lat) || typeof p.name !== 'string' || p.name.length > 40 || typeof p.confirmed !== 'boolean' || !Number.isInteger(p.radius) || !number(p.radius,1,1000)) throw Error('地点データの形式・座標・番号を確認してください。');
-    ids.add(p.id); return {id:p.id,lon:p.lon,lat:p.lat,name:p.name,confirmed:p.confirmed,radius:p.radius};
+    const assigned=legacyNumbers?index+1:p.number??null;
+    if(assigned!==null&&(!Number.isInteger(assigned)||assigned<1||assigned>2000||numbers.has(assigned)))throw Error('地点番号の形式・重複を確認してください。');
+    if(assigned!==null)numbers.add(assigned);
+    ids.add(p.id); return {id:p.id,lon:p.lon,lat:p.lat,name:p.name,confirmed:p.confirmed,radius:p.radius,number:assigned};
   });
+  compactNumbers(points);
   const v = raw.view, p = raw.prefs;
   if (!v || !Array.isArray(v.center) || v.center.length !== 2 || !coordinate(...v.center) || !number(v.zoom,0,21) || !number(v.rotation,-Math.PI,Math.PI) || !['std','photo'].includes(v.base) || !p || !['auto','light','dark'].includes(p.theme) || !Number.isInteger(p.accuracyLimit) || !number(p.accuracyLimit,5,100) || typeof p.approach !== 'boolean' || typeof p.wake !== 'boolean') throw Error('地図・設定データの形式を確認してください。');
   const nextId = Math.max(Number.isSafeInteger(raw.nextId) ? raw.nextId : 1,1,...points.map(p=>p.id+1));
