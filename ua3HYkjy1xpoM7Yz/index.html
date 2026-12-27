@@ -14,27 +14,26 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=2"></script>
+  <script type="module" src="app.mjs?v=3"></script>
 </head>
 <body>
-  <header><h1>GPS・計測</h1><span id="saved-status" aria-live="polite"></span><button id="settings-open" class="icon-button" aria-label="設定">⚙</button></header>
+  <button id="settings-open" class="icon-button" aria-label="設定">⚙</button>
   <main>
     <section id="gps-panel" aria-label="GPS地図">
       <div id="map" tabindex="0" aria-label="地図。1本指で移動、2本指で拡大縮小・回転、長押しで地点登録"></div>
       <div class="map-top">
         <div class="layers" role="group" aria-label="地図の種類"><button data-base="photo" aria-pressed="false">航空写真</button><button data-base="std" aria-pressed="true">通常地図</button></div>
-        <button id="north" class="map-button" aria-label="北向きに戻す"><span id="north-arrow">▲</span><small>N</small></button>
       </div>
-      <div class="map-status" aria-live="polite"><span id="gps-status">測位中…</span><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>
+      <button id="north" class="map-button" aria-label="北向きに戻す"><span id="north-arrow" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 0 18 20H6Z" fill="currentColor"/><path d="m6 20 6 20 6-20Z" fill="currentColor" opacity=".4"/></svg></span></button>
+      <div class="map-status" aria-live="polite"><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>
       <div id="approach" role="status" hidden></div>
-      <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot yellow"></span>未確認 <span class="dot green"></span>確認済</div><div class="map-tools"><button id="zoom-in" class="map-button" aria-label="拡大">＋</button><button id="zoom-out" class="map-button" aria-label="縮小">−</button><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動">◎</button></div></div>
+      <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot yellow"></span>未確認 <span class="dot green"></span>確認済</div><div class="map-tools"><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動">◎</button></div></div>
       <details class="attribution"><summary>出典：国土地理院<span id="photo-credit" hidden>（航空写真）</span> ⓘ</summary><div><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">地理院タイル・出典一覧</a><div id="photo-sources" hidden><p>一部：GRUS画像（© Axelspace）</p><p>ズーム9～13：データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）</p><p>ズーム2～8：Images on 世界衛星モザイク画像 obtained from https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota. Source of image data product.</p></div></div></details>
     </section>
-    <section id="measure-panel" hidden><div class="coming"><span aria-hidden="true">⌁</span><h2>計測</h2><p>この画面は後日実装予定です。</p></div></section>
+    <section id="measure-panel" hidden><div class="coming"><span aria-hidden="true">⌁</span><h2>計測</h2><p>この画面は後日実装予定です。</p><button data-tab="gps">GPS地図に戻る</button></div></section>
   </main>
-  <nav class="tabs" aria-label="画面切替"><button data-tab="gps" aria-pressed="true">⌖ <span>GPS地図</span></button><button data-tab="measure" aria-pressed="false">⌁ <span>計測</span></button></nav>
   <div id="toast" role="status" hidden></div>
   <p id="storage-warning" role="alert" hidden></p>
 
@@ -47,8 +46,17 @@
     <p class="muted">実際の施設名・設備情報は登録しないでください。</p><p id="point-error" class="error" role="alert"></p>
     <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">保存</button></div><button id="point-delete" type="button" class="danger">この地点を削除</button>
   </form></dialog>
-  <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><div id="points-list"></div><div class="actions"><button data-close>閉じる</button><button id="reset-confirmed">確認状態を一括リセット</button></div></dialog>
+  <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><button id="coordinates-open" type="button">座標から追加</button><div id="points-list"></div><div class="actions"><button data-close>閉じる</button><button id="reset-confirmed">確認状態を一括リセット</button></div></dialog>
+  <dialog id="coordinates-dialog" aria-labelledby="coordinates-title"><form id="coordinates-form">
+    <h2 id="coordinates-title">座標から追加</h2>
+    <label for="coordinates-input">緯度, 経度（十進法・1行1地点）</label>
+    <textarea id="coordinates-input" rows="5" maxlength="200000" placeholder="36.511341, 139.871692" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="coordinates-error"></textarea>
+    <p id="coordinates-error" class="error" role="alert"></p>
+    <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">登録</button></div>
+  </form></dialog>
   <dialog id="settings-dialog" aria-labelledby="settings-title"><h2 id="settings-title">設定</h2>
+    <button data-tab="measure">計測画面へ</button>
+    <p class="muted"><span id="saved-status" aria-live="polite"></span> · <span id="gps-status">測位中…</span></p>
     <label>外観<select id="theme"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
     <label>精度低下の警告（m超）<input id="accuracy-limit" type="number" min="5" max="100" step="1" inputmode="numeric"></label>
     <label class="check"><input id="approach-enabled" type="checkbox">接近通知（画面内・対応端末では振動）</label>
@@ -57,7 +65,7 @@
     <div class="actions"><button id="backup">バックアップ</button><button id="restore">復元（置換）</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div>
     <p id="settings-error" class="error" role="alert"></p>
     <details><summary>使い方・精度・通信について</summary><div class="help">
-      <p>起動時にGPSを取得し、初回測位で現在地・ズーム18へ移動します。その後の測位更新では地図を動かしません。取得失敗時は「再取得」を押してください。</p><p>1本指で移動、2本指で拡大縮小・回転。Nで北向きに戻ります。地図を約0.6秒長押しすると地点を登録できます。◎で現在地へ移動します。</p>
+      <p>起動時にGPSを取得し、初回測位で現在地・ズーム18へ移動します。その後の測位更新では地図を動かしません。取得失敗時は「再取得」を押してください。</p><p>1本指で移動、2本指で拡大縮小・回転。右上の指針で北向きに戻ります。地図を約0.6秒長押しすると地点を登録できます。◎で現在地へ移動します。</p>
       <p>青い点は現在地、青い円は端末が報告した測位誤差の範囲です。保証された境界ではありません。20秒以上更新がない場合や精度低下中は接近通知を停止します。</p>
       <p>接近通知は未確認地点に対し、精度円全体が接近距離内に入った時に表示します。通知で確認済にはしません。画面表示中・測位中のみ動作し、バックグラウンド監視はしません。</p>
       <p>航空安全上の正式な設置位置確認とは異なる補助ツールです。測量機器、正式な座標・規定・整備マニュアルを優先してください。航空写真と実地には撮影時期・位置の差があります。拡大しても元画像の精度は向上しません。</p>

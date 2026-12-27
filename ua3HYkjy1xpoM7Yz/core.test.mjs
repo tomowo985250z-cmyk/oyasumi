@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {freshState,normalize,coordinate,distance,usableFix,rotation} from './core.mjs';
+import {freshState,normalize,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs';
 const s=freshState();
 s.points=Array.from({length:25},(_,i)=>({id:i+1,lon:140.1+i*.001,lat:30.1,name:`仮地点 ${i+1}`,radius:30,confirmed:i===1}));
 const restored=normalize(JSON.parse(JSON.stringify(s)));assert.equal(restored.points.length,25);assert.equal(restored.nextId,26);assert.equal(restored.points[1].confirmed,true);
@@ -9,4 +9,11 @@ assert.equal(coordinate(-180,-85),true);assert.equal(coordinate(180,85),true);as
 assert.equal(distance({lon:140,lat:30},{lon:140,lat:30}),0);assert.ok(Math.abs(distance({lon:0,lat:0},{lon:1,lat:0})-111195.08)<.1);assert.ok(Math.abs(distance({lon:179.9,lat:0},{lon:-179.9,lat:0})-22239.016)<.1);
 const f={lon:140.1,lat:30.1,accuracy:25,time:100000};assert.ok(usableFix(f,25,120000));assert.equal(usableFix(f,24,100000),false);assert.equal(usableFix(f,25,120001),false);assert.equal(usableFix(f,25,94000),false);assert.equal(usableFix(null,25),false);assert.equal(usableFix({...f,accuracy:-1},25,100000),false);
 assert.ok(Math.abs(rotation(Math.PI*5)+Math.PI)<1e-10);assert.equal(freshState().points.length,0);
+assert.deepEqual(parseCoordinates('36.511341, 139.871692'),[{lat:36.511341,lon:139.871692}]);
+const precise=parseCoordinates(' 36.51134112345678, 139.87169212345678\r\n\n-36.51134112345678, -139.87169212345678\n0, 0\n85, 180\n-85, -180');
+assert.deepEqual(precise[0],{lat:36.51134112345678,lon:139.87169212345678});assert.deepEqual(JSON.parse(JSON.stringify(precise)),precise);assert.equal(precise.length,5);
+for(const input of ['', '  \n', '36.5', '36.5,', ',139', '36,139,1', '36 139', '1e1,2', 'NaN,0', 'Infinity,0', '85.00001,0', '0,180.00001', '0,0\ninvalid'])assert.throws(()=>parseCoordinates(input));
+assert.throws(()=>parseCoordinates('0,0\n1,1',1));assert.throws(()=>parseCoordinates('0,0',0));assert.equal(parseCoordinates(Array(2000).fill('0,0').join('\n')).length,2000);assert.throws(()=>parseCoordinates(Array(2001).fill('0,0').join('\n')));
+const world=freshState();world.view.zoom=0;assert.equal(normalize(world).view.zoom,0);world.view.zoom=-1;assert.throws(()=>normalize(world));
+console.log('PASS decimal coordinate input: single/multiple lines, precision, negatives/zero/boundaries, invalid rows and capacity');
 console.log('PASS 25-point backup round trip, validation, duplicate IDs, boundary coordinates, geodesic distance, accuracy/stale suppression and independent defaults');

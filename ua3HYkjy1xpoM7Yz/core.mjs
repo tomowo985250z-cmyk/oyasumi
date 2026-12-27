@@ -2,6 +2,20 @@ export const KEY = 'gps-measure:ua3HYkjy1xpoM7Yz:v1';
 export const freshState = () => ({version:1,nextId:1,points:[],view:{center:[138,37],zoom:5,rotation:0,base:'std'},prefs:{theme:'auto',accuracyLimit:25,approach:true,wake:true}});
 const number = (v,min,max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
 export const coordinate = (lon,lat) => number(lon,-180,180) && number(lat,-85,85);
+export function parseCoordinates(text,limit=2000) {
+  const points=[],decimal=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  for(const [index,line] of text.split(/\r?\n/).entries()) {
+    if(!line.trim())continue;
+    const values=line.split(',').map(value=>value.trim());
+    if(values.length!==2||!values.every(value=>decimal.test(value)))throw Error(`${index+1}行目：緯度, 経度の十進法で入力してください。`);
+    const [lat,lon]=values.map(Number);
+    if(!coordinate(lon,lat))throw Error(`${index+1}行目：緯度は−85〜85、経度は−180〜180で入力してください。`);
+    points.push({lat,lon});
+    if(points.length>limit)throw Error('登録上限は合計2,000地点です。');
+  }
+  if(!points.length)throw Error('座標を入力してください。');
+  return points;
+}
 export function normalize(raw) {
   if (!raw || raw.version !== 1 || !Array.isArray(raw.points) || raw.points.length > 2000) throw Error('対応するバックアップではありません（最大2,000地点）。');
   const ids = new Set(), points = raw.points.map(p => {
@@ -9,7 +23,7 @@ export function normalize(raw) {
     ids.add(p.id); return {id:p.id,lon:p.lon,lat:p.lat,name:p.name,confirmed:p.confirmed,radius:p.radius};
   });
   const v = raw.view, p = raw.prefs;
-  if (!v || !Array.isArray(v.center) || v.center.length !== 2 || !coordinate(...v.center) || !number(v.zoom,2,21) || !number(v.rotation,-Math.PI,Math.PI) || !['std','photo'].includes(v.base) || !p || !['auto','light','dark'].includes(p.theme) || !Number.isInteger(p.accuracyLimit) || !number(p.accuracyLimit,5,100) || typeof p.approach !== 'boolean' || typeof p.wake !== 'boolean') throw Error('地図・設定データの形式を確認してください。');
+  if (!v || !Array.isArray(v.center) || v.center.length !== 2 || !coordinate(...v.center) || !number(v.zoom,0,21) || !number(v.rotation,-Math.PI,Math.PI) || !['std','photo'].includes(v.base) || !p || !['auto','light','dark'].includes(p.theme) || !Number.isInteger(p.accuracyLimit) || !number(p.accuracyLimit,5,100) || typeof p.approach !== 'boolean' || typeof p.wake !== 'boolean') throw Error('地図・設定データの形式を確認してください。');
   const nextId = Math.max(Number.isSafeInteger(raw.nextId) ? raw.nextId : 1,1,...points.map(p=>p.id+1));
   if (nextId >= Number.MAX_SAFE_INTEGER) throw Error('地点番号の上限です。');
   return {version:1,nextId,points,view:{center:[...v.center],zoom:v.zoom,rotation:v.rotation,base:v.base},prefs:{theme:p.theme,accuracyLimit:p.accuracyLimit,approach:p.approach,wake:p.wake}};

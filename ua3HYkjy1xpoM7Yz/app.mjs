@@ -1,4 +1,4 @@
-import {KEY,freshState,normalize,coordinate,distance,usableFix,rotation} from './core.mjs';
+import {KEY,freshState,normalize,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs?v=3';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 try { const raw=localStorage.getItem(KEY); if(raw) { damaged=raw; state=normalize(JSON.parse(raw)); damaged=null; } }
@@ -18,12 +18,13 @@ const pointLayer=new ol.layer.Vector({source:pointsSource,style:feature=>{
   return pointStyles.get(key);
 }});
 const gpsLayer=new ol.layer.Vector({source:gpsSource,style:feature=>feature.get('dot')?new ol.style.Style({image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:'#1769cf'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),zIndex:20}):new ol.style.Style({stroke:new ol.style.Stroke({color:feature.get('poor')?'#bb8510':'#2478d0',width:2}),fill:new ol.style.Fill({color:feature.get('poor')?'rgba(232,185,72,.18)':'rgba(36,120,208,.14)'}),zIndex:1})});
-const view=new ol.View({center:ol.proj.fromLonLat(state.view.center),zoom:state.view.zoom,rotation:state.view.rotation,minZoom:2,maxZoom:21,multiWorld:false,extent:ol.proj.get('EPSG:3857').getExtent()});
-const map=new ol.Map({target:'map',layers:[baseLayer,gpsLayer,pointLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true})});
+const view=new ol.View({center:ol.proj.fromLonLat(state.view.center),zoom:state.view.zoom,rotation:state.view.rotation,minZoom:0,maxZoom:21,multiWorld:false,constrainOnlyCenter:true,extent:ol.proj.get('EPSG:3857').getExtent()});
+const map=new ol.Map({target:'map',layers:[baseLayer,gpsLayer,pointLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
+map.addInteraction(new ol.interaction.KeyboardPan());
 const noMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?0:200;
 function captureView() {
   const center=ol.proj.toLonLat(view.getCenter()); center[0]=((center[0]+180)%360+360)%360-180; center[1]=Math.max(-85,Math.min(85,center[1]));
-  state.view={center,zoom:Math.max(2,Math.min(21,view.getZoom())),rotation:rotation(view.getRotation()),base:state.view.base};
+  state.view={center,zoom:Math.max(0,Math.min(21,view.getZoom())),rotation:rotation(view.getRotation()),base:state.view.base};
 }
 function persist() {
   clearTimeout(saveTimer); if(storageBlocked) return false;
@@ -34,8 +35,6 @@ map.on('moveend',()=>{saveTimer=setTimeout(persist,200);});
 view.on('change:rotation',()=>{$('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;});
 $('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;
 $('north').addEventListener('click',()=>view.animate({rotation:0,duration:noMotion()}));
-$('zoom-in').addEventListener('click',()=>view.animate({zoom:Math.min(21,view.getZoom()+1),duration:noMotion()}));
-$('zoom-out').addEventListener('click',()=>view.animate({zoom:Math.max(2,view.getZoom()-1),duration:noMotion()}));
 function baseUI() { for(const b of document.querySelectorAll('[data-base]'))b.setAttribute('aria-pressed',String(b.dataset.base===state.view.base)); $('photo-credit').hidden=state.view.base!=='photo'; $('photo-sources').hidden=state.view.base!=='photo'; }
 for(const b of document.querySelectorAll('[data-base]'))b.addEventListener('click',()=>{state.view.base=b.dataset.base; baseLayer.setSource(sources[state.view.base]); $('tile-warning').hidden=true; baseUI(); persist();});
 for(const source of Object.values(sources))source.on('tileloaderror',()=>{$('tile-warning').hidden=false;});
@@ -97,6 +96,23 @@ function renderList() {
   $('reset-confirmed').disabled=!state.points.some(p=>p.confirmed);
 }
 $('points-open').addEventListener('click',()=>{renderList();$('points-dialog').showModal();});
+$('coordinates-open').addEventListener('click',()=>{$('points-dialog').close();$('coordinates-input').value='';$('coordinates-error').textContent='';$('coordinates-dialog').showModal();});
+$('coordinates-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  try {
+    const coordinates=parseCoordinates($('coordinates-input').value,2000-state.points.length);
+    if(!Number.isSafeInteger(state.nextId+coordinates.length)||state.nextId+coordinates.length>=Number.MAX_SAFE_INTEGER)throw Error('地点番号の上限です。');
+    const added=coordinates.map((p,index)=>({id:state.nextId+index,...p,name:'',radius:30,confirmed:false}));
+    state.points.push(...added);state.nextId+=added.length;$('coordinates-dialog').close();view.cancelAnimations();
+    const positions=added.map(p=>ol.proj.fromLonLat([p.lon,p.lat]));
+    if(positions.length===1)view.animate({center:positions[0],zoom:18,duration:noMotion()});
+    else {
+      const bounds=$('map').getBoundingClientRect(),north=$('north').getBoundingClientRect(),locate=$('locate').getBoundingClientRect();
+      view.fit(ol.extent.boundingExtent(positions),{padding:[north.bottom-bounds.top+12,bounds.right-locate.left+16,bounds.bottom-locate.top+16,24],maxZoom:18,duration:noMotion()});
+    }
+    persist();renderPoints();toast(`${added.length}地点を登録しました`);
+  }catch(error){$('coordinates-error').textContent=error.message;}
+});
 $('reset-confirmed').addEventListener('click',()=>{if(!confirm('全地点を未確認に戻しますか？'))return;for(const point of state.points)point.confirmed=false;entered.clear();persist();renderPoints();});
 
 let watchId=null, fix=null, gpsError='', firstFix=true, recenterOnFix=false, activeTab='gps';
@@ -163,6 +179,7 @@ document.addEventListener('pointerdown',requestWake,{passive:true});
 document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();if(document.visibilityState==='visible'){requestWake();gpsUI();checkApproach();}else{wake?.release();checkApproach();}});
 addEventListener('pagehide',()=>{persist();cancelHold();wake?.release();});
 for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>{
+  button.closest('dialog')?.close();
   activeTab=button.dataset.tab;$('gps-panel').hidden=activeTab!=='gps';$('measure-panel').hidden=activeTab!=='measure';
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b===button));
   if(activeTab==='gps')requestAnimationFrame(()=>map.updateSize());checkApproach();
