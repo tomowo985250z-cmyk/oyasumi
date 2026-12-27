@@ -49,7 +49,7 @@
     holidayYears.set(year, days);
     return days;
   }
-  let view, selected, gesture, motion, midnightTimer, suppressClick = false, lastDeadline = '';
+  let view, selected, gesture, motion, midnightTimer, selectionTimer, suppressClick = false, lastDeadline = '';
   const deadline = () => ['years','months','days'].some(id => Number($(id).value) > 0) && /^\d{4}\/\d{2}\/\d{2}$/.test($('result').textContent)
     ? $('result').textContent.replace(/\//g, '-') : '';
   function page(date, active) {
@@ -107,56 +107,74 @@
     paint(-offset * viewport.clientWidth, true);
   }
   track.addEventListener('transitionend', event => { if (event.target === track && event.propertyName === 'transform') finishMotion(); });
-  function navigate(offset) { finishMotion(); slide(offset); }
+  function navigate(offset) { if (selectionTimer) return; finishMotion(); slide(offset); }
   $('calendar-prev').addEventListener('click', () => navigate(-1));
   $('calendar-next').addEventListener('click', () => navigate(1));
   for (const id of ['calendar-year', 'calendar-month']) $(id).addEventListener('change', () => {
+    if (selectionTimer) return;
     const year = Number($('calendar-year').value), month = Number($('calendar-month').value) - 1;
     finishMotion(); view = dateAt(year, month); render();
   });
   viewport.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || selectionTimer) return;
     finishMotion(); suppressClick = false;
-    gesture = { id:event.pointerId, x:event.clientX, y:event.clientY, width:viewport.clientWidth, start:performance.now(), distance:0, horizontal:false };
+    gesture = { id:event.pointerId, touch:event.pointerType === 'touch', x:event.clientX, y:event.clientY, width:viewport.clientWidth, lastX:event.clientX, lastTime:performance.now(), velocity:0, distance:0, horizontal:false, dragged:false };
   });
+  $('calendar-content').addEventListener('touchmove', event => event.preventDefault(), { passive:false });
   viewport.addEventListener('pointermove', event => {
     if (!gesture || gesture.id !== event.pointerId) return;
+    event.preventDefault();
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+    const now = performance.now();
+    gesture.velocity = (event.clientX - gesture.lastX) / Math.max(1, now - gesture.lastTime);
+    gesture.lastX = event.clientX; gesture.lastTime = now;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 8) gesture.dragged = true;
     if (!gesture.horizontal && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
       gesture.horizontal = true; viewport.setPointerCapture(event.pointerId);
     }
     if (!gesture.horizontal) return;
-    event.preventDefault();
     const distance = Math.max(-viewport.clientWidth, Math.min(viewport.clientWidth, dx));
     gesture.distance = valid(shifted(view, dx < 0 ? 1 : -1)) ? distance : distance * .25;
     paint(gesture.distance);
   });
   function endGesture(event, cancel = false) {
     if (!gesture || gesture.id !== event.pointerId) return;
-    const previous = gesture; gesture = null;
+    const previous = gesture; clearTimeout(previous.cancelTimer); gesture = null;
+    if (previous.dragged) suppressClick = true;
     if (previous.horizontal) {
       event.preventDefault(); suppressClick = true;
-      const moved = !cancel && (Math.abs(previous.distance) > viewport.clientWidth * .2 || Math.abs(previous.distance) > 40 && performance.now() - previous.start < 220);
+      const velocity = performance.now() - previous.lastTime < 100 ? previous.velocity : 0;
+      const moved = !cancel && (Math.abs(previous.distance) > viewport.clientWidth * .2 || Math.abs(previous.distance) > 24 && previous.distance * velocity > 0 && Math.abs(velocity) > .45);
       slide(moved ? previous.distance < 0 ? 1 : -1 : 0, previous.distance);
     }
     if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
   }
-  viewport.addEventListener('pointerup', event => endGesture(event));
-  viewport.addEventListener('pointercancel', event => endGesture(event, true));
+  viewport.addEventListener('pointerup', event => { if (gesture?.touch) { clearTimeout(gesture.cancelTimer); gesture.cancelled = false; } else endGesture(event); });
+  viewport.addEventListener('pointercancel', event => {
+    if (!gesture?.touch) { endGesture(event, true); return; }
+    gesture.cancelled = true;
+    gesture.cancelTimer = setTimeout(() => endGesture(event, true), 32);
+  });
+  // WebKit may cancel pointer capture at touch release; use the actual touch end/cancel.
+  for (const type of ['touchend', 'touchcancel']) viewport.addEventListener(type, event => {
+    if (gesture?.touch && !event.touches.length) endGesture({ pointerId:gesture.id, preventDefault:() => event.preventDefault() }, type === 'touchcancel' || gesture.cancelled);
+  }, { passive:false });
   // Ignore the child's bubbling capture loss when implicit touch capture moves here.
-  viewport.addEventListener('lostpointercapture', event => { if (event.target === viewport) endGesture(event, true); });
+  viewport.addEventListener('lostpointercapture', event => { if (event.target === viewport && !gesture?.touch) endGesture(event, true); });
   viewport.addEventListener('click', event => {
-    if (motion || gesture?.horizontal || suppressClick && event.detail > 0) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+    if (selectionTimer || motion || gesture?.dragged || suppressClick && event.detail > 0) { event.preventDefault(); event.stopImmediatePropagation(); return; }
     const button = event.target.closest('#calendar-grid button[data-date]');
     if (!button) return;
-    $('calendar-date').value = button.dataset.date;
+    selected = button.dataset.date;
+    for (const cell of track.querySelectorAll('button[data-date]')) cell.setAttribute('aria-pressed', String(cell.dataset.date === selected));
+    selectionTimer = setTimeout(() => { selectionTimer = null; calendar.close(); }, 200);
+    $('calendar-date').value = selected;
     $('calendar-date').dispatchEvent(new Event('change', { bubbles:true }));
-    calendar.close();
   }, true);
   function refreshToday() {
     clearTimeout(midnightTimer);
     if (!calendar.open) return;
-    if (gesture) { midnightTimer = setTimeout(refreshToday, 250); return; }
+    if (gesture || selectionTimer) { midnightTimer = setTimeout(refreshToday, 250); return; }
     finishMotion(); gesture = null; render();
     const now = new Date(), midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
     midnightTimer = setTimeout(refreshToday, midnight - now + 50);
@@ -168,7 +186,7 @@
     suppressClick = false; render(); calendar.showModal(); refreshToday();
   });
   $('calendar-close').addEventListener('click', () => calendar.close());
-  calendar.addEventListener('close', () => { clearTimeout(midnightTimer); if (motion) clearTimeout(motion.timer); motion = gesture = null; });
+  calendar.addEventListener('close', () => { clearTimeout(midnightTimer); clearTimeout(selectionTimer); clearTimeout(gesture?.cancelTimer); selectionTimer = null; if (motion) clearTimeout(motion.timer); motion = gesture = null; });
   window.addEventListener('resize', () => { if (calendar.open && (!gesture || gesture.width !== viewport.clientWidth)) { finishMotion(); gesture = null; render(); } });
   window.addEventListener('focus', refreshToday);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshToday(); });
