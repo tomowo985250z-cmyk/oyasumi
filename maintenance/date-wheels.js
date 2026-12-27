@@ -12,8 +12,17 @@
     part.input.value = value; part.node.dataset.filled = String(Number(value) > 0);
     part.digits.forEach((state, index) => { state.value = Number(value[index]); state.node.setAttribute('aria-valuenow', state.value); position(state); });
   }
-  function write(state, value) {
-    if (state.value === value) return;
+  function resetOthers(part) {
+    if (owner && owner.part !== part) owner = null;
+    for (const other of parts) if (other !== part) {
+      other.input.value = '00';
+      other.digits.forEach(digit => { digit.held = false; clear(digit); });
+      sync(other);
+    }
+  }
+  function write(state, value, force = false) {
+    if (state.value === value && !force) return;
+    resetOthers(state.part);
     state.value = value; state.node.setAttribute('aria-valuenow', value);
     const part = state.part; part.input.value = part.digits.map(digit => digit.value).join('');
     part.node.dataset.filled = String(Number(part.input.value) > 0);
@@ -60,11 +69,11 @@
         else if (event.key === 'Home' || event.key === 'End') value = event.key === 'Home' ? 0 : 9;
         else if (event.key === 'Enter') { event.preventDefault(); const next = states[states.indexOf(state) + 1]; next ? next.node.focus() : wheel.blur(); return; }
         else return;
-        event.preventDefault(); write(state, value); position(state); activate(state);
+        event.preventDefault(); write(state, value, true); position(state); activate(state);
       });
     }
     node.append(pair); sync(part);
-    part.input.addEventListener('change', () => { if (!writing) sync(part); });
+    part.input.addEventListener('change', () => { if (!writing) { resetOthers(part); sync(part); } });
   }
   for (const type of ['pointerup','pointercancel']) document.addEventListener(type, event => {
     if (owner?.pointer !== event.pointerId) return;

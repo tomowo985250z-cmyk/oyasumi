@@ -78,7 +78,7 @@ const server = http.createServer((request, response) => {
         const timeNumber = await numberCenter(page);
         await page.screenshot({ path:path.join(__dirname, `.verify-integration-time-${width}-${theme}.png`) });
         await mode('date'); await page.locator('#start-date').fill('2024/01/31'); await page.evaluate(()=>{for(const[id,value]of[['years','00'],['months','01'],['days','01']]){const input=document.getElementById(id);input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));}});
-        assert.equal(await page.locator('#result').textContent(), '2024/03/01'); assert.equal(await page.locator('#result').getAttribute('data-confirmed'), 'true');
+        assert.equal(await page.locator('#result').textContent(), '2024/02/01'); assert.equal(await page.locator('#result').getAttribute('data-confirmed'), 'true');
         await page.screenshot({ path:path.join(__dirname, `.verify-integration-date-${width}-${theme}.png`) });
         await mode('calculator'); assert.equal(await page.locator('#calculator-panel [data-calc-key="00"]').count(), 0); assert.equal(await page.locator('#hour-keys [data-key="00"]').textContent(), '00');
         await calc('clear'); for (const key of ['0','.','1','+','0','.','2','=']) await calc(key);
@@ -133,7 +133,7 @@ const server = http.createServer((request, response) => {
       await mode('converter'); await choose(0,0,1); await page.keyboard.type('12'); assert.equal(await frame.locator('#primary-result').textContent(), '1'); await press('='); assert.equal(await frame.locator('[data-key="AC"]').isDisabled(), true);
       await mode('calculator'); await calc('clear'); for (const key of ['1','.','5','+','2','=']) await calc(key); assert.equal(await page.locator('#result').textContent(), '3.5');
       assert.ok(await page.locator('#calculator-panel .calculator-keys').evaluate(node => getComputedStyle(node).gridTemplateRows.startsWith('subgrid')));
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v24')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-maintenance-integrated-converter-20261226-v25')));
       await context.setOffline(false);
       const standalone = await context.newPage(); standalone.on('pageerror', error => errors.push(error.message)); await standalone.goto(`http://127.0.0.1:${server.address().port}/converter/`);
       const redirected = async () => {
@@ -160,7 +160,7 @@ const server = http.createServer((request, response) => {
         if (registration.active) return;
         await new Promise(resolve => { const worker = registration.installing || registration.waiting; worker.addEventListener('statechange', () => { if (worker.state === 'activated') resolve(); }); });
       });
-      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v45')));
+      assert.ok(await standalone.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v46')));
       await context.setOffline(true);
       for (const entry of ['converter/', 'converter/index.html?legacy=1#old']) {
         await standalone.goto(`http://127.0.0.1:${server.address().port}/${entry}`); shared = await redirected();

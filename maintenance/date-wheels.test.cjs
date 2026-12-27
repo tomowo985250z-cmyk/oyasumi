@@ -20,24 +20,26 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
   await page.waitForFunction(()=>!document.querySelector('.date-digit-wheel[data-active=true]'));assert.equal(await page.locator('[data-period=years]').getAttribute('data-filled'),'true');
   await set('years','00');assert.deepEqual(await page.locator('[data-period=years]').evaluate(n=>[getComputedStyle(n.querySelector('span')).color,getComputedStyle(n.querySelector('.date-digit-wheel')).color]),defaultColors);
   await set('months','01');assert.equal(await page.locator('#result').textContent(),'2024/02/29');
-  await set('years','01');await set('days','01');assert.equal(await page.locator('#result').textContent(),'2025/03/01');
-  await page.locator('#start-date').fill('2024/02/29');await set('months','00');await set('days','00');assert.equal(await page.locator('#result').textContent(),'2025/02/28');
-  await page.locator('#start-date').fill('2024/01/31');for(const id of['years','months','days'])await set(id,'99');assert.equal(await page.locator('#result').textContent(),'2131/08/07');
+  assert.deepEqual(await values(),['00','01','00']);await set('years','01');assert.deepEqual(await values(),['01','00','00']);assert.equal(await page.locator('#result').textContent(),'2025/01/31');
+  await set('days','01');assert.deepEqual(await values(),['00','00','01']);assert.equal(await page.locator('#result').textContent(),'2024/02/01');assert.equal(await page.locator('.date-part[data-filled=true]').count(),1);
+  await page.locator('#start-date').fill('2024/02/29');await set('years','01');assert.equal(await page.locator('#result').textContent(),'2025/02/28');await set('months','01');assert.equal(await page.locator('#result').textContent(),'2024/03/29');
+  await set('years','00');assert.deepEqual(await values(),['00','00','00']);assert.equal(await page.locator('#result').textContent(),'2024/02/29');
+  await page.locator('#start-date').fill('2024/01/31');for(const [index,id]of['years','months','days'].entries()){await set(id,'99');assert.deepEqual(await values(),['years','months','days'].map(other=>other===id?'99':'00'));assert.equal(await page.locator('#result').textContent(),['2123/01/31','2032/04/30','2024/05/09'][index]);}
   await page.locator('#date-clear').tap();assert.deepEqual(await values(),['00','00','00']);assert.equal(await page.locator('.date-part[data-filled=true]').count(),0);
   // Consecutive native scroll events update calculation immediately and independently.
   for(const id of['years','months','days'])for(const place of['tens','ones']){
    await wheel(id,place).evaluate(node=>{const h=node.clientHeight;for(let digit=1;digit<=9;digit++){node.scrollTop=digit*h;node.dispatchEvent(new Event('scroll'));if(node.getAttribute('aria-valuenow')!==String(digit))throw Error('Dropped wheel update');}});
    assert.equal(await wheel(id,place).getAttribute('aria-valuenow'),'9');
   }
-  assert.deepEqual(await values(),['99','99','99']);await page.locator('#date-clear').tap();
+  assert.deepEqual(await values(),['00','00','99']);await page.locator('#date-clear').tap();
   // Real browser wheel scrolling must remain local to its digit container.
   const rowHeight=await wheel('days','ones').evaluate(n=>n.clientHeight);await wheel('days','ones').evaluate((node,distance)=>node.scrollBy({top:distance,behavior:'smooth'}),rowHeight*2);
   await page.waitForFunction(()=>Number(document.querySelector('[data-period=days] [data-place=ones]').getAttribute('aria-valuenow'))>0);
   await page.waitForFunction(()=>!document.querySelector('.date-digit-wheel[data-active=true]'));
   const actual=Number((await values())[2]),expected=new Date('2024-01-31T00:00:00Z');expected.setUTCDate(expected.getUTCDate()+actual);assert.equal(await page.locator('#result').textContent(),expected.toISOString().slice(0,10).replaceAll('-','/'));
-  await set('days','02');await set('months','01');await page.locator('#today').tap();assert.equal(await page.locator('#result').textContent(),'2024/03/02');assert.deepEqual(await values(),['00','01','02']);
-  await page.locator('[data-mode=calculator]').tap();await page.locator('[data-mode=date]').tap();await page.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});assert.deepEqual(await values(),['00','01','02']);
-  await page.locator('#calendar-open').tap();await page.locator('#calendar-month').selectOption('3');await page.locator('#calendar-grid [data-date="2024-03-01"]').tap();assert.equal(await page.locator('#result').textContent(),'2024/04/03');assert.deepEqual(await values(),['00','01','02']);
+  await set('days','02');await set('months','01');await page.locator('#today').tap();assert.equal(await page.locator('#result').textContent(),'2024/02/29');assert.deepEqual(await values(),['00','01','00']);
+  await page.locator('[data-mode=calculator]').tap();await page.locator('[data-mode=date]').tap();await page.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});assert.deepEqual(await values(),['00','01','00']);
+  await page.locator('#calendar-open').tap();await page.locator('#calendar-month').selectOption('3');await page.locator('#calendar-grid [data-date="2024-03-01"]').tap();assert.equal(await page.locator('#result').textContent(),'2024/04/01');assert.deepEqual(await values(),['00','01','00']);await page.locator('#calendar-dialog').waitFor({state:'hidden'});
   await page.waitForFunction(()=>!document.querySelector('.date-digit-wheel[data-active=true]'));
   const display=await page.locator('.date-parts').evaluate(panel=>[...panel.querySelectorAll('.date-digit-wheel')].every(w=>{const r=w.getBoundingClientRect(),value=Number(w.getAttribute('aria-valuenow')),number=w.children[value],range=document.createRange();range.selectNodeContents(number);const n=range.getBoundingClientRect();return n.left>=r.left && n.right<=r.right && n.top>=r.top && n.bottom<=r.bottom && Math.abs(w.scrollTop-value*w.clientHeight)<1;}));assert.ok(display,'Exactly the selected digits fit, without clipping');
   assert.deepEqual(await geometry(),initial);assert.equal(await page.evaluate(()=>scrollX||scrollY),0);assert.equal(await page.locator('dialog[open]').count(),0);

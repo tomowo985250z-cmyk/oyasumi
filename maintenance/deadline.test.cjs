@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
   assert.deepEqual((await circle(marker('2027-01-01'))).position,before.position,'Adding/removing labels does not move dates');
   await set('days','00');assert.equal(await page.locator('#calendar-track [data-deadline]').count(),0);assert.equal(await marker('2027-01-11').getAttribute('data-offset'),'15');await page.locator('#calendar-close').tap();
   await page.locator('#start-date').fill('2024/01/31');await set('months','01');await page.locator('#calendar-open').tap();await show(2024,2);assert.equal(await marker('2024-02-29').getAttribute('data-deadline'),'true');
-  await set('years','01');assert.equal(await marker('2024-02-29').getAttribute('data-deadline'),null);await show(2025,2);assert.equal(await marker('2025-02-28').getAttribute('data-deadline'),'true');await page.locator('#calendar-close').tap();
+  await page.locator('#start-date').evaluate(n=>{n.value='2024/02/29';n.dispatchEvent(new Event('change',{bubbles:true}));});await set('years','01');assert.equal(await marker('2024-02-29').getAttribute('data-deadline'),null);await show(2025,2);assert.equal(await marker('2025-02-28').getAttribute('data-deadline'),'true');await page.locator('#calendar-close').tap();
   await page.locator('#start-date').fill('invalid');await page.locator('#calendar-open').tap();assert.equal(await page.locator('#calendar-track [data-deadline]').count(),0);await page.locator('#calendar-close').tap();
   await page.locator('#date-clear').tap();assert.equal(await page.locator('#calendar-track [data-deadline]').count(),0);
   // Actual digit interaction must update the deadline before opening the calendar.

@@ -54,5 +54,5 @@ dialog{width:min(calc(100% - 24px),460px);max-height:calc(100dvh - 24px);overflo
 .measurement-unit,#unit-wheel [role=option],#target-wheel [role=option]{font-variant-numeric:proportional-nums;font-kerning:normal;letter-spacing:normal}
 #value::placeholder{font-family:"Maintenance Inter","BIZ UDGothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--pending);-webkit-text-fill-color:var(--pending)}
 #editing-input #value:placeholder-shown{color:var(--pending)}
-#editing-input[data-fraction-waiting=true] :is(.fraction-digit,.fraction-slash){visibility:hidden}
+#editing-input[data-fraction-waiting=true] .fraction-digit{visibility:hidden}
 #editing-input[data-fraction-waiting=true] #fraction-numerator::after{content:attr(data-placeholder);position:absolute;inset:0;display:grid;place-items:center;padding:0 4px;white-space:pre-line;text-align:center;font-size:16px;line-height:20px;font-weight:700;color:var(--pending);pointer-events:none}
