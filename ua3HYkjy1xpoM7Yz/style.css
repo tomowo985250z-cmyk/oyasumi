@@ -32,7 +32,7 @@ main,main>section { position:relative; min-height:0; height:100%; }
 #points-open { background:var(--floating); border-color:transparent; white-space:nowrap; }
 #locate,#settings-open,#measure-open { background:var(--floating); border-color:transparent; box-shadow:none; }
 .map-tools { margin-left:auto; display:grid; gap:8px; }
-.marker-legend { margin-bottom:10px; padding:6px; border-radius:8px; background:var(--panel); font-size:10px; white-space:nowrap; }
+.marker-legend { position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); padding:6px; border-radius:8px; background:var(--panel); font-size:10px; white-space:nowrap; }
 .dot { display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:middle; }
 .blue { background:#1769cf; }
 .purple { background:#8b5bb5; }
@@ -64,7 +64,7 @@ body.numbering #toast { bottom:calc(224px + env(safe-area-inset-bottom,0px)); }
 .level-dial::after { inset:45px; }
 #level-bubble { position:absolute; width:30px; height:30px; left:calc(50% - 15px); top:calc(50% - 15px); border:1px solid #e3ffd1; border-radius:50%; background:#9bdf78; box-shadow:0 0 5px #c5ff5e80; }
 #level-reading { position:absolute; left:0; right:0; bottom:3px; text-align:center; color:#c6dbce; font-size:11px; }
-.level-actions { position:absolute; z-index:2; bottom:12px; right:10px; display:flex; gap:8px; pointer-events:auto; }
+.level-actions { position:absolute; z-index:2; bottom:12px; left:10px; right:10px; display:flex; justify-content:space-between; gap:8px; pointer-events:auto; }
 .level-actions button { width:88px; min-height:44px; padding:6px 8px; background:#365544; border:0; color:#fff; font-size:12px; }
 @media(max-height:540px) { .compass-card { height:110px; } #compass-reading { font-size:32px; line-height:36px; } .level-card { min-height:160px; height:160px; } .level-dial { width:90px; height:90px; left:calc(50% - 45px); bottom:60px; } .level-dial::before { inset:16px; } .level-dial::after { inset:30px; } .tilt-reading strong { font-size:24px; } }
 dialog { width:min(520px,calc(100% - 24px)); max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); margin:auto; padding:18px; border:1px solid var(--line); border-radius:20px; background:var(--panel); color:var(--text); box-shadow:var(--shadow); overscroll-behavior:contain; overflow:auto; }
