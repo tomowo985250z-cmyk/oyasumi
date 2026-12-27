@@ -2,6 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 // Git normalizes text line endings; releases must match on Windows and Pages.
 const normalize=value=>value.toString().replace(/\r\n/g,'\n');
 const root=__dirname, hash=value=>crypto.createHash('sha256').update(normalize(value)).digest('hex').slice(0,16);
+const entryRoot=path.join(root,'6vdez2eHnCVhRD2W');
 const assetFile=path.join(root,'wild-cat-assets.js');
 const assetOriginal=normalize(fs.readFileSync(assetFile,'utf8'));
 const assetHashes=Object.fromEntries(fs.readdirSync(path.join(root,'assets/wild-cats')).filter(file=>file.endsWith('.png')).sort().map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'assets/wild-cats',file))).digest('hex').slice(0,16)]));
@@ -15,7 +16,7 @@ const bigHashes=Object.fromEntries(fs.readdirSync(path.join(root,'assets/big-cat
 const domesticUpdated=domesticOriginal.replace(/const domesticVersions = .*;/,`const domesticVersions = ${JSON.stringify(domesticHashes)};`).replace(/const bigVersions = .*;/,`const bigVersions = ${JSON.stringify(bigHashes)};`);
 if(process.argv.includes('--check')&&domesticUpdated!==domesticOriginal){console.error('Run npm run release to version domestic cat images.');process.exitCode=1;}
 else if(!process.argv.includes('--check')&&domesticUpdated!==domesticOriginal)fs.writeFileSync(domesticFile,domesticUpdated);
-const original=normalize(fs.readFileSync(path.join(root,'index.html'),'utf8'));
+const original=normalize(fs.readFileSync(path.join(entryRoot,'index.html'),'utf8'));
 const scenesFile=path.join(root,'cat-scenes.js');
 const scenesOriginal=normalize(fs.readFileSync(scenesFile,'utf8'));
 const scenesHashes=Object.fromEntries(fs.readdirSync(path.join(root,'assets/sleep-wake-cats')).filter(file=>/^[a-z-]+-(?:sleeping|waking)\.png$/.test(file)).sort().map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'assets/sleep-wake-cats',file))).digest('hex').slice(0,16)]));
@@ -76,10 +77,10 @@ const release=hash(html+JSON.stringify([...resources]));
 html=html.replace('<meta charset="utf-8">',`<meta charset="utf-8">\n  <meta name="oyasumi-release" content="${release}">`);
 const manifest=JSON.stringify({release})+'\n';
 if(process.argv.includes('--check')){
- if(html!==original||!fs.existsSync(path.join(root,'release.json'))||fs.readFileSync(path.join(root,'release.json'),'utf8')!==manifest){
+ if(html!==original||!fs.existsSync(path.join(entryRoot,'release.json'))||fs.readFileSync(path.join(entryRoot,'release.json'),'utf8')!==manifest){
   console.error('Run npm run release before publishing changed files.');process.exitCode=1;
  }else console.log('PASS release: every asset URL and deployment marker match file contents.');
 }else{
- fs.writeFileSync(path.join(root,'index.html'),html);fs.writeFileSync(path.join(root,'release.json'),manifest);
+ fs.writeFileSync(path.join(entryRoot,'index.html'),html);fs.writeFileSync(path.join(entryRoot,'release.json'),manifest);
  console.log('Prepared release '+release);
 }

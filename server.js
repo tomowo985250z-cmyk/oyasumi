@@ -70,6 +70,8 @@ for(const file of ['credits.html','catalog.json','LICENSE.txt','SOURCE-README.tx
 types['.webp']='image/webp';
 files['/moon-unity.js']='moon-unity.js';
 files['/moon-unity.css']='moon-unity.css';
+delete files['/release.json'];
+for(const entry of ['', 'index.html', 'release.json'])files['/6vdez2eHnCVhRD2W/'+entry]='6vdez2eHnCVhRD2W/'+(entry||'index.html');
 http.createServer((req, res) => {
   const file = files[new URL(req.url, 'http://localhost').pathname];
   if (!file) { res.writeHead(404); return res.end('Not found'); }

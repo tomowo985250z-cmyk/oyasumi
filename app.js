@@ -18,7 +18,7 @@ function darkHint() {
  clearTimeout(darkHintTimer);darkHintTimer=setTimeout(()=>document.querySelector('.dark-mode-hint')?.remove(),4000-elapsed);
  return `<p class="dark-mode-hint" role="status" style="animation-delay:-${elapsed}ms">🌙 夜はダークモードがおすすめです</p>`;
 }
-const SHARE_PLACE = Object.freeze({ text: '眠る前に、少しだけ立ち寄れる場所です。', url: 'https://tomowo985250z-cmyk.github.io/oyasumi/' });
+const SHARE_PLACE = Object.freeze({ text: '眠る前に、少しだけ立ち寄れる場所です。', url: 'https://tomowo985250z-cmyk.github.io/oyasumi/6vdez2eHnCVhRD2W/' });
 let reactionEffectPostId, reactionHeartTimer;
 function clearReactionEffect() { clearTimeout(reactionHeartTimer);document.querySelector('.reaction-heart')?.remove(); }
 function positionReactionEffect() {
