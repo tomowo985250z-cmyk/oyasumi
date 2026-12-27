@@ -96,7 +96,7 @@ const add = (iso, days) => { const date = new Date(iso + 'T00:00:00Z'); date.set
         await page.locator('#start-date').fill(date); await page.locator('#start-date').blur(); await open(); assert.equal(await page.locator(button).isDisabled(),true); await page.keyboard.press('Escape');
       }
       await page.evaluate(async()=>{await navigator.serviceWorker.ready;}); await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-      assert.ok(await page.evaluate(async()=>{const cache=await caches.open('oyasumi-maintenance-integrated-converter-20261226-v26');return !!await cache.match('./date-calendar.js?v=calendar-confirm-20261227') && !!await cache.match('./date-calendar.css?v=calendar-confirm-20261227');}));
+      assert.ok(await page.evaluate(async()=>{const cache=await caches.open('oyasumi-maintenance-integrated-converter-20261226-v27');return !!await cache.match('./date-calendar.js?v=calendar-confirm-20261227') && !!await cache.match('./date-calendar.css?v=calendar-labels-20261227');}));
       assert.deepEqual(errors,[]); console.log(`PASS WebKit ${width} ${theme}: today-based circles, month/year/leap boundaries, drag tracking/swipe/cancel, selection/recalculation, midnight refresh, year bounds, offline assets`);
       await context.close();
     }
