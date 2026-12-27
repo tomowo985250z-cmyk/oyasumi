@@ -156,7 +156,8 @@ function endNumbering(save) {
   numbering=null;$('numbering-controls').hidden=true;document.body.classList.remove('numbering');$('points-open').disabled=false;$('settings-open').disabled=false;$('measure-open').disabled=false;renderPoints();
 }
 function startNumbering(append=false){$('points-dialog').close();cancelHold();clearTimeout(toastTimer);$('toast').hidden=true;suppressClickUntil=0;numberingAppend=append;numberingBase=append?Math.max(0,...state.points.map(point=>point.number??0)):0;numbering=[];$('numbering-status').textContent=`次は ${numberingBase+1}：${append?'番号未設定の':''}地点をタップ`;$('numbering-controls').hidden=false;document.body.classList.add('numbering');$('points-open').disabled=true;$('settings-open').disabled=true;$('measure-open').disabled=true;renderPoints();}
-$('numbering-start').addEventListener('click',()=>startNumbering());
+$('numbering-start').addEventListener('click',()=>{$('renumber-dialog').showModal();$('renumber-cancel').focus();});
+$('renumber-confirm').addEventListener('click',()=>{if(!$('renumber-dialog').open)return;$('renumber-dialog').close();startNumbering();});
 $('numbering-add').addEventListener('click',()=>startNumbering(true));
 $('numbering-done').addEventListener('click',()=>endNumbering(true));
 $('numbering-cancel').addEventListener('click',()=>endNumbering(false));
