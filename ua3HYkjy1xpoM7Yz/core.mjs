@@ -1,0 +1,25 @@
+export const KEY = 'gps-measure:ua3HYkjy1xpoM7Yz:v1';
+export const freshState = () => ({version:1,nextId:1,points:[],view:{center:[138,37],zoom:5,rotation:0,base:'std'},prefs:{theme:'auto',accuracyLimit:25,approach:true,wake:true}});
+const number = (v,min,max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+export const coordinate = (lon,lat) => number(lon,-180,180) && number(lat,-85,85);
+export function normalize(raw) {
+  if (!raw || raw.version !== 1 || !Array.isArray(raw.points) || raw.points.length > 2000) throw Error('対応するバックアップではありません（最大2,000地点）。');
+  const ids = new Set(), points = raw.points.map(p => {
+    if (!p || !Number.isSafeInteger(p.id) || p.id < 1 || p.id >= Number.MAX_SAFE_INTEGER || ids.has(p.id) || !coordinate(p.lon,p.lat) || typeof p.name !== 'string' || p.name.length > 40 || typeof p.confirmed !== 'boolean' || !Number.isInteger(p.radius) || !number(p.radius,1,1000)) throw Error('地点データの形式・座標・番号を確認してください。');
+    ids.add(p.id); return {id:p.id,lon:p.lon,lat:p.lat,name:p.name,confirmed:p.confirmed,radius:p.radius};
+  });
+  const v = raw.view, p = raw.prefs;
+  if (!v || !Array.isArray(v.center) || v.center.length !== 2 || !coordinate(...v.center) || !number(v.zoom,2,21) || !number(v.rotation,-Math.PI,Math.PI) || !['std','photo'].includes(v.base) || !p || !['auto','light','dark'].includes(p.theme) || !Number.isInteger(p.accuracyLimit) || !number(p.accuracyLimit,5,100) || typeof p.approach !== 'boolean' || typeof p.wake !== 'boolean') throw Error('地図・設定データの形式を確認してください。');
+  const nextId = Math.max(Number.isSafeInteger(raw.nextId) ? raw.nextId : 1,1,...points.map(p=>p.id+1));
+  if (nextId >= Number.MAX_SAFE_INTEGER) throw Error('地点番号の上限です。');
+  return {version:1,nextId,points,view:{center:[...v.center],zoom:v.zoom,rotation:v.rotation,base:v.base},prefs:{theme:p.theme,accuracyLimit:p.accuracyLimit,approach:p.approach,wake:p.wake}};
+}
+export function distance(a,b) {
+  const rad = Math.PI/180, dLat=(b.lat-a.lat)*rad, dLon=(b.lon-a.lon)*rad;
+  const h = Math.sin(dLat/2)**2 + Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLon/2)**2;
+  return 6371008.8*2*Math.asin(Math.sqrt(Math.min(1,h)));
+}
+export function usableFix(fix,limit,now=Date.now()) {
+  return !!fix && coordinate(fix.lon,fix.lat) && number(fix.accuracy,0,1e7) && Number.isFinite(fix.time) && now-fix.time >= -5000 && now-fix.time <= 20000 && fix.accuracy <= limit;
+}
+export const rotation = angle => ((angle+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;

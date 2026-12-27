@@ -1,0 +1,194 @@
+import {KEY,freshState,normalize,coordinate,distance,usableFix,rotation} from './core.mjs';
+const $ = id => document.getElementById(id), ol = window.ol;
+let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
+try { const raw=localStorage.getItem(KEY); if(raw) { damaged=raw; state=normalize(JSON.parse(raw)); damaged=null; } }
+catch { storageBlocked=true; storageWarning('保存データを読み込めません。元データを保護しています。設定からバックアップ・復元してください。'); }
+function storageWarning(message) { $('storage-warning').textContent=message; $('storage-warning').hidden=false; $('saved-status').textContent='未保存'; }
+function toast(message) { clearTimeout(toastTimer); $('toast').textContent=message; $('toast').hidden=false; toastTimer=setTimeout(()=>$('toast').hidden=true,3500); }
+const media=matchMedia('(prefers-color-scheme:dark)');
+function theme() { const dark=state.prefs.theme==='dark'||state.prefs.theme==='auto'&&media.matches; document.documentElement.dataset.theme=dark?'dark':'light'; document.querySelector('meta[name=theme-color]').content=dark?'#101c17':'#174c3b'; }
+media.addEventListener('change',theme); theme();
+
+const sources={std:new ol.source.XYZ({url:'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',crossOrigin:'anonymous',minZoom:2,maxZoom:18}),photo:new ol.source.XYZ({url:'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',crossOrigin:'anonymous',minZoom:2,maxZoom:18})};
+const baseLayer=new ol.layer.Tile({source:sources[state.view.base]}), pointsSource=new ol.source.Vector({wrapX:false}), gpsSource=new ol.source.Vector({wrapX:false});
+const pointStyles=new Map();
+const pointLayer=new ol.layer.Vector({source:pointsSource,style:feature=>{
+  const key=feature.get('id')+':'+feature.get('confirmed');
+  if(!pointStyles.has(key)) pointStyles.set(key,new ol.style.Style({image:new ol.style.Circle({radius:17,fill:new ol.style.Fill({color:feature.get('confirmed')?'#22884b':'#e9bf40'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),text:new ol.style.Text({text:String(feature.get('id')),font:'bold 13px Arial',fill:new ol.style.Fill({color:feature.get('confirmed')?'#fff':'#182c20'})}),zIndex:10}));
+  return pointStyles.get(key);
+}});
+const gpsLayer=new ol.layer.Vector({source:gpsSource,style:feature=>feature.get('dot')?new ol.style.Style({image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:'#1769cf'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),zIndex:20}):new ol.style.Style({stroke:new ol.style.Stroke({color:feature.get('poor')?'#bb8510':'#2478d0',width:2}),fill:new ol.style.Fill({color:feature.get('poor')?'rgba(232,185,72,.18)':'rgba(36,120,208,.14)'}),zIndex:1})});
+const view=new ol.View({center:ol.proj.fromLonLat(state.view.center),zoom:state.view.zoom,rotation:state.view.rotation,minZoom:2,maxZoom:21,multiWorld:false,extent:ol.proj.get('EPSG:3857').getExtent()});
+const map=new ol.Map({target:'map',layers:[baseLayer,gpsLayer,pointLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true})});
+const noMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?0:200;
+function captureView() {
+  const center=ol.proj.toLonLat(view.getCenter()); center[0]=((center[0]+180)%360+360)%360-180; center[1]=Math.max(-85,Math.min(85,center[1]));
+  state.view={center,zoom:Math.max(2,Math.min(21,view.getZoom())),rotation:rotation(view.getRotation()),base:state.view.base};
+}
+function persist() {
+  clearTimeout(saveTimer); if(storageBlocked) return false;
+  try { captureView(); localStorage.setItem(KEY,JSON.stringify(state)); $('storage-warning').hidden=true; $('saved-status').textContent='端末内保存'; return true; }
+  catch { storageWarning('端末へ保存できません。設定からバックアップしてください。'); return false; }
+}
+map.on('moveend',()=>{saveTimer=setTimeout(persist,200);});
+view.on('change:rotation',()=>{$('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;});
+$('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;
+$('north').addEventListener('click',()=>view.animate({rotation:0,duration:noMotion()}));
+$('zoom-in').addEventListener('click',()=>view.animate({zoom:Math.min(21,view.getZoom()+1),duration:noMotion()}));
+$('zoom-out').addEventListener('click',()=>view.animate({zoom:Math.max(2,view.getZoom()-1),duration:noMotion()}));
+function baseUI() { for(const b of document.querySelectorAll('[data-base]'))b.setAttribute('aria-pressed',String(b.dataset.base===state.view.base)); $('photo-credit').hidden=state.view.base!=='photo'; $('photo-sources').hidden=state.view.base!=='photo'; }
+for(const b of document.querySelectorAll('[data-base]'))b.addEventListener('click',()=>{state.view.base=b.dataset.base; baseLayer.setSource(sources[state.view.base]); $('tile-warning').hidden=true; baseUI(); persist();});
+for(const source of Object.values(sources))source.on('tileloaderror',()=>{$('tile-warning').hidden=false;});
+function network() {$('network-status').hidden=navigator.onLine;}
+addEventListener('online',network); addEventListener('offline',network); network(); baseUI();
+function renderPoints() {
+  pointStyles.clear(); pointsSource.clear();
+  pointsSource.addFeatures(state.points.map(p=>new ol.Feature({geometry:new ol.geom.Point(ol.proj.fromLonLat([p.lon,p.lat])),id:p.id,confirmed:p.confirmed})));
+  $('point-count').textContent=state.points.length;
+  if($('points-dialog').open)renderList();
+  checkApproach();
+}
+let editingId=null, draft=null;
+function openPoint(point,isNew=false) {
+  if(document.querySelector('dialog[open]'))return;
+  editingId=isNew?null:point.id; draft={...point}; $('point-title').textContent=`地点 ${point.id}${isNew?' を登録':''}`;
+  $('point-name').value=point.name; $('point-lat').value=point.lat; $('point-lon').value=point.lon; $('point-radius').value=point.radius; $('point-confirmed').checked=point.confirmed;
+  $('point-delete').hidden=isNew; $('point-error').textContent=''; $('point-dialog').showModal();
+}
+$('point-form').addEventListener('submit',event=>{
+  event.preventDefault(); if(!draft)return;
+  if(state.points.length>=2000&&editingId===null){$('point-error').textContent='登録上限は2,000地点です。';return;}
+  const point={id:draft.id,name:$('point-name').value.trim(),lat:Number($('point-lat').value),lon:Number($('point-lon').value),radius:Number($('point-radius').value),confirmed:$('point-confirmed').checked};
+  if(!coordinate(point.lon,point.lat)||!Number.isInteger(point.radius)||point.radius<1||point.radius>1000||point.name.length>40){$('point-error').textContent='座標・接近距離を確認してください。';return;}
+  if(editingId===null){state.points.push(point);state.nextId=point.id+1;}else state.points=state.points.map(p=>p.id===editingId?point:p);
+  entered.delete(point.id); persist(); renderPoints(); $('point-dialog').close(); toast(`地点 ${point.id} を保存しました`);
+});
+$('point-delete').addEventListener('click',()=>{if(editingId===null||!confirm(`地点 ${editingId} を削除しますか？`))return;state.points=state.points.filter(p=>p.id!==editingId);entered.delete(editingId);persist();renderPoints();$('point-dialog').close();toast('地点を削除しました');});
+for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>button.closest('dialog').close());
+$('point-dialog').addEventListener('close',()=>{draft=null;editingId=null;});
+let holdTimer, holdPoint=null, suppressClickUntil=0;
+const pointers=new Set(), viewport=map.getViewport();
+function cancelHold() {clearTimeout(holdTimer);holdPoint=null;}
+viewport.addEventListener('pointerdown',event=>{
+  pointers.add(event.pointerId); cancelHold();
+  if(pointers.size!==1||!event.isPrimary||event.button!==0)return;
+  const pixel=map.getEventPixel(event), lonLat=ol.proj.toLonLat(map.getCoordinateFromPixel(pixel));
+  holdPoint={id:event.pointerId,x:event.clientX,y:event.clientY};
+  holdTimer=setTimeout(()=>{if(!holdPoint||pointers.size!==1)return;cancelHold();suppressClickUntil=Date.now()+700;if(!coordinate(...lonLat))return;openPoint({id:state.nextId,lon:lonLat[0],lat:lonLat[1],name:'',radius:30,confirmed:false},true);},600);
+},true);
+viewport.addEventListener('pointermove',event=>{if(holdPoint&&(Math.hypot(event.clientX-holdPoint.x,event.clientY-holdPoint.y)>10))cancelHold();},true);
+for(const type of ['pointerup','pointercancel'])addEventListener(type,event=>{pointers.delete(event.pointerId);cancelHold();},true);
+viewport.addEventListener('contextmenu',event=>event.preventDefault()); map.on('movestart',cancelHold);
+map.on('singleclick',event=>{if(Date.now()<suppressClickUntil)return;const feature=map.forEachFeatureAtPixel(event.pixel,f=>f,{layerFilter:l=>l===pointLayer,hitTolerance:8});if(feature){const point=state.points.find(p=>p.id===feature.get('id'));if(point)openPoint(point);}});
+
+function renderList() {
+  $('points-summary').textContent=`確認済 ${state.points.filter(p=>p.confirmed).length} / ${state.points.length}`;
+  $('points-list').replaceChildren();
+  if(!state.points.length){const p=document.createElement('p');p.textContent='登録地点はありません。地図を長押ししてください。';p.className='muted';$('points-list').append(p);}
+  for(const point of state.points) {
+    const row=document.createElement('div');row.className='point-row';
+    const edit=document.createElement('button'),number=document.createElement('span'),label=document.createElement('span'),check=document.createElement('button');
+    number.className=`point-number ${point.confirmed?'green':'yellow'}`;number.textContent=point.id;label.className='point-label';label.textContent=point.name||`地点 ${point.id}`;
+    edit.append(number,label);edit.setAttribute('aria-label',`地点 ${point.id} を表示・編集`);edit.addEventListener('click',()=>{$('points-dialog').close();view.animate({center:ol.proj.fromLonLat([point.lon,point.lat]),zoom:Math.max(16,view.getZoom()),duration:noMotion()});openPoint(point);});
+    check.textContent=point.confirmed?'確認を解除':'確認する';check.setAttribute('aria-pressed',String(point.confirmed));check.addEventListener('click',()=>{point.confirmed=!point.confirmed;entered.delete(point.id);persist();renderPoints();});
+    row.append(edit,check);$('points-list').append(row);
+  }
+  $('reset-confirmed').disabled=!state.points.some(p=>p.confirmed);
+}
+$('points-open').addEventListener('click',()=>{renderList();$('points-dialog').showModal();});
+$('reset-confirmed').addEventListener('click',()=>{if(!confirm('全地点を未確認に戻しますか？'))return;for(const point of state.points)point.confirmed=false;entered.clear();persist();renderPoints();});
+
+let watchId=null, fix=null, gpsError='', firstFix=true, recenterOnFix=false, activeTab='gps';
+const entered=new Set();
+function drawFix() {
+  gpsSource.clear(); if(!fix)return;
+  const poor=!!gpsError||!usableFix(fix,state.prefs.accuracyLimit);
+  const circle=new ol.Feature({geometry:ol.geom.Polygon.circular([fix.lon,fix.lat],fix.accuracy,64).transform('EPSG:4326','EPSG:3857'),poor});
+  gpsSource.addFeatures([circle,new ol.Feature({geometry:new ol.geom.Point(ol.proj.fromLonLat([fix.lon,fix.lat])),dot:true})]);
+}
+function gpsUI() {
+  const age=fix?Math.max(0,Math.floor((Date.now()-fix.time)/1000)):0;
+  const stale=fix&&Date.now()-fix.time>20000;
+  $('gps-status').textContent=watchId===null?(gpsError?'GPS取得失敗':'GPS停止中'):!fix?'測位中…':`GPS ±${Math.round(fix.accuracy)}m · ${age}秒前`;
+  const warning=gpsError||(fix&&watchId!==null?(stale?'測位更新が停止しています。接近通知は停止中':fix.accuracy>state.prefs.accuracyLimit?`測位精度低下：±${Math.round(fix.accuracy)}m。接近通知は停止中`:''):'');
+  $('gps-warning').textContent=warning;$('gps-warning').hidden=!warning;
+  $('gps-stop').disabled=watchId===null;
+  $('gps-retry').hidden=!gpsError&&!(watchId!==null&&stale);
+}
+function checkApproach() {
+  if(watchId===null||activeTab!=='gps'||document.visibilityState!=='visible'||gpsError||!state.prefs.approach||!usableFix(fix,state.prefs.accuracyLimit)) {entered.clear();$('approach').hidden=true;return;}
+  const nearby=[],newly=[];
+  for(const point of state.points) {
+    if(point.confirmed){entered.delete(point.id);continue;}
+    const metres=distance(fix,point);
+    if(metres+fix.accuracy<=point.radius){nearby.push(point.id);if(!entered.has(point.id)){newly.push(point.id);entered.add(point.id);}}
+    else if(metres-fix.accuracy>point.radius+10)entered.delete(point.id);
+  }
+  $('approach').hidden=!nearby.length;
+  if(nearby.length)$('approach').textContent=`地点 ${nearby.slice(0,5).join('・')}${nearby.length>5?` ほか${nearby.length-5}地点`:''} に接近 · 確認は手動`;
+  if(newly.length){toast(`地点 ${newly.slice(0,5).join('・')} に接近しました`);try{navigator.vibrate?.([100,70,100]);}catch{}}
+}
+function centerFix() {if(fix)view.animate({center:ol.proj.fromLonLat([fix.lon,fix.lat]),zoom:18,duration:noMotion()});}
+function receivePosition(position) {
+  const {longitude:lon,latitude:lat,accuracy}=position.coords;
+  if(!coordinate(lon,lat)||!Number.isFinite(accuracy)||accuracy<0||accuracy>1e7||!Number.isFinite(position.timestamp)){gpsError='有効な測位情報を取得できません';drawFix();gpsUI();checkApproach();return;}
+  fix={lon,lat,accuracy,time:position.timestamp};gpsError='';drawFix();if((firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){firstFix=false;recenterOnFix=false;centerFix();}gpsUI();checkApproach();
+}
+function stopGPS() {if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;fix=null;gpsSource.clear();entered.clear();gpsError='';gpsUI();checkApproach();}
+function startGPS() {
+  stopGPS();
+  if(!navigator.geolocation){gpsError='この環境ではGPSを利用できません';gpsUI();return;}
+  try {watchId=navigator.geolocation.watchPosition(receivePosition,error=>{gpsError=error.code===1?'位置情報が許可されていません。ブラウザ・端末の設定を確認してください':error.code===3?'測位がタイムアウトしました':'測位情報を取得できません';if(error.code===1){navigator.geolocation.clearWatch(watchId);watchId=null;}drawFix();gpsUI();checkApproach();},{enableHighAccuracy:true,maximumAge:1000,timeout:15000});}
+  catch {gpsError='測位を開始できません。位置情報の許可を確認してください';}
+  gpsUI();requestWake();
+}
+$('locate').addEventListener('click',()=>{
+  if(watchId!==null){if(usableFix(fix,state.prefs.accuracyLimit))centerFix();else toast('有効な測位更新を待っています');return;}
+  recenterOnFix=true;startGPS();
+});
+$('gps-retry').addEventListener('click',startGPS);
+$('gps-stop').addEventListener('click',stopGPS);
+setInterval(()=>{if(watchId!==null){gpsUI();drawFix();checkApproach();}},2000);
+
+let wake=null, wakePending=false;
+async function requestWake() {
+  if(!state.prefs.wake||document.visibilityState!=='visible'||wake||wakePending)return;
+  if(!navigator.wakeLock){$('wake-status').textContent='スリープ防止：この環境は未対応';return;}
+  wakePending=true;
+  try {const lock=await navigator.wakeLock.request('screen');if(!state.prefs.wake||document.visibilityState!=='visible'){await lock.release();return;}wake=lock;$('wake-status').textContent=state.prefs.wake?'スリープ防止：動作中':'スリープ防止：オフ';lock.addEventListener('release',()=>{if(wake===lock)wake=null;$('wake-status').textContent=state.prefs.wake?'スリープ防止：解除中（次の操作で再要求）':'スリープ防止：オフ';});}
+  catch {$('wake-status').textContent='スリープ防止：許可されていないか利用できません';}finally{wakePending=false;}
+}
+document.addEventListener('pointerdown',requestWake,{passive:true});
+document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();if(document.visibilityState==='visible'){requestWake();gpsUI();checkApproach();}else{wake?.release();checkApproach();}});
+addEventListener('pagehide',()=>{persist();cancelHold();wake?.release();});
+for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>{
+  activeTab=button.dataset.tab;$('gps-panel').hidden=activeTab!=='gps';$('measure-panel').hidden=activeTab!=='measure';
+  for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b===button));
+  if(activeTab==='gps')requestAnimationFrame(()=>map.updateSize());checkApproach();
+});
+new ResizeObserver(()=>map.updateSize()).observe($('gps-panel'));
+
+function settingsUI() { $('theme').value=state.prefs.theme;$('accuracy-limit').value=state.prefs.accuracyLimit;$('approach-enabled').checked=state.prefs.approach;$('wake-enabled').checked=state.prefs.wake;$('settings-error').textContent='';$('wake-status').textContent=wake?'スリープ防止：動作中':!state.prefs.wake?'スリープ防止：オフ':!navigator.wakeLock?'スリープ防止：この環境は未対応':'スリープ防止：次の操作で要求';gpsUI(); }
+$('settings-open').addEventListener('click',()=>{settingsUI();$('settings-dialog').showModal();});
+$('theme').addEventListener('change',()=>{state.prefs.theme=$('theme').value;theme();persist();});
+$('accuracy-limit').addEventListener('change',()=>{const value=Number($('accuracy-limit').value);if(!Number.isInteger(value)||value<5||value>100){$('accuracy-limit').value=state.prefs.accuracyLimit;return;}state.prefs.accuracyLimit=value;persist();drawFix();gpsUI();checkApproach();});
+$('approach-enabled').addEventListener('change',()=>{state.prefs.approach=$('approach-enabled').checked;persist();checkApproach();});
+$('wake-enabled').addEventListener('change',()=>{state.prefs.wake=$('wake-enabled').checked;if(state.prefs.wake)requestWake();else{wake?.release();$('wake-status').textContent='スリープ防止：オフ';}persist();});
+$('backup').addEventListener('click',()=>{
+  captureView();const blob=new Blob([damaged??JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`gps-tool-${new Date().toISOString().slice(0,10)}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+});
+$('restore').addEventListener('click',()=>$('restore-file').click());
+$('restore-file').addEventListener('change',async()=>{
+  const file=$('restore-file').files[0];if(!file)return;
+  try {
+    if(file.size>2*1024*1024)throw Error('ファイルは2MB以下にしてください。');
+    const restored=normalize(JSON.parse(await file.text()));
+    if(!confirm(`現在の内容をバックアップの${restored.points.length}地点と地図設定で置き換えますか？`))return;
+    clearTimeout(saveTimer);localStorage.setItem(KEY,JSON.stringify(restored));state=restored;damaged=null;storageBlocked=false;entered.clear();$('storage-warning').hidden=true;
+    view.cancelAnimations();view.setCenter(ol.proj.fromLonLat(state.view.center));view.setZoom(state.view.zoom);view.setRotation(state.view.rotation);baseLayer.setSource(sources[state.view.base]);$('tile-warning').hidden=true;baseUI();theme();renderPoints();drawFix();gpsUI();
+    if(!state.prefs.wake)wake?.release();else requestWake();$('settings-dialog').close();toast('バックアップを復元しました');
+  }catch(error){$('settings-error').textContent=error instanceof SyntaxError?'JSON形式のバックアップを選択してください。':error.message;}
+  finally{$('restore-file').value='';}
+});
+renderPoints();startGPS();
+if('serviceWorker' in navigator){const controlled=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>toast('オフライン用の保存を完了できませんでした'));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled)location.reload();});}
