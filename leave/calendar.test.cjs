@@ -12,10 +12,13 @@ const annual = { carryoverSet:true, remainingMinutes:9000, ledger:{ version:1, r
   { id:'a3', orderId:3, kind:'usage', date:'2026-05-31', minutes:60 },
   { id:'a4', orderId:4, kind:'usage', date:'2026-05-31', minutes:120 }
 ] } };
-const comp = { version:1, revision:1, sequence:3, records:[
+const comp = { version:1, revision:1, sequence:6, records:[
   { id:'c1', orderId:1, kind:'accrual', date:'2026-05-01', units:4, content:'休日勤務', reason:'整備作業' },
-  { id:'c2', orderId:2, kind:'usage', date:'2026-05-29', units:1, slot:'am', content:'代休' },
-  { id:'c3', orderId:3, kind:'accrual', date:'2026-05-31', units:2, content:'休日勤務', reason:'整備作業' }
+  { id:'c2', orderId:2, kind:'usage', date:'2026-05-25', units:1, slot:'am', content:'代休' },
+  { id:'c3', orderId:3, kind:'usage', date:'2026-05-28', units:1, slot:'am', content:'代休' },
+  { id:'c4', orderId:4, kind:'usage', date:'2026-05-29', units:1, slot:'am', content:'代休' },
+  { id:'c5', orderId:5, kind:'accrual', date:'2026-05-30', units:2, content:'休日勤務', reason:'整備作業' },
+  { id:'c6', orderId:6, kind:'accrual', date:'2026-05-31', units:2, content:'休日勤務', reason:'整備作業' }
 ] };
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const browser = await webkit.launch({ headless:true });
@@ -47,6 +50,15 @@ const comp = { version:1, revision:1, sequence:3, records:[
     const styles=await page.locator('#calendar-grid [aria-current=date]').evaluate(n=>{const c=n.querySelector(':scope > span'),s=getComputedStyle(c),r=c.getBoundingClientRect(),b=getComputedStyle(n);return{width:r.width,height:r.height,stroke:s.borderTopWidth,blue:s.borderTopColor,bg:s.backgroundColor,orange:b.borderTopColor,shadow:b.boxShadow,selected:n.getAttribute('aria-pressed')};});
     assert.equal(styles.width,32); assert.equal(styles.height,32); assert.equal(styles.stroke,'2px'); assert.equal(styles.blue,theme==='dark'?'rgb(142, 188, 255)':'rgb(23, 92, 211)'); assert.equal(styles.bg,'rgb(23, 92, 211)'); assert.equal(styles.orange,theme==='dark'?'rgb(240, 177, 100)':'rgb(247, 144, 9)'); assert.ok(styles.shadow.includes('2px')); assert.equal(styles.selected,'true');
     const geometry=()=>page.locator('#calendar-grid button').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return[r.x,r.y,r.width,r.height];})), initial=await geometry();
+    const colors=await page.evaluate(()=>{
+      const value=(n)=>{const s=getComputedStyle(n);return{border:s.borderTopColor,shadow:s.boxShadow,bg:s.backgroundColor,text:s.color};};
+      return{legend:[...document.querySelectorAll('.calendar-legend > span')].map(value),days:Object.fromEntries(['01','25','28','29','30'].map(day=>[day,value(document.querySelector(`#calendar-grid [data-date="2026-05-${day}"]`))]))};
+    });
+    const green=theme==='dark'?'rgb(98, 157, 114)':'rgb(69, 166, 91)',blue=styles.blue;
+    assert.equal(colors.days['01'].border,green); assert.equal(colors.days['25'].border,green); assert.equal(colors.days['28'].border,blue); assert.equal(colors.days['29'].border,blue);
+    for(const [day,index] of [['01',3],['25',4],['28',4],['29',3],['30',5]]) { assert.equal(colors.days[day].bg,colors.legend[index].bg); assert.equal(colors.days[day].text,colors.legend[index].text); }
+    assert.ok(colors.legend[0].shadow.includes(green)); assert.ok(colors.legend[1].shadow.includes(blue)); assert.ok(colors.legend[2].shadow.includes(styles.orange));
+    for(const day of ['01','25','28','29']) { const target=page.locator(`#calendar-grid [data-date="2026-05-${day}"]`); await target.tap(); assert.equal(await target.evaluate(n=>getComputedStyle(n).borderTopColor),styles.orange); await page.locator('#calendar-grid [data-date="2026-05-26"]').tap(); assert.equal(await target.evaluate(n=>getComputedStyle(n).borderTopColor),colors.days[day].border); assert.deepEqual(await geometry(),initial); }
     assert.equal(await page.locator('#calendar-grid [data-date="2026-05-01"]').getAttribute('data-status'),'past'); assert.equal(await page.locator('#calendar-grid [data-date="2026-05-29"]').getAttribute('data-status'),'future');
     assert.equal(await page.locator('#calendar-grid [data-date="2026-05-01"] .cal-accrual').count(),1); assert.equal(await page.locator('#calendar-grid [data-date="2026-05-29"] .cal-comp').count(),1);
     for(const day of ['01','29','31']) { const target=page.locator(`#calendar-grid [data-date="2026-05-${day}"]`), bg=await target.evaluate(n=>getComputedStyle(n).backgroundColor); await target.tap(); await check(); assert.ok((await page.locator('#calendar-details').textContent()).includes(day==='01'?'取得済':'取得予定')); assert.equal(await target.getAttribute('aria-pressed'),'true'); assert.equal(await target.evaluate(n=>getComputedStyle(n).backgroundColor),bg); assert.deepEqual(await geometry(),initial); }
@@ -75,8 +87,10 @@ const comp = { version:1, revision:1, sequence:3, records:[
     assert.equal(await page.locator('#record-start').inputValue(),'2026-05-27'); assert.equal(await page.locator('#record-end').inputValue(),'2026-05-28');
     await page.locator('#select-calendar-dates').tap(); await check(); const target=page.locator('#calendar-grid [data-date="2026-05-27"]'); await target.tap(); assert.equal(await target.getAttribute('data-selected'),'false'); await target.tap(); assert.equal(await target.getAttribute('data-selected'),'true');
     await page.locator('#calendar-apply').tap(); await page.locator('#record-dialog [data-close]').tap(); assert.deepEqual(await saved(),before);
-    await page.locator('#open-comp').tap(); await page.locator('#comp-accrue').tap(); await page.locator('#comp-pick-dates').tap(); await show(2026,5); await page.locator('#calendar-grid [data-date="2026-05-26"]').tap(); await check(); assert.equal(await page.locator('#calendar-grid [aria-current=date]').getAttribute('data-selected'),'true'); assert.equal(await page.locator('#calendar-grid [aria-current=date] > span').evaluate(n=>n.getBoundingClientRect().width),32); await page.locator('#calendar-apply').tap(); await page.locator('#comp-dialog [data-close]').tap(); assert.deepEqual(await saved(),before);
+    await page.locator('#open-comp').tap(); await page.locator('#comp-accrue').tap(); await page.locator('#comp-pick-dates').tap(); await show(2026,5); await page.locator('#calendar-grid [data-date="2026-05-26"]').tap(); await check(); assert.equal(await page.locator('#calendar-grid [aria-current=date]').getAttribute('data-selected'),'true'); assert.equal(await page.locator('#calendar-grid [aria-current=date] > span').evaluate(n=>n.getBoundingClientRect().width),32);
+    for(const day of ['25','28']) { const target=page.locator(`#calendar-grid [data-date="2026-05-${day}"]`); await target.tap(); assert.equal(await target.evaluate(n=>getComputedStyle(n).borderTopColor),styles.orange); await target.tap(); assert.equal(await target.evaluate(n=>getComputedStyle(n).borderTopColor),day==='25'?green:blue); }
+    await page.locator('#calendar-apply').tap(); await page.locator('#comp-dialog [data-close]').tap(); assert.deepEqual(await saved(),before);
     await page.reload(); assert.equal(await page.locator('#remaining').textContent(),balance); assert.deepEqual(await saved(),before); assert.deepEqual(errors,[]);
-    console.log(`PASS WebKit ${width} ${theme}: six equal expanded weeks, lower-right details, blue today/orange selection with fixed geometry, leave badges/colors, trusted touch tracking/swipe/cancel, annual/comp selection and unchanged saved data/balance`); await context.close();
+    console.log(`PASS WebKit ${width} ${theme}: green/blue status frames, orange priority/restoration, matching type colors/legends, fixed geometry, blue today, six weeks, touch swipes and unchanged saved data/balance`); await context.close();
   } } finally { await browser.close(); server.close(); }
 })().catch(error=>{console.error(error);server.close();process.exitCode=1;});

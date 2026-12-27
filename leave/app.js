@@ -1053,6 +1053,10 @@
         if (compRanges.some(range => key >= range[0] && key <= range.at(-1))) button.classList.add('range-comp');
         if (dates.length > 1 && key >= dates[0] && key <= dates.at(-1)) button.classList.add('range-selected');
         if (records.length) button.dataset.status = key <= currentDay ? 'past' : 'future';
+        if (compensatory.some(record => record.kind === 'usage')) button.dataset.compStatus = key <= currentDay ? 'past' : 'future';
+        if (records.length || day) button.dataset.kind = 'annual';
+        else if (compensatory.some(record => record.kind === 'usage') || compDay && compDraft.kind === 'usage') button.dataset.kind = 'comp';
+        else if (compensatory.length || compDay) button.dataset.kind = 'accrual';
         button.dataset.selected = String(calendarTarget !== 'browse' && selected.has(key)); button.setAttribute('aria-pressed', String(selected.has(key)));
         if (key === currentDay) button.setAttribute('aria-current', 'date');
         number.textContent = String(date.getDate());
@@ -1060,8 +1064,8 @@
         const badge = (text, className) => { const line = document.createElement('span'); line.className = className; line.textContent = text; amount.append(line); };
         if (records.length) badge(`年休 ${shortAmount(records.reduce((sum, record) => sum + record.minutes, 0), records)} ${key <= currentDay ? '済' : '予定'}`, 'cal-annual');
         for (const record of compensatory) badge(`${record.kind === 'accrual' ? '代休発生 +' : '代休 '}${compFormat(record.units)}${record.kind === 'usage' ? key <= currentDay ? ' 済' : ' 予定' : ''}`, record.kind === 'accrual' ? 'cal-accrual' : 'cal-comp');
-        if (day) badge(`年休 ${shortAmount(day.minutes, [day])} 選択`, 'cal-draft');
-        if (compDay) badge(`${compDraft.kind === 'accrual' ? '代休発生' : '代休'} ${compDay.units ? compFormat(compDay.units) : '配分なし'} 選択`, 'cal-draft');
+        if (day) badge(`年休 ${shortAmount(day.minutes, [day])} 選択`, 'cal-annual cal-draft');
+        if (compDay) badge(`${compDraft.kind === 'accrual' ? '代休発生' : '代休'} ${compDay.units ? compFormat(compDay.units) : '配分なし'} 選択`, `${compDraft.kind === 'accrual' ? 'cal-accrual' : 'cal-comp'} cal-draft`);
         button.setAttribute('aria-label', `${shortDate(key, true)} ${amount.textContent}${records.length ? key <= currentDay ? ' 取得済' : ' 取得予定' : ''}${draft.has(key) ? ' 選択中' : ''}`);
         button.append(number, amount); grid.append(button);
       }
