@@ -165,7 +165,7 @@ const server = http.createServer((request, response) => {
         for (const theme of ['light', 'dark']) {
           await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
           await choose(0, 0, 1); await press('AC');
-          assert.equal(await page.locator('#value').getAttribute('placeholder'), '未入力');
+          assert.equal(await page.locator('#value').getAttribute('placeholder'), '数字入力待ち');
           assert.equal(await button.isDisabled(), true);
           assert.equal(await page.locator('#result-state').textContent(), '入力中');
           await press('sign'); assert.equal(await page.locator('#value').inputValue(), '−');
@@ -202,7 +202,7 @@ const server = http.createServer((request, response) => {
           await press('0'); await press('='); await locked(); await unlock(); await state('0', false, true);
           await choose(2, 0, 3, 'fraction'); await press('AC');
           assert.ok((await page.locator('.fraction-digit').allTextContents()).every(text => text === '未入力'));
-          assert.ok(await page.locator('.fraction-digit').evaluateAll(nodes => nodes.every(node => getComputedStyle(node).color === getComputedStyle(document.getElementById('value'), '::placeholder').color)));
+          assert.ok(await page.locator('.fraction-digit').evaluateAll(nodes => nodes.every(node => getComputedStyle(node).color === getComputedStyle(document.getElementById('result-placeholder')).color)));
           await page.locator('[data-part="numerator"]').tap(); await press('1'); assert.equal(await button.isDisabled(), true);
           await page.locator('[data-part="denominator"]').tap(); await press('0'); assert.equal(await button.isDisabled(), true);
           await paste('1 1/4'); await press('='); await locked(); await unlock(); await state('31.75', false, true);
@@ -215,7 +215,7 @@ const server = http.createServer((request, response) => {
         await page.evaluate(async () => { await navigator.serviceWorker.ready; });
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await paste('12'); await press('='); await locked(); await unlock();
-        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v43')));
+        assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v44')));
         assert.deepEqual(errors, []);
         console.log(`PASS ${width}x${height}: light/dark, yellow/green status, unchanged geometry, input/AC/picker/keyboard/paste locks, readable list/details, short/outside cancellation, 1s ${touch ? 'touch' : 'mouse'} unlock and progress, preserved values/fractions/pressure, empty versus minus/zero, offline`);
         await context.close(); continue;
@@ -456,7 +456,7 @@ const server = http.createServer((request, response) => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await context.setOffline(true); await page.reload(); await choose(0, 0, 1); await press('1');
       await state('≈0.08333', false, true); await press('='); await state('≈0.08333', true, false);
-      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v43')));
+      assert.ok(await page.evaluate(async () => (await caches.keys()).includes('oyasumi-converter-v44')));
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}x${height}: time-calculator geometry matches within 0.1px (result/input row/keypad/numeric keys/bottom), full-width input, four actions; font sizes/gaps/radii, conversion, fractions, pressure, light/dark, rapid touch, offline`);
       await context.close();

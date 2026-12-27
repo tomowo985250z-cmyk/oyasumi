@@ -52,4 +52,7 @@ dialog{width:min(calc(100% - 24px),460px);max-height:calc(100dvh - 24px);overflo
 #value,.number,.fraction-digit:not([data-empty=true]),.fraction-slash,#fraction-sign,.measurement-unit,#unit-wheel [role=option],#target-wheel [role=option]{font-family:Arial,"Helvetica Neue",Helvetica,"BIZ UDGothic",sans-serif}
 #value,.number,.fraction-digit:not([data-empty=true]),.fraction-slash,#fraction-sign{font-variant-numeric:tabular-nums}
 .measurement-unit,#unit-wheel [role=option],#target-wheel [role=option]{font-variant-numeric:proportional-nums;font-kerning:normal;letter-spacing:normal}
-#value::placeholder{font-family:"Maintenance Inter","BIZ UDGothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#value::placeholder{font-family:"Maintenance Inter","BIZ UDGothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--pending);-webkit-text-fill-color:var(--pending)}
+#editing-input #value:placeholder-shown{color:var(--pending)}
+#editing-input[data-fraction-waiting=true] :is(.fraction-digit,.fraction-slash){visibility:hidden}
+#editing-input[data-fraction-waiting=true]::after{content:attr(data-placeholder);position:absolute;inset:0;display:grid;place-items:center;font-size:16px;line-height:20px;font-weight:700;color:var(--pending);pointer-events:none}

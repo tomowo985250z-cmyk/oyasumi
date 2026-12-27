@@ -18,8 +18,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-180.png">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.mjs?v=waiting-status-20261227"></script>
+  <link rel="stylesheet" href="style.css?v=input-waiting-20261227">
+  <script type="module" src="app.mjs?v=input-waiting-20261227"></script>
 </head>
 <body>
 <main>
@@ -29,7 +29,7 @@
   <section class="input-panel" aria-label="入力値">
     <button id="selection-open" aria-label="カテゴリー・変換元・変換先を選択" aria-haspopup="dialog"></button>
     <div id="editing-input">
-    <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="未入力" autocomplete="off">
+    <input id="value" aria-label="入力値" type="text" inputmode="none" readonly placeholder="単位入力待ち" autocomplete="off">
     <div id="fraction-inputs" hidden aria-label="インチの分数入力">
       <span id="fraction-sign" hidden aria-label="マイナス">−</span>
       <button id="fraction-whole" data-part="whole" aria-label="整数部" aria-describedby="whole-value" aria-pressed="false"><span id="whole-value" class="fraction-digit" data-empty="true">未入力</span></button>

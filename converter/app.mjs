@@ -183,6 +183,9 @@ function render() {
   $('heading-category').hidden = !selectionValid();
   $('heading-category').textContent = category.name;
   const active = fractionActive();
+  $('value').placeholder = selectionValid() ? '数字入力待ち' : '単位入力待ち';
+  $('editing-input').dataset.placeholder = $('value').placeholder;
+  $('editing-input').dataset.fractionWaiting = String(active && !Object.values(fraction).some(Boolean) && !fractionNegative);
   const inchInput = category.id === 'length' && source === 'in';
   $('inch-mode').hidden = !inchInput;
   document.querySelector('.input-panel').dataset.inputMode = active ? 'fraction' : 'decimal';
