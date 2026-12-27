@@ -184,7 +184,7 @@ function render() {
   $('heading-category').textContent = category.name;
   const active = fractionActive();
   $('value').placeholder = selectionValid() ? '数字入力待ち' : '単位入力待ち';
-  $('editing-input').dataset.placeholder = $('value').placeholder;
+  $('fraction-numerator').dataset.placeholder = $('value').placeholder.replace('待ち', '\n待ち');
   $('editing-input').dataset.fractionWaiting = String(active && !Object.values(fraction).some(Boolean) && !fractionNegative);
   const inchInput = category.id === 'length' && source === 'in';
   $('inch-mode').hidden = !inchInput;
