@@ -14,9 +14,9 @@
   <link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png?v=9">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=9"></script>
+  <script type="module" src="app.mjs?v=10"></script>
 </head>
 <body>
   <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
@@ -26,7 +26,7 @@
       <button id="measure-open" class="map-button" aria-label="計測表示の切り替え" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6Z"/></svg></button>
       <div id="measure-overlay" hidden>
         <div class="compass-card"><strong id="compass-reading">方位未取得</strong><span id="compass-secondary">— mil</span><svg class="compass-scale" viewBox="0 0 300 48" aria-hidden="true"><defs><pattern id="compass-ticks" width="10" height="24" patternUnits="userSpaceOnUse"><path d="M0 3v10" stroke="#e4eee7"/></pattern></defs><rect width="300" height="24" fill="url(#compass-ticks)"/><g id="compass-labels" fill="#fff" text-anchor="middle" font-size="12"></g><path d="M144 0h12l-6 11Z" fill="#ff5555"/></svg></div>
-        <div class="level-card"><div class="tilt-reading"><span>前後</span><strong id="level-pitch">—</strong></div><div class="tilt-reading"><span>左右</span><strong id="level-roll">—</strong></div><div class="level-dial"><span id="level-bubble" hidden></span></div><span id="level-reading">傾き未取得</span><button id="level-zero" type="button" disabled>ゼロ補正</button></div>
+        <div class="level-card"><div class="tilt-reading"><span>前後</span><strong id="level-pitch">—</strong></div><div class="tilt-reading"><span>左右</span><strong id="level-roll">—</strong></div><div class="level-dial"><span id="level-bubble" hidden></span></div><span id="level-reading">傾き未取得</span><div class="level-actions"><button id="level-zero" type="button" disabled>ゼロ補正</button><button id="level-reset" type="button">&#22522;&#28310;&#12395;&#25147;&#12377;</button></div></div>
       </div>
       <button id="north" class="map-button" aria-label="北向きに戻す"><span id="north-arrow" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 0 18 20H6Z" fill="currentColor"/><path d="m6 20 6 20 6-20Z" fill="currentColor" opacity=".4"/></svg></span></button>
       <div class="map-status" aria-live="polite"><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>

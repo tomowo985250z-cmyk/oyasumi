@@ -57,14 +57,15 @@ body.numbering #toast { bottom:calc(224px + env(safe-area-inset-bottom,0px)); }
 .level-card { bottom:calc(70px + env(safe-area-inset-bottom,0px)); height:min(224px,34dvh); min-height:180px; display:flex; justify-content:space-between; padding:12px 18px; }
 .tilt-reading { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12px; color:#c6dbce; }
 .tilt-reading strong { font-size:30px; color:#9be7ac; }
-.level-dial { position:absolute; width:132px; height:132px; bottom:14px; left:calc(50% - 66px); border:1px solid #87ab93; border-radius:50%; background:linear-gradient(90deg,transparent calc(50% - .5px),#73968180 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#73968180 50%,transparent calc(50% + .5px)); }
+.level-dial { position:absolute; width:132px; height:132px; bottom:68px; left:calc(50% - 66px); border:1px solid #87ab93; border-radius:50%; background:linear-gradient(90deg,transparent calc(50% - .5px),#73968180 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#73968180 50%,transparent calc(50% + .5px)); }
 .level-dial::before,.level-dial::after { content:''; position:absolute; border:1px solid #53745e; border-radius:50%; }
 .level-dial::before { inset:25px; }
 .level-dial::after { inset:45px; }
 #level-bubble { position:absolute; width:30px; height:30px; left:calc(50% - 15px); top:calc(50% - 15px); border:1px solid #e3ffd1; border-radius:50%; background:#9bdf78; box-shadow:0 0 5px #c5ff5e80; }
 #level-reading { position:absolute; left:0; right:0; bottom:3px; text-align:center; color:#c6dbce; font-size:11px; }
-#level-zero { position:absolute; z-index:2; bottom:12px; right:10px; min-height:44px; padding:6px 8px; background:#365544; border:0; color:#fff; font-size:12px; pointer-events:auto; }
-@media(max-height:540px) { .compass-card { height:110px; } #compass-reading { font-size:32px; line-height:36px; } .level-card { min-height:140px; height:140px; } .level-dial { width:90px; height:90px; left:calc(50% - 45px); } .level-dial::before { inset:16px; } .level-dial::after { inset:30px; } .tilt-reading strong { font-size:24px; } }
+.level-actions { position:absolute; z-index:2; bottom:12px; right:10px; display:flex; gap:8px; pointer-events:auto; }
+.level-actions button { width:88px; min-height:44px; padding:6px 8px; background:#365544; border:0; color:#fff; font-size:12px; }
+@media(max-height:540px) { .compass-card { height:110px; } #compass-reading { font-size:32px; line-height:36px; } .level-card { min-height:160px; height:160px; } .level-dial { width:90px; height:90px; left:calc(50% - 45px); bottom:60px; } .level-dial::before { inset:16px; } .level-dial::after { inset:30px; } .tilt-reading strong { font-size:24px; } }
 dialog { width:min(520px,calc(100% - 24px)); max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); margin:auto; padding:18px; border:1px solid var(--line); border-radius:20px; background:var(--panel); color:var(--text); box-shadow:var(--shadow); overscroll-behavior:contain; overflow:auto; }
 dialog::backdrop { background:#061b155c; }
 #settings-dialog { position:fixed; inset:calc(12px + env(safe-area-inset-top,0px)) 0 auto; height:min(560px,calc(100vh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))); height:min(560px,calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))); margin:0 auto; padding:14px; overflow:hidden; }

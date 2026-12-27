@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {freshState,normalize,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs';
 const s=freshState();
+const legacy=freshState();delete legacy.levelZero;assert.deepEqual(normalize(legacy).levelZero,{roll:0,pitch:0});const calibrated={...freshState(),levelZero:{roll:2.5,pitch:-3}};assert.deepEqual(normalize(JSON.parse(JSON.stringify(calibrated))).levelZero,calibrated.levelZero);assert.deepEqual(normalize({...calibrated,levelZero:{roll:NaN,pitch:0}}).levelZero,{roll:0,pitch:0});
 s.points=Array.from({length:25},(_,i)=>({id:i+1,lon:140.1+i*.001,lat:30.1,name:`仮地点 ${i+1}`,radius:30,confirmed:i===1}));
 const restored=normalize(JSON.parse(JSON.stringify(s)));assert.equal(restored.points.length,25);assert.equal(restored.nextId,26);assert.equal(restored.points[1].confirmed,true);
 assert.deepEqual(restored.points.map(p=>p.number),Array.from({length:25},(_,i)=>i+1),'Legacy display numbers are retained');
