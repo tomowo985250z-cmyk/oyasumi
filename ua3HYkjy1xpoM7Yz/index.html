@@ -14,12 +14,12 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=5"></script>
+  <script type="module" src="app.mjs?v=6"></script>
 </head>
 <body>
-  <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m9 3 .7-2h4.6l.7 2 2 .8 2-.6 2.3 4-1.4 1.5.3 2.3 1.5 1.5-2.3 4-2-.5-2 .8-.7 2H9.7l-.7-2-2-.8-2 .5-2.3-4 1.5-1.5.3-2.3L3.1 7.2l2.3-4 2 .6Z" transform="translate(0 1) scale(.95)"/><circle cx="12" cy="12" r="3.4"/></svg></button>
+  <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
   <main>
     <section id="gps-panel" aria-label="GPS地図">
       <div id="map" tabindex="0" aria-label="地図。1本指で移動、2本指で拡大縮小・回転、長押しで地点登録"></div>
@@ -27,7 +27,7 @@
       <div class="map-status" aria-live="polite"><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>
       <div id="approach" role="status" hidden></div>
       <div id="numbering-controls" hidden><span id="numbering-status" role="status"></span><button id="numbering-cancel" type="button">キャンセル</button><button id="numbering-done" class="primary" type="button">完了</button></div>
-      <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot yellow"></span>未確認 <span class="dot green"></span>確認済</div><div class="map-tools"><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動">◎</button></div></div>
+      <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot blue"></span>未確認 <span class="dot purple"></span>確認済</div><div class="map-tools"><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/></svg></button></div></div>
       <a class="attribution" href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">出典：国土地理院</a>
     </section>
     <section id="measure-panel" hidden><div class="coming"><span aria-hidden="true">⌁</span><h2>計測</h2><p>この画面は後日実装予定です。</p><button data-tab="gps">GPS地図に戻る</button></div></section>
@@ -64,7 +64,7 @@
     <div class="actions"><button id="backup">バックアップ</button><button id="restore">復元（置換）</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div>
     <p id="settings-error" class="error" role="alert"></p>
     <details><summary>使い方・精度・通信について</summary><div class="help">
-      <p>起動時にGPSを取得し、初回測位で現在地・ズーム18へ移動します。その後の測位更新では地図を動かしません。取得失敗時は「再取得」を押してください。</p><p>1本指で移動、2本指で拡大縮小・回転。右上の指針で北向きに戻ります。地図を約0.6秒長押しすると地点を登録できます。◎で現在地へ移動します。</p>
+      <p>起動時にGPSを取得し、初回測位で現在地・ズーム18へ移動します。その後の測位更新では地図を動かしません。取得失敗時は「再取得」を押してください。</p><p>1本指で移動、2本指で拡大縮小・回転。右上の指針で北向きに戻ります。地図を約0.6秒長押しすると地点を登録できます。◎で現在地へ移動します。</p><p>地点の編集・削除・確認は左下の「地点」から行います。マーカーを約0.5秒長押ししてドラッグすると、指の約60px上に移動先を表示し、指を離すと保存します。「移動」は元の地点からの距離です。2本指操作への移行・操作キャンセル時は元の座標を維持します。</p><p>有効なGPS測位時は現在地から10m以内を赤枠、20m以内を黄枠、30m以内を緑枠で表示し、30m以内の距離をマーカー下に表示します。精度低下・測位停止時は表示を解除します。</p>
       <p>青い点は現在地、青い円は端末が報告した測位誤差の範囲です。保証された境界ではありません。20秒以上更新がない場合や精度低下中は接近通知を停止します。</p>
       <p>接近通知は未確認地点に対し、精度円全体が接近距離内に入った時に表示します。通知で確認済にはしません。画面表示中・測位中のみ動作し、バックグラウンド監視はしません。</p>
       <p>航空安全上の正式な設置位置確認とは異なる補助ツールです。測量機器、正式な座標・規定・整備マニュアルを優先してください。航空写真と実地には撮影時期・位置の差があります。拡大しても元画像の精度は向上しません。</p>
