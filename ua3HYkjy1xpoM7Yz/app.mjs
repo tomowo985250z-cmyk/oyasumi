@@ -67,14 +67,16 @@ let editingId=null, draft=null;
 function openPoint(point,isNew=false) {
   if(document.querySelector('dialog[open]'))return;
   editingId=isNew?null:point.id; draft={...point}; $('point-title').textContent=isNew?'地点を登録':pointLabel(point);
-  $('point-name').value=point.name; $('point-lat').value=point.lat; $('point-lon').value=point.lon; $('point-radius').value=point.radius; $('point-confirmed').checked=point.confirmed;
+  $('point-name').value=point.name; $('point-coordinates').value=[point.lat,point.lon].map(value=>value.toLocaleString('en-US',{useGrouping:false,maximumSignificantDigits:21})).join(', ');
   $('point-delete').hidden=isNew; $('point-error').textContent=''; $('point-dialog').showModal();
 }
+$('point-coordinates').addEventListener('input',()=>{$('point-error').textContent='';});
 $('point-form').addEventListener('submit',event=>{
   event.preventDefault(); if(!draft)return;
   if(state.points.length>=2000&&editingId===null){$('point-error').textContent='登録上限は2,000地点です。';return;}
-  const point={id:draft.id,name:$('point-name').value.trim(),lat:Number($('point-lat').value),lon:Number($('point-lon').value),radius:Number($('point-radius').value),confirmed:$('point-confirmed').checked,number:draft.number??null};
-  if(!coordinate(point.lon,point.lat)||!Number.isInteger(point.radius)||point.radius<1||point.radius>1000||point.name.length>40){$('point-error').textContent='座標・接近距離を確認してください。';return;}
+  let position;try{const positions=parseCoordinates($('point-coordinates').value);if(positions.length!==1)throw Error('座標は1地点分を入力してください。');[position]=positions;}catch(error){$('point-error').textContent=error.message;return;}
+  const point={id:draft.id,name:$('point-name').value.trim(),...position,radius:draft.radius,confirmed:draft.confirmed,number:draft.number??null};
+  if(!coordinate(point.lon,point.lat)||!Number.isInteger(point.radius)||point.radius<1||point.radius>1000||point.name.length>40){$('point-error').textContent='入力内容を確認してください。';return;}
   if(editingId===null){state.points.push(point);state.nextId=point.id+1;}else state.points=state.points.map(p=>p.id===editingId?point:p);
   entered.delete(point.id); persist(); renderPoints(); $('point-dialog').close(); toast(`${pointLabel(point)} を保存しました`);
 });
@@ -140,15 +142,14 @@ function renderList() {
   $('points-summary').textContent=`確認済 ${state.points.filter(p=>p.confirmed).length} / ${state.points.length}`;
   $('points-list').replaceChildren();
   if(!state.points.length){const p=document.createElement('p');p.textContent='登録地点はありません。地図を長押ししてください。';p.className='muted';$('points-list').append(p);}
-  for(const point of state.points) {
+  for(const point of [...state.points].sort((a,b)=>(a.number??Infinity)-(b.number??Infinity))) {
     const row=document.createElement('div');row.className='point-row';
-    const edit=document.createElement('button'),number=document.createElement('span'),label=document.createElement('span'),check=document.createElement('button');
+    const edit=document.createElement('button'),number=document.createElement('span'),label=document.createElement('span'),check=document.createElement('span');
     number.className=`point-number ${point.confirmed?'purple':'blue'}`;number.textContent=point.number??'';label.className='point-label';label.textContent=point.name||pointLabel(point);
     edit.append(number,label);edit.setAttribute('aria-label',`${pointLabel(point)} を表示・編集`);edit.addEventListener('click',()=>{$('points-dialog').close();view.animate({center:ol.proj.fromLonLat([point.lon,point.lat]),zoom:Math.max(16,view.getZoom()),duration:noMotion()});openPoint(point);});
-    check.textContent=point.confirmed?'確認を解除':'確認する';check.setAttribute('aria-pressed',String(point.confirmed));check.addEventListener('click',()=>{point.confirmed=!point.confirmed;entered.delete(point.id);persist();renderPoints();});
+    check.className='point-status';check.textContent=point.confirmed?'確認済':'未確認';
     row.append(edit,check);$('points-list').append(row);
   }
-  $('reset-confirmed').disabled=!state.points.some(p=>p.confirmed);
   $('numbering-start').disabled=!state.points.length;
   $('numbering-add').disabled=!state.points.some(point=>point.number===null);
 }
@@ -205,7 +206,6 @@ $('coordinates-form').addEventListener('submit',event=>{
     persist();renderPoints();toast(`${added.length}地点を登録しました`);
   }catch(error){$('coordinates-error').textContent=error.message;}
 });
-$('reset-confirmed').addEventListener('click',()=>{if(!confirm('全地点を未確認に戻しますか？'))return;for(const point of state.points)point.confirmed=false;entered.clear();persist();renderPoints();});
 
 let watchId=null, gpsGeneration=0, fix=null, motion=null, gpsError='', firstFix=true, recenterOnFix=false, activeTab='gps';
 const entered=new Set();

@@ -82,7 +82,12 @@ dialog::backdrop { background:#061b155c; }
 dialog label { display:grid; gap:6px; margin:12px 0; font-size:14px; font-weight:700; }
 input:not([type=checkbox]),select,textarea { width:100%; min-width:0; min-height:44px; border:1px solid var(--line); border-radius:10px; padding:8px; background:var(--button); color:var(--text); font-size:16px; }
 #coordinates-input { resize:vertical; max-height:40dvh; line-height:1.5; }
-.coordinate-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#point-dialog { padding:16px; }
+#point-dialog h2 { margin-bottom:8px; }
+#point-dialog label { margin:8px 0; gap:4px; }
+#point-dialog .muted { margin:6px 0; }
+#point-dialog .actions { margin-top:10px; }
+#point-coordinates { resize:none; line-height:1.4; }
 label.check { display:flex; align-items:center; min-height:44px; gap:10px; line-height:1.5; }
 input[type=checkbox] { width:22px; height:22px; flex-shrink:0; accent-color:var(--accent); }
 .muted { color:var(--muted); font-size:12px; margin:8px 0; }
@@ -92,7 +97,7 @@ input[type=checkbox] { width:22px; height:22px; flex-shrink:0; accent-color:var(
 .danger,.error { color:var(--error); }
 .error { font-size:13px; }
 .error:empty { display:none; }
-#point-delete { width:100%; margin-top:12px; }
+#point-delete { width:100%; margin-top:6px; padding:6px; border-color:transparent; background:none; font-size:13px; }
 .dialog-heading { display:flex; gap:8px; justify-content:space-between; align-items:center; }
 .dialog-heading h2 { margin:0; }
 #points-summary { color:var(--muted); font-size:12px; }
@@ -101,7 +106,7 @@ input[type=checkbox] { width:22px; height:22px; flex-shrink:0; accent-color:var(
 .point-row>button:first-child { display:flex; align-items:center; flex:1; min-width:0; text-align:left; gap:10px; }
 .point-row .point-number { display:grid; place-items:center; flex-shrink:0; width:30px; height:30px; border-radius:50%; color:#fff; font-size:14px; }
 .point-row .point-label { overflow-wrap:anywhere; font-size:14px; }
-.point-row>button:last-child { flex-shrink:0; padding:8px; font-size:12px; }
+.point-row>.point-status { align-self:center; flex-shrink:0; padding:8px; font-size:12px; }
 details { margin-top:16px; border-top:1px solid var(--line); padding-top:12px; }
 summary { min-height:44px; cursor:pointer; font-size:14px; font-weight:700; }
 .help p { color:var(--muted); font-size:12px; }
