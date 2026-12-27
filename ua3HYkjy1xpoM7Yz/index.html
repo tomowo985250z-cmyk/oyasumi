@@ -14,9 +14,9 @@
   <link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png?v=9">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=17"></script>
+  <script type="module" src="app.mjs?v=18"></script>
 </head>
 <body>
   <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
@@ -30,11 +30,16 @@
       </div>
       <button id="north" class="map-button" aria-label="北向きに戻す"><span id="north-arrow" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 0 18 20H6Z" fill="currentColor"/><path d="m6 20 6 20 6-20Z" fill="currentColor" opacity=".9"/></svg></span></button>
       <div class="map-status" aria-live="polite"><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>
-      <div id="numbering-controls" hidden><span id="numbering-status" role="status">次の番号<strong id="numbering-next">1</strong></span><button id="numbering-undo" type="button" disabled>1つ戻す</button><button id="numbering-cancel" type="button">キャンセル</button><button id="numbering-done" class="primary" type="button">完了</button></div>
+      <div id="numbering-controls" hidden><span id="numbering-status" role="status"><span id="numbering-caption">次の番号</span><strong id="numbering-next">1</strong></span><button id="usage-all" type="button" hidden>全選択</button><button id="usage-none" type="button" hidden>全解除</button><button id="numbering-undo" type="button" disabled>1つ戻す</button><button id="numbering-cancel" type="button">キャンセル</button><button id="numbering-done" class="primary" type="button">完了</button></div>
       <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot blue"></span>未確認 <span class="dot purple"></span>確認済</div><div class="map-tools"><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/></svg></button></div></div>
       <a class="attribution" href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">出典：国土地理院</a>
     </section>
   </main>
+  <section id="confirmation-panel" role="region" aria-label="確認状態の変更" hidden>
+    <strong id="confirmation-number"></strong>
+    <div class="confirmation-states"><span id="confirmation-before"></span><span aria-hidden="true">→</span><span id="confirmation-after"></span></div>
+    <div class="actions"><button id="confirmation-cancel" type="button">キャンセル</button><button id="confirmation-change" type="button">確認済にする</button></div>
+  </section>
   <div id="toast" role="status" hidden></div>
   <p id="storage-warning" role="alert" hidden></p>
 
@@ -45,7 +50,7 @@
     <p class="muted">実際の施設名・設備情報は登録しないでください。</p><p id="point-error" class="error" role="alert"></p>
     <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">保存</button></div><button id="point-delete" type="button" class="danger">この地点を削除</button>
   </form></dialog>
-  <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><div class="actions"><button id="coordinates-open" type="button">座標から追加</button></div><div class="actions"><button id="numbering-add" type="button">&#30058;&#21495;&#36861;&#21152;</button><button id="numbering-start" type="button">番号割り振り</button></div><div id="points-list"></div><div class="actions"><button data-close>閉じる</button></div></dialog>
+  <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><div class="actions"><button id="usage-start" type="button">&#20351;&#29992;&#22320;&#28857;&#36984;&#25246;</button><button id="coordinates-open" type="button">座標から追加</button></div><div class="actions"><button id="numbering-add" type="button">&#30058;&#21495;&#36861;&#21152;</button><button id="numbering-start" type="button">番号割り振り</button></div><div id="points-list"></div><div class="actions"><button data-close>閉じる</button></div></dialog>
   <dialog id="renumber-dialog" aria-labelledby="renumber-question"><p id="renumber-question">既存の番号をすべて振り直しますか？</p><div class="actions"><button id="renumber-cancel" type="button" data-close autofocus>キャンセル</button><button id="renumber-confirm" type="button">振り直す</button></div></dialog>
   <dialog id="coordinates-dialog" aria-labelledby="coordinates-title"><form id="coordinates-form">
     <h2 id="coordinates-title">座標から追加</h2>

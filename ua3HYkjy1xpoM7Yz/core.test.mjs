@@ -20,5 +20,9 @@ assert.deepEqual(precise[0],{lat:36.51134112345678,lon:139.87169212345678});asse
 for(const input of ['', '  \n', '36.5', '36.5,', ',139', '36,139,1', '36 139', '1e1,2', 'NaN,0', 'Infinity,0', '85.00001,0', '0,180.00001', '0,0\ninvalid'])assert.throws(()=>parseCoordinates(input));
 assert.throws(()=>parseCoordinates('0,0\n1,1',1));assert.throws(()=>parseCoordinates('0,0',0));assert.equal(parseCoordinates(Array(2000).fill('0,0').join('\n')).length,2000);assert.throws(()=>parseCoordinates(Array(2001).fill('0,0').join('\n')));
 const world=freshState();world.view.zoom=0;assert.equal(normalize(world).view.zoom,0);world.view.zoom=-1;assert.throws(()=>normalize(world));
+const usageState=freshState();usageState.points=[{id:1,lat:30,lon:140,name:'',confirmed:true,radius:30,number:1}];usageState.nextId=2;
+assert.equal(normalize(usageState).points[0].used,undefined);
+for(const used of [true,false]){usageState.points[0].used=used;assert.deepEqual(normalize(JSON.parse(JSON.stringify(usageState))).points,usageState.points);}
+for(const used of [null,0,1,'false']){usageState.points[0].used=used;assert.throws(()=>normalize(usageState));}
 console.log('PASS decimal coordinate input: single/multiple lines, precision, negatives/zero/boundaries, invalid rows and capacity');
 console.log('PASS 25-point backup round trip, validation, duplicate IDs, boundary coordinates, geodesic distance, accuracy/stale suppression and independent defaults');

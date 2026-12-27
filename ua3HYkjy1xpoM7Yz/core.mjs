@@ -24,11 +24,11 @@ export function normalize(raw) {
   if (!raw || raw.version !== 1 || !Array.isArray(raw.points) || raw.points.length > 2000) throw Error('対応するバックアップではありません（最大2,000地点）。');
   const legacyNumbers=raw.points.every(p=>p&&!Object.hasOwn(p,'number'));
   const ids = new Set(), numbers=new Set(), points = raw.points.map((p,index) => {
-    if (!p || !Number.isSafeInteger(p.id) || p.id < 1 || p.id >= Number.MAX_SAFE_INTEGER || ids.has(p.id) || !coordinate(p.lon,p.lat) || typeof p.name !== 'string' || p.name.length > 40 || typeof p.confirmed !== 'boolean' || !Number.isInteger(p.radius) || !number(p.radius,1,1000)) throw Error('地点データの形式・座標・番号を確認してください。');
+    if (!p || !Number.isSafeInteger(p.id) || p.id < 1 || p.id >= Number.MAX_SAFE_INTEGER || ids.has(p.id) || !coordinate(p.lon,p.lat) || typeof p.name !== 'string' || p.name.length > 40 || typeof p.confirmed !== 'boolean' || p.used!==undefined&&typeof p.used!=='boolean' || !Number.isInteger(p.radius) || !number(p.radius,1,1000)) throw Error('地点データの形式・座標・番号を確認してください。');
     const assigned=legacyNumbers?index+1:p.number??null;
     if(assigned!==null&&(!Number.isInteger(assigned)||assigned<1||assigned>2000||numbers.has(assigned)))throw Error('地点番号の形式・重複を確認してください。');
     if(assigned!==null)numbers.add(assigned);
-    ids.add(p.id); return {id:p.id,lon:p.lon,lat:p.lat,name:p.name,confirmed:p.confirmed,radius:p.radius,number:assigned};
+    ids.add(p.id); return {id:p.id,lon:p.lon,lat:p.lat,name:p.name,confirmed:p.confirmed,radius:p.radius,number:assigned,...(p.used===undefined?{}:{used:p.used})};
   });
   compactNumbers(points);
   const v = raw.view, p = raw.prefs;
