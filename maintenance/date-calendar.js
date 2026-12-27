@@ -1,13 +1,54 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id), calendar = $('calendar-dialog');
-  const viewport = $('calendar-content'), track = $('calendar-track');
+  const viewport = $('calendar-slider'), track = $('calendar-track');
   // Adapted from leave/'s openCalendar/renderCalendar/moveCalendar, without leave data.
   const dateAt = (year, month, day = 1) => { const date = new Date(0); date.setUTCFullYear(year, month, day); return date; };
   const key = date => date.toISOString().slice(0, 10);
   const today = () => { const now = new Date(); return dateAt(now.getFullYear(), now.getMonth(), now.getDate()); };
   const shifted = (date, offset) => dateAt(date.getUTCFullYear(), date.getUTCMonth() + offset);
   const valid = date => date.getUTCFullYear() >= 1 && date.getUTCFullYear() <= 9999;
+  // Holiday rules copied from leave/, including substitute/citizen holidays.
+  const localDate = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const holidayYears = new Map();
+  function holidays(year) {
+    if (holidayYears.has(year)) return holidayYears.get(year);
+    // 内閣府「国民の祝日」: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+    const days = new Set(), add = (month, day) => days.add(localDate(new Date(year, month - 1, day, 12)));
+    const monday = (month, nth) => 1 + (8 - new Date(year, month - 1, 1).getDay()) % 7 + (nth - 1) * 7;
+    // 春分・秋分の暦日近似（1948～2150年）。将来の法改正・臨時祝日は別途更新する。
+    const equinox = autumn => Math.floor((year < 1980 ? (autumn ? 23.2588 : 20.8357) : year < 2100 ? (autumn ? 23.2488 : 20.8431) : (autumn ? 24.2488 : 21.8510)) + .242194 * (year - 1980) - (year < 1980 ? Math.trunc((year - 1983) / 4) : Math.floor((year - 1980) / 4)));
+    if (year >= 1949) { add(1, 1); add(1, year >= 2000 ? monday(1, 2) : 15); add(3, equinox(false)); add(4, 29); add(5, 3); add(5, 5); }
+    if (year >= 1948) { add(9, equinox(true)); add(11, 3); add(11, 23); }
+    if (year >= 1967) add(2, 11);
+    if (year >= 1966) { add(9, year >= 2003 ? monday(9, 3) : 15); add(10, year >= 2000 ? monday(10, 2) : 10); }
+    if (year >= 1989 && year <= 2018) add(12, 23);
+    if (year >= 2020) add(2, 23);
+    if (year >= 1996) add(7, year >= 2003 ? monday(7, 3) : 20);
+    if (year >= 2007) add(5, 4);
+    if (year >= 2016) add(8, 11);
+    for (const [y, month, day] of [[1959, 4, 10], [1989, 2, 24], [1990, 11, 12], [1993, 6, 9], [2019, 5, 1], [2019, 10, 22]]) if (year === y) add(month, day);
+    if (year === 2020 || year === 2021) {
+      for (const month of [7, 8, 10]) for (const date of days) if (Number(date.slice(5, 7)) === month) days.delete(date);
+      add(7, year === 2020 ? 23 : 22); add(7, year === 2020 ? 24 : 23); add(8, year === 2020 ? 10 : 8);
+    }
+    const national = new Set(days);
+    if (year >= 1986) {
+      for (const date of national) {
+        const next = new Date(date + 'T12:00:00'); next.setDate(next.getDate() + 1);
+        const between = localDate(next); next.setDate(next.getDate() + 1);
+        if (national.has(localDate(next)) && (year >= 2007 || new Date(between + 'T12:00:00').getDay() !== 0)) days.add(between);
+      }
+    }
+    for (const date of national) {
+      const next = new Date(date + 'T12:00:00');
+      if (date < '1973-04-12' || next.getDay() !== 0) continue;
+      do { next.setDate(next.getDate() + 1); } while (year >= 2007 && national.has(localDate(next)));
+      days.add(localDate(next));
+    }
+    holidayYears.set(year, days);
+    return days;
+  }
   let view, selected, gesture, motion, midnightTimer, suppressClick = false, lastDeadline = '';
   const deadline = () => ['years','months','days'].some(id => Number($(id).value) > 0) && /^\d{4}\/\d{2}\/\d{2}$/.test($('result').textContent)
     ? $('result').textContent.replace(/\//g, '-') : '';
@@ -16,7 +57,7 @@
     grid.inert = !active; grid.setAttribute('aria-hidden', String(!active));
     if (active) { grid.id = 'calendar-grid'; grid.setAttribute('aria-label', '日付を選択'); }
     if (!valid(date)) return grid;
-    const current = today(), currentKey = key(current), offsets = new Map();
+    const current = today(), currentKey = key(current), offsets = new Map(), holidayDays = holidays(date.getUTCFullYear());
     for (const amount of [5, 15]) { const future = new Date(current); future.setUTCDate(future.getUTCDate() + amount); offsets.set(key(future), amount); }
     for (let index = 0; index < date.getUTCDay(); index++) grid.append(document.createElement('span'));
     const month = date.getUTCMonth();
@@ -24,7 +65,7 @@
       const value = key(day), offset = offsets.get(value);
       const button = document.createElement('button'), number = document.createElement('span'), label = document.createElement('small');
       button.type = 'button'; button.className = 'calendar-day'; button.dataset.date = value;
-      button.dataset.sunday = String(day.getUTCDay() === 0); button.dataset.saturday = String(day.getUTCDay() === 6);
+      button.dataset.holiday = String(day.getUTCDay() === 0 || holidayDays.has(value)); button.dataset.saturday = String(day.getUTCDay() === 6 && button.dataset.holiday !== 'true');
       button.setAttribute('aria-pressed', String(value === selected));
       if (value === currentKey) button.setAttribute('aria-current', 'date');
       if (offset) { button.dataset.offset = offset; label.textContent = `${offset}日後`; }
@@ -76,7 +117,7 @@
   viewport.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     finishMotion(); suppressClick = false;
-    gesture = { id:event.pointerId, x:event.clientX, y:event.clientY, start:performance.now(), distance:0, horizontal:false };
+    gesture = { id:event.pointerId, x:event.clientX, y:event.clientY, width:viewport.clientWidth, start:performance.now(), distance:0, horizontal:false };
   });
   viewport.addEventListener('pointermove', event => {
     if (!gesture || gesture.id !== event.pointerId) return;
@@ -102,7 +143,8 @@
   }
   viewport.addEventListener('pointerup', event => endGesture(event));
   viewport.addEventListener('pointercancel', event => endGesture(event, true));
-  viewport.addEventListener('lostpointercapture', event => endGesture(event, true));
+  // Ignore the child's bubbling capture loss when implicit touch capture moves here.
+  viewport.addEventListener('lostpointercapture', event => { if (event.target === viewport) endGesture(event, true); });
   viewport.addEventListener('click', event => {
     if (motion || gesture?.horizontal || suppressClick && event.detail > 0) { event.preventDefault(); event.stopImmediatePropagation(); return; }
     const button = event.target.closest('#calendar-grid button[data-date]');
@@ -114,6 +156,7 @@
   function refreshToday() {
     clearTimeout(midnightTimer);
     if (!calendar.open) return;
+    if (gesture) { midnightTimer = setTimeout(refreshToday, 250); return; }
     finishMotion(); gesture = null; render();
     const now = new Date(), midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
     midnightTimer = setTimeout(refreshToday, midnight - now + 50);
@@ -126,7 +169,7 @@
   });
   $('calendar-close').addEventListener('click', () => calendar.close());
   calendar.addEventListener('close', () => { clearTimeout(midnightTimer); if (motion) clearTimeout(motion.timer); motion = gesture = null; });
-  window.addEventListener('resize', () => { if (calendar.open) { finishMotion(); gesture = null; render(); } });
+  window.addEventListener('resize', () => { if (calendar.open && (!gesture || gesture.width !== viewport.clientWidth)) { finishMotion(); gesture = null; render(); } });
   window.addEventListener('focus', refreshToday);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshToday(); });
   function refreshDeadline() { if (deadline() !== lastDeadline) { lastDeadline = deadline(); if (view) { finishMotion(); render(); } } }

@@ -26,7 +26,11 @@ const add = (iso, days) => { const date = new Date(iso + 'T00:00:00Z'); date.set
         assert.equal(await page.locator('#calendar-grid button').count(),31); await page.locator('#calendar-next').tap();
         await page.waitForFunction(()=>document.getElementById('calendar-month').value==='1');
         await page.locator('#calendar-grid [data-offset="5"]').tap(); assert.equal(await page.locator('#start-date').inputValue(),'2027/01/01');
-        assert.deepEqual(errors,[]); console.log('PASS Chromium: offline reload, calendar assets, month navigation and date selection'); await context.close(); continue;
+        await page.locator('[data-mode=converter]').tap();
+        const converter = page.frameLocator('#converter-frame');
+        assert.equal(await converter.locator('#result-placeholder').textContent(),'未入力');
+        await converter.locator('#selection-open').tap(); assert.equal(await converter.locator('#picker').isVisible(),true);
+        assert.deepEqual(errors,[]); console.log('PASS Chromium: offline reload, calendar navigation/selection and updated converter module'); await context.close(); continue;
       }
       const showMonth = async iso => {
         await page.locator('#calendar-year').selectOption(String(Number(iso.slice(0,4))));
@@ -34,14 +38,14 @@ const add = (iso, days) => { const date = new Date(iso + 'T00:00:00Z'); date.set
       };
       const settled = async (year, month) => page.waitForFunction(({year,month}) => {
         const track = document.getElementById('calendar-track');
-        return Number(document.getElementById('calendar-year').value) === year && Number(document.getElementById('calendar-month').value) === month && Math.abs(new DOMMatrix(getComputedStyle(track).transform).m41 + document.getElementById('calendar-content').clientWidth) < .2;
+        return Number(document.getElementById('calendar-year').value) === year && Number(document.getElementById('calendar-month').value) === month && Math.abs(new DOMMatrix(getComputedStyle(track).transform).m41 + document.getElementById('calendar-slider').clientWidth) < .2;
       }, {year,month});
       const swipe = async (direction, fraction = .6, cancel = false) => {
-        const box = await page.locator('#calendar-content').boundingBox(), start = box.x + box.width * (direction < 0 ? .82 : .18), y = box.y + box.height * .35;
+        const box = await page.locator('#calendar-slider').boundingBox(), start = box.x + box.width * (direction < 0 ? .82 : .18), y = box.y + box.height * .35;
         await page.mouse.move(start,y); await page.mouse.down(); await page.mouse.move(start + direction * box.width * fraction,y,{steps:8});
-        const distance = await page.locator('#calendar-track').evaluate(node => new DOMMatrix(getComputedStyle(node).transform).m41 + document.getElementById('calendar-content').clientWidth);
+        const distance = await page.locator('#calendar-track').evaluate(node => new DOMMatrix(getComputedStyle(node).transform).m41 + document.getElementById('calendar-slider').clientWidth);
         assert.ok(Math.abs(distance - direction * box.width * fraction) < 2, 'The month follows the pointer before release');
-        if (cancel) await page.locator('#calendar-content').dispatchEvent('pointercancel',{pointerId:1});
+        if (cancel) await page.locator('#calendar-slider').dispatchEvent('pointercancel',{pointerId:1});
         await page.mouse.up(); return distance;
       };
       for (const today of ['2026-01-28','2026-12-27','2024-02-24','2025-02-24']) {
@@ -91,7 +95,7 @@ const add = (iso, days) => { const date = new Date(iso + 'T00:00:00Z'); date.set
         await page.locator('#start-date').fill(date); await page.locator('#start-date').blur(); await open(); assert.equal(await page.locator(button).isDisabled(),true); await page.keyboard.press('Escape');
       }
       await page.evaluate(async()=>{await navigator.serviceWorker.ready;}); await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-      assert.ok(await page.evaluate(async()=>{const cache=await caches.open('oyasumi-maintenance-integrated-converter-20261226-v19');return !!await cache.match('./date-calendar.js?v=date-deadline-20261227') && !!await cache.match('./date-calendar.css?v=date-deadline-20261227');}));
+      assert.ok(await page.evaluate(async()=>{const cache=await caches.open('oyasumi-maintenance-integrated-converter-20261226-v20');return !!await cache.match('./date-calendar.js?v=calendar-appearance-20261227') && !!await cache.match('./date-calendar.css?v=calendar-appearance-20261227');}));
       assert.deepEqual(errors,[]); console.log(`PASS WebKit ${width} ${theme}: today-based circles, month/year/leap boundaries, drag tracking/swipe/cancel, selection/recalculation, midnight refresh, year bounds, offline assets`);
       await context.close();
     }

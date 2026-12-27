@@ -244,6 +244,7 @@ function render() {
   $('primary-result').textContent = result == null ? '' : formatValue(result);
   $('primary-measurement').hidden = !selectionValid();
   $('result-placeholder').hidden = result != null;
+  $('result-placeholder').textContent = selectionValid() ? '入力中' : '未入力';
   $('result-open').dataset.confirmed = String(confirmed);
   document.querySelector('.input-panel').dataset.editing = String(!confirmed && (active ? Object.values(fraction).some(Boolean) || fractionNegative : raw !== ''));
   $('status').textContent = error ? '換算可能な数値範囲を超えています' : active && fraction.denominator && Number(fraction.denominator) === 0 ? '分母に0は使えません' : '';
