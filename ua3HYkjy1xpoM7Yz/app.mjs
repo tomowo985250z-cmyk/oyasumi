@@ -165,7 +165,29 @@ $('renumber-confirm').addEventListener('click',()=>{if(!$('renumber-dialog').ope
 $('numbering-add').addEventListener('click',()=>startNumbering(true));
 $('numbering-done').addEventListener('click',()=>endNumbering(true));
 $('numbering-cancel').addEventListener('click',()=>endNumbering(false));
-$('points-open').addEventListener('click',()=>{renderList();$('points-dialog').showModal();});
+const pointsDialog=$('points-dialog');let pointsInteractions=[],pointsSwipe=null,pointsSwipeTimer,pointsClickUntil=0;
+function resetPointsSwipe(){clearTimeout(pointsSwipeTimer);pointsSwipeTimer=null;pointsSwipe=null;pointsDialog.style.removeProperty('transform');pointsDialog.style.removeProperty('transition');}
+function finishPointsSwipe(close=false){
+  const duration=noMotion();pointsClickUntil=Date.now()+700;pointsSwipe=null;pointsDialog.style.transition=`transform ${duration}ms ease-out`;pointsDialog.style.transform=close?`translateY(${innerHeight+pointsDialog.offsetHeight}px)`:'translateY(0)';
+  pointsSwipeTimer=setTimeout(()=>{if(close&&pointsDialog.open)pointsDialog.close();resetPointsSwipe();},duration);
+}
+$('points-open').addEventListener('click',()=>{resetPointsSwipe();pointsClickUntil=0;renderList();view.cancelAnimations();pointsInteractions=map.getInteractions().getArray().filter(i=>i.getActive());for(const interaction of pointsInteractions)interaction.setActive(false);pointsDialog.showModal();pointsDialog.scrollTop=0;});
+pointsDialog.addEventListener('close',()=>{resetPointsSwipe();for(const interaction of pointsInteractions)interaction.setActive(true);pointsInteractions=[];});
+pointsDialog.addEventListener('touchstart',event=>{
+  if(event.touches.length!==1){if(pointsSwipe?.active)finishPointsSwipe();else pointsSwipe=null;return;}
+  pointsClickUntil=0;
+  if(pointsDialog.scrollTop>0||event.target.closest('input,textarea,select')||pointsSwipeTimer)return;
+  const touch=event.touches[0];pointsSwipe={id:touch.identifier,x:touch.clientX,y:touch.clientY,active:false,distance:0};
+},{passive:true});
+pointsDialog.addEventListener('touchmove',event=>{
+  if(!pointsSwipe)return;const touch=Array.from(event.touches).find(t=>t.identifier===pointsSwipe.id);if(!touch||event.touches.length!==1){if(pointsSwipe.active)finishPointsSwipe();else pointsSwipe=null;return;}
+  const dx=touch.clientX-pointsSwipe.x,dy=touch.clientY-pointsSwipe.y;
+  if(!pointsSwipe.active){if(dy<0||Math.abs(dx)>Math.abs(dy)){pointsSwipe=null;return;}if(dy>0&&event.cancelable)event.preventDefault();if(dy<8)return;pointsSwipe.active=true;pointsDialog.style.transition='none';}
+  if(event.cancelable)event.preventDefault();pointsSwipe.distance=Math.max(0,dy);pointsDialog.style.transform=`translate3d(0,${pointsSwipe.distance}px,0)`;
+},{passive:false});
+pointsDialog.addEventListener('touchend',event=>{if(!pointsSwipe)return;if(pointsSwipe.active){if(event.cancelable)event.preventDefault();pointsClickUntil=Date.now()+700;finishPointsSwipe(pointsSwipe.distance>=Math.min(120,Math.max(80,pointsDialog.clientHeight*.25)));}else pointsSwipe=null;},{passive:false});
+pointsDialog.addEventListener('touchcancel',()=>{if(pointsSwipe?.active)finishPointsSwipe();else pointsSwipe=null;});
+pointsDialog.addEventListener('click',event=>{if(Date.now()<pointsClickUntil){event.preventDefault();event.stopImmediatePropagation();}},true);
 $('coordinates-open').addEventListener('click',()=>{$('points-dialog').close();$('coordinates-input').value='';$('coordinates-error').textContent='';$('coordinates-dialog').showModal();});
 $('coordinates-form').addEventListener('submit',event=>{
   event.preventDefault();
@@ -217,11 +239,11 @@ function checkApproach() {
   }
   if(newly.length){try{navigator.vibrate?.([100,70,100]);}catch{}}
 }
-function centerFix(zoom) {if(fix&&!adjustment&&!$('settings-dialog').open)view.animate({center:ol.proj.fromLonLat([fix.lon,fix.lat]),...(zoom===undefined?{}:{zoom}),duration:noMotion()});}
+function centerFix(zoom) {if(fix&&!adjustment&&!$('settings-dialog').open&&!pointsDialog.open)view.animate({center:ol.proj.fromLonLat([fix.lon,fix.lat]),...(zoom===undefined?{}:{zoom}),duration:noMotion()});}
 function receivePosition(position) {
   const {longitude:lon,latitude:lat,accuracy}=position.coords;
   if(!coordinate(lon,lat)||!Number.isFinite(accuracy)||accuracy<0||accuracy>1e7||!Number.isFinite(position.timestamp)){motion=null;gpsError='有効な測位情報を取得できません';drawFix();gpsUI();checkApproach();return;}
-  fix={lon,lat,accuracy,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!$('settings-dialog').open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();
+  fix={lon,lat,accuracy,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();
 }
 function stopGPS() {const id=watchId;watchId=null;gpsGeneration++;if(id!==null)navigator.geolocation.clearWatch(id);fix=null;motion=null;gpsSource.clear();entered.clear();gpsError='';updateMarkerDistances();gpsUI();checkApproach();}
 function startGPS() {
@@ -274,7 +296,7 @@ $('level-zero').addEventListener('click',()=>{if(levelTilt){state.levelZero={rol
 $('level-reset').addEventListener('click',()=>{state.levelZero={roll:0,pitch:0};persist();levelUI();});
 function rotateWithCompass(now) {
   sensorFrame=0;
-  if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-sensorTime>1500||adjustment||numbering!==null||$('settings-dialog').open)return;
+  if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-sensorTime>1500||adjustment||numbering!==null||$('settings-dialog').open||pointsDialog.open)return;
   const turn=Math.atan2(Math.sin(sensorHeading+view.getRotation()),Math.cos(sensorHeading+view.getRotation())),weight=1-Math.exp(-Math.min(64,now-sensorPrevious||16)/250);sensorPrevious=now;
   if(Math.abs(turn)>Math.PI/120){view.setRotation(rotation(view.getRotation()-turn*weight));sensorFrame=requestAnimationFrame(rotateWithCompass);}
   compassUI(-view.getRotation());
