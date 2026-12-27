@@ -1,8 +1,8 @@
 import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation,smoothMotion,compassReading} from './core.mjs?v=10';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
-let numbering=null, adjustment=null;
-const displayNumber=point=>numbering===null?point.number??null:(numbering.includes(point.id)?numbering.indexOf(point.id)+1:null);
+let numbering=null, numberingAppend=false, numberingBase=0, adjustment=null;
+const displayNumber=point=>numbering===null?point.number??null:(numbering.includes(point.id)?numberingBase+numbering.indexOf(point.id)+1:numberingAppend?point.number??null:null);
 const pointLabel=point=>displayNumber(point)===null?'番号未設定の地点':`地点 ${displayNumber(point)}`;
 try { const raw=localStorage.getItem(KEY); if(raw) { damaged=raw; state=normalize(JSON.parse(raw)); damaged=null; } }
 catch { storageBlocked=true; storageWarning('保存データを読み込めません。元データを保護しています。設定からバックアップ・復元してください。'); }
@@ -132,7 +132,7 @@ map.on('singleclick',event=>{
   const confirmed=!point.confirmed;
   if(confirm(`${pointLabel(point)} を「${confirmed?'確認済':'未確認'}」に変更しますか？`)){point.confirmed=confirmed;entered.delete(point.id);persist();renderPoints();}
 });
-map.on('click',event=>{if(numbering===null)return;suppressClickUntil=Date.now()+350;const feature=hitPoint(event.pixel);if(feature&&!numbering.includes(feature.get('id'))){numbering.push(feature.get('id'));$('numbering-status').textContent=`次は ${numbering.length+1}：地点をタップ`;renderPoints();}});
+map.on('click',event=>{if(numbering===null)return;suppressClickUntil=Date.now()+350;const feature=hitPoint(event.pixel);if(feature&&(!numberingAppend||feature.get('number')===null)&&!numbering.includes(feature.get('id'))){numbering.push(feature.get('id'));$('numbering-status').textContent=`次は ${numberingBase+numbering.length+1}：地点をタップ`;renderPoints();}});
 
 function renderList() {
   $('points-summary').textContent=`確認済 ${state.points.filter(p=>p.confirmed).length} / ${state.points.length}`;
@@ -148,13 +148,16 @@ function renderList() {
   }
   $('reset-confirmed').disabled=!state.points.some(p=>p.confirmed);
   $('numbering-start').disabled=!state.points.length;
+  $('numbering-add').disabled=!state.points.some(point=>point.number===null);
 }
 function endNumbering(save) {
   if(numbering===null)return;
-  if(save){const assigned=new Map(numbering.map((id,index)=>[id,index+1]));for(const point of state.points)point.number=assigned.get(point.id)??null;persist();}
+  if(save){const assigned=new Map(numbering.map((id,index)=>[id,numberingBase+index+1]));for(const point of state.points)point.number=assigned.get(point.id)??(numberingAppend?point.number:null);persist();}
   numbering=null;$('numbering-controls').hidden=true;document.body.classList.remove('numbering');$('points-open').disabled=false;$('settings-open').disabled=false;$('measure-open').disabled=false;renderPoints();
 }
-$('numbering-start').addEventListener('click',()=>{$('points-dialog').close();cancelHold();clearTimeout(toastTimer);$('toast').hidden=true;suppressClickUntil=0;numbering=[];$('numbering-status').textContent='次は 1：地点をタップ';$('numbering-controls').hidden=false;document.body.classList.add('numbering');$('points-open').disabled=true;$('settings-open').disabled=true;$('measure-open').disabled=true;renderPoints();});
+function startNumbering(append=false){$('points-dialog').close();cancelHold();clearTimeout(toastTimer);$('toast').hidden=true;suppressClickUntil=0;numberingAppend=append;numberingBase=append?Math.max(0,...state.points.map(point=>point.number??0)):0;numbering=[];$('numbering-status').textContent=`次は ${numberingBase+1}：${append?'番号未設定の':''}地点をタップ`;$('numbering-controls').hidden=false;document.body.classList.add('numbering');$('points-open').disabled=true;$('settings-open').disabled=true;$('measure-open').disabled=true;renderPoints();}
+$('numbering-start').addEventListener('click',()=>startNumbering());
+$('numbering-add').addEventListener('click',()=>startNumbering(true));
 $('numbering-done').addEventListener('click',()=>endNumbering(true));
 $('numbering-cancel').addEventListener('click',()=>endNumbering(false));
 $('points-open').addEventListener('click',()=>{renderList();$('points-dialog').showModal();});
