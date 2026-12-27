@@ -24,22 +24,17 @@ jobs:
           node-version: '22'
       - name: PDF本文・位置情報の抽出ツール
         run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils)
-      - name: 項目欠落・差分・履歴・失敗時保持を検証
-        run: node --test stocks/tests/temperature.test.mjs
       - name: 公式情報を取得
         id: sources
         continue-on-error: true
         run: node medrx/scripts/update.mjs
-      - name: 共通の温度感を採点・前回値を保持
-        if: always() && steps.sources.outcome != 'skipped'
-        run: node stocks/scripts/temperature.mjs --company medrx
       - name: 取得結果だけを保存
         id: persist
         if: always() && steps.sources.outcome != 'skipped'
         shell: bash
         run: |
           set -euo pipefail
-          git add -- medrx/data/events.json medrx/data/status.json stocks/data/medrx.json
+          git add -- medrx/data/events.json medrx/data/status.json
           if git diff --cached --quiet; then
             exit 0
           fi

@@ -1,3 +1,6 @@
+Publication retired on 2026-12-27 (JST). Integrated HTML pages and stocks scoring automation were removed. Shared modules and last data remain for individual monitors.
+The text below describes the previous implementation.
+
 # 4社統合モニター：今後30日の上昇期待度（基準v5）
 
 既存の4社タブ・左右スワイプ・キーボード切替を維持し、統合画面はstocks/company.htmlから評価用の静的JSONだけを読む。旧個別モニターの開発段階・過去のニュース一覧・認知度・取得状況の一覧は統合画面では読み込まない。
