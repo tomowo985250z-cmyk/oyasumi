@@ -1,4 +1,4 @@
-import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs?v=6';
+import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs?v=7';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 let numbering=null, adjustment=null;
@@ -18,7 +18,7 @@ const pointStyles=new Map();
 const pointLayer=new ol.layer.Vector({source:pointsSource,style:feature=>{
   const metres=feature.get('gpsDistance'),border=Number.isFinite(metres)?metres<=10?'#d93025':metres<=20?'#f9c74f':metres<=30?'#22884b':'#fff':'#fff';
   const key=feature.get('number')+':'+feature.get('confirmed')+':'+border;
-  if(!pointStyles.has(key)) pointStyles.set(key,new ol.style.Style({image:new ol.style.Circle({radius:8.5,fill:new ol.style.Fill({color:feature.get('confirmed')?'#8b5bb5':'#1769cf'}),stroke:new ol.style.Stroke({color:border,width:1})}),text:new ol.style.Text({text:feature.get('number')===null?'':String(feature.get('number')),font:'bold 13px Arial',fill:new ol.style.Fill({color:'#fff'})}),zIndex:10}));
+  if(!pointStyles.has(key)) pointStyles.set(key,new ol.style.Style({image:new ol.style.Circle({radius:border==='#fff'?8.5:9.5,fill:new ol.style.Fill({color:feature.get('confirmed')?'#8b5bb5':'#1769cf'}),stroke:new ol.style.Stroke({color:border,width:border==='#fff'?1:3})}),text:new ol.style.Text({text:feature.get('number')===null?'':String(feature.get('number')),font:'bold 13px Arial',fill:new ol.style.Fill({color:'#fff'})}),zIndex:10}));
   return pointStyles.get(key);
 }});
 const labelLayer=new ol.layer.Vector({source:pointsSource,declutter:true,style:feature=>feature.get('name')?new ol.style.Style({text:new ol.style.Text({text:feature.get('name'),font:'bold 13px Arial',textAlign:'left',offsetX:15,rotateWithView:false,fill:new ol.style.Fill({color:'#fff'}),stroke:new ol.style.Stroke({color:'#000',width:3})}),zIndex:11}):null});
@@ -186,17 +186,15 @@ function gpsUI() {
   $('gps-retry').hidden=!gpsError&&!(watchId!==null&&stale);
 }
 function checkApproach() {
-  if(watchId===null||activeTab!=='gps'||document.visibilityState!=='visible'||gpsError||!state.prefs.approach||!usableFix(fix,state.prefs.accuracyLimit)) {entered.clear();$('approach').hidden=true;return;}
-  const nearby=[],newly=[];
+  if(watchId===null||activeTab!=='gps'||document.visibilityState!=='visible'||gpsError||!state.prefs.approach||!usableFix(fix,state.prefs.accuracyLimit)) {entered.clear();return;}
+  const newly=[];
   for(const point of state.points) {
     if(point.confirmed){entered.delete(point.id);continue;}
     const metres=distance(fix,point);
-    if(metres+fix.accuracy<=point.radius){nearby.push(displayNumber(point)??'未設定');if(!entered.has(point.id)){newly.push(displayNumber(point)??'未設定');entered.add(point.id);}}
+    if(metres+fix.accuracy<=point.radius){if(!entered.has(point.id)){newly.push(displayNumber(point)??'未設定');entered.add(point.id);}}
     else if(metres-fix.accuracy>point.radius+10)entered.delete(point.id);
   }
-  $('approach').hidden=!nearby.length;
-  if(nearby.length)$('approach').textContent=`地点 ${nearby.slice(0,5).join('・')}${nearby.length>5?` ほか${nearby.length-5}地点`:''} に接近 · 確認は手動`;
-  if(newly.length){toast(`地点 ${newly.slice(0,5).join('・')} に接近しました`);try{navigator.vibrate?.([100,70,100]);}catch{}}
+  if(newly.length){try{navigator.vibrate?.([100,70,100]);}catch{}}
 }
 function centerFix() {if(fix&&!adjustment)view.animate({center:ol.proj.fromLonLat([fix.lon,fix.lat]),zoom:18,duration:noMotion()});}
 function receivePosition(position) {
