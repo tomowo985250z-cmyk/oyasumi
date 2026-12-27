@@ -13,8 +13,8 @@ const sources={std:new ol.source.XYZ({url:'https://cyberjapandata.gsi.go.jp/xyz/
 const baseLayer=new ol.layer.Tile({source:sources[state.view.base]}), pointsSource=new ol.source.Vector({wrapX:false}), gpsSource=new ol.source.Vector({wrapX:false});
 const pointStyles=new Map();
 const pointLayer=new ol.layer.Vector({source:pointsSource,style:feature=>{
-  const key=feature.get('id')+':'+feature.get('confirmed');
-  if(!pointStyles.has(key)) pointStyles.set(key,new ol.style.Style({image:new ol.style.Circle({radius:17,fill:new ol.style.Fill({color:feature.get('confirmed')?'#22884b':'#e9bf40'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),text:new ol.style.Text({text:String(feature.get('id')),font:'bold 13px Arial',fill:new ol.style.Fill({color:feature.get('confirmed')?'#fff':'#182c20'})}),zIndex:10}));
+  const key=feature.get('number')+':'+feature.get('confirmed');
+  if(!pointStyles.has(key)) pointStyles.set(key,new ol.style.Style({image:new ol.style.Circle({radius:8.5,fill:new ol.style.Fill({color:feature.get('confirmed')?'#22884b':'#e9bf40'}),stroke:new ol.style.Stroke({color:'#fff',width:1})}),text:new ol.style.Text({text:String(feature.get('number')),font:'bold 13px Arial',fill:new ol.style.Fill({color:feature.get('confirmed')?'#fff':'#182c20'})}),zIndex:10}));
   return pointStyles.get(key);
 }});
 const gpsLayer=new ol.layer.Vector({source:gpsSource,style:feature=>feature.get('dot')?new ol.style.Style({image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:'#1769cf'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),zIndex:20}):new ol.style.Style({stroke:new ol.style.Stroke({color:feature.get('poor')?'#bb8510':'#2478d0',width:2}),fill:new ol.style.Fill({color:feature.get('poor')?'rgba(232,185,72,.18)':'rgba(36,120,208,.14)'}),zIndex:1})});
@@ -43,15 +43,16 @@ function network() {$('network-status').hidden=navigator.onLine;}
 addEventListener('online',network); addEventListener('offline',network); network(); baseUI();
 function renderPoints() {
   pointStyles.clear(); pointsSource.clear();
-  pointsSource.addFeatures(state.points.map(p=>new ol.Feature({geometry:new ol.geom.Point(ol.proj.fromLonLat([p.lon,p.lat])),id:p.id,confirmed:p.confirmed})));
+  pointsSource.addFeatures(state.points.map((p,index)=>new ol.Feature({geometry:new ol.geom.Point(ol.proj.fromLonLat([p.lon,p.lat])),id:p.id,number:index+1,confirmed:p.confirmed})));
   $('point-count').textContent=state.points.length;
   if($('points-dialog').open)renderList();
   checkApproach();
 }
+const pointNumber=id=>state.points.findIndex(point=>point.id===id)+1;
 let editingId=null, draft=null;
 function openPoint(point,isNew=false) {
   if(document.querySelector('dialog[open]'))return;
-  editingId=isNew?null:point.id; draft={...point}; $('point-title').textContent=`地点 ${point.id}${isNew?' を登録':''}`;
+  editingId=isNew?null:point.id; draft={...point}; $('point-title').textContent=`地点 ${isNew?state.points.length+1:pointNumber(point.id)}${isNew?' を登録':''}`;
   $('point-name').value=point.name; $('point-lat').value=point.lat; $('point-lon').value=point.lon; $('point-radius').value=point.radius; $('point-confirmed').checked=point.confirmed;
   $('point-delete').hidden=isNew; $('point-error').textContent=''; $('point-dialog').showModal();
 }
@@ -61,9 +62,9 @@ $('point-form').addEventListener('submit',event=>{
   const point={id:draft.id,name:$('point-name').value.trim(),lat:Number($('point-lat').value),lon:Number($('point-lon').value),radius:Number($('point-radius').value),confirmed:$('point-confirmed').checked};
   if(!coordinate(point.lon,point.lat)||!Number.isInteger(point.radius)||point.radius<1||point.radius>1000||point.name.length>40){$('point-error').textContent='座標・接近距離を確認してください。';return;}
   if(editingId===null){state.points.push(point);state.nextId=point.id+1;}else state.points=state.points.map(p=>p.id===editingId?point:p);
-  entered.delete(point.id); persist(); renderPoints(); $('point-dialog').close(); toast(`地点 ${point.id} を保存しました`);
+  entered.delete(point.id); persist(); renderPoints(); $('point-dialog').close(); toast(`地点 ${pointNumber(point.id)} を保存しました`);
 });
-$('point-delete').addEventListener('click',()=>{if(editingId===null||!confirm(`地点 ${editingId} を削除しますか？`))return;state.points=state.points.filter(p=>p.id!==editingId);entered.delete(editingId);persist();renderPoints();$('point-dialog').close();toast('地点を削除しました');});
+$('point-delete').addEventListener('click',()=>{if(editingId===null||!confirm(`地点 ${pointNumber(editingId)} を削除しますか？`))return;state.points=state.points.filter(p=>p.id!==editingId);entered.delete(editingId);persist();renderPoints();$('point-dialog').close();toast('地点を削除しました');});
 for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>button.closest('dialog').close());
 $('point-dialog').addEventListener('close',()=>{draft=null;editingId=null;});
 let holdTimer, holdPoint=null, suppressClickUntil=0;
@@ -79,17 +80,17 @@ viewport.addEventListener('pointerdown',event=>{
 viewport.addEventListener('pointermove',event=>{if(holdPoint&&(Math.hypot(event.clientX-holdPoint.x,event.clientY-holdPoint.y)>10))cancelHold();},true);
 for(const type of ['pointerup','pointercancel'])addEventListener(type,event=>{pointers.delete(event.pointerId);cancelHold();},true);
 viewport.addEventListener('contextmenu',event=>event.preventDefault()); map.on('movestart',cancelHold);
-map.on('singleclick',event=>{if(Date.now()<suppressClickUntil)return;const feature=map.forEachFeatureAtPixel(event.pixel,f=>f,{layerFilter:l=>l===pointLayer,hitTolerance:8});if(feature){const point=state.points.find(p=>p.id===feature.get('id'));if(point)openPoint(point);}});
+map.on('singleclick',event=>{if(Date.now()<suppressClickUntil)return;const feature=map.forEachFeatureAtPixel(event.pixel,f=>f,{layerFilter:l=>l===pointLayer,hitTolerance:17});if(feature){const point=state.points.find(p=>p.id===feature.get('id'));if(point)openPoint(point);}});
 
 function renderList() {
   $('points-summary').textContent=`確認済 ${state.points.filter(p=>p.confirmed).length} / ${state.points.length}`;
   $('points-list').replaceChildren();
   if(!state.points.length){const p=document.createElement('p');p.textContent='登録地点はありません。地図を長押ししてください。';p.className='muted';$('points-list').append(p);}
-  for(const point of state.points) {
+  for(const [index,point] of state.points.entries()) {
     const row=document.createElement('div');row.className='point-row';
     const edit=document.createElement('button'),number=document.createElement('span'),label=document.createElement('span'),check=document.createElement('button');
-    number.className=`point-number ${point.confirmed?'green':'yellow'}`;number.textContent=point.id;label.className='point-label';label.textContent=point.name||`地点 ${point.id}`;
-    edit.append(number,label);edit.setAttribute('aria-label',`地点 ${point.id} を表示・編集`);edit.addEventListener('click',()=>{$('points-dialog').close();view.animate({center:ol.proj.fromLonLat([point.lon,point.lat]),zoom:Math.max(16,view.getZoom()),duration:noMotion()});openPoint(point);});
+    number.className=`point-number ${point.confirmed?'green':'yellow'}`;number.textContent=index+1;label.className='point-label';label.textContent=point.name||`地点 ${index+1}`;
+    edit.append(number,label);edit.setAttribute('aria-label',`地点 ${index+1} を表示・編集`);edit.addEventListener('click',()=>{$('points-dialog').close();view.animate({center:ol.proj.fromLonLat([point.lon,point.lat]),zoom:Math.max(16,view.getZoom()),duration:noMotion()});openPoint(point);});
     check.textContent=point.confirmed?'確認を解除':'確認する';check.setAttribute('aria-pressed',String(point.confirmed));check.addEventListener('click',()=>{point.confirmed=!point.confirmed;entered.delete(point.id);persist();renderPoints();});
     row.append(edit,check);$('points-list').append(row);
   }
@@ -118,10 +119,10 @@ function gpsUI() {
 function checkApproach() {
   if(watchId===null||activeTab!=='gps'||document.visibilityState!=='visible'||gpsError||!state.prefs.approach||!usableFix(fix,state.prefs.accuracyLimit)) {entered.clear();$('approach').hidden=true;return;}
   const nearby=[],newly=[];
-  for(const point of state.points) {
+  for(const [index,point] of state.points.entries()) {
     if(point.confirmed){entered.delete(point.id);continue;}
     const metres=distance(fix,point);
-    if(metres+fix.accuracy<=point.radius){nearby.push(point.id);if(!entered.has(point.id)){newly.push(point.id);entered.add(point.id);}}
+    if(metres+fix.accuracy<=point.radius){nearby.push(index+1);if(!entered.has(point.id)){newly.push(index+1);entered.add(point.id);}}
     else if(metres-fix.accuracy>point.radius+10)entered.delete(point.id);
   }
   $('approach').hidden=!nearby.length;
