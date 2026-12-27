@@ -13,13 +13,13 @@ const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://loc
   await baseline.evaluate(n=>n.remove());await page.locator('.date-add').evaluate(n=>n.remove());
   await page.screenshot({path:path.join(__dirname,`.verify-date-ui-${width}-${theme}.png`)});
   await page.locator('[data-mode=converter]').tap();const frame=page.frameLocator('#converter-frame');await frame.locator('#result-placeholder').waitFor();
-  const placeholder=frame.locator('#result-placeholder'),status=frame.locator('#result-state');assert.equal(await placeholder.textContent(),'未入力');assert.equal(await status.textContent(),'入力中');
+  const placeholder=frame.locator('#result-placeholder'),status=frame.locator('#result-state');assert.equal(await placeholder.textContent(),'待機中');assert.equal(await status.textContent(),'入力中');
   const style=()=>placeholder.evaluate(n=>{const s=getComputedStyle(n),r=n.getBoundingClientRect();return[s.fontSize,s.fontWeight,s.color,r.x,r.y,r.width,r.height];});const emptyStyle=await style();
   await frame.locator('#selection-open').tap();
   for(const[id,label]of[['unit-wheel','in-lb'],['target-wheel','N·m']]){await frame.locator('#'+id).evaluate((n,label)=>{const options=[...n.querySelectorAll('[role=option]')],index=options.findIndex(o=>o.textContent===label);if(index<0)throw Error(label);n.scrollTop=index*44;n.dispatchEvent(new Event('scroll'));},label);await page.waitForTimeout(200);}
-  await frame.locator('#picker-done').tap();assert.equal(await placeholder.textContent(),'入力中');assert.deepEqual(await style(),emptyStyle);
+  await frame.locator('#picker-done').tap();assert.equal(await placeholder.textContent(),'待機中');assert.deepEqual(await style(),emptyStyle);
   await frame.locator('[data-key="1"]').tap();assert.equal(await placeholder.isVisible(),false);assert.notEqual(await frame.locator('#primary-result').textContent(),'');
-  await frame.locator('[data-key="AC"]').tap();assert.equal(await placeholder.textContent(),'入力中');assert.equal(await placeholder.isVisible(),true);assert.deepEqual(await style(),emptyStyle);
+  await frame.locator('[data-key="AC"]').tap();assert.equal(await placeholder.textContent(),'待機中');assert.equal(await placeholder.isVisible(),true);assert.deepEqual(await style(),emptyStyle);
   assert.deepEqual(errors,[]);console.log(`PASS WebKit ${width} ${theme}: plus removed, controls move up, start/calendar coordinates unchanged, centered heading; converter unselected/selected/input/AC labels and styles`);await context.close();
  }
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
