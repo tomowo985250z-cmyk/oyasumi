@@ -18,7 +18,7 @@ const pointStyles=new Map();
 const pointLayer=new ol.layer.Vector({source:pointsSource,style:feature=>{
   const metres=feature.get('gpsDistance'),border=Number.isFinite(metres)?metres<=10?'#d93025':metres<=20?'#f9c74f':metres<=30?'#22884b':'#fff':'#fff';
   const key=feature.get('number')+':'+feature.get('confirmed')+':'+border;
-  if(!pointStyles.has(key)) pointStyles.set(key,new ol.style.Style({image:new ol.style.Circle({radius:border==='#fff'?8.5:11,fill:new ol.style.Fill({color:feature.get('confirmed')?'#8b5bb5':'#1769cf'}),stroke:new ol.style.Stroke({color:border,width:border==='#fff'?1:6})}),text:new ol.style.Text({text:feature.get('number')===null?'':String(feature.get('number')),font:'bold 13px Arial',fill:new ol.style.Fill({color:'#fff'})}),zIndex:10}));
+  if(!pointStyles.has(key)) pointStyles.set(key,new ol.style.Style({image:new ol.style.Circle({radius:border==='#fff'?8.5:9.5,fill:new ol.style.Fill({color:feature.get('confirmed')?'#8b5bb5':'#1769cf'}),stroke:new ol.style.Stroke({color:border,width:border==='#fff'?1:3})}),text:new ol.style.Text({text:feature.get('number')===null?'':String(feature.get('number')),font:'bold 13px Arial',fill:new ol.style.Fill({color:'#fff'})}),zIndex:10}));
   return pointStyles.get(key);
 }});
 const labelLayer=new ol.layer.Vector({source:pointsSource,declutter:true,style:feature=>feature.get('name')?new ol.style.Style({text:new ol.style.Text({text:feature.get('name'),font:'bold 13px Arial',textAlign:'left',offsetX:15,rotateWithView:false,fill:new ol.style.Fill({color:'#fff'}),stroke:new ol.style.Stroke({color:'#000',width:3})}),zIndex:11}):null});
