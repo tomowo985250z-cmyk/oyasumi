@@ -64,7 +64,7 @@ const add = (iso, days) => { const date = new Date(iso + 'T00:00:00Z'); date.set
         }
         const layout = await page.locator('#calendar-dialog').evaluate(dialog => {
           const rect=dialog.getBoundingClientRect(),close=dialog.querySelector('#calendar-close').getBoundingClientRect(),buttons=[...dialog.querySelectorAll('#calendar-grid button')];
-          return rect.top>=0 && rect.bottom<=innerHeight+1 && close.bottom<=rect.bottom && dialog.scrollWidth<=dialog.clientWidth+1 && buttons.every(button=>{const r=button.getBoundingClientRect(),n=button.querySelector('span').getBoundingClientRect(),l=button.querySelector('small').getBoundingClientRect();return r.height>=52 && n.bottom<=r.bottom && l.bottom<=n.top && l.width<=r.width;});
+          return rect.top>=0 && rect.bottom<=innerHeight+1 && close.bottom<=rect.bottom && dialog.scrollWidth<=dialog.clientWidth+1 && buttons.every(button=>{const r=button.getBoundingClientRect(),n=button.querySelector('span').getBoundingClientRect(),l=button.querySelector('small').getBoundingClientRect();return r.height>=52 && n.bottom<=r.bottom && l.top>=n.bottom&&l.bottom<=r.bottom && l.width<=r.width;});
         }); assert.ok(layout,'Calendar, labels and close button fit');
         if (today === '2026-12-27') await page.screenshot({path:path.join(__dirname,`.verify-date-calendar-${width}-${theme}.png`)});
         await page.locator('#calendar-grid [data-offset="15"]').tap();
@@ -96,7 +96,7 @@ const add = (iso, days) => { const date = new Date(iso + 'T00:00:00Z'); date.set
         await page.locator('#start-date').fill(date); await page.locator('#start-date').blur(); await open(); assert.equal(await page.locator(button).isDisabled(),true); await page.keyboard.press('Escape');
       }
       await page.evaluate(async()=>{await navigator.serviceWorker.ready;}); await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-      assert.ok(await page.evaluate(async()=>{const cache=await caches.open('oyasumi-maintenance-integrated-converter-20261226-v27');return !!await cache.match('./date-calendar.js?v=calendar-confirm-20261227') && !!await cache.match('./date-calendar.css?v=calendar-labels-20261227');}));
+      assert.ok(await page.evaluate(async()=>{const cache=await caches.open('oyasumi-maintenance-integrated-converter-20261226-v28');return !!await cache.match('./date-calendar.js?v=calendar-confirm-20261227') && !!await cache.match('./date-calendar.css?v=calendar-below-20261227');}));
       assert.deepEqual(errors,[]); console.log(`PASS WebKit ${width} ${theme}: today-based circles, month/year/leap boundaries, drag tracking/swipe/cancel, selection/recalculation, midnight refresh, year bounds, offline assets`);
       await context.close();
     }
