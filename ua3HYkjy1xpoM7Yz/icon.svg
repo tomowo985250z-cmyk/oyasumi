@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#174c3b"/><circle cx="256" cy="256" r="142" fill="none" stroke="#d8eee0" stroke-width="12"/><path d="m256 142 38 114-38 114-38-114Z" fill="#d8eee0"/><path d="m256 142 38 114h-76Z" fill="#e0b854"/><circle cx="256" cy="256" r="13" fill="#174c3b"/><path d="M256 94v28m0 268v28M94 256h28m268 0h28" stroke="#d8eee0" stroke-width="10" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#354b39"/><stop offset="1" stop-color="#101c17"/></linearGradient>
+    <linearGradient id="tube" x2="0" y2="1"><stop stop-color="#a8df53"/><stop offset="1" stop-color="#4e821f"/></linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="43" fill="url(#bg)"/>
+  <circle cx="100" cy="81" r="60" fill="#15221c" stroke="#83958a" stroke-width="2"/>
+  <g fill="none" stroke="#a5b3a9" stroke-width="1.5">
+    <path d="M100 25v9" transform="rotate(0 100 81)"/>
+    <path d="M100 25v4" transform="rotate(15 100 81)"/>
+    <path d="M100 25v4" transform="rotate(30 100 81)"/>
+    <path d="M100 25v9" transform="rotate(45 100 81)"/>
+    <path d="M100 25v4" transform="rotate(60 100 81)"/>
+    <path d="M100 25v4" transform="rotate(75 100 81)"/>
+    <path d="M100 25v9" transform="rotate(90 100 81)"/>
+    <path d="M100 25v4" transform="rotate(105 100 81)"/>
+    <path d="M100 25v4" transform="rotate(120 100 81)"/>
+    <path d="M100 25v9" transform="rotate(135 100 81)"/>
+    <path d="M100 25v4" transform="rotate(150 100 81)"/>
+    <path d="M100 25v4" transform="rotate(165 100 81)"/>
+    <path d="M100 25v9" transform="rotate(180 100 81)"/>
+    <path d="M100 25v4" transform="rotate(195 100 81)"/>
+    <path d="M100 25v4" transform="rotate(210 100 81)"/>
+    <path d="M100 25v9" transform="rotate(225 100 81)"/>
+    <path d="M100 25v4" transform="rotate(240 100 81)"/>
+    <path d="M100 25v4" transform="rotate(255 100 81)"/>
+    <path d="M100 25v9" transform="rotate(270 100 81)"/>
+    <path d="M100 25v4" transform="rotate(285 100 81)"/>
+    <path d="M100 25v4" transform="rotate(300 100 81)"/>
+    <path d="M100 25v9" transform="rotate(315 100 81)"/>
+    <path d="M100 25v4" transform="rotate(330 100 81)"/>
+    <path d="M100 25v4" transform="rotate(345 100 81)"/>
+  </g>
+  <g fill="none" stroke="#6a8272" stroke-width="1.2">
+    <circle cx="100" cy="81" r="30"/>
+    <path d="M60 81h16m48 0h16M100 41v16m0 48v16"/>
+  </g>
+  <g transform="rotate(28 100 81)">
+    <path d="M100 37l12 44-12-4-12 4Z" fill="#f05248"/>
+    <path d="m100 125 12-44-12 4-12-4Z" fill="#e5ece6"/>
+  </g>
+  <circle cx="100" cy="81" r="4" fill="#a9b6ae"/>
+  <rect x="36" y="150" width="128" height="28" rx="14" fill="#0c1710" stroke="#819187" stroke-width="1.5"/>
+  <rect x="42" y="156" width="116" height="16" rx="8" fill="url(#tube)"/>
+  <rect x="85" y="158" width="30" height="12" rx="6" fill="#e7ffc4" stroke="#527b28"/>
+  <path d="M80 155v18m40-18v18" stroke="#233a1b" stroke-width="2"/>
+</svg>

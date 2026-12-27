@@ -45,4 +45,21 @@ export function distance(a,b) {
 export function usableFix(fix,limit,now=Date.now()) {
   return !!fix && coordinate(fix.lon,fix.lat) && number(fix.accuracy,0,1e7) && Number.isFinite(fix.time) && now-fix.time >= -5000 && now-fix.time <= 20000 && fix.accuracy <= limit;
 }
+export function smoothMotion(previous,fix,limit,now=Date.now()) {
+  if(!usableFix(fix,Math.min(limit,15),now)||!Number.isFinite(fix.speed)||fix.speed<.8||!number(fix.heading,0,360))return null;
+  let heading=(fix.heading%360)*Math.PI/180,speed=fix.speed;
+  if(previous){
+    const elapsed=fix.time-previous.time;if(elapsed<=0)return null;
+    if(elapsed<=5000){const weight=1-Math.exp(-elapsed/1500),turn=Math.atan2(Math.sin(heading-previous.heading),Math.cos(heading-previous.heading));heading=previous.heading+(Math.abs(turn)<Math.PI/60?0:turn*weight);speed=previous.speed+(speed-previous.speed)*weight;}
+  }
+  return {heading:((heading%(Math.PI*2))+Math.PI*2)%(Math.PI*2),speed,time:fix.time};
+}
 export const rotation = angle => ((angle+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+export function compassReading(event,screenAngle=0) {
+  let heading=null;
+  if(Number.isFinite(event.webkitCompassHeading)){
+    if(event.webkitCompassAccuracy===undefined||Number.isFinite(event.webkitCompassAccuracy)&&event.webkitCompassAccuracy>=0&&event.webkitCompassAccuracy<=30)heading=event.webkitCompassHeading;
+  }else if(event.absolute===true&&Number.isFinite(event.alpha))heading=360-event.alpha;
+  const angle=screenAngle*Math.PI/180,tilt=Number.isFinite(event.beta)&&Number.isFinite(event.gamma);
+  return {heading:heading===null?null:((heading+screenAngle)%360+360)%360*Math.PI/180,roll:tilt?event.gamma*Math.cos(angle)+event.beta*Math.sin(angle):null,pitch:tilt?event.beta*Math.cos(angle)-event.gamma*Math.sin(angle):null};
+}

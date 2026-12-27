@@ -10,26 +10,30 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="GPS・計測">
   <title>GPS・計測ツール</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest?v=9">
+  <link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png?v=9">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=8"></script>
+  <script type="module" src="app.mjs?v=9"></script>
 </head>
 <body>
   <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
   <main>
     <section id="gps-panel" aria-label="GPS地図">
       <div id="map" tabindex="0" aria-label="地図。1本指で移動、2本指で拡大縮小・回転、長押しで地点登録"></div>
+      <button id="measure-open" class="map-button" aria-label="計測表示の切り替え" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6Z"/></svg></button>
+      <div id="measure-overlay" hidden>
+        <div class="compass-card"><strong id="compass-reading">方位未取得</strong><span id="compass-secondary">— mil</span><svg class="compass-scale" viewBox="0 0 300 48" aria-hidden="true"><defs><pattern id="compass-ticks" width="10" height="24" patternUnits="userSpaceOnUse"><path d="M0 3v10" stroke="#e4eee7"/></pattern></defs><rect width="300" height="24" fill="url(#compass-ticks)"/><g id="compass-labels" fill="#fff" text-anchor="middle" font-size="12"></g><path d="M144 0h12l-6 11Z" fill="#ff5555"/></svg></div>
+        <div class="level-card"><div class="tilt-reading"><span>前後</span><strong id="level-pitch">—</strong></div><div class="tilt-reading"><span>左右</span><strong id="level-roll">—</strong></div><div class="level-dial"><span id="level-bubble" hidden></span></div><span id="level-reading">傾き未取得</span><button id="level-zero" type="button" disabled>ゼロ補正</button></div>
+      </div>
       <button id="north" class="map-button" aria-label="北向きに戻す"><span id="north-arrow" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 0 18 20H6Z" fill="currentColor"/><path d="m6 20 6 20 6-20Z" fill="currentColor" opacity=".4"/></svg></span></button>
       <div class="map-status" aria-live="polite"><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>
       <div id="numbering-controls" hidden><span id="numbering-status" role="status"></span><button id="numbering-cancel" type="button">キャンセル</button><button id="numbering-done" class="primary" type="button">完了</button></div>
       <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot blue"></span>未確認 <span class="dot purple"></span>確認済</div><div class="map-tools"><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/></svg></button></div></div>
       <a class="attribution" href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">出典：国土地理院</a>
     </section>
-    <section id="measure-panel" hidden><div class="coming"><span aria-hidden="true">⌁</span><h2>計測</h2><p>この画面は後日実装予定です。</p><button data-tab="gps">GPS地図に戻る</button></div></section>
   </main>
   <div id="toast" role="status" hidden></div>
   <p id="storage-warning" role="alert" hidden></p>
@@ -52,24 +56,25 @@
     <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">登録</button></div>
   </form></dialog>
   <dialog id="settings-dialog" aria-labelledby="settings-title"><h2 id="settings-title">設定</h2>
-    <details><summary>航空写真の出典</summary><div id="photo-sources"><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">地理院タイル・出典一覧</a><p>一部：GRUS画像（© Axelspace）</p><p>ズーム9～13：データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）</p><p>ズーム2～8：Images on 世界衛星モザイク画像 obtained from https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota. Source of image data product.</p></div></details>
-    <button data-tab="measure">計測画面へ</button>
+    <div class="settings-content">
     <p class="muted"><span id="saved-status" aria-live="polite"></span> · <span id="gps-status">測位中…</span></p>
     <label>外観<select id="theme"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
     <label>精度低下の警告（m超）<input id="accuracy-limit" type="number" min="5" max="100" step="1" inputmode="numeric"></label>
-    <label class="check"><input id="approach-enabled" type="checkbox">接近通知（画面内・対応端末では振動）</label>
     <label class="check"><input id="wake-enabled" type="checkbox">使用中のスリープを防止</label><p id="wake-status" class="muted"></p>
     <div class="actions"><button id="backup">バックアップ</button><button id="restore">復元（置換）</button><input id="restore-file" type="file" accept=".json,application/json" hidden></div>
     <p id="settings-error" class="error" role="alert"></p>
     <details><summary>使い方・精度・通信について</summary><div class="help">
-      <p>起動時にGPSを取得し、初回測位で現在地・ズーム18へ移動します。その後の測位更新では地図を動かしません。取得失敗時は「再取得」を押してください。</p><p>1本指で移動、2本指で拡大縮小・回転。右上の指針で北向きに戻ります。地図を約0.6秒長押しすると地点を登録できます。◎で現在地へ移動します。</p><p>地点の編集・削除は左下の「地点」から行います。マーカーの通常タップは確認ダイアログの確定後に確認状態を切り替えます。マーカーを約0.5秒長押ししてドラッグすると、指の約60px上に移動先を表示し、指を離すと保存します。「移動」は元の地点からの距離です。2本指操作への移行・操作キャンセル時は元の座標を維持します。</p><p>有効なGPS測位時は現在地から10m以内を赤枠、20m以内を黄枠、30m以内を緑枠で表示し、30m以内の距離をマーカー下に表示します。精度低下・測位停止時は表示を解除します。</p>
-      <p>青い点は現在地、青い円は端末が報告した測位誤差の範囲です。保証された境界ではありません。20秒以上更新がない場合や精度低下中は接近通知を停止します。</p>
-      <p>接近通知は未確認地点に対し、精度円全体が接近距離内に入った時に表示します。通知で確認済にはしません。画面表示中・測位中のみ動作し、バックグラウンド監視はしません。</p>
+      <p>GPSは表示中に測位し、バックグラウンドで停止、復帰時に再開します。初回測位のみ現在地・ズーム18へ移動します。取得失敗・更新停止時は「再取得」を押してください。</p>
+      <p>1本指で移動、2本指で拡大縮小・回転。右上の指針で北向き、◎で現在地へ戻ります。左上のボタンでコンパス・水平器を重ねて表示します。計測中はセンサーの方位へ地図が追従します。センサー利用には端末の許可が必要です。地図を約0.6秒長押しすると地点を登録できます。</p>
+      <p>地点の編集・削除は左下の「地点」から。通常タップは確認状態をダイアログで切り替えます。約0.5秒長押ししてドラッグすると、指の約60px上に移動先と移動量を表示し、指を離すと保存します。2本指操作・キャンセル時は元の座標を維持します。</p>
+      <p>現在地から10m以内は赤枠、20m以内は黄枠、30m以内は緑枠と距離を表示します。確認状態は自動変更しません。青い円は端末が報告した測位誤差の範囲で、保証された境界ではありません。矢印はGPSの方向・速度を平滑化して表示します。低速・精度不足・方向不明・更新停止時は非表示です。</p>
       <p>航空安全上の正式な設置位置確認とは異なる補助ツールです。測量機器、正式な座標・規定・整備マニュアルを優先してください。航空写真と実地には撮影時期・位置の差があります。拡大しても元画像の精度は向上しません。</p>
       <p>地点と地図状態はこの端末内だけに保存します。緯度経度・登録地点を外部APIへ送信せず、アクセス解析も行いません。地図画像取得時は表示範囲のタイル番号とIPアドレスが国土地理院に伝わります。</p>
       <p>オフラインではアプリ本体と直近に保存した地図画像のみ利用できます。未取得範囲の地図は通信が必要です。バックアップファイルは暗号化されません。ブラウザのデータ削除に備えて保存してください。</p>
       <p>GPS精度、振動、スリープ防止、iPhoneのホーム画面起動・復帰は実機確認が必要です。未対応・制限された機能は利用できません。</p>
     </div></details>
+    <details><summary>航空写真の出典</summary><div id="photo-sources"><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">地理院タイル・出典一覧</a><p>一部：GRUS画像（© Axelspace）</p><p>ズーム9～13：データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）</p><p>ズーム2～8：Images on 世界衛星モザイク画像 obtained from https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota. Source of image data product.</p></div></details>
+    </div>
     <div class="actions"><button data-close>閉じる</button></div>
   </dialog>
 </body>
