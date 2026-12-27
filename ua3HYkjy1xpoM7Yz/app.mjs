@@ -1,7 +1,7 @@
 import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation,smoothMotion,compassReading} from './core.mjs?v=10';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
-let numbering=null, numberingAppend=false, numberingBase=0, adjustment=null;
+let numbering=null, numberingAppend=false, numberingBase=0, numberingTap=null, adjustment=null;
 const displayNumber=point=>numbering===null?point.number??null:(numbering.includes(point.id)?numberingBase+numbering.indexOf(point.id)+1:numberingAppend?point.number??null:null);
 const pointLabel=point=>displayNumber(point)===null?'番号未設定の地点':`地点 ${displayNumber(point)}`;
 try { const raw=localStorage.getItem(KEY); if(raw) { damaged=raw; state=normalize(JSON.parse(raw)); damaged=null; } }
@@ -104,6 +104,7 @@ function endAdjustment(save) {
 viewport.addEventListener('pointerdown',event=>{
   pointers.add(event.pointerId); cancelHold();
   if(pointers.size>1){suppressClickUntil=Date.now()+700;endAdjustment(false);}
+  if(numbering!==null){if(pointers.size===1&&event.isPrimary&&event.button===0)numberingTap={id:event.pointerId,x:event.clientX,y:event.clientY,blocked:false};else if(numberingTap)numberingTap.blocked=true;return;}
   if(numbering!==null||adjustment||pointers.size!==1||!event.isPrimary||event.button!==0)return;
   const pixel=map.getEventPixel(event),feature=hitPoint(pixel);
   const lonLat=ol.proj.toLonLat(map.getCoordinateFromPixel(pixel));
@@ -116,15 +117,16 @@ viewport.addEventListener('pointerdown',event=>{
   },feature?500:600);
 },true);
 viewport.addEventListener('pointermove',event=>{
+  if(numberingTap&&event.pointerId===numberingTap.id&&Math.hypot(event.clientX-numberingTap.x,event.clientY-numberingTap.y)>8)numberingTap.blocked=true;
   if(adjustment&&event.pointerId===adjustment.pointer.id){
     if(adjustment.target||Math.hypot(event.clientX-adjustment.pointer.x,event.clientY-adjustment.pointer.y)>8){const pixel=map.getEventPixel(event);pixel[1]-=60;setAdjustmentTarget(map.getCoordinateFromPixel(pixel));}
     event.preventDefault();event.stopImmediatePropagation();return;
   }
   if(holdPoint&&Math.hypot(event.clientX-holdPoint.x,event.clientY-holdPoint.y)>10)cancelHold();
 },true);
-for(const type of ['pointerup','pointercancel'])addEventListener(type,event=>{if(pointers.size>1)suppressClickUntil=Date.now()+700;pointers.delete(event.pointerId);cancelHold();if(adjustment?.pointer.id===event.pointerId)endAdjustment(type==='pointerup');},true);
-addEventListener('blur',()=>{cancelHold();pointers.clear();endAdjustment(false);});
-viewport.addEventListener('contextmenu',event=>event.preventDefault()); map.on('movestart',cancelHold);
+for(const type of ['pointerup','pointercancel'])addEventListener(type,event=>{if(type==='pointercancel'&&numberingTap)numberingTap.blocked=true;if(pointers.size>1)suppressClickUntil=Date.now()+700;pointers.delete(event.pointerId);cancelHold();if(adjustment?.pointer.id===event.pointerId)endAdjustment(type==='pointerup');},true);
+addEventListener('blur',()=>{cancelHold();pointers.clear();numberingTap=null;endAdjustment(false);});
+viewport.addEventListener('contextmenu',event=>event.preventDefault()); map.on('movestart',()=>{cancelHold();if(numberingTap)numberingTap.blocked=true;});
 const hitPoint=pixel=>map.forEachFeatureAtPixel(pixel,f=>f,{layerFilter:l=>l===pointLayer,hitTolerance:17});
 map.on('singleclick',event=>{
   if(numbering!==null||adjustment||Date.now()<suppressClickUntil)return;
@@ -132,7 +134,7 @@ map.on('singleclick',event=>{
   const confirmed=!point.confirmed;
   if(confirm(`${pointLabel(point)} を「${confirmed?'確認済':'未確認'}」に変更しますか？`)){point.confirmed=confirmed;entered.delete(point.id);persist();renderPoints();}
 });
-map.on('click',event=>{if(numbering===null)return;suppressClickUntil=Date.now()+350;const feature=hitPoint(event.pixel);if(feature&&(!numberingAppend||feature.get('number')===null)&&!numbering.includes(feature.get('id'))){numbering.push(feature.get('id'));$('numbering-status').textContent=`次は ${numberingBase+numbering.length+1}：地点をタップ`;renderPoints();}});
+map.on('click',event=>{if(numbering===null||!numberingTap||numberingTap.blocked||event.dragging)return;numberingTap=null;suppressClickUntil=Date.now()+350;const feature=hitPoint(event.pixel);if(feature&&(!numberingAppend||feature.get('number')===null)&&!numbering.includes(feature.get('id'))){numbering.push(feature.get('id'));numberingUI();renderPoints();}});
 
 function renderList() {
   $('points-summary').textContent=`確認済 ${state.points.filter(p=>p.confirmed).length} / ${state.points.length}`;
@@ -150,12 +152,14 @@ function renderList() {
   $('numbering-start').disabled=!state.points.length;
   $('numbering-add').disabled=!state.points.some(point=>point.number===null);
 }
+function numberingUI() {$('numbering-next').textContent=numberingBase+numbering.length+1;$('numbering-undo').disabled=!numbering.length;}
+$('numbering-undo').addEventListener('click',()=>{if(numbering===null||!numbering.length)return;numbering.pop();numberingUI();renderPoints();});
 function endNumbering(save) {
   if(numbering===null)return;
   if(save){const assigned=new Map(numbering.map((id,index)=>[id,numberingBase+index+1]));for(const point of state.points)point.number=assigned.get(point.id)??(numberingAppend?point.number:null);persist();}
-  numbering=null;$('numbering-controls').hidden=true;document.body.classList.remove('numbering');$('points-open').disabled=false;$('settings-open').disabled=false;$('measure-open').disabled=false;renderPoints();
+  numbering=null;numberingTap=null;$('numbering-controls').hidden=true;document.body.classList.remove('numbering');$('points-open').disabled=false;$('settings-open').disabled=false;$('measure-open').disabled=false;renderPoints();
 }
-function startNumbering(append=false){$('points-dialog').close();cancelHold();clearTimeout(toastTimer);$('toast').hidden=true;suppressClickUntil=0;numberingAppend=append;numberingBase=append?Math.max(0,...state.points.map(point=>point.number??0)):0;numbering=[];$('numbering-status').textContent=`次は ${numberingBase+1}：${append?'番号未設定の':''}地点をタップ`;$('numbering-controls').hidden=false;document.body.classList.add('numbering');$('points-open').disabled=true;$('settings-open').disabled=true;$('measure-open').disabled=true;renderPoints();}
+function startNumbering(append=false){$('points-dialog').close();cancelHold();clearTimeout(toastTimer);$('toast').hidden=true;suppressClickUntil=0;numberingAppend=append;numberingBase=append?Math.max(0,...state.points.map(point=>point.number??0)):0;numbering=[];numberingTap=null;numberingUI();$('numbering-controls').hidden=false;document.body.classList.add('numbering');$('points-open').disabled=true;$('settings-open').disabled=true;$('measure-open').disabled=true;renderPoints();}
 $('numbering-start').addEventListener('click',()=>{$('renumber-dialog').showModal();$('renumber-cancel').focus();});
 $('renumber-confirm').addEventListener('click',()=>{if(!$('renumber-dialog').open)return;$('renumber-dialog').close();startNumbering();});
 $('numbering-add').addEventListener('click',()=>startNumbering(true));

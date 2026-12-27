@@ -14,9 +14,9 @@
   <link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png?v=9">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=13">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=12"></script>
+  <script type="module" src="app.mjs?v=13"></script>
 </head>
 <body>
   <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
@@ -30,7 +30,7 @@
       </div>
       <button id="north" class="map-button" aria-label="北向きに戻す"><span id="north-arrow" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 0 18 20H6Z" fill="currentColor"/><path d="m6 20 6 20 6-20Z" fill="currentColor" opacity=".4"/></svg></span></button>
       <div class="map-status" aria-live="polite"><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>
-      <div id="numbering-controls" hidden><span id="numbering-status" role="status"></span><button id="numbering-cancel" type="button">キャンセル</button><button id="numbering-done" class="primary" type="button">完了</button></div>
+      <div id="numbering-controls" hidden><span id="numbering-status" role="status">次の番号<strong id="numbering-next">1</strong></span><button id="numbering-undo" type="button" disabled>1つ戻す</button><button id="numbering-cancel" type="button">キャンセル</button><button id="numbering-done" class="primary" type="button">完了</button></div>
       <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot blue"></span>未確認 <span class="dot purple"></span>確認済</div><div class="map-tools"><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/></svg></button></div></div>
       <a class="attribution" href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">出典：国土地理院</a>
     </section>

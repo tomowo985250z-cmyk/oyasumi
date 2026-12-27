@@ -40,7 +40,8 @@ main,main>section { position:relative; min-height:0; height:100%; }
 #photo-sources { overflow-wrap:anywhere; font-size:12px; }
 a { color:inherit; }
 #numbering-controls { position:absolute; z-index:4; bottom:calc(96px + env(safe-area-inset-bottom,0px)); left:calc(8px + env(safe-area-inset-left,0px)); right:calc(8px + env(safe-area-inset-right,0px)); display:flex; align-items:center; gap:8px; padding:8px; border-radius:12px; background:var(--panel); box-shadow:var(--shadow); }
-#numbering-status { flex:1; font-size:13px; line-height:1.4; }
+#numbering-status { flex:1; min-width:0; font-size:13px; line-height:1.4; }
+#numbering-next { display:block; font-size:32px; line-height:1.1; }
 #numbering-controls button { padding:8px; font-size:14px; }
 body.numbering #toast { bottom:calc(224px + env(safe-area-inset-bottom,0px)); }
 .coming { display:flex; flex-direction:column; height:100%; align-items:center; justify-content:center; color:var(--muted); }
