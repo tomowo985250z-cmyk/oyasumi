@@ -1,4 +1,4 @@
-import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs?v=4';
+import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs?v=5';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 let numbering=null;
@@ -12,17 +12,18 @@ const media=matchMedia('(prefers-color-scheme:dark)');
 function theme() { const dark=state.prefs.theme==='dark'||state.prefs.theme==='auto'&&media.matches; document.documentElement.dataset.theme=dark?'dark':'light'; document.querySelector('meta[name=theme-color]').content=dark?'#101c17':'#174c3b'; }
 media.addEventListener('change',theme); theme();
 
-const sources={std:new ol.source.XYZ({url:'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',crossOrigin:'anonymous',minZoom:2,maxZoom:18}),photo:new ol.source.XYZ({url:'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',crossOrigin:'anonymous',minZoom:2,maxZoom:18})};
-const baseLayer=new ol.layer.Tile({source:sources[state.view.base]}), pointsSource=new ol.source.Vector({wrapX:false}), gpsSource=new ol.source.Vector({wrapX:false});
+const photoSource=new ol.source.XYZ({url:'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',crossOrigin:'anonymous',minZoom:2,maxZoom:18});
+const baseLayer=new ol.layer.Tile({source:photoSource}), pointsSource=new ol.source.Vector({wrapX:false}), gpsSource=new ol.source.Vector({wrapX:false});
 const pointStyles=new Map();
 const pointLayer=new ol.layer.Vector({source:pointsSource,style:feature=>{
   const key=feature.get('number')+':'+feature.get('confirmed');
   if(!pointStyles.has(key)) pointStyles.set(key,new ol.style.Style({image:new ol.style.Circle({radius:8.5,fill:new ol.style.Fill({color:feature.get('confirmed')?'#22884b':'#e9bf40'}),stroke:new ol.style.Stroke({color:'#fff',width:1})}),text:new ol.style.Text({text:feature.get('number')===null?'':String(feature.get('number')),font:'bold 13px Arial',fill:new ol.style.Fill({color:feature.get('confirmed')?'#fff':'#182c20'})}),zIndex:10}));
   return pointStyles.get(key);
 }});
+const labelLayer=new ol.layer.Vector({source:pointsSource,declutter:true,style:feature=>feature.get('name')?new ol.style.Style({text:new ol.style.Text({text:feature.get('name'),font:'bold 13px Arial',textAlign:'left',offsetX:15,rotateWithView:false,fill:new ol.style.Fill({color:'#fff'}),stroke:new ol.style.Stroke({color:'#000',width:3})}),zIndex:11}):null});
 const gpsLayer=new ol.layer.Vector({source:gpsSource,style:feature=>feature.get('dot')?new ol.style.Style({image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:'#1769cf'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),zIndex:20}):new ol.style.Style({stroke:new ol.style.Stroke({color:feature.get('poor')?'#bb8510':'#2478d0',width:2}),fill:new ol.style.Fill({color:feature.get('poor')?'rgba(232,185,72,.18)':'rgba(36,120,208,.14)'}),zIndex:1})});
 const view=new ol.View({center:ol.proj.fromLonLat(state.view.center),zoom:state.view.zoom,rotation:state.view.rotation,minZoom:0,maxZoom:21,multiWorld:false,constrainOnlyCenter:true,extent:ol.proj.get('EPSG:3857').getExtent()});
-const map=new ol.Map({target:'map',layers:[baseLayer,gpsLayer,pointLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
+const map=new ol.Map({target:'map',layers:[baseLayer,gpsLayer,pointLayer,labelLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
 map.addInteraction(new ol.interaction.KeyboardPan());
 const noMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?0:200;
 function captureView() {
@@ -38,14 +39,12 @@ map.on('moveend',()=>{saveTimer=setTimeout(persist,200);});
 view.on('change:rotation',()=>{$('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;});
 $('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;
 $('north').addEventListener('click',()=>view.animate({rotation:0,duration:noMotion()}));
-function baseUI() { for(const b of document.querySelectorAll('[data-base]'))b.setAttribute('aria-pressed',String(b.dataset.base===state.view.base)); $('photo-credit').hidden=state.view.base!=='photo'; $('photo-sources').hidden=state.view.base!=='photo'; }
-for(const b of document.querySelectorAll('[data-base]'))b.addEventListener('click',()=>{state.view.base=b.dataset.base; baseLayer.setSource(sources[state.view.base]); $('tile-warning').hidden=true; baseUI(); persist();});
-for(const source of Object.values(sources))source.on('tileloaderror',()=>{$('tile-warning').hidden=false;});
+photoSource.on('tileloaderror',()=>{$('tile-warning').hidden=false;});
 function network() {$('network-status').hidden=navigator.onLine;}
-addEventListener('online',network); addEventListener('offline',network); network(); baseUI();
+addEventListener('online',network); addEventListener('offline',network); network();
 function renderPoints() {
   pointStyles.clear(); pointsSource.clear();
-  pointsSource.addFeatures(state.points.map(p=>new ol.Feature({geometry:new ol.geom.Point(ol.proj.fromLonLat([p.lon,p.lat])),id:p.id,number:displayNumber(p),confirmed:p.confirmed})));
+  pointsSource.addFeatures(state.points.map(p=>new ol.Feature({geometry:new ol.geom.Point(ol.proj.fromLonLat([p.lon,p.lat])),id:p.id,number:displayNumber(p),confirmed:p.confirmed,name:p.name})));
   $('point-count').textContent=state.points.length;
   if($('points-dialog').open)renderList();
   checkApproach();
@@ -68,18 +67,37 @@ $('point-form').addEventListener('submit',event=>{
 $('point-delete').addEventListener('click',()=>{if(editingId===null||!confirm(`${pointLabel(state.points.find(p=>p.id===editingId))} を削除しますか？`))return;state.points=compactNumbers(state.points.filter(p=>p.id!==editingId));entered.delete(editingId);persist();renderPoints();$('point-dialog').close();toast('地点を削除しました');});
 for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>button.closest('dialog').close());
 $('point-dialog').addEventListener('close',()=>{draft=null;editingId=null;});
-let holdTimer, holdPoint=null, suppressClickUntil=0;
+let holdTimer, holdPoint=null, markerDrag=null, suppressClickUntil=0;
 const pointers=new Set(), viewport=map.getViewport();
 function cancelHold() {clearTimeout(holdTimer);holdPoint=null;}
+function finishMarkerDrag(save) {
+  if(!markerDrag)return;
+  const drag=markerDrag;markerDrag=null;
+  const lonLat=ol.proj.toLonLat(drag.feature.getGeometry().getCoordinates()),point=state.points.find(p=>p.id===drag.feature.get('id'));
+  if(save&&drag.moved&&point&&coordinate(...lonLat)){point.lon=lonLat[0];point.lat=lonLat[1];entered.delete(point.id);persist();checkApproach();}
+  else drag.feature.getGeometry().setCoordinates(drag.origin);
+  for(const interaction of drag.interactions)interaction.setActive(true);
+  viewport.style.cursor='';suppressClickUntil=Date.now()+700;
+}
 viewport.addEventListener('pointerdown',event=>{
   pointers.add(event.pointerId); cancelHold();
+  if(pointers.size>1)finishMarkerDrag(false);
   if(numbering!==null||pointers.size!==1||!event.isPrimary||event.button!==0)return;
-  const pixel=map.getEventPixel(event), lonLat=ol.proj.toLonLat(map.getCoordinateFromPixel(pixel));
+  const pixel=map.getEventPixel(event), anchor=map.getCoordinateFromPixel(pixel),lonLat=ol.proj.toLonLat(anchor),feature=hitPoint(pixel);
   holdPoint={id:event.pointerId,x:event.clientX,y:event.clientY};
-  holdTimer=setTimeout(()=>{if(!holdPoint||pointers.size!==1)return;cancelHold();suppressClickUntil=Date.now()+700;if(!coordinate(...lonLat))return;openPoint({id:state.nextId,lon:lonLat[0],lat:lonLat[1],name:'',radius:30,confirmed:false},true);},600);
+  holdTimer=setTimeout(()=>{
+    if(!holdPoint||pointers.size!==1)return;
+    const id=holdPoint.id;cancelHold();suppressClickUntil=Date.now()+700;
+    if(feature){const origin=feature.getGeometry().getCoordinates().slice(),interactions=map.getInteractions().getArray().filter(i=>i.getActive());markerDrag={id,feature,origin,offset:origin.map((v,i)=>v-anchor[i]),interactions};for(const interaction of interactions)interaction.setActive(false);viewport.style.cursor='grabbing';}
+    else if(coordinate(...lonLat))openPoint({id:state.nextId,lon:lonLat[0],lat:lonLat[1],name:'',radius:30,confirmed:false},true);
+  },feature?500:600);
 },true);
-viewport.addEventListener('pointermove',event=>{if(holdPoint&&(Math.hypot(event.clientX-holdPoint.x,event.clientY-holdPoint.y)>10))cancelHold();},true);
-for(const type of ['pointerup','pointercancel'])addEventListener(type,event=>{pointers.delete(event.pointerId);cancelHold();},true);
+viewport.addEventListener('pointermove',event=>{
+  if(markerDrag&&event.pointerId===markerDrag.id){const next=map.getCoordinateFromPixel(map.getEventPixel(event)).map((v,i)=>v+markerDrag.offset[i]);if(coordinate(...ol.proj.toLonLat(next))){markerDrag.feature.getGeometry().setCoordinates(next);markerDrag.moved=true;}event.preventDefault();event.stopImmediatePropagation();return;}
+  if(holdPoint&&Math.hypot(event.clientX-holdPoint.x,event.clientY-holdPoint.y)>10)cancelHold();
+},true);
+for(const type of ['pointerup','pointercancel'])addEventListener(type,event=>{pointers.delete(event.pointerId);cancelHold();if(markerDrag?.id===event.pointerId)finishMarkerDrag(type==='pointerup');},true);
+addEventListener('blur',()=>{cancelHold();pointers.clear();finishMarkerDrag(false);});
 viewport.addEventListener('contextmenu',event=>event.preventDefault()); map.on('movestart',cancelHold);
 const hitPoint=pixel=>map.forEachFeatureAtPixel(pixel,f=>f,{layerFilter:l=>l===pointLayer,hitTolerance:17});
 map.on('singleclick',event=>{if(numbering!==null||Date.now()<suppressClickUntil)return;const feature=hitPoint(event.pixel);if(feature){const point=state.points.find(p=>p.id===feature.get('id'));if(point)openPoint(point);}});
@@ -189,7 +207,7 @@ async function requestWake() {
   catch {$('wake-status').textContent='スリープ防止：許可されていないか利用できません';}finally{wakePending=false;}
 }
 document.addEventListener('pointerdown',requestWake,{passive:true});
-document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();if(document.visibilityState==='visible'){requestWake();gpsUI();checkApproach();}else{wake?.release();checkApproach();}});
+document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();finishMarkerDrag(false);if(document.visibilityState==='visible'){requestWake();gpsUI();checkApproach();}else{wake?.release();checkApproach();}});
 addEventListener('pagehide',()=>{persist();cancelHold();wake?.release();});
 for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>{
   button.closest('dialog')?.close();
@@ -216,7 +234,7 @@ $('restore-file').addEventListener('change',async()=>{
     const restored=normalize(JSON.parse(await file.text()));
     if(!confirm(`現在の内容をバックアップの${restored.points.length}地点と地図設定で置き換えますか？`))return;
     clearTimeout(saveTimer);localStorage.setItem(KEY,JSON.stringify(restored));state=restored;damaged=null;storageBlocked=false;entered.clear();$('storage-warning').hidden=true;
-    view.cancelAnimations();view.setCenter(ol.proj.fromLonLat(state.view.center));view.setZoom(state.view.zoom);view.setRotation(state.view.rotation);baseLayer.setSource(sources[state.view.base]);$('tile-warning').hidden=true;baseUI();theme();renderPoints();drawFix();gpsUI();
+    view.cancelAnimations();view.setCenter(ol.proj.fromLonLat(state.view.center));view.setZoom(state.view.zoom);view.setRotation(state.view.rotation);$('tile-warning').hidden=true;theme();renderPoints();drawFix();gpsUI();
     if(!state.prefs.wake)wake?.release();else requestWake();$('settings-dialog').close();toast('バックアップを復元しました');
   }catch(error){$('settings-error').textContent=error instanceof SyntaxError?'JSON形式のバックアップを選択してください。':error.message;}
   finally{$('restore-file').value='';}

@@ -14,24 +14,21 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=4"></script>
+  <script type="module" src="app.mjs?v=5"></script>
 </head>
 <body>
-  <button id="settings-open" class="icon-button" aria-label="設定">⚙</button>
+  <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m9 3 .7-2h4.6l.7 2 2 .8 2-.6 2.3 4-1.4 1.5.3 2.3 1.5 1.5-2.3 4-2-.5-2 .8-.7 2H9.7l-.7-2-2-.8-2 .5-2.3-4 1.5-1.5.3-2.3L3.1 7.2l2.3-4 2 .6Z" transform="translate(0 1) scale(.95)"/><circle cx="12" cy="12" r="3.4"/></svg></button>
   <main>
     <section id="gps-panel" aria-label="GPS地図">
       <div id="map" tabindex="0" aria-label="地図。1本指で移動、2本指で拡大縮小・回転、長押しで地点登録"></div>
-      <div class="map-top">
-        <div class="layers" role="group" aria-label="地図の種類"><button data-base="photo" aria-pressed="false">航空写真</button><button data-base="std" aria-pressed="true">通常地図</button></div>
-      </div>
       <button id="north" class="map-button" aria-label="北向きに戻す"><span id="north-arrow" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 0 18 20H6Z" fill="currentColor"/><path d="m6 20 6 20 6-20Z" fill="currentColor" opacity=".4"/></svg></span></button>
       <div class="map-status" aria-live="polite"><span id="network-status" hidden>オフライン：保存済み画像のみ</span><span id="gps-warning" class="warning" hidden></span><button id="gps-retry" hidden>再取得</button><span id="tile-warning" class="warning" hidden>地図画像を取得できない範囲があります</span></div>
       <div id="approach" role="status" hidden></div>
       <div id="numbering-controls" hidden><span id="numbering-status" role="status"></span><button id="numbering-cancel" type="button">キャンセル</button><button id="numbering-done" class="primary" type="button">完了</button></div>
       <div class="map-bottom"><button id="points-open">地点 <strong id="point-count">0</strong></button><div class="marker-legend"><span class="dot yellow"></span>未確認 <span class="dot green"></span>確認済</div><div class="map-tools"><button id="locate" class="map-button" aria-label="GPS開始・現在地へ移動">◎</button></div></div>
-      <details class="attribution"><summary>出典：国土地理院<span id="photo-credit" hidden>（航空写真）</span> ⓘ</summary><div><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">地理院タイル・出典一覧</a><div id="photo-sources" hidden><p>一部：GRUS画像（© Axelspace）</p><p>ズーム9～13：データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）</p><p>ズーム2～8：Images on 世界衛星モザイク画像 obtained from https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota. Source of image data product.</p></div></div></details>
+      <a class="attribution" href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">出典：国土地理院</a>
     </section>
     <section id="measure-panel" hidden><div class="coming"><span aria-hidden="true">⌁</span><h2>計測</h2><p>この画面は後日実装予定です。</p><button data-tab="gps">GPS地図に戻る</button></div></section>
   </main>
@@ -56,6 +53,7 @@
     <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">登録</button></div>
   </form></dialog>
   <dialog id="settings-dialog" aria-labelledby="settings-title"><h2 id="settings-title">設定</h2>
+    <details><summary>航空写真の出典</summary><div id="photo-sources"><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer nofollow">地理院タイル・出典一覧</a><p>一部：GRUS画像（© Axelspace）</p><p>ズーム9～13：データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）</p><p>ズーム2～8：Images on 世界衛星モザイク画像 obtained from https://lpdaac.usgs.gov/data_access maintained by the NASA Land Processes Distributed Active Archive Center (LP DAAC), USGS/Earth Resources Observation and Science (EROS) Center, Sioux Falls, South Dakota. Source of image data product.</p></div></details>
     <button data-tab="measure">計測画面へ</button>
     <p class="muted"><span id="saved-status" aria-live="polite"></span> · <span id="gps-status">測位中…</span></p>
     <label>外観<select id="theme"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
