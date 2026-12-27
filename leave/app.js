@@ -195,7 +195,8 @@
     const days = Math.floor(minutes / DAY), rest = minutes % DAY;
     return (days ? `${days}日` : '') + (rest ? `${rest / 60}時間` : '') || '0日';
   }
-  const calendar = el('calendar-dialog');
+  const calendar = el('calendar-dialog'), calendarViewport = el('calendar-slider'), track = el('calendar-track');
+  let gesture, motion, suppressClick = false;
   let calendarTarget = '', calendarDate = '', calendarYear = 0, calendarMonth = 0, calendarSingleSelected = true;
   const fiscalYear = date => Number(date.slice(0, 4)) - (date.slice(5, 7) < '04' ? 1 : 0);
   const dateValid = date => /^\d{4}-\d{2}-\d{2}$/.test(date) && localDate(new Date(date + 'T12:00:00')) === date;
@@ -1011,10 +1012,11 @@
     calendarDate = target === 'browse' ? japanToday() : target === 'comp-dates' ? [...compDraft.selected.keys()].sort()[0] || japanToday() : target === 'record-dates' ? el('record-start').value : el(target).value;
     if (!dateValid(calendarDate)) calendarDate = japanToday();
     calendarYear = Number(calendarDate.slice(0, 4)); calendarMonth = Number(calendarDate.slice(5, 7));
-    renderCalendar(); calendar.showModal();
+    renderCalendar(); calendar.showModal(); fitCalendarBadges();
   }
   function renderCalendar() {
-    const currentDay = japanToday(), grid = el('calendar-grid'), usage = ledger.records.filter(record => record.kind === 'usage');
+    resetCalendarMotion();
+    const currentDay = japanToday(), usage = ledger.records.filter(record => record.kind === 'usage');
     const compRecords = readComp().records.filter(record => record.kind !== 'adjustment'), compSelected = compDraft && el('comp-dialog').open ? compDays() : [];
     el('calendar-title').textContent = ({ 'record-start': '開始日を選択', 'record-end': '終了日を選択', 'record-dates': '取得日を選択・解除', 'entry-date': '取得日を選択', 'adjust-date': '変更日を選択' })[calendarTarget] || '取得カレンダー';
     if (calendarTarget.startsWith('comp-')) el('calendar-title').textContent = calendarTarget === 'comp-dates' ? compDraft.kind === 'accrual' ? '勤務日を選択・解除' : '代休取得日を選択・解除' : '代休の日付を選択';
@@ -1024,7 +1026,7 @@
     el('calendar-month').value = String(calendarMonth);
     const dates = pendingRecord && el('record-dialog').open ? selectedDates() : [], allocation = pendingRecord ? recordAllocation() : [];
     const draft = new Map(dates.map((date, index) => [date, allocation[index]]));
-    const selected = new Set(calendarTarget === 'comp-dates' ? compDraft.selected.keys() : calendarTarget === 'record-dates' ? dates : calendarSingleSelected ? [calendarDate] : []);
+    const selected = new Set(calendarTarget === 'comp-dates' ? compDraft.selected.keys() : calendarTarget === 'record-dates' ? dates : calendarTarget === 'browse' || calendarSingleSelected ? [calendarDate] : []);
     const count = el('calendar-selection-count'); count.hidden = calendarTarget === 'browse'; count.textContent = `選択：${selected.size}日`;
     const groups = new Map();
     for (const record of usage) { const key = record.group || record.id; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(record.date); }
@@ -1032,43 +1034,53 @@
     const compGroups = new Map();
     for (const record of compRecords.filter(record => record.kind === 'usage')) { const group = record.group || record.id; if (!compGroups.has(group)) compGroups.set(group, []); compGroups.get(group).push(record.date); }
     const compRanges = [...compGroups.values()].filter(dates => dates.length > 1 && continuousDates(dates)).map(dates => dates.sort());
-    grid.replaceChildren();
-    const first = new Date(calendarYear, calendarMonth - 1, 1, 12);
-    for (let index = 0; index < first.getDay(); index++) grid.append(document.createElement('span'));
-    for (const date = new Date(first); date.getMonth() === calendarMonth - 1; date.setDate(date.getDate() + 1)) {
-      const key = localDate(date), records = usage.filter(record => record.date === key), day = draft.get(key);
-      const compensatory = compRecords.filter(record => record.date === key), compDay = compSelected.find(day => day.date === key);
-      const button = document.createElement('button'), number = document.createElement('span'), amount = document.createElement('small');
-      button.type = 'button'; button.className = 'calendar-day'; button.dataset.date = key;
-      button.dataset.holiday = String(date.getDay() === 0 || holidays(calendarYear).has(key));
-      button.dataset.saturday = String(date.getDay() === 6 && button.dataset.holiday !== 'true');
-      if (ranges.some(range => key >= range[0] && key <= range.at(-1))) button.classList.add(key <= currentDay ? 'range-past' : 'range-future');
-      if (compRanges.some(range => key >= range[0] && key <= range.at(-1))) button.classList.add('range-comp');
-      if (dates.length > 1 && key >= dates[0] && key <= dates.at(-1)) button.classList.add('range-selected');
-      if (records.length) button.dataset.status = key <= currentDay ? 'past' : 'future';
-      button.dataset.selected = String(selected.has(key)); button.setAttribute('aria-pressed', String(selected.has(key)));
-      if (key === currentDay) button.setAttribute('aria-current', 'date');
-      number.textContent = String(date.getDate());
-      if (selected.has(key)) { const check = document.createElement('b'); check.className = 'calendar-check'; check.textContent = '✓'; check.setAttribute('aria-hidden', 'true'); number.append(check); }
-      const badge = (text, className) => { const line = document.createElement('span'); line.className = className; line.textContent = text; amount.append(line); };
-      if (records.length) badge(`年休 ${shortAmount(records.reduce((sum, record) => sum + record.minutes, 0), records)} ${key <= currentDay ? '済' : '予定'}`, 'cal-annual');
-      for (const record of compensatory) badge(`${record.kind === 'accrual' ? '代休発生 +' : '代休 '}${compFormat(record.units)}${record.kind === 'usage' ? key <= currentDay ? ' 済' : ' 予定' : ''}`, record.kind === 'accrual' ? 'cal-accrual' : 'cal-comp');
-      if (day) badge(`年休 ${shortAmount(day.minutes, [day])} 選択`, 'cal-draft');
-      if (compDay) badge(`${compDraft.kind === 'accrual' ? '代休発生' : '代休'} ${compDay.units ? compFormat(compDay.units) : '配分なし'} 選択`, 'cal-draft');
-      button.setAttribute('aria-label', `${shortDate(key, true)} ${amount.textContent}${records.length ? key <= currentDay ? ' 取得済み' : ' 取得予定' : ''}${draft.has(key) ? ' 選択中' : ''}`);
-      button.append(number, amount); grid.append(button);
+    const pages = [];
+    for (const offset of [-1, 0, 1]) {
+      const first = calendarMonthAt(offset), year = first.getFullYear(), month = first.getMonth() + 1;
+      const grid = document.createElement('div'); grid.className = 'calendar-grid'; grid.inert = offset !== 0; grid.setAttribute('aria-hidden', String(offset !== 0));
+      if (!offset) { grid.id = 'calendar-grid'; grid.setAttribute('aria-label', '日付を選択'); }
+      pages.push(grid);
+      if (year < 1 || year > 9999) continue;
+      for (let index = 0; index < first.getDay(); index++) grid.append(document.createElement('span'));
+      for (const date = new Date(first); date.getMonth() === month - 1; date.setDate(date.getDate() + 1)) {
+        const key = localDate(date), records = usage.filter(record => record.date === key), day = draft.get(key);
+        const compensatory = compRecords.filter(record => record.date === key), compDay = compSelected.find(day => day.date === key);
+        const button = document.createElement('button'), number = document.createElement('span'), amount = document.createElement('small');
+        button.type = 'button'; button.className = 'calendar-day'; button.dataset.date = key;
+        button.dataset.holiday = String(date.getDay() === 0 || holidays(year).has(key));
+        button.dataset.saturday = String(date.getDay() === 6 && button.dataset.holiday !== 'true');
+        if (ranges.some(range => key >= range[0] && key <= range.at(-1))) button.classList.add(key <= currentDay ? 'range-past' : 'range-future');
+        if (compRanges.some(range => key >= range[0] && key <= range.at(-1))) button.classList.add('range-comp');
+        if (dates.length > 1 && key >= dates[0] && key <= dates.at(-1)) button.classList.add('range-selected');
+        if (records.length) button.dataset.status = key <= currentDay ? 'past' : 'future';
+        button.dataset.selected = String(calendarTarget !== 'browse' && selected.has(key)); button.setAttribute('aria-pressed', String(selected.has(key)));
+        if (key === currentDay) button.setAttribute('aria-current', 'date');
+        number.textContent = String(date.getDate());
+        if (calendarTarget !== 'browse' && selected.has(key)) { const check = document.createElement('b'); check.className = 'calendar-check'; check.textContent = '✓'; check.setAttribute('aria-hidden', 'true'); number.append(check); }
+        const badge = (text, className) => { const line = document.createElement('span'); line.className = className; line.textContent = text; amount.append(line); };
+        if (records.length) badge(`年休 ${shortAmount(records.reduce((sum, record) => sum + record.minutes, 0), records)} ${key <= currentDay ? '済' : '予定'}`, 'cal-annual');
+        for (const record of compensatory) badge(`${record.kind === 'accrual' ? '代休発生 +' : '代休 '}${compFormat(record.units)}${record.kind === 'usage' ? key <= currentDay ? ' 済' : ' 予定' : ''}`, record.kind === 'accrual' ? 'cal-accrual' : 'cal-comp');
+        if (day) badge(`年休 ${shortAmount(day.minutes, [day])} 選択`, 'cal-draft');
+        if (compDay) badge(`${compDraft.kind === 'accrual' ? '代休発生' : '代休'} ${compDay.units ? compFormat(compDay.units) : '配分なし'} 選択`, 'cal-draft');
+        button.setAttribute('aria-label', `${shortDate(key, true)} ${amount.textContent}${records.length ? key <= currentDay ? ' 取得済' : ' 取得予定' : ''}${draft.has(key) ? ' 選択中' : ''}`);
+        button.append(number, amount); grid.append(button);
+      }
     }
+    track.replaceChildren(...pages); paint(0);
+    const previous = calendarMonthAt(-1), next = calendarMonthAt(1);
+    el('calendar-prev').disabled = previous.getFullYear() < 1; el('calendar-next').disabled = next.getFullYear() > 9999;
     const details = el('calendar-details'), records = usage.filter(record => record.date === calendarDate), heading = document.createElement('h3');
     heading.textContent = shortDate(calendarDate, true); details.replaceChildren(heading);
     const addLine = text => { const p = document.createElement('p'); p.textContent = text; details.append(p); };
     if (records.length) {
-      addLine(`${calendarDate <= currentDay ? '取得済み' : '取得予定'}：${shortAmount(records.reduce((sum, record) => sum + record.minutes, 0))}（${records.length}件）`);
+      addLine(`${calendarDate <= currentDay ? '取得済' : '取得予定'}：${shortAmount(records.reduce((sum, record) => sum + record.minutes, 0))}（${records.length}件）`);
       for (const record of records) addLine(`${shortAmount(record.minutes, [record])} ／ ${format(record.minutes)}`);
     } else addLine('取得記録はありません。');
     if (draft.get(calendarDate)) addLine(`今回の選択：${shortAmount(draft.get(calendarDate).minutes, [draft.get(calendarDate)])}`);
-    for (const record of compRecords.filter(record => record.date === calendarDate)) addLine(`${record.kind === 'accrual' ? '代休発生 +' : `代休 ${record.date <= currentDay ? '取得済み' : '取得予定'} −`}${compFormat(record.units)}${record.units === 1 && record.kind === 'usage' ? record.slot === 'am' ? '（AM半休）' : '（PM半休）' : ''}｜${record.content || ''} ${record.reason || ''}｜${recordLabel(record)}`);
+    for (const record of compRecords.filter(record => record.date === calendarDate)) addLine(`${record.kind === 'accrual' ? '代休発生 +' : `代休 ${record.date <= currentDay ? '取得済' : '取得予定'} −`}${compFormat(record.units)}${record.units === 1 && record.kind === 'usage' ? record.slot === 'am' ? '（AM半休）' : '（PM半休）' : ''}｜${record.content || ''} ${record.reason || ''}｜${recordLabel(record)}`);
     const selectedComp = compSelected.find(day => day.date === calendarDate);
     if (selectedComp) addLine(`今回の選択：${compDraft.kind === 'accrual' ? '代休発生' : '代休取得'} ${selectedComp.units ? compFormat(selectedComp.units) : '配分なし'}`);
+    fitCalendarBadges();
     const apply = el('calendar-apply'); apply.hidden = calendarTarget === 'browse'; apply.disabled = false;
     el('calendar-error').textContent = '';
     if (calendarTarget === 'comp-dates' || calendarTarget === 'record-dates') { apply.textContent = '選択を確定'; return; }
@@ -1084,8 +1096,9 @@
   for (const id of ['record-start', 'record-end', 'entry-date', 'adjust-date']) el(id).addEventListener('click', () => openCalendar(id));
   el('select-calendar-dates').addEventListener('click', () => openCalendar('record-dates'));
   el('history-calendar').addEventListener('click', () => openCalendar('browse'));
-  el('calendar-grid').addEventListener('click', event => {
-    const button = event.target.closest('button[data-date]'); if (!button) return;
+  calendarViewport.addEventListener('click', event => {
+    if (motion || gesture?.dragged || suppressClick && event.detail > 0) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+    const button = event.target.closest('#calendar-grid button[data-date]'); if (!button) return;
     const date = button.dataset.date;
     calendarSingleSelected = calendarTarget !== 'browse' && (date !== calendarDate || !calendarSingleSelected); calendarDate = date;
     if (calendarTarget === 'comp-dates') {
@@ -1101,7 +1114,7 @@
       input.click();
     }
     renderCalendar();
-  });
+  }, true);
   el('calendar-apply').addEventListener('click', () => {
     if (el('calendar-apply').disabled) return;
     if (calendarTarget === 'comp-dates' || calendarTarget === 'record-dates') { calendar.close(); return; }
@@ -1110,11 +1123,96 @@
     }
   });
   function moveCalendar(offset) {
-    const date = new Date(calendarYear, calendarMonth - 1 + offset, 1, 12);
+    const date = calendarMonthAt(offset);
     if (date.getFullYear() < 1 || date.getFullYear() > 9999) return;
     calendarYear = date.getFullYear(); calendarMonth = date.getMonth() + 1; renderCalendar();
   }
-  el('calendar-prev').addEventListener('click', () => moveCalendar(-1)); el('calendar-next').addEventListener('click', () => moveCalendar(1));
+  function resetCalendarMotion() { clearTimeout(motion?.timer); clearTimeout(gesture?.cancelTimer); motion = gesture = null; }
+  function fitCalendarBadges() {
+    if (!calendar.open) return;
+    const details = el('calendar-details'), content = el('calendar-content').getBoundingClientRect(), grid = el('calendar-grid').getBoundingClientRect();
+    const space = content.bottom - 12 - (grid.top + grid.height * 5 / 6);
+    let detailScale = 1; details.style.setProperty('--detail-scale', detailScale);
+    while (details.getBoundingClientRect().height > space && detailScale > .1) { detailScale -= .05; details.style.setProperty('--detail-scale', detailScale); }
+    for (const amount of track.querySelectorAll('.calendar-day small')) {
+      if (!amount.children.length) continue;
+      amount.style.fontSize = '12px'; amount.style.lineHeight = '13px';
+      const space = amount.parentElement.getBoundingClientRect().bottom - amount.getBoundingClientRect().top - 2;
+      let scale = 1;
+      while ((amount.getBoundingClientRect().height > space || amount.scrollWidth > amount.clientWidth + 1) && scale > .1) {
+        scale -= .05; amount.style.fontSize = `${12 * scale}px`; amount.style.lineHeight = `${13 * scale}px`;
+      }
+    }
+  }
+  function calendarMonthAt(offset) { const date = new Date(0); date.setHours(12, 0, 0, 0); date.setFullYear(calendarYear, calendarMonth - 1 + offset, 1); return date; }
+  function validCalendarOffset(offset) { const year = calendarMonthAt(offset).getFullYear(); return year >= 1 && year <= 9999; }
+  function paint(distance, animate = false) {
+    el('calendar-content').toggleAttribute('data-swiping', distance !== 0 || animate);
+    track.style.transition = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'transform 200ms cubic-bezier(.2,.7,.2,1)' : 'none';
+    track.style.transform = `translate3d(calc(-100% + ${distance}px),0,0)`;
+  }
+  function finishCalendarMotion() {
+    if (!motion) return;
+    const offset = motion.offset; clearTimeout(motion.timer); motion = null;
+    if (offset) moveCalendar(offset); else paint(0);
+  }
+  function slide(offset, distance = 0) {
+    if (!validCalendarOffset(offset)) offset = 0;
+    paint(distance); void track.offsetWidth;
+    motion = { offset, timer:setTimeout(finishCalendarMotion, 240) };
+    paint(-offset * calendarViewport.clientWidth, true);
+  }
+  function navigateCalendar(offset) { finishCalendarMotion(); slide(offset); }
+  track.addEventListener('transitionend', event => { if (event.target === track && event.propertyName === 'transform') finishCalendarMotion(); });
+  calendarViewport.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    finishCalendarMotion(); suppressClick = false;
+    gesture = { id:event.pointerId, touch:event.pointerType === 'touch', x:event.clientX, y:event.clientY, width:calendarViewport.clientWidth, lastX:event.clientX, lastTime:performance.now(), velocity:0, distance:0, horizontal:false, dragged:false };
+  });
+  el('calendar-content').addEventListener('touchmove', event => event.preventDefault(), { passive:false });
+  calendarViewport.addEventListener('pointermove', event => {
+    if (!gesture || gesture.id !== event.pointerId) return;
+    event.preventDefault();
+    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+    const now = performance.now();
+    gesture.velocity = (event.clientX - gesture.lastX) / Math.max(1, now - gesture.lastTime);
+    gesture.lastX = event.clientX; gesture.lastTime = now;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 8) gesture.dragged = true;
+    if (!gesture.horizontal && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      gesture.horizontal = true; calendarViewport.setPointerCapture(event.pointerId);
+    }
+    if (!gesture.horizontal) return;
+    const distance = Math.max(-calendarViewport.clientWidth, Math.min(calendarViewport.clientWidth, dx));
+    gesture.distance = validCalendarOffset(dx < 0 ? 1 : -1) ? distance : distance * .25;
+    paint(gesture.distance);
+  });
+  function endGesture(event, cancel = false) {
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const previous = gesture; clearTimeout(previous.cancelTimer); gesture = null;
+    if (previous.dragged) suppressClick = true;
+    if (previous.horizontal) {
+      event.preventDefault(); suppressClick = true;
+      const velocity = performance.now() - previous.lastTime < 100 ? previous.velocity : 0;
+      const moved = !cancel && (Math.abs(previous.distance) > calendarViewport.clientWidth * .2 || Math.abs(previous.distance) > 24 && previous.distance * velocity > 0 && Math.abs(velocity) > .45);
+      slide(moved ? previous.distance < 0 ? 1 : -1 : 0, previous.distance);
+    }
+    if (calendarViewport.hasPointerCapture(event.pointerId)) calendarViewport.releasePointerCapture(event.pointerId);
+  }
+  calendarViewport.addEventListener('pointerup', event => { if (gesture?.touch) { clearTimeout(gesture.cancelTimer); gesture.cancelled = false; } else endGesture(event); });
+  calendarViewport.addEventListener('pointercancel', event => {
+    if (!gesture?.touch) { endGesture(event, true); return; }
+    gesture.cancelled = true;
+    gesture.cancelTimer = setTimeout(() => endGesture(event, true), 32);
+  });
+  // WebKit may cancel pointer capture at touch release; use the actual touch end/cancel.
+  for (const type of ['touchend', 'touchcancel']) calendarViewport.addEventListener(type, event => {
+    if (gesture?.touch && !event.touches.length) endGesture({ pointerId:gesture.id, preventDefault:() => event.preventDefault() }, type === 'touchcancel' || gesture.cancelled);
+  }, { passive:false });
+  // Ignore the child's bubbling capture loss when implicit touch capture moves here.
+  calendarViewport.addEventListener('lostpointercapture', event => { if (event.target === calendarViewport && !gesture?.touch) endGesture(event, true); });
+  calendar.addEventListener('close', resetCalendarMotion);
+  window.addEventListener('resize', () => { if (calendar.open && (!gesture || gesture.width !== calendarViewport.clientWidth)) renderCalendar(); });
+  el('calendar-prev').addEventListener('click', () => navigateCalendar(-1)); el('calendar-next').addEventListener('click', () => navigateCalendar(1));
   el('calendar-year').addEventListener('change', event => { calendarYear = Number(event.target.value); renderCalendar(); });
   el('calendar-month').addEventListener('change', event => { calendarMonth = Number(event.target.value); renderCalendar(); });
   function showHistory(show) {
