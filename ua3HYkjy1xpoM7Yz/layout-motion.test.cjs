@@ -12,6 +12,22 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
   const arrow=()=>page.evaluate(()=>{const t=motionTest,f=t.gpsSource.getFeatures().find(f=>f.get('motion'));if(!f)return null;t.map.renderSync();const coords=t.gpsLayer.getStyleFunction()(f,t.view.getResolution())[0].getGeometry().getCoordinates()[0],pixels=coords.map(c=>t.map.getPixelFromCoordinate(c));return{length:Math.hypot(pixels[1][0]-pixels[0][0],pixels[1][1]-pixels[0][1]),dx:pixels[1][0]-pixels[0][0],dy:pixels[1][1]-pixels[0][1],heading:f.get('heading')};});
   const gps=async(overrides={})=>page.evaluate(overrides=>window.gpsOK({coords:{longitude:139.8,latitude:36.5,accuracy:5,speed:2,heading:90,...overrides},timestamp:Date.now()}),overrides);
   await page.goto(process.env.GPS_TEST_URL||`http://127.0.0.1:${server.address().port}/${appDir}/`);await page.waitForFunction(()=>!!window.motionTest&&!!document.querySelector('#map canvas'));
+  if(process.env.GPS_COMPASS_BOUNDARY_ONLY){
+    await page.locator('#measure-open').tap();
+    const sample=async(degrees,delay=650)=>{await page.evaluate(degrees=>window.orientationInput({webkitCompassHeading:degrees-(screen.orientation?.angle??window.orientation??0),webkitCompassAccuracy:5,beta:0,gamma:0}),degrees);await page.waitForTimeout(delay);return page.evaluate(()=>({angle:-motionTest.view.getRotation()*180/Math.PI,text:document.querySelector('#compass-reading').textContent,labels:[...document.querySelectorAll('#compass-labels text')].map(e=>({value:Number(e.textContent),x:Number(e.getAttribute('x'))}))}));},delta=(a,b)=>((a-b+540)%360)-180;
+    for(const sequence of [[354,358,359,0,1,2,6],[6,2,1,0,359,358,354]]){
+      let previous=await sample(sequence[0],1100);
+      for(const heading of sequence.slice(1)){
+        const current=await sample(heading),turn=delta(current.angle,previous.angle),direction=delta(heading,previous.angle);
+        assert.ok(Math.abs(delta(current.angle,heading))<.55,`Heading ${heading}: actual ${current.angle}`);
+        assert.ok(turn*direction>=0&&Math.abs(turn)<10,'Shortest continuous rotation across north');
+        assert.equal(current.text,String((Math.round(current.angle)%360+360)%360).padStart(3,'0')+'°');
+        assert.ok(current.labels.every(e=>Math.abs(delta(e.value,current.angle)-(e.x-150)*.3)<.001),'Compass scale follows heading');
+        previous=current;
+      }
+    }
+    await page.locator('#measure-open').tap();await page.evaluate(()=>motionTest.view.setRotation(.02));assert.equal((await camera()).rotation,0,'Manual north snap retained');assert.deepEqual((await saved()).points,state.points);assert.deepEqual(errors,[]);console.log(`PASS compass north boundary ${width} ${theme}: both directions, heading/scale/map agreement, manual snap and stored points preserved`);await context.close();continue;
+  }
   if(process.env.GPS_CROSSHAIR_ONLY){
     const dial=page.locator('.level-dial'),line=page.locator('.level-crosshair');assert.ok(await line.isHidden());await page.locator('#measure-open').tap();assert.ok(await line.isVisible());await page.waitForTimeout(700);
     const original='linear-gradient(90deg,transparent calc(50% - .75px),#000000a6 50%,transparent calc(50% + .75px)),linear-gradient(transparent calc(50% - .75px),#000000a6 50%,transparent calc(50% + .75px))',baseline=await page.addStyleTag({content:'.level-dial{isolation:auto;background:'+original+'}.level-crosshair{display:none}'}),bounds=await dial.boundingBox(),clip={x:bounds.x+3,y:bounds.y+3,width:bounds.width-6,height:bounds.height-6},inside=await page.screenshot({clip}),oldBackground=await dial.evaluate(e=>getComputedStyle(e).backgroundImage);await baseline.evaluate(e=>e.remove());assert.equal(await line.evaluate(e=>getComputedStyle(e).backgroundImage),oldBackground);const current=await page.screenshot({clip});if(!current.equals(inside)){fs.writeFileSync(path.join(__dirname,'.verify-crosshair-before.png'),inside);fs.writeFileSync(path.join(__dirname,'.verify-crosshair-after.png'),current);}assert.ok(current.equals(inside),'Extension preserves the updated crosshair inside the dial');

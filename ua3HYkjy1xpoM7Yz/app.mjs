@@ -332,6 +332,8 @@ document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();
 addEventListener('pagehide',()=>{persist();cancelHold();stopGPS();wake?.release();});
 addEventListener('pageshow',startGPS);
 let measuring=false,measurementGeneration=0,measurementRotations=[],sensorHeading=null,sensorTime=0,sensorFrame=0,sensorPrevious=0,levelTilt=null;
+const manualRotationConstraint=view.getConstraints().rotation;
+view.getConstraints().rotation=(angle,moving)=>manualRotationConstraint(angle,moving||measuring&&sensorHeading!==null);
 function compassUI(heading=null) {
   $('compass-reading').classList.toggle('unavailable',heading===null);
   if(heading===null){$('compass-reading').textContent='方位未取得';$('compass-secondary').textContent='— mil';$('compass-labels').replaceChildren();return;}
@@ -355,7 +357,7 @@ function rotateWithCompass(now) {
   sensorFrame=0;
   if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-sensorTime>1500||adjustment||numbering!==null||usage!==null||labelEditing||draft||$('settings-dialog').open||pointsDialog.open)return;
   const turn=Math.atan2(Math.sin(sensorHeading+view.getRotation()),Math.cos(sensorHeading+view.getRotation())),weight=1-Math.exp(-Math.min(64,now-sensorPrevious||16)/250);sensorPrevious=now;
-  if(Math.abs(turn)>Math.PI/120){view.setRotation(rotation(view.getRotation()-turn*weight));sensorFrame=requestAnimationFrame(rotateWithCompass);}
+  if(Math.abs(turn)>Math.PI/3600){view.setRotation(rotation(view.getRotation()-turn*weight));sensorFrame=requestAnimationFrame(rotateWithCompass);}
   compassUI(-view.getRotation());
 }
 function orientationChanged(event) {
