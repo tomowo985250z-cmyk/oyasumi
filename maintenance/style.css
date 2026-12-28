@@ -76,7 +76,7 @@ input { display:block; min-width:0; width:100%; height:72px; padding:6px; border
 .date-parts .date-part { min-width:0; text-align:center; }
 .date-parts input { height:clamp(84px,14vh,120px); font-size:40px; }
 .date-parts span { display:block; margin-bottom:6px; font-size:19px; color:var(--muted); }
-#date-clear { width:100%; min-height:64px; color:var(--accent); }
+:is(#date-clear,#date-clear-all) { width:100%; min-height:64px; color:var(--accent); }
 [hidden] { display:none!important; }
 main.compact { gap:6px; }
 .compact .result { flex-basis:80px; padding:4px 10px; }
@@ -95,7 +95,7 @@ main.compact { gap:6px; }
 .compact input { height:48px; font-size:32px; }
 .compact .date-parts input { height:clamp(54px,14vh,72px); }
 .compact .date-parts span { margin-bottom:2px; font-size:16px; }
-.compact #date-clear { min-height:50px; }
+.compact :is(#date-clear,#date-clear-all) { min-height:50px; }
 main.tiny { gap:4px; padding-top:4px; padding-bottom:4px; }
 .tiny .result { flex-basis:68px; }
 .tiny #result { font-size:36px; }
@@ -109,7 +109,7 @@ main.tiny { gap:4px; padding-top:4px; padding-bottom:4px; }
 .tiny #start-meta { min-height:18px; margin-top:2px; font-size:14px; }
 .tiny input { height:44px; font-size:26px; }
 .tiny .date-parts span { font-size:14px; }
-.tiny #date-clear { min-height:44px; }
+.tiny :is(#date-clear,#date-clear-all) { min-height:44px; }
 .result:has(#error:not(:empty)) #result { font-size:30px; }
 .compact[data-mode="time"] .result:has(#error:not(:empty)) #result { font-size:24px; }
 [data-mode="date"] .result { flex-basis:clamp(112px,23vh,170px); gap:8px; padding:6px 12px; text-align:center; }
@@ -117,7 +117,7 @@ main.tiny { gap:4px; padding-top:4px; padding-bottom:4px; }
 [data-mode="date"] #result { font-size:clamp(38px,11vw,60px); line-height:1.1; }
 [data-mode="date"] #result-meta { width:100%; min-height:0; font-size:22px; line-height:1.2; white-space:nowrap; }
 #date-panel { display:grid; grid-template-rows:minmax(98px,1.2fr) minmax(70px,1fr) minmax(44px,.6fr) 28px; gap:8px; }
-#date-panel #date-clear { grid-row:3 / 5; }
+#date-panel .date-clear-actions { grid-row:3 / 5; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; min-height:0; }
 #date-panel .start-panel { min-height:0; display:grid; grid-template-rows:auto minmax(44px,1fr) auto; gap:6px; padding:8px; }
 #date-panel .start-panel > label { margin:0; font-size:22px; line-height:1.1; white-space:nowrap; text-align:center; }
 #date-panel .start-row { min-height:0; grid-template-columns:minmax(0,1fr) 52px 62px; }
@@ -129,7 +129,7 @@ main.tiny { gap:4px; padding-top:4px; padding-bottom:4px; }
 #date-panel .date-parts .date-part { display:flex; flex-direction:column; min-height:0; padding:6px; gap:4px; border:1px solid var(--line); border-radius:16px; background:var(--field); }
 #date-panel .date-parts span { margin:0; font-size:24px; line-height:1.1; white-space:nowrap; }
 #date-panel .date-parts input { flex:1; min-height:0; height:0; padding:0; border:0; background:transparent; font-size:60px; }
-#date-panel #date-clear { min-height:44px; font-size:26px; white-space:nowrap; }
+#date-panel :is(#date-clear,#date-clear-all) { min-height:44px; font-size:26px; white-space:nowrap; }
 .compact[data-mode="date"] .result { gap:4px; padding:4px 12px; }
 .compact[data-mode="date"] #expression { min-height:0; font-size:16px; }
 .compact[data-mode="date"] #result { font-size:38px; }
@@ -141,7 +141,7 @@ main.tiny { gap:4px; padding-top:4px; padding-bottom:4px; }
 .compact #date-panel .date-parts .date-part { padding:4px; gap:2px; }
 .compact #date-panel .date-parts span { font-size:16px; }
 .compact #date-panel .date-parts input { font-size:38px; }
-.compact #date-panel #date-clear { font-size:22px; }
+.compact #date-panel :is(#date-clear,#date-clear-all) { font-size:22px; }
 
 header { gap:4px; position:relative; z-index:1; }
 .segments { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }

@@ -140,6 +140,12 @@
     try { $('start-date').value = westernDate(parseDate($('start-date').value)); dateStartConfirmed = true; } catch {}
     document.dispatchEvent(new Event('maintenance-date-reset')); calculate();
   }
+  function clearDate(all = false) {
+    datePeriodStarted = false; dateWheelActive = false;
+    if (all) { dateStartConfirmed = false; $('start-date').value = ''; $('calendar-date').value = ''; }
+    for (const id of ['years', 'months', 'days']) $(id).value = '00';
+    document.activeElement?.blur(); document.dispatchEvent(new Event('maintenance-date-reset')); calculate();
+  }
   let fitFrame = 0;
   function fitDateText() {
     const measure = document.createElement('canvas').getContext('2d');
@@ -197,7 +203,8 @@
     else if (button.id === 'settings-open') { if (mode === 'converter' && converterReady) converterFrame.contentWindow.postMessage({ type:'maintenance-converter-settings' }, location.origin); else $('settings').showModal(); }
     else if (button.id === 'settings-close') $('settings').close();
     else if (button.id === 'today') { event.preventDefault(); $('calendar-date').blur(); $('start-date').value = today(); confirmDateStart(); }
-    else if (button.id === 'date-clear') { dateStartConfirmed = false; datePeriodStarted = false; dateWheelActive = false; $('start-date').value = ''; $('calendar-date').value = ''; for (const id of ['years', 'months', 'days']) $(id).value = '00'; document.activeElement?.blur(); document.dispatchEvent(new Event('maintenance-date-reset')); calculate(); }
+    else if (button.id === 'date-clear') clearDate();
+    else if (button.id === 'date-clear-all') clearDate(true);
   });
   document.addEventListener('keydown', event => {
     if (mode !== 'time' || $('settings').open || event.target.closest('#settings-open') || event.target instanceof HTMLSelectElement || event.ctrlKey || event.metaKey || event.altKey) return;

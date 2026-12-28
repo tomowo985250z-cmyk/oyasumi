@@ -1,5 +1,5 @@
-const CACHE = 'oyasumi-converter-v46';
-const ASSETS = ['./', './index.html', './style.css?v=fraction-slash-20261227', './app.mjs?v=fraction-waiting-20261227', './units.mjs', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './Inter-SemiBold.woff2'];
+const CACHE = 'oyasumi-converter-v47';
+const ASSETS = ['./', './index.html', './style.css?v=fraction-slash-20261227', './app.mjs?v=clear-hold-20261228', './units.mjs', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './Inter-SemiBold.woff2'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

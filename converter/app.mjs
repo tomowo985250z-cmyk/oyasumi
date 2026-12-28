@@ -333,6 +333,35 @@ function bindTap(container, selector, action) {
     action(button);
   });
 }
+const clearButton = document.querySelector('[data-key="AC"]');
+let clearHold = null;
+const cancelClearHold = () => { if (clearHold) clearTimeout(clearHold.timer); clearHold = null; };
+clearButton.addEventListener('pointerdown', event => {
+  if (clearButton.disabled || !event.isPrimary || event.button !== 0 || clearHold) return;
+  event.preventDefault(); event.stopPropagation();
+  const hold = clearHold = { id:event.pointerId, fired:false, cancelled:false };
+  clearButton.setPointerCapture(event.pointerId);
+  hold.timer = setTimeout(() => {
+    hold.fired = true; resetInputs(); category = categories[0]; source = ''; target = '';
+    fractionMode = false; pressureReference = 'unspecified'; rebuild();
+  }, 1000);
+});
+clearButton.addEventListener('pointermove', event => {
+  if (event.pointerId !== clearHold?.id) return;
+  const r = clearButton.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) { clearTimeout(clearHold.timer); clearHold.cancelled = true; }
+});
+clearButton.addEventListener('pointerup', event => {
+  if (event.pointerId !== clearHold?.id) return;
+  event.preventDefault(); event.stopPropagation();
+  const hold = clearHold; cancelClearHold();
+  if (!hold.fired && !hold.cancelled) key('AC');
+});
+for (const type of ['pointercancel', 'lostpointercapture']) clearButton.addEventListener(type, cancelClearHold);
+clearButton.addEventListener('click', event => { if (event.detail > 0 || event.pointerType) { event.preventDefault(); event.stopImmediatePropagation(); } });
+clearButton.addEventListener('contextmenu', event => event.preventDefault());
+window.addEventListener('blur', cancelClearHold);
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelClearHold(); });
 bindTap(document.querySelector('.keypad'), '[data-key]', button => key(button.dataset.key));
 let unlockFrame = 0, unlockStarted = null, unlockPointer = null, suppressConfirmClick = false;
 function cancelUnlock() {
