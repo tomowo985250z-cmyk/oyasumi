@@ -135,7 +135,8 @@
     return date;
   }
   function confirmDateStart() {
-    dateStartConfirmed = false; datePeriodStarted = false; dateWheelActive = false;
+    const retainPeriod = dateStartConfirmed && datePeriodStarted && !dateWheelActive && $('result').dataset.confirmed === 'true';
+    dateStartConfirmed = false; datePeriodStarted = retainPeriod; dateWheelActive = false;
     try { $('start-date').value = westernDate(parseDate($('start-date').value)); dateStartConfirmed = true; } catch {}
     document.dispatchEvent(new Event('maintenance-date-reset')); calculate();
   }
