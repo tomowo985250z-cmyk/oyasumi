@@ -71,7 +71,7 @@ function renderPoints() {
 let editingId=null, draft=null;
 function openPoint(point,isNew=false) {
   if(document.querySelector('dialog[open]'))return;
-  editingId=isNew?null:point.id; draft={...point}; $('point-title').textContent=isNew?'地点を登録':pointLabel(point);
+  editingId=isNew?null:point.id; draft={...point}; $('point-title').textContent=isNew?'地点を登録':'地点編集';$('point-editor-number').textContent=point.number??'番号未設定';
   $('point-name').value=point.name; $('point-coordinates').value=[point.lat,point.lon].map(value=>value.toLocaleString('en-US',{useGrouping:false,maximumSignificantDigits:21})).join(', ');
   $('point-delete').hidden=isNew; $('point-error').textContent=''; $('point-dialog').showModal();
 }

@@ -14,9 +14,9 @@
   <link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png?v=9">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=18"></script>
+  <script type="module" src="app.mjs?v=19"></script>
 </head>
 <body>
   <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
@@ -44,11 +44,11 @@
   <p id="storage-warning" role="alert" hidden></p>
 
   <dialog id="point-dialog" aria-labelledby="point-title"><form id="point-form">
-    <h2 id="point-title">地点</h2>
+    <div class="point-heading"><h2 id="point-title">地点編集</h2><strong id="point-editor-number"></strong></div>
     <label>ラベル<input id="point-name" maxlength="40" placeholder="任意のラベル" autocomplete="off"></label>
     <label>座標<textarea id="point-coordinates" rows="2" required placeholder="36.511341, 139.871692" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="point-error"></textarea></label>
     <p class="muted">実際の施設名・設備情報は登録しないでください。</p><p id="point-error" class="error" role="alert"></p>
-    <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">保存</button></div><button id="point-delete" type="button" class="danger">この地点を削除</button>
+    <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">保存</button></div><button id="point-delete" type="button" class="danger"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>地点を削除</button>
   </form></dialog>
   <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><div class="actions"><button id="usage-start" type="button">&#20351;&#29992;&#22320;&#28857;&#36984;&#25246;</button><button id="coordinates-open" type="button">座標から追加</button></div><div class="actions"><button id="numbering-add" type="button">&#30058;&#21495;&#36861;&#21152;</button><button id="numbering-start" type="button">番号割り振り</button></div><div id="points-list"></div><div class="actions"><button data-close>閉じる</button></div></dialog>
   <dialog id="renumber-dialog" aria-labelledby="renumber-question"><p id="renumber-question">既存の番号をすべて振り直しますか？</p><div class="actions"><button id="renumber-cancel" type="button" data-close autofocus>キャンセル</button><button id="renumber-confirm" type="button">振り直す</button></div></dialog>
