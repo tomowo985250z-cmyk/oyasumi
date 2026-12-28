@@ -1,4 +1,5 @@
 import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation,smoothMotion,compassReading} from './core.mjs?v=18';
+import {declinationAt,trueHeading} from './true-north.mjs?v=1';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 let numbering=null, numberingAppend=false, numberingBase=0, numberingTap=null, adjustment=null, usage=null;
@@ -300,7 +301,7 @@ function centerFix(zoom) {if(fix&&!adjustment&&!$('settings-dialog').open&&!poin
 function receivePosition(position) {
   const {longitude:lon,latitude:lat,accuracy}=position.coords;
   if(!coordinate(lon,lat)||!Number.isFinite(accuracy)||accuracy<0||accuracy>1e7||!Number.isFinite(position.timestamp)){motion=null;gpsError='有効な測位情報を取得できません';drawFix();gpsUI();checkApproach();return;}
-  fix={lon,lat,accuracy,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!labelEditing&&!draft&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();
+  fix={lon,lat,accuracy,altitude:position.coords.altitude,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!labelEditing&&!draft&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();if(measuring)refreshTrueHeading();
 }
 function stopGPS() {const id=watchId;watchId=null;gpsGeneration++;if(id!==null)navigator.geolocation.clearWatch(id);fix=null;motion=null;gpsSource.clear();entered.clear();gpsError='';updateMarkerDistances();gpsUI();checkApproach();}
 function startGPS() {
@@ -331,15 +332,27 @@ document.addEventListener('pointerdown',requestWake,{passive:true});
 document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();endAdjustment(false);if(document.visibilityState==='visible'){startGPS();requestWake();drawFix();gpsUI();checkApproach();}else{stopGPS();wake?.release();}});
 addEventListener('pagehide',()=>{persist();cancelHold();stopGPS();wake?.release();});
 addEventListener('pageshow',startGPS);
-let measuring=false,measurementGeneration=0,measurementRotations=[],sensorAllowed=false,sensorHeading=null,headingTime=0,sensorTime=0,sensorFrame=0,sensorPrevious=0,levelTilt=null;
+let measuring=false,measurementGeneration=0,measurementRotations=[],sensorAllowed=false,magneticHeading=null,sensorHeading=null,headingTime=0,sensorTime=0,sensorFrame=0,sensorPrevious=0,levelTilt=null,northKey='',northCorrection=null;
+function northDeclination(){
+  if(watchId===null||gpsError||!usableFix(fix,state.prefs.accuracyLimit))return null;
+  const key=`${fix.lat},${fix.lon},${fix.altitude??0},${new Date().toISOString().slice(0,10)}`;
+  if(key!==northKey){northKey=key;northCorrection=declinationAt(fix);}
+  return northCorrection;
+}
+function refreshTrueHeading(){
+  // Always correct the original magnetic reading exactly once, never the displayed angle.
+  sensorHeading=trueHeading(magneticHeading,northDeclination());
+  if(sensorHeading===null){cancelAnimationFrame(sensorFrame);sensorFrame=0;compassUI();}
+  else if(!sensorFrame&&headingTime&&performance.now()-headingTime<=1500){sensorPrevious=performance.now();sensorFrame=requestAnimationFrame(rotateWithCompass);}
+}
 const manualRotationConstraint=view.getConstraints().rotation;
 view.getConstraints().rotation=(angle,moving)=>manualRotationConstraint(angle,moving||measuring&&sensorHeading!==null);
 function compassUI(heading=null) {
   $('compass-reading').classList.toggle('unavailable',heading===null);
-  if(heading===null){$('compass-reading').textContent='方位未取得';$('compass-secondary').textContent='— mil';$('compass-labels').replaceChildren();return;}
+  if(heading===null){$('compass-reading').textContent=magneticHeading===null?'方位未取得':'補正待ち';$('compass-secondary').textContent='— mil';$('compass-labels').replaceChildren();return;}
   const degrees=((heading*180/Math.PI)%360+360)%360,rounded=Math.round(degrees)%360;
   $('compass-reading').textContent=`${String(rounded).padStart(3,'0')}°`;
-  $('compass-secondary').textContent=`${String(Math.round(degrees/360*6400)%6400).padStart(4,'0')} mil　${['N','NE','E','SE','S','SW','W','NW'][Math.round(degrees/45)%8]}`;
+  $('compass-secondary').textContent=`${String(Math.round(degrees/360*6400)%6400).padStart(4,'0')} mil　真北 ${['N','NE','E','SE','S','SW','W','NW'][Math.round(degrees/45)%8]}`;
   const base=Math.floor(degrees/15)*15;
   $('compass-labels').innerHTML=Array.from({length:7},(_,i)=>{const d=base+(i-3)*15,x=150+(d-degrees)*10/3;return `<path d="M${x} 3v20" stroke="#e4eee7"/><text x="${x}" y="40">${(d%360+360)%360}</text>`;}).join('');
 }
@@ -360,6 +373,8 @@ $('level-zero').addEventListener('click',()=>{if(levelTilt){state.levelZero={rol
 $('level-reset').addEventListener('click',()=>{state.levelZero={roll:0,pitch:0};persist();levelUI();});
 function rotateWithCompass(now) {
   sensorFrame=0;
+  sensorHeading=trueHeading(magneticHeading,northDeclination());
+  if(sensorHeading===null){compassUI();return;}
   if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-headingTime>1500||adjustment||numbering!==null||usage!==null||labelEditing||draft||$('settings-dialog').open||pointsDialog.open)return;
   const turn=Math.atan2(Math.sin(sensorHeading+view.getRotation()),Math.cos(sensorHeading+view.getRotation())),weight=1-Math.exp(-Math.min(64,now-sensorPrevious||16)/250);sensorPrevious=now;
   if(Math.abs(turn)>Math.PI/3600){view.setRotation(rotation(view.getRotation()-turn*weight));sensorFrame=requestAnimationFrame(rotateWithCompass);}
@@ -369,9 +384,7 @@ function orientationChanged(event) {
   if(!measuring||document.visibilityState!=='visible')return;
   const reading=compassReading(event,screen.orientation?.angle??window.orientation??0);sensorTime=performance.now();
   if(reading.heading!==null||Number.isFinite(event.webkitCompassHeading)||event.absolute===true&&Number.isFinite(event.alpha)){
-    sensorHeading=reading.heading;headingTime=sensorHeading===null?0:sensorTime;
-    if(sensorHeading===null){cancelAnimationFrame(sensorFrame);sensorFrame=0;compassUI();}
-    else if(!sensorFrame){sensorPrevious=sensorTime;sensorFrame=requestAnimationFrame(rotateWithCompass);}
+    magneticHeading=reading.heading;headingTime=magneticHeading===null?0:sensorTime;refreshTrueHeading();
   }
   if(reading.roll===null){levelTilt=null;levelUI();return;}
   levelTilt=levelTilt?{roll:levelTilt.roll+(reading.roll-levelTilt.roll)*.2,pitch:levelTilt.pitch+(reading.pitch-levelTilt.pitch)*.2}:reading;
@@ -386,13 +399,13 @@ function listenOrientation() {
 }
 function resumeOrientation() {
   if(!measuring||!sensorAllowed||document.visibilityState!=='visible')return;
-  sensorHeading=null;headingTime=0;compassUI();listenOrientation();
+  magneticHeading=null;sensorHeading=null;headingTime=0;compassUI();listenOrientation();
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumeOrientation();else stopOrientation();});
 addEventListener('pagehide',stopOrientation);addEventListener('pageshow',resumeOrientation);
 $('measure-open').addEventListener('click',async()=>{
   measuring=!measuring;const generation=++measurementGeneration;$('measure-overlay').hidden=!measuring;$('measure-open').setAttribute('aria-pressed',String(measuring));
-  sensorAllowed=false;sensorHeading=null;headingTime=0;sensorTime=0;levelTilt=null;stopOrientation();
+  sensorAllowed=false;magneticHeading=null;sensorHeading=null;headingTime=0;sensorTime=0;levelTilt=null;stopOrientation();
   if(!measuring){for(const interaction of measurementRotations)interaction.setActive(true);measurementRotations=[];return;}
   compassUI();levelUI();
   measurementRotations=map.getInteractions().getArray().filter(i=>i.getActive()&&(i instanceof ol.interaction.PinchRotate||i instanceof ol.interaction.DragRotate));for(const interaction of measurementRotations)interaction.setActive(false);
@@ -400,7 +413,7 @@ $('measure-open').addEventListener('click',async()=>{
   if(!measuring||generation!==measurementGeneration)return;
   sensorAllowed=true;listenOrientation();
 });
-setInterval(()=>{if(!measuring)return;const now=performance.now();if(headingTime&&now-headingTime>1500){sensorHeading=null;headingTime=0;cancelAnimationFrame(sensorFrame);sensorFrame=0;compassUI();}if(sensorTime&&now-sensorTime>1500){levelTilt=null;levelUI();}},500);
+setInterval(()=>{if(!measuring)return;const now=performance.now();if(headingTime&&now-headingTime>1500){magneticHeading=null;sensorHeading=null;headingTime=0;cancelAnimationFrame(sensorFrame);sensorFrame=0;compassUI();}else if(headingTime)refreshTrueHeading();if(sensorTime&&now-sensorTime>1500){levelTilt=null;levelUI();}},500);
 new ResizeObserver(()=>map.updateSize()).observe($('gps-panel'));
 new ResizeObserver(levelUI).observe(document.querySelector('.level-card'));
 
