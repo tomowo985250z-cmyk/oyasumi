@@ -1,5 +1,5 @@
-const CACHE = 'rjtu-weather-EniKrCAxy1b90Ctq-v1';
-const ASSETS = ['./','./index.html','./style.css?v=1','./app.mjs?v=1','./core.mjs','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
+const CACHE = 'rjtu-weather-EniKrCAxy1b90Ctq-v2';
+const ASSETS = ['./','./index.html','./style.css?v=2','./app.mjs?v=1','./core.mjs','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('rjtu-weather-EniKrCAxy1b90Ctq-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
