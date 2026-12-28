@@ -12,6 +12,22 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
   const arrow=()=>page.evaluate(()=>{const t=motionTest,f=t.gpsSource.getFeatures().find(f=>f.get('motion'));if(!f)return null;t.map.renderSync();const coords=t.gpsLayer.getStyleFunction()(f,t.view.getResolution())[0].getGeometry().getCoordinates()[0],pixels=coords.map(c=>t.map.getPixelFromCoordinate(c));return{length:Math.hypot(pixels[1][0]-pixels[0][0],pixels[1][1]-pixels[0][1]),dx:pixels[1][0]-pixels[0][0],dy:pixels[1][1]-pixels[0][1],heading:f.get('heading')};});
   const gps=async(overrides={})=>page.evaluate(overrides=>window.gpsOK({coords:{longitude:139.8,latitude:36.5,accuracy:5,speed:2,heading:90,...overrides},timestamp:Date.now()}),overrides);
   await page.goto(process.env.GPS_TEST_URL||`http://127.0.0.1:${server.address().port}/${appDir}/`);await page.waitForFunction(()=>!!window.motionTest&&!!document.querySelector('#map canvas'));
+  if(process.env.GPS_SETTINGS_ONLY){
+    await page.evaluate(()=>{window.settingsEvents={focus:[],themeClicks:0,escapedClicks:0};document.getElementById('settings-dialog').addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))settingsEvents.focus.push(e.target.id);});document.getElementById('theme').addEventListener('click',()=>settingsEvents.themeClicks++);document.addEventListener('click',e=>{if(e.target.closest('#settings-open'))settingsEvents.escapedClicks++;});});
+    const before=await saved(),position=await camera();
+    for(const standalone of [false,true]){
+      await page.evaluate(value=>Object.defineProperty(navigator,'standalone',{configurable:true,value}),standalone);
+      for(let i=0;i<3;i++){
+        await page.evaluate(()=>{settingsEvents.focus=[];settingsEvents.themeClicks=0;});await page.locator('#settings-open').tap();await page.waitForTimeout(120);
+        assert.deepEqual(await page.evaluate(()=>({active:document.activeElement.id,outline:getComputedStyle(document.activeElement).outlineStyle,...settingsEvents})),{active:'settings-title',outline:'none',focus:[],themeClicks:0,escapedClicks:0});
+        assert.equal(await page.locator('#theme').inputValue(),theme);assert.deepEqual((await saved()).prefs,before.prefs);assert.deepEqual((await saved()).points,before.points);assert.deepEqual(await camera(),position);
+        if(i===0){await page.locator('#theme').tap();assert.equal(await page.evaluate(()=>document.activeElement.id),'theme');assert.equal(await page.evaluate(()=>settingsEvents.themeClicks),1);await page.locator('#theme').selectOption(theme==='light'?'dark':'light');assert.equal((await saved()).prefs.theme,theme==='light'?'dark':'light');await page.locator('#theme').selectOption(theme);}
+        else {await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'theme');assert.ok(await page.locator('#theme').evaluate(e=>e.matches(':focus-visible')&&getComputedStyle(e).outlineWidth==='3px'));}
+        await page.locator('#settings-dialog [data-close]').tap();assert.ok(await page.locator('#settings-dialog').isHidden());
+      }
+    }
+    await page.locator('#settings-open').focus();await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'settings-title');await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'theme');await page.keyboard.press('Escape');assert.deepEqual((await saved()).prefs,before.prefs);assert.deepEqual((await saved()).points,before.points);assert.deepEqual(errors,[]);console.log(`PASS settings focus ${width} ${theme}: touch/keyboard open, no input autofocus or propagated click, explicit theme tap/change, keyboard focus ring, repeated Safari/standalone-style opening, data retained`);await context.close();continue;
+  }
   if(process.env.GPS_LEVEL_ONLY){
     await gps({speed:0});assert.equal((await camera()).zoom,18,'First GPS fix retains zoom 18');
     for(const mode of ['normal','measurement']){

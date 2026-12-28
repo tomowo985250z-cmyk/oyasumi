@@ -83,6 +83,7 @@ dialog::backdrop { background:#061b155c; }
 #settings-dialog { position:fixed; inset:calc(12px + env(safe-area-inset-top,0px)) 0 auto; height:min(560px,calc(100vh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))); height:min(560px,calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))); margin:0 auto; padding:14px; overflow:hidden; }
 #settings-dialog[open] { display:flex; flex-direction:column; gap:8px; }
 #settings-dialog h2 { margin:0; }
+#settings-title:focus { outline:none; }
 .settings-content { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; }
 #settings-dialog label:not(.check) { grid-template-columns:minmax(0,1fr) minmax(100px,45%); align-items:center; gap:8px; margin:6px 0; }
 #settings-dialog label.check { margin:4px 0; }

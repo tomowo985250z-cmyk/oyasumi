@@ -349,7 +349,7 @@ new ResizeObserver(()=>map.updateSize()).observe($('gps-panel'));
 
 function settingsUI() { $('theme').value=state.prefs.theme;$('accuracy-limit').value=state.prefs.accuracyLimit;$('wake-enabled').checked=state.prefs.wake;$('settings-error').textContent='';$('wake-status').textContent=wake?'スリープ防止：動作中':!state.prefs.wake?'スリープ防止：オフ':!navigator.wakeLock?'スリープ防止：この環境は未対応':'スリープ防止：次の操作で要求';gpsUI(); }
 let settingsInteractions=[];
-$('settings-open').addEventListener('click',()=>{settingsUI();view.cancelAnimations();settingsInteractions=map.getInteractions().getArray().filter(i=>i.getActive());for(const interaction of settingsInteractions)interaction.setActive(false);$('settings-dialog').showModal();});
+$('settings-open').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();if($('settings-dialog').open)return;settingsUI();view.cancelAnimations();settingsInteractions=map.getInteractions().getArray().filter(i=>i.getActive());for(const interaction of settingsInteractions)interaction.setActive(false);$('settings-dialog').showModal();$('settings-title').focus({preventScroll:true});});
 $('settings-dialog').addEventListener('close',()=>{for(const interaction of settingsInteractions)interaction.setActive(true);settingsInteractions=[];});
 $('theme').addEventListener('change',()=>{state.prefs.theme=$('theme').value;theme();persist();});
 $('accuracy-limit').addEventListener('change',()=>{const value=Number($('accuracy-limit').value);if(!Number.isInteger(value)||value<5||value>100){$('accuracy-limit').value=state.prefs.accuracyLimit;return;}state.prefs.accuracyLimit=value;persist();drawFix();gpsUI();checkApproach();});
