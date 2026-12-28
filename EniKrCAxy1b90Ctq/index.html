@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#263a33">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>RJTU 航空気象</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css?v=1"><script type="module" src="app.mjs?v=1"></script>
+</head><body><main>
+<section class="hero" aria-label="風向からの参考判定"><div class="hero-top"><span>RJTU 宇都宮飛行場</span><button id="settings-open" aria-label="設定">⚙</button></div><output id="runway" aria-live="polite">—</output><strong id="runway-reason">取得待ち</strong><span id="kind" class="badge">欠測</span><small>風向による参考判定・使用滑走路ではありません</small></section>
+<div class="toolbar"><span id="observation-time">観測時刻 —</span><button id="refresh">更新</button></div>
+<section class="readings" aria-label="気象情報">
+<article><h2>風向 <small>真方位</small></h2><p><strong id="direction">—</strong><span>°T</span></p></article>
+<article><h2>風速</h2><p><strong id="speed">—</strong><span>kt</span></p></article>
+<article><h2>最大瞬間風速 <small id="gust-kind">—</small></h2><p><strong id="gust">—</strong><span>kt</span></p></article>
+<article><h2>QNH <small id="qnh-kind">—</small></h2><p><strong id="qnh">—</strong><span>inHg</span></p></article>
+<article><h2>天気</h2><p id="weather" class="weather">—</p></article>
+<article><h2>気温</h2><p><strong id="temperature">—</strong><span>°C</span></p></article>
+</section>
+<p id="availability" class="status" role="status">気象データを確認しています。</p>
+<section class="forecast"><h2>今後12時間 <span>Open-Meteo 予報</span></h2><p id="next-change">切替予想 —</p><div class="table-head"><span>時刻（JST）</span><span>判定</span><span>風向°T</span><span>風速 kt</span></div><div id="hours"></div></section>
+<footer><span id="updated">更新 —</span><p>運航判断用ではない参考情報です。実際の滑走路運用・最新の航空気象・管制指示を優先してください。</p><span>気象データ：<a href="https://aviationweather.gov/" rel="noopener noreferrer">NOAA / AWC</a>・<a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a>（CC BY 4.0）</span></footer>
+</main>
+<dialog id="settings" aria-labelledby="settings-title"><h2 id="settings-title" tabindex="-1" autofocus>設定・判定について</h2><label for="appearance">外観</label><select id="appearance"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select>
+<p>画面は5分ごとに更新。METAR配信はGitHub Actionsで約30分ごとに確認します（遅延する場合があります）。観測から90分を超えるMETARは実況に使用しません。</p>
+<p>01＝北風優勢、19＝南風優勢、VRB＝風向変動・微風・横風優勢で判定保留。独自の参考基準：3 kt未満、滑走路方向の成分が2 kt未満または風速の25%未満、METARのVRB・風向変動幅はVRB。欠測は「—」です。</p>
+<p id="runway-info"></p><p>風は吹いてくる方向です。METARと予報をともに真方位で比較し、磁方位補正を重ねません。1時間予報では時間内の変動を捉えられません。黄色はモデル上の01／19切替予想時刻です。</p>
+<p>有効なMETARがあれば実況を優先し、未報項目は補完しません。METARの最大瞬間風速はG報告時のみ。モデルの現在値は実況ではなく推定値です。推定QNHは指定標高102.108 mの地表気圧から標準大気式で換算し、海面更正気圧をQNHとして流用しません。</p>
+<details><summary>情報源・取得状態</summary><p id="source-status"></p><p><a href="https://aviationweather.gov/help/data/">METAR解説（真方位）</a> / <a href="https://open-meteo.com/en/docs">Open-Meteo API仕様</a> / <a href="https://nagodede.github.io/aip/japan/documents/RJTU_full.pdf">AIP Japan RJTU AD 2（写し）</a></p><p>滑走路の真方位はAIP掲載の両端座標から算出した参考値です。最新のAIP・NOTAMによる運航情報を代替しません。</p><pre id="metar-raw">METAR未取得</pre></details>
+<button id="settings-close">閉じる</button></dialog></body></html>
