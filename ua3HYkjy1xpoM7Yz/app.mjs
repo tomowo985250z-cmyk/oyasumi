@@ -345,11 +345,16 @@ function compassUI(heading=null) {
 }
 function levelUI() {
   $('level-bubble').hidden=!levelTilt;$('level-zero').disabled=!levelTilt;
-  if(!levelTilt){$('level-pitch').textContent='—';$('level-roll').textContent='—';$('level-reading').textContent='傾き未取得';return;}
+  if(!levelTilt){$('level-pitch').textContent='—';$('level-roll').textContent='—';$('level-pitch-state').textContent='';$('level-roll-state').textContent='';$('level-reading').textContent='傾き未取得';return;}
   const roll=levelTilt.roll-state.levelZero.roll,pitch=levelTilt.pitch-state.levelZero.pitch,limit=$('level-bubble').parentElement.clientWidth/2-17;
   let x=-roll/15*limit,y=-pitch/15*limit;const radius=Math.hypot(x,y);if(radius>limit){x*=limit/radius;y*=limit/radius;}
-  const angle=value=>`${value>=0?'+':'−'}${Math.abs(value).toFixed(1)}°`;
-  $('level-bubble').style.transform=`translate(${x}px,${y}px)`;$('level-pitch').textContent=angle(pitch);$('level-roll').textContent=angle(roll);$('level-reading').textContent='';
+  const reading=(id,value,positive,negative)=>{
+    const number=$(id),status=$(id+'-state'),angle=Math.abs(value).toFixed(1);
+    number.textContent=angle+'°';number.style.fontSize='';
+    if(number.scrollWidth>number.clientWidth)number.style.fontSize=`${parseFloat(getComputedStyle(number).fontSize)*number.clientWidth/number.scrollWidth}px`;
+    status.innerHTML=angle==='0.0'?'水平':`<span class="high">${value>0?positive:negative} 高</span><span class="low">${value>0?negative:positive} 低</span>`;
+  };
+  $('level-bubble').style.transform=`translate(${x}px,${y}px)`;reading('level-pitch',pitch,'前','後');reading('level-roll',roll,'左','右');$('level-reading').textContent='';
 }
 $('level-zero').addEventListener('click',()=>{if(levelTilt){state.levelZero={roll:levelTilt.roll,pitch:levelTilt.pitch};persist();levelUI();}});
 $('level-reset').addEventListener('click',()=>{state.levelZero={roll:0,pitch:0};persist();levelUI();});
@@ -397,6 +402,7 @@ $('measure-open').addEventListener('click',async()=>{
 });
 setInterval(()=>{if(!measuring)return;const now=performance.now();if(headingTime&&now-headingTime>1500){sensorHeading=null;headingTime=0;cancelAnimationFrame(sensorFrame);sensorFrame=0;compassUI();}if(sensorTime&&now-sensorTime>1500){levelTilt=null;levelUI();}},500);
 new ResizeObserver(()=>map.updateSize()).observe($('gps-panel'));
+new ResizeObserver(levelUI).observe(document.querySelector('.level-card'));
 
 function settingsUI() { $('theme').value=state.prefs.theme;$('accuracy-limit').value=state.prefs.accuracyLimit;$('wake-enabled').checked=state.prefs.wake;$('settings-error').textContent='';$('wake-status').textContent=wake?'スリープ防止：動作中':!state.prefs.wake?'スリープ防止：オフ':!navigator.wakeLock?'スリープ防止：この環境は未対応':'スリープ防止：次の操作で要求';gpsUI(); }
 let settingsInteractions=[];
