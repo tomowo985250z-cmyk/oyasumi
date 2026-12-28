@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id), root = document.documentElement, result = $('result');
   let mode = 'time', expression = '', evaluated = false, total = 0, hours = '', minutes = null, minuteInput = '', phase = 'hours';
   let timeConfirmed = false;
-  let dateStartConfirmed = false, datePeriodStarted = false, dateWheelActive = false;
+  let dateStartConfirmed = false, datePeriodStarted = false, dateWheelActive = false, dateStartSource = '';
   const converterFrame = $('converter-frame'), appearanceKey = 'oyasumi.converter.appearance.v1';
   let converterReady = false;
   function syncConverter() {
@@ -134,15 +134,16 @@
     if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() > 9999) throw Error('期限日は1年〜9999年の範囲です');
     return date;
   }
-  function confirmDateStart() {
+  function confirmDateStart(source = 'calendar-open') {
     const retainPeriod = dateStartConfirmed && datePeriodStarted && !dateWheelActive && $('result').dataset.confirmed === 'true';
     dateStartConfirmed = false; datePeriodStarted = retainPeriod; dateWheelActive = false;
     try { $('start-date').value = westernDate(parseDate($('start-date').value)); dateStartConfirmed = true; } catch {}
+    dateStartSource = dateStartConfirmed ? source : '';
     document.dispatchEvent(new Event('maintenance-date-reset')); calculate();
   }
   function clearDate(all = false) {
     datePeriodStarted = false; dateWheelActive = false;
-    if (all) { dateStartConfirmed = false; $('start-date').value = ''; $('calendar-date').value = ''; }
+    if (all) { dateStartConfirmed = false; dateStartSource = ''; $('start-date').value = ''; $('calendar-date').value = ''; }
     for (const id of ['years', 'months', 'days']) $(id).value = '00';
     document.activeElement?.blur(); document.dispatchEvent(new Event('maintenance-date-reset')); calculate();
   }
@@ -181,6 +182,7 @@
         $('expression').textContent = '期限日'; $('expression').title = ''; $('start-meta').textContent = '';
         $('date-panel').dataset.startConfirmed = String(dateStartConfirmed);
         $('date-panel').querySelector('.start-panel').dataset.confirmed = String(dateStartConfirmed && !datePeriodStarted);
+        for (const id of ['today', 'calendar-open']) $(id).setAttribute('aria-pressed', String(dateStartConfirmed && dateStartSource === id));
         $('date-panel').querySelector('.date-parts').inert = !dateStartConfirmed;
         for (const wheel of $('date-panel').querySelectorAll('[role=spinbutton]')) { wheel.setAttribute('aria-disabled', String(!dateStartConfirmed)); wheel.tabIndex = dateStartConfirmed ? 0 : -1; }
         $('date-start-state').textContent = dateStartConfirmed ? '' : '入力待ち';
@@ -202,7 +204,7 @@
     else if (button.dataset.mode) { mode = button.dataset.mode; for (const item of document.querySelectorAll('button[data-mode]')) item.setAttribute('aria-pressed', String(item.dataset.mode === mode)); document.querySelector('main').dataset.mode = mode; $('time-panel').hidden = mode !== 'time'; $('date-panel').hidden = mode !== 'date'; $('calculator-panel').hidden = mode !== 'calculator'; converterFrame.hidden = mode !== 'converter'; document.querySelector('.result').hidden = mode === 'converter'; syncConverter(); if (mode === 'converter') converterFrame.contentWindow.focus(); else calculate(); }
     else if (button.id === 'settings-open') { if (mode === 'converter' && converterReady) converterFrame.contentWindow.postMessage({ type:'maintenance-converter-settings' }, location.origin); else $('settings').showModal(); }
     else if (button.id === 'settings-close') $('settings').close();
-    else if (button.id === 'today') { event.preventDefault(); $('calendar-date').blur(); $('start-date').value = today(); confirmDateStart(); }
+    else if (button.id === 'today') { event.preventDefault(); $('calendar-date').blur(); $('start-date').value = today(); confirmDateStart('today'); }
     else if (button.id === 'date-clear') clearDate();
     else if (button.id === 'date-clear-all') clearDate(true);
   });
