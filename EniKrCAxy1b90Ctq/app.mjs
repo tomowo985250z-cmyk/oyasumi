@@ -1,4 +1,4 @@
-import { RUNWAY_TRUE, number, fresh, classify, modelCurrent, forecastRows, forecastURL } from './core.mjs';
+import { RUNWAY_TRUE, number, fresh, classify, modelCurrent, forecastRows, forecastURL, parseMetar, caution } from './core.mjs';
 const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.weather.v1', METAR_URL = 'https://raw.githubusercontent.com/tomowo985250z-cmyk/oyasumi/main/EniKrCAxy1b90Ctq/metar.json';
 let saved = {}, busy = false, failures = [], checkedAt = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
@@ -9,24 +9,34 @@ function appearance() { const value = ['light','dark'].includes(saved.appearance
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} }
 function fit() { for (const n of document.querySelectorAll('.readings strong')) { n.style.fontSize = ''; const max = n.parentElement.clientWidth - (n.nextElementSibling?.getBoundingClientRect().width || 0) - 7; let size = parseFloat(getComputedStyle(n).fontSize); while (n.getBoundingClientRect().width > max && size > 16) n.style.fontSize = `${--size}px`; } }
 function render() {
-  const now = Date.now(), observed = saved.metar?.station === 'RJTU' && fresh(saved.metar, now) ? saved.metar : null, model = modelCurrent(saved.model), current = observed || (fresh(model, now) ? model : null), result = classify(current);
+  const { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測', gustSpread = null } = parseMetar(saved.metar?.raw, saved.metar?.time) || {};
+  const now = Date.now(), observed = saved.metar?.station === 'RJTU' && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus, gustSpread } : null, model = modelCurrent(saved.model), current = observed || (fresh(model, now) ? model : null), result = classify(current);
   $('runway').textContent = result.code; $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? '推定 · 気象モデル' : '欠測 · 有効な現在値なし';
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
   $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? 'METAR G' : '推定';
   $('qnh').textContent = number(current?.qnh) === null ? '—' : current.qnh.toFixed(2); $('qnh-kind').textContent = observed ? '実況' : '推定';
   $('temperature').textContent = fmt(current?.temperature); $('weather').textContent = current?.weather || '—';
+  $('visibility').textContent = `${current?.visibilityQualifier || ''}${fmt(current?.visibility,2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')}`;
+  $('ceiling').textContent = fmt(current?.ceiling,0); $('ceiling-kind').textContent = observed ? current.ceilingStatus || '欠測' : '欠測';
+  $('gust-spread').textContent = fmt(current?.gustSpread); $('visibility-kind').textContent = number(current?.visibility) === null ? '欠測' : observed ? '実況' : '推定 · 時間値';
+  for (const [id,kind,value] of [['speed','wind',current?.speed],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling],['gust-spread','spread',current?.gustSpread]]) $(id).dataset.caution = caution(kind,value);
   $('observation-time').textContent = `${observed ? '観測' : 'モデル有効'}時刻 ${stamp(current?.time)} JST`;
+  $('data-age').textContent = current ? `${observed ? '観測' : 'モデル有効時刻'}から${Math.max(0,Math.floor((now-current.time)/60000))}分経過` : '有効な現在値なし';
   const old = saved.metar?.time && !observed ? `最終METAR ${stamp(saved.metar.time)} JST（古い報告・実況不使用）。` : observed ? '有効なRJTU METARを優先表示。' : '有効なRJTU METARなし。';
   $('availability').textContent = old + (current && !observed ? ' 現在値はモデル推定です。' : '') + (failures.length ? ` 取得失敗：${failures.join('・')}。保存値があっても時刻で有効性を判定します。` : '');
   $('source-status').textContent = `METAR：${saved.metar?.source || '未取得'}（配信確認 ${stamp(saved.metarFetchedAt)} JST）。モデル：${saved.model ? 'Open-Meteo' : '未取得'}（取得 ${stamp(saved.modelFetchedAt)} JST）。${failures.length ? '現在の取得失敗：' + failures.join('・') : ''}`;
   $('metar-raw').textContent = saved.metar?.raw || 'METAR未取得';
   const rows = forecastRows(saved.model, now), next = rows.find(row => row.change);
-  $('next-change').textContent = next ? `${hour(next.time)}頃　${next.change}` : rows.some(row => row.wind) ? '12時間内の01／19切替予想なし' : '切替予想 —（予報欠測）';
+  $('next-change').textContent = next ? `${hour(next.time)}頃から${next.code} · ${next.change}` : rows.some(row => row.wind) ? '12時間内の01／19切替予想なし' : '切替予想 —（予報欠測）';
+  const rain = rows.find(row => row.rainy), alerts = rows.flatMap(row => row.alerts.map(alert => ({...alert,time:row.time}))), firstAlerts = alerts.filter((alert,index) => alerts.findIndex(a => a.label === alert.label) === index);
+  $('next-rain').textContent = rain ? `${hour(rain.time-3600000)}〜${hour(rain.time)}頃 雨の予報` : rows.every(row => row.rainy === false) ? '12時間内の降雨予報なし' : '降雨予報 —（欠測あり）';
+  $('forecast-alerts').replaceChildren(...firstAlerts.map(alert => { const n=document.createElement('p'); n.dataset.caution=alert.level; n.textContent=`${hour(alert.time)}頃 ${alert.label} ${fmt(alert.value)} ${alert.unit} · 注意予報`; return n; }));
   $('hours').replaceChildren(...rows.map(row => {
     const node = document.createElement('div'); node.className = 'hour' + (row.change ? ' change' : '');
     const time = document.createElement('time'); time.dateTime = new Date(row.time).toISOString(); time.textContent = hour(row.time); node.append(time);
-    for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; node.append(span); }
+    for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; if (node.children.length === 3) span.dataset.caution=caution('wind',row.wind?.speed); node.append(span); }
     if (row.change) { const label = document.createElement('span'); label.className = 'change-label'; label.textContent = '切替予想 ' + row.change; node.append(label); }
+    if (row.weather || row.alerts.length) { const label = document.createElement('span'); label.className='forecast-detail'; if(row.weather){ const weather=document.createElement('span'); weather.textContent=row.weather; label.append(weather); } for(const alert of row.alerts){ const n=document.createElement('span'); n.dataset.caution=alert.level; n.textContent=`${alert.label} ${fmt(alert.value)} ${alert.unit}`; label.append(n); } node.append(label); }
     return node;
   }));
   $('updated').textContent = `最終取得 ${stamp(saved.retrievedAt)} JST${checkedAt ? ' ／ 確認 ' + hour(checkedAt) : ''}${!navigator.onLine ? ' · オフライン' : ''}`;
@@ -46,4 +56,5 @@ $('runway-info').textContent = `滑走路01：真方位 ${RUNWAY_TRUE.toFixed(2)
 $('settings-open').addEventListener('click', () => $('settings').showModal()); $('settings-close').addEventListener('click', () => $('settings').close()); $('refresh').addEventListener('click', refresh);
 new ResizeObserver(fit).observe(document.querySelector('.readings')); window.addEventListener('online', refresh); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { render(); if (!document.hidden) refresh(); }, 300000);
-render(); refresh(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+setInterval(() => { if (!document.hidden) render(); }, 60000);
+render(); refresh(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' }).catch(() => {});

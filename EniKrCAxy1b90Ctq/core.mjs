@@ -9,6 +9,14 @@ export function bearing(a, b) {
 // AIP Japan RJTU AD 2.12 threshold coordinates (effective 2023-08-10).
 export const RUNWAY_TRUE = bearing({ lat:36 + 30 / 60 + 24.99 / 3600, lon:139 + 52 / 60 + 13.17 / 3600 }, { lat:36 + 31 / 60 + 19.96 / 3600, lon:139 + 52 / 60 + 18.68 / 3600 });
 export const number = value => typeof value === 'number' && Number.isFinite(value) ? value : null;
+export function caution(kind, value) {
+  if (number(value) === null || value < 0) return '';
+  if (kind === 'wind') return value >= 45 ? 'red' : value >= 35 ? 'orange' : value >= 25 ? 'yellow' : '';
+  if (kind === 'spread') return value >= 15 ? 'red' : '';
+  if (kind === 'visibility') return value < 5 ? 'red' : value < 8 ? 'yellow' : '';
+  if (kind === 'ceiling') return value < 1500 ? 'red' : value < 2000 ? 'yellow' : '';
+  return '';
+}
 export function classify(wind) {
   const speed = number(wind?.speed), direction = number(wind?.direction);
   if (speed === null || speed < 0) return { code:'—', reason:'風速欠測', along:null, cross:null };
@@ -32,7 +40,20 @@ export function parseMetar(raw, time) {
   const codes = text.split(/\s+/).filter(token => /^[+-]?(?:VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS){1,3}$/.test(token));
   const cloud = ['OVC','BKN','SCT','FEW'].find(code => new RegExp('\\b' + code + '\\d').test(text));
   const weather = codes.length ? codes.map(token => weatherToken(token)).join('・') : /\bCAVOK\b/.test(text) ? '良好（CAVOK）' : /\b(?:CLR|SKC|NSC)\b/.test(text) ? '晴れ' : cloud ? ({ OVC:'曇り', BKN:'雲多め', SCT:'散在する雲', FEW:'少量の雲' })[cloud] : null;
-  return { station:'RJTU', time, raw:raw.trim(), direction, speed:value(wind?.[2]), gust:value(wind?.[3]), variable:wind?.[1] === 'VRB', range:range ? [+range[1], +range[2]] : null, temperature:temperature ? +(temperature[1].replace('M','-')) : null, qnh:a ? +a[1] / 100 : q ? +q[1] / HPA_PER_INHG : null, weather };
+  // Only the prevailing visibility immediately after wind/variation; never RVR or cloud digits.
+  const afterWind = wind ? text.slice(wind.index + wind[0].length).replace(/^\s+\d{3}V\d{3}\b/, '').trim() : '';
+  const metres = afterWind.match(/^(\d{4})(?:\s|$)/), miles = afterWind.match(/^(P|M)?(?:(\d+)\s+)?(\d+)(?:\/(\d+))?SM\b/);
+  let visibility = metres ? +metres[1] / 1000 : null, visibilityQualifier = metres?.[1] === '9999' ? '≥' : '';
+  if (metres?.[1] === '9999') visibility = 10;
+  if (metres?.[1] === '0000') { visibility = .05; visibilityQualifier = '<'; }
+  if (miles && (!miles[4] || +miles[4] > 0)) { visibility = ((+miles[2] || 0) + +miles[3] / (miles[4] ? +miles[4] : 1)) * 1.609344; visibilityQualifier = miles[1] === 'P' ? '>' : miles[1] === 'M' ? '<' : ''; }
+  if (/\bCAVOK\b/.test(text)) { visibility = 10; visibilityQualifier = '≥'; }
+  const layers = [...text.matchAll(/\b(BKN|OVC|VV)(\d{3}|\/\/\/)(?:CB|TCU)?\b/g)];
+  const ceilingUnknown = /\b(?:BKN|OVC|VV)\/\/\//.test(text);
+  const ceiling = ceilingUnknown ? null : layers.length ? Math.min(...layers.map(layer => +layer[2] * 100)) : null;
+  const ceilingStatus = ceilingUnknown ? '欠測' : ceiling !== null ? 'BKN・OVC・VV' : /\b(?:CAVOK|NSC|NCD|CLR|SKC|FEW\d{3}|SCT\d{3})\b/.test(text) ? '報告層なし' : '欠測';
+  // METAR G is a maximum, not the maximum-minus-minimum instantaneous wind range.
+  return { station:'RJTU', time, raw:raw.trim(), direction, speed:value(wind?.[2]), gust:value(wind?.[3]), gustSpread:null, visibility, visibilityQualifier, ceiling, ceilingStatus, variable:wind?.[1] === 'VRB', range:range ? [+range[1], +range[2]] : null, temperature:temperature ? +(temperature[1].replace('M','-')) : null, qnh:a ? +a[1] / 100 : q ? +q[1] / HPA_PER_INHG : null, weather };
 }
 function weatherToken(token) {
   const names = [['TS','雷'],['RA','雨'],['DZ','霧雨'],['SN','雪'],['GR','ひょう'],['GS','あられ'],['FG','霧'],['BR','もや'],['HZ','煙霧'],['SQ','スコール'],['FC','ろうと雲'],['FU','煙']];
@@ -49,8 +70,9 @@ export const WEATHER = { 0:'快晴', 1:'晴れ', 2:'晴れ時々曇り', 3:'曇�
 export function modelCurrent(data) {
   const c = data?.current;
   if (!c || number(c.time) === null) return null;
-  const knots = data.current_units?.wind_speed_10m === 'kn', p = number(c.surface_pressure);
-  return { time:c.time * 1000, direction:knots ? number(c.wind_direction_10m) : null, speed:knots ? number(c.wind_speed_10m) : null, gust:knots ? number(c.wind_gusts_10m) : null, temperature:number(c.temperature_2m), qnh:p !== null && p > 500 && p < 1100 ? p / Math.pow(1 - SITE.elevation / 44330.76923, 5.25588) / HPA_PER_INHG : null, weather:WEATHER[c.weather_code] || null };
+  const knots = data.current_units?.wind_speed_10m === 'kn', p = number(c.surface_pressure), index = data.hourly?.time?.indexOf(Math.floor(c.time / 3600) * 3600) ?? -1;
+  const visibility = index >= 0 && data.hourly_units?.visibility === 'm' && number(data.hourly.visibility?.[index]) !== null ? data.hourly.visibility[index] / 1000 : null;
+  return { time:c.time * 1000, direction:knots ? number(c.wind_direction_10m) : null, speed:knots ? number(c.wind_speed_10m) : null, gust:knots ? number(c.wind_gusts_10m) : null, visibility, gustSpread:null, ceiling:null, temperature:number(c.temperature_2m), qnh:p !== null && p > 500 && p < 1100 ? p / Math.pow(1 - SITE.elevation / 44330.76923, 5.25588) / HPA_PER_INHG : null, weather:WEATHER[c.weather_code] || null };
 }
 export function forecastRows(data, now = Date.now()) {
   const hourly = data?.hourly, units = data?.hourly_units, first = Math.floor(now / 3600000) * 3600000 + 3600000;
@@ -60,7 +82,12 @@ export function forecastRows(data, now = Date.now()) {
     const wind = index >= 0 && units?.wind_speed_10m === 'kn' ? { direction:number(hourly.wind_direction_10m?.[index]), speed:number(hourly.wind_speed_10m?.[index]), gust:number(hourly.wind_gusts_10m?.[index]) } : null;
     const result = classify(wind), known = ['01','19'].includes(result.code), change = known && ['01','19'].includes(previous) && previous !== result.code ? `${previous} → ${result.code}${viaVariable ? '（VRB経由）' : ''}` : '';
     if (known) { previous = result.code; viaVariable = false; } else if (result.code === 'VRB') viaVariable = true; else { previous = null; viaVariable = false; }
-    return { time, wind, ...result, change };
+    const visibility = index >= 0 && units?.visibility === 'm' && number(hourly.visibility?.[index]) !== null ? hourly.visibility[index] / 1000 : null;
+    const code = index >= 0 ? number(hourly.weather_code?.[index]) : null;
+    const rain = index >= 0 && units?.rain === 'mm' ? number(hourly.rain?.[index]) : null, showers = index >= 0 && units?.showers === 'mm' ? number(hourly.showers?.[index]) : null;
+    const rainy = rain !== null && showers !== null ? rain + showers > 0 : code !== null && ![95,96,99].includes(code) ? [51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code) : null;
+    const alerts = [['wind',wind?.speed,'風速'],['wind',wind?.gust,'ガスト'],['visibility',visibility,'視程']].flatMap(([kind,value,label]) => caution(kind,value) ? [{label,value,level:caution(kind,value),unit:kind === 'visibility' ? 'km' : 'kt'}] : []);
+    return { time, wind, visibility, rainy, weather:WEATHER[code] || null, alerts, ...result, change };
   });
 }
-export const forecastURL = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({ latitude:SITE.lat, longitude:SITE.lon, elevation:SITE.elevation, current:'temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m', hourly:'wind_speed_10m,wind_direction_10m,wind_gusts_10m', wind_speed_unit:'kn', timeformat:'unixtime', timezone:'Asia/Tokyo', forecast_days:'2' });
+export const forecastURL = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({ latitude:SITE.lat, longitude:SITE.lon, elevation:SITE.elevation, current:'temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m', hourly:'wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,weather_code,rain,showers', wind_speed_unit:'kn', timeformat:'unixtime', timezone:'Asia/Tokyo', forecast_days:'2' });
