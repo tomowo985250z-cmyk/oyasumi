@@ -18,13 +18,13 @@
   <link rel="stylesheet" href="style.css?v=date-ui-20261227">
   <link rel="stylesheet" href="keypad-layout.css?v=shared-grid-20261226">
   <link rel="stylesheet" href="date-calendar.css?v=calendar-below-20261227">
-  <link rel="stylesheet" href="date-wheels.css">
+  <link rel="stylesheet" href="date-wheels.css?v=date-state-20261228">
 </head>
 <body>
   <main data-mode="time">
     <header><nav class="segments" aria-label="計算モード"><button type="button" data-mode="time" aria-pressed="true">時間</button><button type="button" data-mode="calculator" aria-pressed="false">電卓</button><button type="button" data-mode="converter" aria-pressed="false">換算</button><button type="button" data-mode="date" aria-pressed="false">日付</button></nav><button type="button" id="settings-open" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-2 3.5 1.7 1.7v2.4L2.2 15l2 3.5 2.2-.7 2 .9L9 21h4l.6-2.3 2-.9 2.2.7 2-3.5-1.7-1.8v-2.4L19.8 9l-2-3.5-2.2.8-2-.9L13 3Z"/><circle cx="11" cy="12" r="3"/></svg></button></header>
     <iframe id="converter-frame" src="converter.html" title="単位換算" hidden></iframe>
-    <section class="result" aria-label="計算結果"><span class="result-caption">計算結果</span><div id="expression" aria-label="計算式"></div><output id="result" aria-live="polite">0000:00</output><div id="result-meta"></div><div id="error" role="status"></div></section>
+    <section class="result" aria-label="計算結果"><span class="result-caption">計算結果</span><div id="expression" aria-label="計算式"></div><span id="date-result-state" class="date-state" aria-live="polite"></span><output id="result" aria-live="polite">0000:00</output><div id="result-meta"></div><div id="error" role="status"></div></section>
     <section id="time-panel" aria-label="時間電卓">
       <div class="time-entry" aria-label="入力中"><button type="button" data-key="hours" aria-pressed="true"><span>入力・時間</span><strong id="entry-hours">0</strong></button><button type="button" data-key="minutes" aria-pressed="false"><span>入力・分</span><strong id="entry-minutes">--</strong></button></div>
       <div class="key-deck">
@@ -43,8 +43,8 @@
       <div class="time-actions"><button type="button" data-calc-key="backspace" aria-label="1文字削除">戻る</button><button type="button" data-calc-key="clear">AC</button><button type="button" data-calc-key="+">+</button><button type="button" data-calc-key="-">−</button><button type="button" data-calc-key="=" class="calculator-equals">=</button></div>
     </section>
     <form id="date-panel" autocomplete="off" novalidate hidden>
-      <section class="start-panel"><label for="start-date">開始日</label><div class="start-row"><input id="start-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY/MM/DD" aria-label="開始日（西暦年月日）"><button type="button" id="calendar-open" class="calendar-trigger" aria-label="カレンダーで開始日を選択" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg></button><button type="button" id="today">今日</button></div><input id="calendar-date" type="hidden"><div id="start-meta"></div></section>
-      <div class="date-parts"><section class="date-part" data-period="years"><span id="years-label">年</span><input id="years" type="hidden" value="00"></section><section class="date-part" data-period="months"><span id="months-label">カ月</span><input id="months" type="hidden" value="00"></section><section class="date-part" data-period="days"><span id="days-label">日</span><input id="days" type="hidden" value="00"></section></div>
+      <section class="start-panel"><span id="date-start-state" class="date-state">入力待ち</span><label for="start-date">開始日</label><div class="start-row"><input id="start-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY/MM/DD" aria-label="開始日（西暦年月日）"><button type="button" id="calendar-open" class="calendar-trigger" aria-label="カレンダーで開始日を選択" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg></button><button type="button" id="today">今日</button></div><input id="calendar-date" type="hidden"><div id="start-meta"></div></section>
+      <div class="date-parts" inert><section class="date-part" data-period="years"><span id="years-label">年</span><input id="years" type="hidden" value="00"></section><section class="date-part" data-period="months"><span id="months-label">カ月</span><input id="months" type="hidden" value="00"></section><section class="date-part" data-period="days"><span id="days-label">日</span><input id="days" type="hidden" value="00"></section></div>
       <button type="button" id="date-clear">全クリア</button>
     </form>
   </main>
@@ -56,9 +56,9 @@
     <span id="calendar-announcement" class="calendar-announcement" aria-live="polite"></span>
     <div id="calendar-footer"><div class="dialog-actions"><button type="button" id="calendar-close">閉じる</button></div></div>
   </dialog>
-  <script src="app.js?v=date-wheels-20261227"></script>
+  <script src="app.js?v=date-state-20261228"></script>
   <script src="calculator.js?v=integrated-converter-20261226"></script>
   <script src="date-calendar.js?v=calendar-confirm-20261227"></script>
-  <script src="date-wheels.js?v=single-period-20261227"></script>
+  <script src="date-wheels.js?v=date-state-20261228"></script>
 </body>
 </html>

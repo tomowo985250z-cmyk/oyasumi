@@ -7,3 +7,15 @@
 #date-panel .date-digit-item { height:var(--digit-height,60px); display:grid; place-items:center; scroll-snap-align:start; font-size:60px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
 #date-panel .date-part[data-filled=true] > span,#date-panel .date-part[data-filled=true] .date-digit-wheel { color:var(--accent); }
 .compact #date-panel .date-digit-item { font-size:38px; }
+#date-panel .date-parts[inert] { opacity:.45; }
+#date-panel .date-digit-wheel[aria-disabled=true] { overflow-y:hidden; pointer-events:none; touch-action:none; }
+main[data-mode=date] { --pending:#8a6200; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme=light]) main[data-mode=date] { --pending:#ffd45c; } }
+:root[data-theme=dark] main[data-mode=date] { --pending:#ffd45c; }
+#date-panel .start-panel,[data-mode=date] .result { position:relative; }
+#date-panel .start-panel[data-confirmed=true] { outline:2px solid var(--accent); outline-offset:-2px; }
+#date-result-state { display:none; }
+#date-panel .date-state,[data-mode=date] #date-result-state { position:absolute; top:8px; right:12px; font-size:14px; line-height:20px; font-weight:700; color:var(--pending); pointer-events:none; }
+[data-mode=date] #date-result-state { display:block; }
+[data-mode=date] #result[data-waiting=true] { position:absolute; inset:0; display:grid; place-items:center; margin:0; font-size:18px!important; line-height:24px; font-weight:400; color:var(--muted); }
+[data-mode=date] .result:has(#result[data-waiting=true]) #expression { position:absolute; top:8px; left:12px; right:12px; }

@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id), root = document.documentElement, result = $('result');
   let mode = 'time', expression = '', evaluated = false, total = 0, hours = '', minutes = null, minuteInput = '', phase = 'hours';
   let timeConfirmed = false;
+  let dateStartConfirmed = false, datePeriodStarted = false, dateWheelActive = false;
   const converterFrame = $('converter-frame'), appearanceKey = 'oyasumi.converter.appearance.v1';
   let converterReady = false;
   function syncConverter() {
@@ -133,6 +134,11 @@
     if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() > 9999) throw Error('期限日は1年〜9999年の範囲です');
     return date;
   }
+  function confirmDateStart() {
+    dateStartConfirmed = false; datePeriodStarted = false; dateWheelActive = false;
+    try { $('start-date').value = westernDate(parseDate($('start-date').value)); dateStartConfirmed = true; } catch {}
+    document.dispatchEvent(new Event('maintenance-date-reset')); calculate();
+  }
   let fitFrame = 0;
   function fitDateText() {
     const measure = document.createElement('canvas').getContext('2d');
@@ -150,7 +156,7 @@
   function calculate() {
     if (mode === 'converter') return;
     if (mode === 'calculator') { document.dispatchEvent(new Event('calculator-render')); return; }
-    $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false'; result.dataset.confirmed = 'false';
+    $('error').textContent = ''; $('result-meta').textContent = ''; result.dataset.negative = 'false'; result.dataset.confirmed = 'false'; result.dataset.waiting = 'false';
     try {
       if (mode === 'time') {
         const entry = !evaluated && minutes !== null ? (hours || '0') + ':' + minutes : '';
@@ -166,11 +172,19 @@
         result.dataset.confirmed = String(timeConfirmed && /:\d{2}[+-]\d/.test(text));
       } else {
         $('expression').textContent = '期限日'; $('expression').title = ''; $('start-meta').textContent = '';
+        $('date-panel').dataset.startConfirmed = String(dateStartConfirmed);
+        $('date-panel').querySelector('.start-panel').dataset.confirmed = String(dateStartConfirmed && !datePeriodStarted);
+        $('date-panel').querySelector('.date-parts').inert = !dateStartConfirmed;
+        for (const wheel of $('date-panel').querySelectorAll('[role=spinbutton]')) { wheel.setAttribute('aria-disabled', String(!dateStartConfirmed)); wheel.tabIndex = dateStartConfirmed ? 0 : -1; }
+        $('date-start-state').textContent = dateStartConfirmed ? '' : '入力待ち';
+        $('date-result-state').textContent = dateStartConfirmed && dateWheelActive ? '入力中' : '';
+        if (!dateStartConfirmed) { result.dataset.waiting = 'true'; result.textContent = '待機中'; fitResult(); return; }
         const start = parseDate($('start-date').value);
         $('start-meta').textContent = japaneseDate(start); $('calendar-date').value = isoDate(start);
+        if (!datePeriodStarted) { result.dataset.waiting = 'true'; result.textContent = '待機中'; fitResult(); return; }
         const date = addPeriod(start, integer('years'), integer('months'), integer('days'));
         result.textContent = westernDate(date); $('result-meta').textContent = japaneseDate(date);
-        result.dataset.confirmed = String(['years', 'months', 'days'].some(id => Number($(id).value) !== 0));
+        result.dataset.confirmed = String(!dateWheelActive);
       }
     } catch (error) { result.textContent = '—'; $('error').textContent = error.message; }
     fitResult();
@@ -181,18 +195,19 @@
     else if (button.dataset.mode) { mode = button.dataset.mode; for (const item of document.querySelectorAll('button[data-mode]')) item.setAttribute('aria-pressed', String(item.dataset.mode === mode)); document.querySelector('main').dataset.mode = mode; $('time-panel').hidden = mode !== 'time'; $('date-panel').hidden = mode !== 'date'; $('calculator-panel').hidden = mode !== 'calculator'; converterFrame.hidden = mode !== 'converter'; document.querySelector('.result').hidden = mode === 'converter'; syncConverter(); if (mode === 'converter') converterFrame.contentWindow.focus(); else calculate(); }
     else if (button.id === 'settings-open') { if (mode === 'converter' && converterReady) converterFrame.contentWindow.postMessage({ type:'maintenance-converter-settings' }, location.origin); else $('settings').showModal(); }
     else if (button.id === 'settings-close') $('settings').close();
-    else if (button.id === 'today' || button.id === 'date-clear') { if (button.id === 'today') { event.preventDefault(); $('calendar-date').blur(); } if (button.id === 'date-clear') { for (const id of ['years', 'months', 'days']) $(id).value = '00'; document.activeElement?.blur(); } $('start-date').value = today(); calculate(); }
+    else if (button.id === 'today') { event.preventDefault(); $('calendar-date').blur(); $('start-date').value = today(); confirmDateStart(); }
+    else if (button.id === 'date-clear') { dateStartConfirmed = false; datePeriodStarted = false; dateWheelActive = false; $('start-date').value = ''; $('calendar-date').value = ''; for (const id of ['years', 'months', 'days']) $(id).value = '00'; document.activeElement?.blur(); document.dispatchEvent(new Event('maintenance-date-reset')); calculate(); }
   });
   document.addEventListener('keydown', event => {
     if (mode !== 'time' || $('settings').open || event.target.closest('#settings-open') || event.target instanceof HTMLSelectElement || event.ctrlKey || event.metaKey || event.altKey) return;
     const key = event.key === 'Enter' ? '=' : event.key === 'Backspace' ? 'backspace' : event.key === ':' ? 'minutes' : event.key === 'Escape' || event.key === 'Delete' ? 'clear' : event.key;
     if (/^[0-9+\-=]$/.test(key) || key === 'minutes' || key === 'backspace' || key === 'clear') { event.preventDefault(); timeKey(key); }
   });
-  $('date-panel').addEventListener('submit', event => event.preventDefault()); $('date-panel').addEventListener('input', event => { if (event.target.id === 'calendar-date' && event.target.value) $('start-date').value = event.target.value.replace(/-/g, '/'); calculate(); result.dataset.confirmed = 'false'; });
-  $('date-panel').addEventListener('focusin', event => { if (event.target instanceof HTMLInputElement) result.dataset.confirmed = 'false'; });
+  document.addEventListener('maintenance-date-wheel', event => { if (!dateStartConfirmed) return; dateWheelActive = event.detail.active; datePeriodStarted = true; calculate(); });
+  $('date-panel').addEventListener('submit', event => event.preventDefault()); $('date-panel').addEventListener('input', event => { if (event.target.id === 'start-date') { dateStartConfirmed = false; datePeriodStarted = false; dateWheelActive = false; $('calendar-date').value = ''; document.dispatchEvent(new Event('maintenance-date-reset')); } calculate(); });
   $('date-panel').addEventListener('focusout', event => { if (event.target instanceof HTMLInputElement) calculate(); });
   $('date-panel').addEventListener('change', () => calculate());
-  $('calendar-date').addEventListener('change', () => { if ($('calendar-date').value) $('start-date').value = $('calendar-date').value.replace(/-/g, '/'); calculate(); });
+  $('calendar-date').addEventListener('change', () => { if ($('calendar-date').value) $('start-date').value = $('calendar-date').value.replace(/-/g, '/'); confirmDateStart(); });
   $('start-date').addEventListener('blur', () => { try { $('start-date').value = westernDate(parseDate($('start-date').value)); } catch {} });
   $('date-panel').addEventListener('keydown', event => { if (event.key !== 'Enter' || event.isComposing) return; const ids = ['start-date', 'years', 'months', 'days'], index = ids.indexOf(event.target.id); if (index < 0) return; event.preventDefault(); if (index < 3) (document.querySelector('[data-period="' + ids[index + 1] + '"] [role=spinbutton]') || $(ids[index + 1])).focus(); else event.target.blur(); });
   $('appearance').addEventListener('change', () => { const value = $('appearance').value; try { localStorage.setItem(appearanceKey, value); } catch {} applyAppearance(value); });
@@ -201,7 +216,7 @@
   let viewportFrame;
   function syncViewport() { cancelAnimationFrame(viewportFrame); viewportFrame = requestAnimationFrame(() => { const viewport = window.visualViewport, height = viewport?.height || innerHeight, main = document.querySelector('main'); root.style.setProperty('--viewport-top', (viewport?.offsetTop || 0) + 'px'); root.style.setProperty('--viewport-height', height + 'px'); main.classList.toggle('compact', height <= 520); main.classList.toggle('tiny', height <= 370); fitResult(); syncConverter(); }); }
   window.visualViewport?.addEventListener('resize', syncViewport, { passive:true }); window.visualViewport?.addEventListener('scroll', syncViewport, { passive:true }); window.addEventListener('resize', syncViewport, { passive:true });
-  $('start-date').value = today(); calculate(); syncViewport();
+  calculate(); syncViewport();
   if (location.hash === '#converter') document.querySelector('.segments [data-mode="converter"]').click();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' }).catch(() => {});
 })();
