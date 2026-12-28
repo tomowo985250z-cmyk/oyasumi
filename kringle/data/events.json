@@ -2447,6 +2447,17 @@
             }
           },
           {
+            "id": "press_2934911",
+            "title": "Analyst Report Released by Shared Research Inc.",
+            "category": "IR",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2934911/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-28T12:00:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2560283",
             "title": "2025年９月期第１四半期決算短信〔日本基準〕（非連結）",
             "category": "決算・IR",
@@ -2580,20 +2591,20 @@
           }
         ]
       },
-      "hash": "56b15b072a207250bb18859b7b07b25acfa5ebae05b27f569226b483e51370b6",
-      "observedAt": "2026-12-25T11:49:11.640Z",
+      "hash": "a937c2457e780dd63485b10221fe0f67ee087af5a4595aff74d44442dcde7efc",
+      "observedAt": "2026-12-28T13:43:54.936Z",
       "latestChanges": [
         {
-          "id": "68695112bae70ad5e0820f8f",
+          "id": "a2da32a30698987cad22c342",
           "source": "ir",
-          "entityId": "pr_2934045",
-          "title": "日本せきずい基金 菅原崇理事長と当社代表取締役社長CEO 安達喜一の対談動画公開のお知らせ",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2934045/00.pdf",
+          "entityId": "press_2934911",
+          "title": "Analyst Report Released by Shared Research Inc.",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2934911/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-25T11:49:11.640Z"
+          "confirmedAt": "2026-12-28T13:43:54.936Z"
         }
       ]
     },
@@ -3915,6 +3926,18 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-25T11:49:11.640Z"
+    },
+    {
+      "id": "a2da32a30698987cad22c342",
+      "source": "ir",
+      "entityId": "press_2934911",
+      "title": "Analyst Report Released by Shared Research Inc.",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2934911/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-28T13:43:54.936Z"
     }
   ],
   "automation": {
