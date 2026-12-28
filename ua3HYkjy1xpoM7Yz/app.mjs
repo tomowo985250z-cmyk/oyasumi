@@ -44,7 +44,15 @@ const gpsLayer=new ol.layer.Vector({source:gpsSource,style:(feature,resolution)=
   return feature.get('dot')?new ol.style.Style({image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:'#1769cf'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),zIndex:20}):new ol.style.Style({stroke:new ol.style.Stroke({color:feature.get('poor')?'#bb8510':'#2478d0',width:2}),fill:new ol.style.Fill({color:feature.get('poor')?'rgba(232,185,72,.18)':'rgba(36,120,208,.14)'}),zIndex:1});
 }});
 const view=new ol.View({center:ol.proj.fromLonLat(state.view.center),zoom:state.view.zoom,rotation:state.view.rotation,minZoom:0,maxZoom:21,multiWorld:false,constrainOnlyCenter:true,extent:ol.proj.get('EPSG:3857').getExtent()});
-const map=new ol.Map({target:'map',layers:[baseLayer,gpsLayer,adjustmentLayer,pointLayer,labelLayer,distanceLayer,selectionLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
+const levelDial=document.querySelector('.level-dial'),crosshair=document.querySelector('.level-crosshair'),crosshairHost=document.createElement('div');
+crosshairHost.className='level-crosshair-layer';crosshairHost.style.cssText='position:absolute;inset:0;pointer-events:none';crosshairHost.append(crosshair);
+const crosshairLayer=new ol.layer.Layer({visible:false,render:()=>{
+  const dial=levelDial.getBoundingClientRect(),bounds=$('map').getBoundingClientRect();
+  crosshair.style.left=`${dial.left+dial.width/2-bounds.left}px`;crosshair.style.top=`${dial.top+dial.height/2-bounds.top}px`;
+  crosshair.style.setProperty('--crosshair-radius',getComputedStyle(levelDial).getPropertyValue('--crosshair-radius'));
+  return crosshairHost;
+}});
+const map=new ol.Map({target:'map',layers:[baseLayer,crosshairLayer,gpsLayer,adjustmentLayer,pointLayer,labelLayer,distanceLayer,selectionLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
 map.addInteraction(new ol.interaction.KeyboardPan());
 const noMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?0:200;
 function captureView() {
@@ -420,7 +428,7 @@ function resumeOrientation() {
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumeOrientation();else stopOrientation();});
 addEventListener('pagehide',stopOrientation);addEventListener('pageshow',resumeOrientation);
 $('measure-open').addEventListener('click',async()=>{
-  measuring=!measuring;const generation=++measurementGeneration;$('measure-overlay').hidden=!measuring;$('measure-open').setAttribute('aria-pressed',String(measuring));
+  measuring=!measuring;const generation=++measurementGeneration;$('measure-overlay').hidden=!measuring;crosshairLayer.setVisible(measuring);$('measure-open').setAttribute('aria-pressed',String(measuring));
   sensorAllowed=false;magneticHeading=null;sensorHeading=null;headingTime=0;sensorTime=0;levelTilt=null;stopOrientation();
   if(!measuring){for(const interaction of measurementRotations)interaction.setActive(true);measurementRotations=[];return;}
   startGPS();
