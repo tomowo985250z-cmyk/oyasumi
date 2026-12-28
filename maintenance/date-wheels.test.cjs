@@ -18,16 +18,23 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
   if(process.env.WHEEL_START_CHANGE_ONLY){
    const initial=await geometry(),result=page.locator('#result');
    assert.equal(await result.textContent(),'待機中');assert.equal(await page.locator('.date-parts').evaluate(n=>n.inert),true);
+   assert.equal(await page.locator('#start-date').evaluate(n=>n.readOnly),true);await page.locator('#start-date').tap();await page.keyboard.type('2030/12/31');await page.keyboard.insertText('2025/01/01');assert.equal(await page.locator('#start-date').inputValue(),'');assert.equal(await page.locator('#calendar-dialog').isVisible(),false);
    await page.locator('#today').tap();assert.equal(await result.textContent(),'待機中');assert.equal(await result.getAttribute('data-confirmed'),'false');
    await set('months','01');await stopped();assert.equal(await result.textContent(),'2024/02/29');
    await page.locator('#calendar-open').tap();await page.locator('#calendar-month').selectOption('3');await page.locator('#calendar-grid [data-date="2024-03-31"]').tap();await page.locator('#calendar-close').tap();
    assert.equal(await result.textContent(),'2024/04/30');assert.equal(await result.getAttribute('data-confirmed'),'true');assert.deepEqual(await values(),['00','01','00']);assert.equal(await page.locator('#date-result-state').textContent(),'');
    await page.locator('#today').tap();assert.equal(await result.textContent(),'2024/02/29');assert.equal(await result.getAttribute('data-confirmed'),'true');assert.deepEqual(await values(),['00','01','00']);
+   for(let repeat=0;repeat<3;repeat++){
+    await page.locator('#today').tap();await page.locator('#today').tap();assert.equal(await page.locator('#calendar-dialog').isVisible(),false);
+    await page.locator('#calendar-open').tap();await page.locator('#calendar-month').selectOption('3');await page.locator('#calendar-grid [data-date="2024-03-31"]').tap();await page.locator('#calendar-close').tap();assert.equal(await result.textContent(),'2024/04/30');assert.equal(await result.getAttribute('data-confirmed'),'true');assert.deepEqual(await values(),['00','01','00']);
+    await page.locator('#calendar-open').tap();await page.locator('#calendar-close').tap();assert.equal(await result.textContent(),'2024/04/30');await page.locator('#today').tap();assert.equal(await result.textContent(),'2024/02/29');assert.equal(await result.getAttribute('data-confirmed'),'true');
+   }
    await start('2024-02-29');await set('years','01');await stopped();await start('2023-02-28');assert.equal(await result.textContent(),'2024/02/28');assert.equal(await result.getAttribute('data-confirmed'),'true');assert.deepEqual(await values(),['01','00','00']);
    await set('years','00');await stopped();await start('2024-02-29');assert.equal(await result.textContent(),'2024/02/29');assert.equal(await result.getAttribute('data-confirmed'),'true');
+   await page.locator('#date-clear').tap();assert.equal(await result.textContent(),'待機中');assert.equal(await page.locator('#start-date').inputValue(),'2024/02/29');assert.equal(await page.locator('.start-panel').getAttribute('data-confirmed'),'true');
    await page.locator('#date-clear-all').tap();assert.equal(await result.textContent(),'待機中');assert.equal(await page.locator('#date-start-state').textContent(),'入力待ち');assert.deepEqual(await values(),['00','00','00']);assert.equal(await page.locator('.date-parts').evaluate(n=>n.inert),true);
    await page.locator('#today').tap();assert.equal(await result.textContent(),'待機中');assert.equal(await result.getAttribute('data-confirmed'),'false');assert.equal(await page.locator('.start-panel').getAttribute('data-confirmed'),'true');
-   assert.deepEqual(await geometry(),initial);assert.deepEqual(errors,[]);console.log(`PASS WebKit ${width} ${theme}: calendar/Today retain settled period and green result; month-end/leap/zero; initial/AC unchanged`);await context.close();continue;
+   assert.deepEqual(await geometry(),initial);assert.deepEqual(errors,[]);console.log(`PASS WebKit ${width} ${theme}: readonly start; repeated calendar/Today; retained settled period/green result; month-end/leap/zero and both clear actions`);await context.close();continue;
   }
   const initial=await geometry();assert.equal(await page.locator('.date-digit-wheel').count(),6);assert.deepEqual(await values(),['00','00','00']);assert.equal(await page.locator('#result').getAttribute('data-confirmed'),'false');
   assert.equal(await page.locator('#start-date').inputValue(),'');assert.equal(await page.locator('#date-start-state').textContent(),'入力待ち');assert.equal(await page.locator('#result').textContent(),'待機中');assert.equal(await page.locator('.date-parts').evaluate(n=>n.inert),true);assert.equal(await page.locator('[role=spinbutton][aria-disabled=true]').count(),6);
