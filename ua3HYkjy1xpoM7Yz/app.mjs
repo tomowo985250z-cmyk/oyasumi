@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 let numbering=null, numberingAppend=false, numberingBase=0, numberingTap=null, adjustment=null, usage=null;
 let selectedPoint=null;
-let labelEditing=false,labelFrame,labelFocusPending=false;
+let labelEditing=false,labelFrame,editorViewportHeight=0;
 const pointUsed=point=>usage===null?point.used!==false:usage.has(point.id);
 const displayNumber=point=>numbering===null?point.number??null:(numbering.includes(point.id)?numberingBase+numbering.indexOf(point.id)+1:numberingAppend?point.number??null:null);
 const pointLabel=point=>displayNumber(point)===null?'番号未設定の地点':`地点 ${displayNumber(point)}`;
@@ -73,10 +73,13 @@ let editingId=null, draft=null;
 function openPoint(point,isNew=false) {
   if(document.querySelector('dialog[open]'))return;
   editingId=isNew?null:point.id; draft={...point}; $('point-title').textContent=isNew?'地点を登録':'地点編集';$('point-editor-number').textContent=point.number??'番号未設定';
+  const badge=$('point-editor-number');badge.toggleAttribute('data-numbered',point.number!=null);badge.className=point.used===false?'unused':point.confirmed?'purple':'blue';
   $('point-name').value=point.name; $('point-coordinates').value=[point.lat,point.lon].map(value=>value.toLocaleString('en-US',{useGrouping:false,maximumSignificantDigits:21})).join(', ');
-  $('point-delete').hidden=isNew; $('point-error').textContent=''; $('point-dialog').showModal();
+  $('point-delete').hidden=isNew; $('point-error').textContent='';view.cancelAnimations();closeConfirmation();selectPoint(isNew?null:point.id);for(const id of ['points-open','settings-open','measure-open'])$(id).disabled=true;editorViewportHeight=window.visualViewport?.height??innerHeight;$('point-dialog').show();$('point-title').focus({preventScroll:true});labelLayout();scheduleLabelLayout();
 }
-$('point-coordinates').addEventListener('input',()=>{$('point-error').textContent='';});
+function fitCoordinates(){const field=$('point-coordinates');field.style.height='auto';field.style.height=`${field.scrollHeight+field.offsetHeight-field.clientHeight}px`;}
+$('point-coordinates').addEventListener('input',()=>{$('point-error').textContent='';fitCoordinates();scheduleLabelLayout();});
+for(const id of ['point-name','point-coordinates'])$(id).addEventListener('focus',scheduleLabelLayout);
 $('point-form').addEventListener('submit',event=>{
   event.preventDefault(); if(!draft)return;
   if(state.points.length>=2000&&editingId===null){$('point-error').textContent='登録上限は2,000地点です。';return;}
@@ -88,7 +91,7 @@ $('point-form').addEventListener('submit',event=>{
 });
 $('point-delete').addEventListener('click',()=>{if(editingId===null||!confirm(`${pointLabel(state.points.find(p=>p.id===editingId))} を削除しますか？`))return;state.points=compactNumbers(state.points.filter(p=>p.id!==editingId));entered.delete(editingId);persist();renderPoints();$('point-dialog').close();toast('地点を削除しました');});
 for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>button.closest('dialog').close());
-$('point-dialog').addEventListener('close',()=>{draft=null;editingId=null;});
+$('point-dialog').addEventListener('close',()=>{if($('point-dialog').contains(document.activeElement))document.activeElement.blur();draft=null;editingId=null;selectPoint();for(const id of ['points-open','settings-open','measure-open'])$(id).disabled=false;for(const property of ['bottom','--editor-max-height'])$('point-dialog').style.removeProperty(property);cancelHold();});
 let holdTimer, holdPoint=null, suppressClickUntil=0;
 const pointers=new Set(), viewport=map.getViewport();
 function cancelHold() {clearTimeout(holdTimer);holdPoint=null;}
@@ -112,6 +115,7 @@ function endAdjustment(save) {
 viewport.addEventListener('pointerdown',event=>{
   pointers.add(event.pointerId); cancelHold();
   if(pointers.size>1){suppressClickUntil=Date.now()+700;endAdjustment(false);}
+  if($('point-dialog').open)return;
   if(numbering!==null||usage!==null||labelEditing){if(pointers.size===1&&event.isPrimary&&event.button===0)numberingTap={id:event.pointerId,x:event.clientX,y:event.clientY,blocked:false};else if(numberingTap)numberingTap.blocked=true;return;}
   if(!$('confirmation-panel').hidden)return;
   if(numbering!==null||adjustment||pointers.size!==1||!event.isPrimary||event.button!==0)return;
@@ -138,7 +142,7 @@ addEventListener('blur',()=>{cancelHold();pointers.clear();numberingTap=null;end
 viewport.addEventListener('contextmenu',event=>event.preventDefault()); map.on('movestart',()=>{cancelHold();if(numberingTap)numberingTap.blocked=true;});
 const hitPoint=pixel=>map.forEachFeatureAtPixel(pixel,f=>f,{layerFilter:l=>l===pointLayer,hitTolerance:17});
 map.on('singleclick',event=>{
-  if(numbering!==null||usage!==null||labelEditing||adjustment||Date.now()<suppressClickUntil)return;
+  if(numbering!==null||usage!==null||labelEditing||draft||adjustment||Date.now()<suppressClickUntil)return;
   const feature=hitPoint(event.pixel),point=feature&&state.points.find(p=>p.id===feature.get('id'));if(!point)return;
   selectPoint(point.id);$('confirmation-number').textContent=point.number??'番号未設定';
   const before=$('confirmation-before'),after=$('confirmation-after');before.textContent=point.confirmed?'確認済':'未確認';after.textContent=point.confirmed?'未確認':'確認済';before.className=point.confirmed?'confirmed':'unconfirmed';after.className=point.confirmed?'unconfirmed':'confirmed';
@@ -147,29 +151,33 @@ map.on('singleclick',event=>{
 function closeConfirmation(){$('confirmation-panel').hidden=true;selectPoint();}
 $('confirmation-cancel').addEventListener('click',closeConfirmation);
 $('confirmation-change').addEventListener('click',()=>{const point=state.points.find(p=>p.id===selectedPoint);if(point&&numbering===null&&usage===null&&!labelEditing){point.confirmed=!point.confirmed;entered.delete(point.id);persist();renderPoints();}closeConfirmation();});
-addEventListener('keydown',event=>{if(event.key==='Escape'){if(labelEditing)resetLabel();else closeConfirmation();}});
+addEventListener('keydown',event=>{if(event.key==='Escape'){if($('point-dialog').open)$('point-dialog').close();else if(labelEditing)resetLabel();else closeConfirmation();}});
 for(const id of ['points-open','settings-open','measure-open'])$(id).addEventListener('click',closeConfirmation);
 map.on('click',event=>{if(numbering===null&&usage===null&&!labelEditing||!numberingTap||numberingTap.blocked||event.dragging)return;numberingTap=null;suppressClickUntil=Date.now()+350;const feature=hitPoint(event.pixel);if(!feature)return;if(labelEditing){openLabel(feature.get('id'));return;}selectPoint(feature.get('id'));if(usage!==null){const id=feature.get('id');if(usage.has(id))usage.delete(id);else usage.add(id);usageUI();renderPoints();return;}if((!numberingAppend||feature.get('number')===null)&&!numbering.includes(feature.get('id'))){numbering.push(feature.get('id'));numberingUI();renderPoints();}});
 
 function labelLayout(){
-  if(!labelEditing)return;const panel=$('label-panel'),visible=window.visualViewport,top=visible?.offsetTop??0,bottom=top+(visible?.height??innerHeight),inset=Math.max(0,innerHeight-bottom);
+  if(!labelEditing&&!draft)return;const panel=draft?$('point-dialog'):$('label-panel'),visible=window.visualViewport,top=visible?.offsetTop??0,bottom=top+(visible?.height??innerHeight),inset=Math.max(0,innerHeight-bottom);
+  panel.classList.toggle('keyboard-open',panel.contains(document.activeElement)&&document.activeElement.matches('input,textarea')&&(inset>80||(visible?.height??innerHeight)<editorViewportHeight-100));
+  panel.style.setProperty('--editor-max-height',`${Math.max(120,(visible?.height??innerHeight)-100)}px`);if(draft)fitCoordinates();
   panel.style.bottom=inset>80?`${inset+8}px`:'';
-  if(selectedPoint===null)return;map.updateSize();const point=state.points.find(p=>p.id===selectedPoint);if(!point)return;
+  const field=document.activeElement,scroller=draft&&field.closest('.point-fields');if(scroller){const input=field.getBoundingClientRect(),area=scroller.getBoundingClientRect();if(input.bottom>area.bottom)scroller.scrollTop+=input.bottom-area.bottom+2;else if(input.top<area.top)scroller.scrollTop-=area.top-input.top+2;}
+  map.updateSize();const point=draft??state.points.find(p=>p.id===selectedPoint);if(!point)return;
   const position=ol.proj.fromLonLat([point.lon,point.lat]),pixel=map.getPixelFromCoordinate(position),bounds=$('map').getBoundingClientRect(),left=Math.max(bounds.left,visible?.offsetLeft??0)+24,right=Math.min(bounds.right,(visible?.offsetLeft??0)+(visible?.width??innerWidth))-24,upper=Math.max(bounds.top,top)+32,lower=Math.min(bounds.bottom,panel.getBoundingClientRect().top)-28;
   if(right<left||lower<upper)return;const target=[Math.max(left,Math.min(right,bounds.left+pixel[0]))-bounds.left,Math.max(upper,Math.min(lower,bounds.top+pixel[1]))-bounds.top];
   if(Math.hypot(target[0]-pixel[0],target[1]-pixel[1])>.5){view.cancelAnimations();const at=map.getCoordinateFromPixel(target),center=view.getCenter();view.setCenter([center[0]+position[0]-at[0],center[1]+position[1]-at[1]]);}
 }
-function scheduleLabelLayout(){if(!labelEditing)return;cancelAnimationFrame(labelFrame);labelFrame=requestAnimationFrame(labelLayout);}
+function scheduleLabelLayout(){if(!labelEditing&&!draft)return;cancelAnimationFrame(labelFrame);labelFrame=requestAnimationFrame(labelLayout);}
 for(const type of ['resize','scroll'])window.visualViewport?.addEventListener(type,scheduleLabelLayout);
 addEventListener('resize',scheduleLabelLayout);
+new ResizeObserver(scheduleLabelLayout).observe($('point-dialog'));
 function resetLabel(){
-  labelFocusPending=false;$('label-input').blur();selectPoint();$('label-number').textContent='地点をタップ';$('label-input').value='';for(const id of ['label-input','label-save','label-cancel'])$(id).disabled=true;scheduleLabelLayout();
+  $('label-input').blur();selectPoint();$('label-number').textContent='地点をタップ';$('label-input').value='';for(const id of ['label-input','label-save','label-cancel'])$(id).disabled=true;scheduleLabelLayout();
 }
 function openLabel(id){
-  const point=state.points.find(p=>p.id===id);if(!point)return;selectPoint(id);$('label-number').textContent=point.number??'番号未設定';$('label-input').value=point.name;for(const key of ['label-input','label-save','label-cancel'])$(key).disabled=false;labelLayout();labelFocusPending=true;$('label-input').focus({preventScroll:true});scheduleLabelLayout();
+  const point=state.points.find(p=>p.id===id);if(!point)return;selectPoint(id);$('label-number').textContent=point.number??'番号未設定';$('label-input').value=point.name;for(const key of ['label-input','label-save','label-cancel'])$(key).disabled=false;labelLayout();scheduleLabelLayout();
 }
-viewport.addEventListener('click',event=>{if(labelEditing&&labelFocusPending){labelFocusPending=false;event.preventDefault();$('label-input').focus({preventScroll:true});scheduleLabelLayout();}});
-$('label-start').addEventListener('click',()=>{if(numbering!==null||usage!==null||labelEditing||adjustment)return;labelEditing=true;selectionControls(true);$('label-panel').hidden=false;resetLabel();});
+$('label-input').addEventListener('focus',scheduleLabelLayout);
+$('label-start').addEventListener('click',()=>{if(numbering!==null||usage!==null||labelEditing||adjustment)return;editorViewportHeight=window.visualViewport?.height??innerHeight;labelEditing=true;selectionControls(true);$('label-panel').hidden=false;resetLabel();});
 $('label-cancel').addEventListener('click',resetLabel);
 $('label-form').addEventListener('submit',event=>{event.preventDefault();if(!labelEditing||selectedPoint===null)return;const point=state.points.find(p=>p.id===selectedPoint),name=$('label-input').value.trim();if(!point||name.length>40)return;point.name=name;persist();renderPoints();resetLabel();});
 $('label-done').addEventListener('click',()=>{if(!labelEditing)return;resetLabel();labelEditing=false;cancelAnimationFrame(labelFrame);$('label-panel').hidden=true;$('label-panel').style.removeProperty('bottom');selectionControls(false);});
@@ -182,7 +190,7 @@ function renderList() {
     const row=document.createElement('div');row.className='point-row';
     const edit=document.createElement('button'),number=document.createElement('span'),label=document.createElement('span'),check=document.createElement('span');
     number.className=`point-number ${point.confirmed?'purple':'blue'}`;number.textContent=point.number??'';label.className='point-label';label.textContent=point.name||pointLabel(point);
-    edit.append(number,label);edit.setAttribute('aria-label',`${pointLabel(point)} を表示・編集`);edit.addEventListener('click',()=>{$('points-dialog').close();view.animate({center:ol.proj.fromLonLat([point.lon,point.lat]),zoom:Math.max(16,view.getZoom()),duration:noMotion()});openPoint(point);});
+    edit.append(number,label);edit.setAttribute('aria-label',`${pointLabel(point)} を表示・編集`);edit.addEventListener('click',()=>{$('points-dialog').close();view.cancelAnimations();view.setCenter(ol.proj.fromLonLat([point.lon,point.lat]));view.setZoom(Math.max(16,view.getZoom()));openPoint(point);});
     check.className='point-status';check.textContent=point.confirmed?'確認済':'未確認';
     row.append(edit,check);$('points-list').append(row);
   }
@@ -292,7 +300,7 @@ function centerFix(zoom) {if(fix&&!adjustment&&!$('settings-dialog').open&&!poin
 function receivePosition(position) {
   const {longitude:lon,latitude:lat,accuracy}=position.coords;
   if(!coordinate(lon,lat)||!Number.isFinite(accuracy)||accuracy<0||accuracy>1e7||!Number.isFinite(position.timestamp)){motion=null;gpsError='有効な測位情報を取得できません';drawFix();gpsUI();checkApproach();return;}
-  fix={lon,lat,accuracy,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!labelEditing&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();
+  fix={lon,lat,accuracy,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!labelEditing&&!draft&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();
 }
 function stopGPS() {const id=watchId;watchId=null;gpsGeneration++;if(id!==null)navigator.geolocation.clearWatch(id);fix=null;motion=null;gpsSource.clear();entered.clear();gpsError='';updateMarkerDistances();gpsUI();checkApproach();}
 function startGPS() {
@@ -345,7 +353,7 @@ $('level-zero').addEventListener('click',()=>{if(levelTilt){state.levelZero={rol
 $('level-reset').addEventListener('click',()=>{state.levelZero={roll:0,pitch:0};persist();levelUI();});
 function rotateWithCompass(now) {
   sensorFrame=0;
-  if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-sensorTime>1500||adjustment||numbering!==null||usage!==null||labelEditing||$('settings-dialog').open||pointsDialog.open)return;
+  if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-sensorTime>1500||adjustment||numbering!==null||usage!==null||labelEditing||draft||$('settings-dialog').open||pointsDialog.open)return;
   const turn=Math.atan2(Math.sin(sensorHeading+view.getRotation()),Math.cos(sensorHeading+view.getRotation())),weight=1-Math.exp(-Math.min(64,now-sensorPrevious||16)/250);sensorPrevious=now;
   if(Math.abs(turn)>Math.PI/120){view.setRotation(rotation(view.getRotation()-turn*weight));sensorFrame=requestAnimationFrame(rotateWithCompass);}
   compassUI(-view.getRotation());
