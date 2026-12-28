@@ -14,9 +14,9 @@
   <link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png?v=9">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=20"></script>
+  <script type="module" src="app.mjs?v=22"></script>
 </head>
 <body>
   <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
@@ -40,6 +40,12 @@
     <div class="confirmation-states"><span id="confirmation-before"></span><span aria-hidden="true">→</span><span id="confirmation-after"></span></div>
     <div class="actions"><button id="confirmation-cancel" type="button">キャンセル</button><button id="confirmation-change" type="button">確認済にする</button></div>
   </section>
+  <section id="label-panel" aria-label="地図上のラベル編集" hidden><form id="label-form">
+    <div class="label-heading"><strong>ラベル編集</strong><button id="label-done" type="button">完了</button></div>
+    <strong id="label-number">地点をタップ</strong>
+    <input id="label-input" aria-label="ラベル" maxlength="40" placeholder="ラベル" autocomplete="off" disabled>
+    <div class="actions"><button id="label-cancel" type="button" disabled>キャンセル</button><button id="label-save" type="submit" class="primary" disabled>保存</button></div>
+  </form></section>
   <div id="toast" role="status" hidden></div>
   <p id="storage-warning" role="alert" hidden></p>
 
@@ -50,7 +56,7 @@
     <p class="muted">実際の施設名・設備情報は登録しないでください。</p><p id="point-error" class="error" role="alert"></p>
     <div class="actions"><button type="button" data-close>キャンセル</button><button type="submit" class="primary">保存</button></div><button id="point-delete" type="button" class="danger"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>地点を削除</button>
   </form></dialog>
-  <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><div class="actions"><button id="usage-start" type="button">&#20351;&#29992;&#22320;&#28857;&#36984;&#25246;</button><button id="coordinates-open" type="button">座標から追加</button></div><div class="actions"><button id="numbering-add" type="button">&#30058;&#21495;&#36861;&#21152;</button><button id="numbering-start" type="button">番号割り振り</button></div><div id="points-list"></div><div class="actions"><button data-close>閉じる</button></div></dialog>
+  <dialog id="points-dialog" aria-labelledby="points-title"><div class="dialog-heading"><h2 id="points-title">地点一覧</h2><span id="points-summary"></span></div><p class="muted">地図を長押しして登録。確認状態は手動で変更します。</p><div class="actions"><button id="usage-start" type="button">&#20351;&#29992;&#22320;&#28857;&#36984;&#25246;</button><button id="coordinates-open" type="button">座標から追加</button></div><div class="actions"><button id="numbering-add" type="button">&#30058;&#21495;&#36861;&#21152;</button><button id="numbering-start" type="button">番号割り振り</button></div><div class="actions"><button id="label-start" type="button">ラベル編集</button></div><div id="points-list"></div><div class="actions"><button data-close>閉じる</button></div></dialog>
   <dialog id="renumber-dialog" aria-labelledby="renumber-question"><p id="renumber-question">既存の番号をすべて振り直しますか？</p><div class="actions"><button id="renumber-cancel" type="button" data-close autofocus>キャンセル</button><button id="renumber-confirm" type="button">振り直す</button></div></dialog>
   <dialog id="coordinates-dialog" aria-labelledby="coordinates-title"><form id="coordinates-form">
     <h2 id="coordinates-title">座標から追加</h2>
