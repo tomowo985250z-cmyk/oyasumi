@@ -1,5 +1,5 @@
 import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation,smoothMotion,compassReading} from './core.mjs?v=18';
-import {declinationAt,trueHeading} from './true-north.mjs?v=1';
+import {declinationAt,trueHeading,cachedDeclination,NORTH_CACHE_MAX_AGE} from './true-north.mjs?v=2';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 let numbering=null, numberingAppend=false, numberingBase=0, numberingTap=null, adjustment=null, usage=null;
@@ -301,7 +301,7 @@ function centerFix(zoom) {if(fix&&!adjustment&&!$('settings-dialog').open&&!poin
 function receivePosition(position) {
   const {longitude:lon,latitude:lat,accuracy}=position.coords;
   if(!coordinate(lon,lat)||!Number.isFinite(accuracy)||accuracy<0||accuracy>1e7||!Number.isFinite(position.timestamp)){motion=null;gpsError='有効な測位情報を取得できません';drawFix();gpsUI();checkApproach();return;}
-  fix={lon,lat,accuracy,altitude:position.coords.altitude,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!labelEditing&&!draft&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();if(measuring)refreshTrueHeading();
+  fix={lon,lat,accuracy,altitude:position.coords.altitude,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!labelEditing&&!draft&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();northDeclination();if(measuring)refreshTrueHeading();
 }
 function stopGPS() {const id=watchId;watchId=null;gpsGeneration++;if(id!==null)navigator.geolocation.clearWatch(id);fix=null;motion=null;gpsSource.clear();entered.clear();gpsError='';updateMarkerDistances();gpsUI();checkApproach();}
 function startGPS() {
@@ -332,12 +332,28 @@ document.addEventListener('pointerdown',requestWake,{passive:true});
 document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();endAdjustment(false);if(document.visibilityState==='visible'){startGPS();requestWake();drawFix();gpsUI();checkApproach();}else{stopGPS();wake?.release();}});
 addEventListener('pagehide',()=>{persist();cancelHold();stopGPS();wake?.release();});
 addEventListener('pageshow',startGPS);
-let measuring=false,measurementGeneration=0,measurementRotations=[],sensorAllowed=false,magneticHeading=null,sensorHeading=null,headingTime=0,sensorTime=0,sensorFrame=0,sensorPrevious=0,levelTilt=null,northKey='',northCorrection=null;
+const NORTH_CACHE_KEY=KEY+':north-cache';
+let measuring=false,measurementGeneration=0,measurementRotations=[],sensorAllowed=false,magneticHeading=null,sensorHeading=null,headingTime=0,sensorTime=0,sensorFrame=0,sensorPrevious=0,levelTilt=null,northKey='',northCorrection=null,northCache=null,northCachedKey='',northCachedCorrection=null,northProvisional=false;
+try{northCache=JSON.parse(localStorage.getItem(NORTH_CACHE_KEY));if(cachedDeclination(northCache,Date.now(),state.prefs.accuracyLimit)===null)northCache=null;}catch{}
 function northDeclination(){
-  if(watchId===null||gpsError||!usableFix(fix,state.prefs.accuracyLimit))return null;
-  const key=`${fix.lat},${fix.lon},${fix.altitude??0},${new Date().toISOString().slice(0,10)}`;
-  if(key!==northKey){northKey=key;northCorrection=declinationAt(fix);}
-  return northCorrection;
+  const now=Date.now(),day=new Date(now).toISOString().slice(0,10);northProvisional=false;
+  if(watchId!==null&&!gpsError&&usableFix(fix,state.prefs.accuracyLimit)){
+    const key=`${fix.lat},${fix.lon},${fix.altitude??0},${Math.floor(now/60000)},${state.prefs.accuracyLimit}`;
+    if(key!==northKey){
+      northKey=key;northCorrection=declinationAt(fix,new Date(now));
+      if(northCorrection!==null){
+        northCache={version:1,model:'WMM2025',lat:fix.lat,lon:fix.lon,altitude:Number.isFinite(fix.altitude)?fix.altitude:0,accuracy:fix.accuracy,time:fix.time,evaluatedAt:now,declination:northCorrection};northCachedKey='';
+        try{localStorage.setItem(NORTH_CACHE_KEY,JSON.stringify(northCache));}catch{}
+      }
+    }
+    return northCorrection;
+  }
+  if(northCache&&coordinate(northCache.lon,northCache.lat)&&now>=northCache.evaluatedAt&&now-northCache.evaluatedAt<=NORTH_CACHE_MAX_AGE&&(!fix||distance(fix,northCache)<=5000)){
+    const key=day+':'+state.prefs.accuracyLimit;
+    if(northCachedKey!==key){northCachedKey=key;northCachedCorrection=cachedDeclination(northCache,now,state.prefs.accuracyLimit);}
+    if(northCachedCorrection!==null){northProvisional=true;return northCachedCorrection;}
+  }
+  return null;
 }
 function refreshTrueHeading(){
   // Always correct the original magnetic reading exactly once, never the displayed angle.
@@ -352,7 +368,7 @@ function compassUI(heading=null) {
   if(heading===null){$('compass-reading').textContent=magneticHeading===null?'方位未取得':'補正待ち';$('compass-secondary').textContent='— mil';$('compass-labels').replaceChildren();return;}
   const degrees=((heading*180/Math.PI)%360+360)%360,rounded=Math.round(degrees)%360;
   $('compass-reading').textContent=`${String(rounded).padStart(3,'0')}°`;
-  $('compass-secondary').textContent=`${String(Math.round(degrees/360*6400)%6400).padStart(4,'0')} mil　真北 ${['N','NE','E','SE','S','SW','W','NW'][Math.round(degrees/45)%8]}`;
+  $('compass-secondary').textContent=`${String(Math.round(degrees/360*6400)%6400).padStart(4,'0')} mil　真北${northProvisional?'（暫定）':''} ${['N','NE','E','SE','S','SW','W','NW'][Math.round(degrees/45)%8]}`;
   const base=Math.floor(degrees/15)*15;
   $('compass-labels').innerHTML=Array.from({length:7},(_,i)=>{const d=base+(i-3)*15,x=150+(d-degrees)*10/3;return `<path d="M${x} 3v20" stroke="#e4eee7"/><text x="${x}" y="40">${(d%360+360)%360}</text>`;}).join('');
 }
@@ -407,6 +423,7 @@ $('measure-open').addEventListener('click',async()=>{
   measuring=!measuring;const generation=++measurementGeneration;$('measure-overlay').hidden=!measuring;$('measure-open').setAttribute('aria-pressed',String(measuring));
   sensorAllowed=false;magneticHeading=null;sensorHeading=null;headingTime=0;sensorTime=0;levelTilt=null;stopOrientation();
   if(!measuring){for(const interaction of measurementRotations)interaction.setActive(true);measurementRotations=[];return;}
+  startGPS();
   compassUI();levelUI();
   measurementRotations=map.getInteractions().getArray().filter(i=>i.getActive()&&(i instanceof ol.interaction.PinchRotate||i instanceof ol.interaction.DragRotate));for(const interaction of measurementRotations)interaction.setActive(false);
   try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission(true)!=='granted')return;}catch{return;}

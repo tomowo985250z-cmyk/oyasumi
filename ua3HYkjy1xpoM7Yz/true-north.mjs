@@ -36,3 +36,10 @@ export function declinationAt(fix,date=new Date()){
 export function trueHeading(magnetic,declination){
   return Number.isFinite(magnetic)&&Number.isFinite(declination)?((magnetic+declination)%(2*Math.PI)+2*Math.PI)%(2*Math.PI):null;
 }
+export const NORTH_CACHE_MAX_AGE=24*60*60*1000;
+export function cachedDeclination(cache,now=Date.now(),accuracyLimit=100){
+  if(!cache||cache.version!==1||cache.model!=='WMM2025'||![cache.lat,cache.lon,cache.altitude,cache.accuracy,cache.time,cache.evaluatedAt,cache.declination,now].every(Number.isFinite))return null;
+  if(cache.accuracy<0||cache.accuracy>accuracyLimit||now<cache.evaluatedAt||now-cache.evaluatedAt>NORTH_CACHE_MAX_AGE||cache.evaluatedAt-cache.time< -5000||cache.evaluatedAt-cache.time>20000)return null;
+  const recorded=declinationAt(cache,new Date(cache.evaluatedAt));
+  return recorded!==null&&Math.abs(recorded-cache.declination)<1e-9?declinationAt(cache,new Date(now)):null;
+}
