@@ -1,4 +1,4 @@
-import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation,smoothMotion,compassReading} from './core.mjs?v=18';
+import {KEY,freshState,normalize,compactNumbers,coordinate,parseCoordinates,distance,usableFix,rotation,smoothMotion,compassReading} from './core.mjs?v=19';
 import {declinationAt,trueHeading,cachedDeclination,NORTH_CACHE_MAX_AGE} from './true-north.mjs?v=2';
 const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
@@ -382,6 +382,8 @@ function compassUI(heading=null) {
 }
 let levelMode='dual';
 function levelUI() {
+  $('level-zero').setAttribute('aria-pressed',String(state.levelCalibrated));
+  $('level-reset').setAttribute('aria-pressed',String(!state.levelCalibrated));
   $('level-bubble').hidden=!levelTilt;$('level-zero').disabled=!levelTilt;
   $('level-axis-bubble').hidden=!levelTilt;
   if(!levelTilt){$('level-pitch').textContent='—';$('level-roll').textContent='—';$('level-pitch-state').textContent='';$('level-roll-state').textContent='';$('level-reading').textContent='傾き未取得';return;}
@@ -404,8 +406,8 @@ $('level-mode').addEventListener('click',()=>{
   $('level-mode').textContent={dual:'2軸',pitch:'前後固定',roll:'左右固定'}[levelMode];
   levelUI();
 });
-$('level-zero').addEventListener('click',()=>{if(levelTilt){state.levelZero={roll:levelTilt.roll,pitch:levelTilt.pitch};persist();levelUI();}});
-$('level-reset').addEventListener('click',()=>{state.levelZero={roll:0,pitch:0};persist();levelUI();});
+$('level-zero').addEventListener('click',()=>{if(levelTilt){state.levelZero={roll:levelTilt.roll,pitch:levelTilt.pitch};state.levelCalibrated=true;persist();levelUI();}});
+$('level-reset').addEventListener('click',()=>{state.levelZero={roll:0,pitch:0};state.levelCalibrated=false;persist();levelUI();});
 function rotateWithCompass(now) {
   sensorFrame=0;
   sensorHeading=trueHeading(magneticHeading,northDeclination());

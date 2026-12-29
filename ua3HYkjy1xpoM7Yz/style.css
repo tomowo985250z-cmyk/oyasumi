@@ -87,6 +87,8 @@ body.numbering #toast { bottom:calc(224px + env(safe-area-inset-bottom,0px)); }
 #level-reading { position:absolute; left:0; right:0; bottom:3px; text-align:center; color:#c6dbce; font-size:11px; }
 .level-actions { position:absolute; z-index:2; bottom:12px; left:10px; right:10px; display:flex; justify-content:space-between; gap:8px; pointer-events:auto; }
 .level-actions button { width:88px; min-height:44px; padding:6px 8px; background:#365544; border:0; color:#fff; font-size:12px; }
+#level-reset[aria-pressed=true] { box-shadow:inset 0 0 0 2px #9be7ac; }
+#level-zero[aria-pressed=true] { box-shadow:inset 0 0 0 2px #ffb169; }
 #level-axis { display:none; position:absolute; bottom:68px; left:24px; width:44px; height:132px; border:1px solid #87ab93; border-radius:24px; background:#183e2d; }
 #level-axis::after { content:''; position:absolute; z-index:1; inset:calc(50% - 16px) -1px; border-block:1px solid #87ab93; pointer-events:none; }
 #level-axis-bubble { position:absolute; width:30px; height:30px; left:calc(50% - 15px); top:calc(50% - 15px); border:1px solid #e3ffd1; border-radius:50%; background:#9bdf78; box-shadow:0 0 5px #c5ff5e80; }

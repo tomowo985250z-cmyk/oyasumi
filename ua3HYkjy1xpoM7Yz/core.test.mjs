@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import {freshState,normalize,coordinate,parseCoordinates,distance,usableFix,rotation} from './core.mjs';
 const s=freshState();
+assert.equal(s.levelCalibrated,false);
+for(const [levelZero,expected] of [[{roll:0,pitch:0},false],[{roll:2,pitch:-3},true]]){const old={...freshState(),levelZero};delete old.levelCalibrated;assert.equal(normalize(old).levelCalibrated,expected);assert.deepEqual(normalize(old).levelZero,levelZero);}
+const zeroed={...freshState(),levelCalibrated:true};assert.equal(normalize(JSON.parse(JSON.stringify(zeroed))).levelCalibrated,true,'Zero calibration at a level surface remains distinguishable from the reference');
 const legacy=freshState();delete legacy.levelZero;assert.deepEqual(normalize(legacy).levelZero,{roll:0,pitch:0});const calibrated={...freshState(),levelZero:{roll:2.5,pitch:-3}};assert.deepEqual(normalize(JSON.parse(JSON.stringify(calibrated))).levelZero,calibrated.levelZero);assert.deepEqual(normalize({...calibrated,levelZero:{roll:NaN,pitch:0}}).levelZero,{roll:0,pitch:0});
 s.points=Array.from({length:25},(_,i)=>({id:i+1,lon:140.1+i*.001,lat:30.1,name:`仮地点 ${i+1}`,radius:30,confirmed:i===1}));
 const restored=normalize(JSON.parse(JSON.stringify(s)));assert.equal(restored.points.length,25);assert.equal(restored.nextId,26);assert.equal(restored.points[1].confirmed,true);

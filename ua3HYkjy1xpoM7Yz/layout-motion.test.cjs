@@ -25,6 +25,11 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
   await page.goto(process.env.GPS_TEST_URL||`http://127.0.0.1:${server.address().port}/${appDir}/`);await page.waitForFunction(()=>!!window.motionTest&&!!document.querySelector('#map canvas'));
   if(process.env.GPS_LEVEL_MODES_ONLY){
     await page.locator('#measure-open').tap();
+    const selected=async calibrated=>{
+      assert.equal(await page.locator('#level-reset').getAttribute('aria-pressed'),String(!calibrated));assert.equal(await page.locator('#level-zero').getAttribute('aria-pressed'),String(calibrated));
+      const active=page.locator(calibrated?'#level-zero':'#level-reset'),inactive=page.locator(calibrated?'#level-reset':'#level-zero');assert.ok((await active.evaluate(n=>getComputedStyle(n).boxShadow)).includes(calibrated?'rgb(255, 177, 105)':'rgb(155, 231, 172)'));assert.equal(await inactive.evaluate(n=>getComputedStyle(n).boxShadow),'none');
+    };
+    assert.equal(await page.locator('#level-reset').textContent(),'基準値');await selected(false);
     const card=page.locator('.level-card'),bounds=await card.boundingBox(),crosshair=await page.locator('.level-crosshair').boundingBox();
     const input=async(pitch,roll)=>page.evaluate(({pitch,roll})=>{const angle=(screen.orientation?.angle??window.orientation??0)*Math.PI/180;for(let i=0;i<80;i++)window.orientationInput({beta:pitch*Math.cos(angle)+roll*Math.sin(angle),gamma:-pitch*Math.sin(angle)+roll*Math.cos(angle)});},{pitch,roll});
     const offset=()=>page.locator('#level-axis-bubble').evaluate(n=>{const m=new DOMMatrix(getComputedStyle(n).transform);return [m.m41,m.m42];});
@@ -40,14 +45,18 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
         }
       }
       await input(3,2);await page.locator('#level-zero').tap();const zero=(await saved()).levelZero;
+      await selected(true);assert.equal((await saved()).levelCalibrated,true);
       assert.equal(await page.locator('#level-pitch').textContent(),'0.0°');assert.equal(await page.locator('#level-roll').textContent(),'0.0°');
       for(let i=0;i<3;i++)await page.locator('#level-mode').tap();assert.deepEqual((await saved()).levelZero,zero);assert.equal(await card.getAttribute('data-mode'),mode);
+      await selected(true);
       await page.locator('#level-reset').tap();assert.deepEqual((await saved()).levelZero,{roll:0,pitch:0});await input(0,0);
+      await selected(false);assert.equal((await saved()).levelCalibrated,false);
       assert.equal(await page.locator('#level-pitch-state').textContent(),'水平');assert.equal(await page.locator('#level-roll-state').textContent(),'水平');
       await input(6.5,-1.9);await page.screenshot({path:path.join(__dirname,`.verify-level-${mode}-${width}-${theme}.png`)});
       assert.ok(await card.evaluate(n=>[...n.querySelectorAll('button,.tilt-reading')].filter(e=>getComputedStyle(e).display!=='none').every(e=>{const r=e.getBoundingClientRect(),p=n.getBoundingClientRect();return r.left>=p.left&&r.right<=p.right&&r.top>=p.top&&r.bottom<=p.bottom&&e.scrollWidth<=e.clientWidth;})),'Readings and buttons fit the unchanged card');
     }
-    assert.deepEqual((await saved()).points,state.points);assert.deepEqual(errors,[]);console.log(`PASS level modes ${width} ${theme}: axis isolation, high-side motion, horizontal state, calibration retained/reset, fixed panel/crosshair and no clipping`);await context.close();continue;
+    await input(0,0);await page.locator('#level-zero').tap();await selected(true);await page.reload();await page.waitForFunction(()=>!!window.motionTest);await page.locator('#measure-open').tap();await selected(true);await page.locator('#level-reset').tap();await selected(false);
+    assert.deepEqual((await saved()).points,state.points);assert.deepEqual(errors,[]);console.log(`PASS level modes ${width} ${theme}: exclusive calibration outlines, default/reference/zero including reload, all modes, fixed geometry and unchanged bubble/readings`);await context.close();continue;
   }
   if(process.env.GPS_NORTH_STARTUP_ONLY){
     const cacheKey=KEY+':north-cache',secondary=()=>page.locator('#compass-secondary').textContent(),magnetic=()=>page.evaluate(()=>{window.headingSent=performance.now();window.orientationInput({webkitCompassHeading:(90-(screen.orientation?.angle??window.orientation??0)+360)%360,webkitCompassAccuracy:5,beta:0,gamma:0});}),reload=async()=>{await page.reload();await page.waitForFunction(()=>!!window.motionTest);};

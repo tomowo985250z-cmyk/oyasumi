@@ -1,5 +1,5 @@
 export const KEY = 'gps-measure:ua3HYkjy1xpoM7Yz:v1';
-export const freshState = () => ({version:1,nextId:1,points:[],view:{center:[138,37],zoom:5,rotation:0,base:'std'},prefs:{theme:'auto',accuracyLimit:25,approach:true,wake:true},levelZero:{roll:0,pitch:0}});
+export const freshState = () => ({version:1,nextId:1,points:[],view:{center:[138,37],zoom:5,rotation:0,base:'std'},prefs:{theme:'auto',accuracyLimit:25,approach:true,wake:true},levelZero:{roll:0,pitch:0},levelCalibrated:false});
 const number = (v,min,max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
 export const coordinate = (lon,lat) => number(lon,-180,180) && number(lat,-85,85);
 export function compactNumbers(points) {
@@ -36,7 +36,8 @@ export function normalize(raw) {
   const nextId = Math.max(Number.isSafeInteger(raw.nextId) ? raw.nextId : 1,1,...points.map(p=>p.id+1));
   if (nextId >= Number.MAX_SAFE_INTEGER) throw Error('地点番号の上限です。');
   const z=raw.levelZero,levelZero=z&&number(z.roll,-180,180)&&number(z.pitch,-180,180)?{roll:z.roll,pitch:z.pitch}:{roll:0,pitch:0};
-  return {version:1,nextId,points,view:{center:[...v.center],zoom:v.zoom,rotation:v.rotation,base:v.base},prefs:{theme:p.theme,accuracyLimit:p.accuracyLimit,approach:p.approach,wake:p.wake},levelZero};
+  const levelCalibrated=typeof raw.levelCalibrated==='boolean'?raw.levelCalibrated:levelZero.roll!==0||levelZero.pitch!==0;
+  return {version:1,nextId,points,view:{center:[...v.center],zoom:v.zoom,rotation:v.rotation,base:v.base},prefs:{theme:p.theme,accuracyLimit:p.accuracyLimit,approach:p.approach,wake:p.wake},levelZero,levelCalibrated};
 }
 export function distance(a,b) {
   const rad = Math.PI/180, dLat=(b.lat-a.lat)*rad, dLon=(b.lon-a.lon)*rad;
