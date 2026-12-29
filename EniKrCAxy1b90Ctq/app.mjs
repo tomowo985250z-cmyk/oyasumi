@@ -1,4 +1,4 @@
-import { RUNWAY_TRUE, number, fresh, classify, crosswind, gustCrosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution } from './core.mjs';
+import { RUNWAY_TRUE, number, fresh, classify, crosswind, gustCrosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution, pressureTrend, sunsetTime } from './core.mjs';
 const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.weather.v1', METAR_URL = 'https://raw.githubusercontent.com/tomowo985250z-cmyk/oyasumi/main/EniKrCAxy1b90Ctq/metar.json';
 let saved = {}, busy = false, failures = [], checkedAt = null, settingsScroll = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
@@ -45,6 +45,19 @@ function render() {
   $('crosswind-kind').textContent = cross === null ? '欠測' : observed ? '実況' : '推定';
   $('crosswind-kind').title = observed ? 'METAR実況の風から算出' : current ? `${modelData.modelSource}の風から算出（モデル推定）` : '風向・風速欠測';
   $('qnh').textContent = number(current?.qnh) === null ? '—' : current.qnh.toFixed(2); $('qnh-kind').textContent = observed ? '実況' : modelData?.modelSource || '欠測';
+  let priorPressure,pressureSource;
+  if (observed) {
+    priorPressure=parseMetar(saved.previousMetar?.raw,saved.previousMetar?.time);
+    pressureSource=saved.metar.source ? 'METAR:' + saved.metar.source : '';
+    if (priorPressure) priorPressure={...priorPressure,source:saved.previousMetar.source ? 'METAR:' + saved.previousMetar.source : ''};
+  } else if (current) {
+    pressureSource=modelData.modelSource;
+    const t=Math.floor(current.time / 3600000) * 3600 - 3600,i=modelData.hourly?.time?.indexOf(t) ?? -1;
+    if (i >= 0 && modelData.hourly_units?.surface_pressure === 'hPa') priorPressure={...modelCurrent({...modelData,current:{...modelData.current,time:t,surface_pressure:modelData.hourly.surface_pressure?.[i]}}),source:pressureSource};
+  }
+  const trend=pressureTrend({...current,source:pressureSource},priorPressure);
+  $('qnh-trend').textContent=trend; $('qnh-trend').hidden=!trend;
+  $('qnh-trend').title=trend ? `同一取得元の${stamp(priorPressure.time)} JSTと比較（表示桁で判定）` : '';
   $('temperature').textContent = fmt(current?.temperature); $('weather').textContent = current?.weather || '—';
   $('visibility').textContent = `${current?.visibilityQualifier || ''}${fmt(current?.visibility,2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')}`;
   $('ceiling').textContent = fmt(current?.ceiling,0); $('ceiling-kind').textContent = observed ? number(current.ceiling) !== null ? '実況' : current.ceilingStatus || '欠測' : '欠測';
@@ -64,18 +77,23 @@ function render() {
   $('metar-raw').textContent = saved.metar?.raw || (saved.metar?.lastReport?.raw ? '参考：古い電文・実況不使用\n' + saved.metar.lastReport.raw : 'METAR未取得');
   const rows = forecastRows(modelData, now), next = rows.find(row => row.change);
   $('forecast-model').textContent = `${modelData?.modelSource || 'MSM'}予報`;
-  $('next-change').textContent = next ? `${hour(next.time)}頃から${next.code} · ${next.change}` : rows.some(row => row.wind) ? '12時間内の01／19切替予想なし' : '切替予想 —（予報欠測）';
-  const rain = rows.find(row => row.rainy), alerts = rows.flatMap(row => row.alerts.map(alert => ({...alert,time:row.time}))), firstAlerts = alerts.filter((alert,index) => alerts.findIndex(a => a.label === alert.label) === index);
-  $('next-rain').textContent = rain ? `${hour(rain.time-3600000)}〜${hour(rain.time)}頃 雨の予報` : rows.every(row => row.rainy === false) ? '12時間内の降雨予報なし' : '降雨予報 —（欠測あり）';
+  const complete=!!model && fresh(model,now) && classify(model).code !== '—' && rows.every(row=>row.code !== '—');
+  $('next-change').textContent = next ? `${hour(next.time)}頃から${next.code} · ${next.change}${complete ? '' : '（欠測あり）'}` : complete ? '12時間内の01／19切替・VRB移行予想なし' : '切替予想 —（予報欠測あり）';
+  const rainEvents=rows.filter(row=>row.rainChange),alerts = rows.flatMap(row => row.alerts.map(alert => ({...alert,time:row.time}))), firstAlerts = alerts.filter((alert,index) => alerts.findIndex(a => a.label === alert.label) === index);
+  $('next-rain').textContent = rainEvents.length ? rainEvents.map(row=>row.rainChange === 'unknown-start' ? `${hour(row.time-3600000)}〜${hour(row.time)}頃 雨の予報（開始時刻不明）` : `${hour(row.time-3600000)}頃 降雨${row.rainChange === 'start' ? '開始' : '終了'}予想`).join(' ／ ') + (rows.some(row=>row.rainy === null) ? '（欠測あり）' : '') : rows.every(row => row.rainy === false) ? '12時間内の降雨予報なし' : rows.every(row=>row.rainy === true) ? '12時間内は降雨予報（開始・終了時刻不明）' : '降雨予報 —（欠測あり）';
   $('forecast-alerts').replaceChildren(...firstAlerts.map(alert => { const n=document.createElement('p'); n.dataset.caution=alert.level; n.textContent=`${hour(alert.time)}頃 ${alert.label} ${fmt(alert.value)} ${alert.unit} · ${alert.source}注意予報`; return n; }));
   $('hours').replaceChildren(...rows.map(row => {
     const node = document.createElement('div'); node.className = 'hour' + (row.change ? ' change' : '');
     const time = document.createElement('time'); time.dateTime = new Date(row.time).toISOString(); time.textContent = hour(row.time); node.append(time);
+    time.dataset.caution=caution('wind',Math.max(row.wind?.speed ?? 0,row.wind?.gust ?? 0)) || (row.change ? 'yellow' : '');
     for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; if (css === 'code' && row.reference) { const ref = document.createElement('strong'); ref.className='vrb-reference'; ref.textContent=row.reference; ref.setAttribute('aria-label','参考方位 ' + row.reference); span.append(ref); } if (node.children.length === 3) span.dataset.caution=caution('wind',row.wind?.speed); node.append(span); }
+    const weather=document.createElementNS('http://www.w3.org/2000/svg','svg');weather.setAttribute('viewBox','0 0 24 24');weather.setAttribute('class','forecast-weather');weather.setAttribute('role','img');weather.setAttribute('aria-label',row.weather || '天気欠測');weather.innerHTML=ICONS[weatherIcon(row.weather)];node.append(weather);
     if (row.change) { const label = document.createElement('span'); label.className = 'change-label'; label.textContent = '切替予想 ' + row.change; node.append(label); }
-    if (row.weather || row.alerts.length) { const label = document.createElement('span'); label.className='forecast-detail'; if(row.weather){ const weather=document.createElement('span'); weather.textContent=row.weather; label.append(weather); } for(const alert of row.alerts){ const n=document.createElement('span'); n.dataset.caution=alert.level; n.textContent=`${alert.label} ${fmt(alert.value)} ${alert.unit} (${alert.source})`; label.append(n); } node.append(label); }
+    if (row.alerts.length) { const label = document.createElement('span'); label.className='forecast-detail'; for(const alert of row.alerts){ const n=document.createElement('span'); n.dataset.caution=alert.level; n.textContent=`${alert.label} ${fmt(alert.value)} ${alert.unit} (${alert.source})`; label.append(n); } node.append(label); }
     return node;
   }));
+  const sunset=sunsetTime(saved.model,now);
+  $('sunset').textContent=sunset ? `日の入り ${new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}).format(sunset)} JST · Open-Meteo` : '日の入り —（欠測）';
   $('updated').textContent = `最終取得 ${stamp(saved.retrievedAt)} JST${checkedAt ? ' ／ 確認 ' + hour(checkedAt) : ''}${!navigator.onLine ? ' · オフライン' : ''}`;
   requestAnimationFrame(fit);
 }
@@ -84,7 +102,7 @@ async function refresh() {
   if (busy) return; busy = true; $('refresh').disabled = true; failures = [];
   const results = await Promise.allSettled([json(METAR_URL + '?t=' + Math.floor(Date.now() / 600000)), json(msmURL), json(forecastURL)]);
   let success = false;
-  if (results[0].status === 'fulfilled' && results[0].value?.station === 'RJTU') { saved.metar = results[0].value; saved.metarFetchedAt = Date.now(); success = true; } else failures.push('METAR配信');
+  if (results[0].status === 'fulfilled' && results[0].value?.station === 'RJTU') { const incoming=results[0].value;if (parseMetar(incoming.raw,incoming.time) && parseMetar(saved.metar?.raw,saved.metar?.time) && incoming.time > saved.metar.time) saved.previousMetar=saved.metar;saved.metar = incoming; saved.metarFetchedAt = Date.now(); success = true; } else failures.push('METAR配信');
   for (const [index,key,label] of [[1,'msm','MSM予報'],[2,'model','BM補助予報']]) {
     if (results[index].status === 'fulfilled' && Array.isArray(results[index].value?.hourly?.time) && number(results[index].value?.current?.time) !== null) { saved[key] = results[index].value; saved[key+'FetchedAt'] = Date.now(); success = true; } else failures.push(label);
   }

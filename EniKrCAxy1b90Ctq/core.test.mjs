@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { RUNWAY_TRUE, HPA_PER_INHG, classify, crosswind, gustCrosswind, vrbReference, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL } from './core.mjs';
+import { RUNWAY_TRUE, HPA_PER_INHG, classify, crosswind, gustCrosswind, vrbReference, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL, pressureTrend, sunsetTime } from './core.mjs';
 for(const [offset,expected] of [[0,0],[30,15],[90,30],[180,0],[210,15],[270,30]]) assert.ok(Math.abs(gustCrosswind({direction:RUNWAY_TRUE+offset,speed:10,gust:30})-expected)<1e-12);
 for(const wind of [null,{direction:null,gust:0},{direction:null,gust:30},{direction:361,gust:0},{direction:90,gust:null},{direction:90,gust:-1},{direction:90,gust:NaN},{direction:90,gust:30,variable:true}]) assert.equal(gustCrosswind(wind),null);
 assert.equal(gustCrosswind({direction:90,gust:0}),0);
@@ -57,3 +57,12 @@ assert.equal(vrbReference({direction:0,speed:2,variable:true}),'');assert.equal(
 const vrbModel=structuredClone(data);vrbModel.hourly.wind_speed_10m=Array(12).fill(2);vrbModel.hourly.wind_direction_10m=[0,180,RUNWAY_TRUE+90,null,...Array(8).fill(0)];
 assert.deepEqual(forecastRows(vrbModel,time).slice(0,4).map(row=>[row.code,row.reference]),[['VRB','↑ 01'],['VRB','↓ 19'],['VRB',''],['VRB','']]);
 console.log('PASS VRB references: headwind sign, true runway bearing, calm/unknown/exact crosswind suppression, north wrap and hourly parity');
+
+const pressure={time:time+3600000,qnh:29.92,source:'MSM'},prior={time,qnh:29.91,source:'MSM'};
+assert.equal(pressureTrend(pressure,prior),'↑');assert.equal(pressureTrend({...pressure,qnh:29.90},prior),'↓');assert.equal(pressureTrend({...pressure,qnh:29.911},prior),'→');
+for(const invalid of [null,{...prior,source:'BM'},{...prior,qnh:null},{...prior,time:pressure.time},{...prior,time:pressure.time+1},{...prior,time:pressure.time-10800001}])assert.equal(pressureTrend(pressure,invalid),'');
+const wet=structuredClone(bm);wet.modelSource='MSM';wet.hourly.rain=[0,1,0];assert.deepEqual(forecastRows(wet,time).slice(0,2).map(r=>r.rainChange),['start','end']);wet.hourly.rain[0]=null;assert.equal(forecastRows(wet,time)[0].rainChange,'unknown-start');wet.hourly.rain[1]=null;assert.equal(forecastRows(wet,time)[1].rainChange,'');
+const turns=structuredClone(bm);turns.current.wind_direction_10m=0;turns.hourly.wind_direction_10m=[0,90,180];assert.equal(forecastRows(turns,time)[0].change,'01 → VRB');turns.hourly.wind_speed_10m[1]=null;assert.equal(forecastRows(turns,time)[1].change,'');
+const daylight={...bm,daily_units:{sunset:'unixtime'},daily:{sunset:[(time+8*3600000)/1000,(time+32*3600000)/1000]}};assert.equal(sunsetTime(daylight,time),time+8*3600000);assert.equal(sunsetTime({...daylight,daily_units:{}},time),null);assert.equal(sunsetTime(daylight,time+86400000),null);
+assert.equal(new URL(forecastURL).searchParams.get('daily'),'sunset');assert.equal(new URL(msmURL).searchParams.has('daily'),false);
+console.log('PASS forecast improvements: VRB transitions, rain start/end/unknown gaps, same-source pressure trends and JST sunset freshness');

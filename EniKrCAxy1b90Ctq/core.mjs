@@ -102,25 +102,43 @@ export function modelCurrent(data) {
   const visibility = index >= 0 && data.hourly_units?.visibility === 'm' && number(data.hourly.visibility?.[index]) !== null ? data.hourly.visibility[index] / 1000 : null;
   return { time:c.time * 1000, direction:knots ? number(c.wind_direction_10m) : null, speed:knots ? number(c.wind_speed_10m) : null, gust:knots ? number(c.wind_gusts_10m) : null, visibility, temperature:number(c.temperature_2m), qnh:p !== null && p > 500 && p < 1100 ? p / Math.pow(1 - SITE.elevation / 44330.76923, 5.25588) / HPA_PER_INHG : null, weather:WEATHER[c.weather_code] || null };
 }
+export function pressureTrend(current, previous) {
+  if (!current?.source || current.source !== previous?.source || number(current.qnh) === null || number(previous?.qnh) === null || number(current.time) === null || number(previous.time) === null || current.time <= previous.time || current.time - previous.time > 10800000) return '';
+  const delta = Math.round(current.qnh * 100) - Math.round(previous.qnh * 100);
+  return delta > 0 ? '↑' : delta < 0 ? '↓' : '→';
+}
+export function sunsetTime(data, now = Date.now()) {
+  const day = time => new Date(time + 32400000).toISOString().slice(0,10);
+  return fresh(modelCurrent(data),now) && data?.daily_units?.sunset === 'unixtime' ? (data.daily?.sunset || []).find(time => number(time) !== null && day(time * 1000) === day(now)) * 1000 || null : null;
+}
+function rainAt(data,index) {
+  if (index < 0) return null;
+  const h=data?.hourly,u=data?.hourly_units,code=number(h?.weather_code?.[index]);
+  const rain=u?.rain === 'mm' ? number(h?.rain?.[index]) : null, showers=u?.showers === 'mm' ? number(h?.showers?.[index]) : null;
+  return data?.modelSource === 'MSM' ? rain !== null ? rain > 0 : null : rain !== null && showers !== null ? rain + showers > 0 : code !== null && ![95,96,99].includes(code) ? [51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code) : null;
+}
 export function forecastRows(data, now = Date.now()) {
   const hourly = data?.hourly, units = data?.hourly_units, first = Math.floor(now / 3600000) * 3600000 + 3600000;
   let previous = fresh(modelCurrent(data), now) ? classify(modelCurrent(data)).code : null, viaVariable = false;
+  let previousCode=previous, previousRain=rainAt(data,hourly?.time?.indexOf(first / 1000 - 3600) ?? -1);
   return Array.from({ length:12 }, (_, i) => {
     const time = first + i * 3600000, index = hourly?.time?.indexOf(time / 1000) ?? -1;
     const wind = index >= 0 && units?.wind_speed_10m === 'kn' ? { direction:number(hourly.wind_direction_10m?.[index]), speed:number(hourly.wind_speed_10m?.[index]), gust:number(hourly.wind_gusts_10m?.[index]) } : null;
-    const result = classify(wind), known = ['01','19'].includes(result.code), change = known && ['01','19'].includes(previous) && previous !== result.code ? `${previous} → ${result.code}${viaVariable ? '（VRB経由）' : ''}` : '';
+    const result = classify(wind), known = ['01','19'].includes(result.code), change = known && ['01','19'].includes(previous) && previous !== result.code ? `${previous} → ${result.code}${viaVariable ? '（VRB経由）' : ''}` : result.code === 'VRB' && ['01','19'].includes(previousCode) ? `${previousCode} → VRB` : '';
+    previousCode=result.code;
     if (known) { previous = result.code; viaVariable = false; } else if (result.code === 'VRB') viaVariable = true; else { previous = null; viaVariable = false; }
     const visibility = index >= 0 && units?.visibility === 'm' && number(hourly.visibility?.[index]) !== null ? hourly.visibility[index] / 1000 : null;
     const code = index >= 0 ? number(hourly.weather_code?.[index]) : null;
-    const rain = index >= 0 && units?.rain === 'mm' ? number(hourly.rain?.[index]) : null, showers = index >= 0 && units?.showers === 'mm' ? number(hourly.showers?.[index]) : null;
-    const rainy = data?.modelSource === 'MSM' ? rain !== null ? rain > 0 : null : rain !== null && showers !== null ? rain + showers > 0 : code !== null && ![95,96,99].includes(code) ? [51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code) : null;
+    const rainy=rainAt(data,index), rainChange=rainy === true && previousRain === false ? 'start' : rainy === false && previousRain === true ? 'end' : rainy === true && previousRain === null ? 'unknown-start' : '';
+    previousRain=rainy;
     const alerts = [['wind',wind?.speed,'風速'],['wind',wind?.gust,'ガスト'],['visibility',visibility,'視程']].flatMap(([kind,value,label]) => caution(kind,value) ? [{label,value,level:caution(kind,value),unit:kind === 'visibility' ? 'km' : 'kt',source:label === '風速' ? data?.modelSource || 'BM' : 'BM'}] : []);
-    return { time, wind, visibility, rainy, weather:WEATHER[code] || null, alerts, ...result, change, reference:vrbReference(wind) };
+    return { time, wind, visibility, rainy, rainChange, weather:WEATHER[code] || null, alerts, ...result, change, reference:vrbReference(wind) };
   });
 }
-export const forecastURL = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({ latitude:SITE.lat, longitude:SITE.lon, elevation:SITE.elevation, current:'temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m', hourly:'wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,weather_code,rain,showers', wind_speed_unit:'kn', timeformat:'unixtime', timezone:'Asia/Tokyo', forecast_days:'2' });
+export const forecastURL = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({ latitude:SITE.lat, longitude:SITE.lon, elevation:SITE.elevation, current:'temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m', hourly:'wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,weather_code,rain,showers,surface_pressure', daily:'sunset', wind_speed_unit:'kn', timeformat:'unixtime', timezone:'Asia/Tokyo', forecast_days:'2' });
 const msm = new URL(forecastURL);
 msm.searchParams.set('models','jma_msm');
+msm.searchParams.delete('daily');
 msm.searchParams.set('current','temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m');
 msm.searchParams.set('hourly','wind_speed_10m,wind_direction_10m,temperature_2m,surface_pressure,weather_code,rain');
 export const msmURL = msm.href;
