@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 let numbering=null, numberingAppend=false, numberingBase=0, numberingTap=null, adjustment=null, usage=null;
 let selectedPoint=null;
-let measurementFollow=true,anchorPixel=null;
+let measurementFollow=true,anchorPixel=null,crosshairEditing=null;
 let labelEditing=false,labelFrame,editorViewportHeight=0;
 const pointUsed=point=>usage===null?point.used!==false:usage.has(point.id);
 const displayNumber=point=>numbering===null?point.number??null:(numbering.includes(point.id)?numberingBase+numbering.indexOf(point.id)+1:numberingAppend?point.number??null:null);
@@ -86,8 +86,8 @@ function captureView() {
   const center=ol.proj.toLonLat(view.getCenter()); center[0]=((center[0]+180)%360+360)%360-180; center[1]=Math.max(-85,Math.min(85,center[1]));
   state.view={center,zoom:Math.max(0,Math.min(21,view.getZoom())),rotation:rotation(view.getRotation()),base:state.view.base};
 }
-function persist() {
-  clearTimeout(saveTimer); if(storageBlocked) return false;
+function persist(allowCrosshair=false) {
+  clearTimeout(saveTimer); if(storageBlocked||crosshairEditing&&!allowCrosshair) return false;
   try { captureView(); localStorage.setItem(KEY,JSON.stringify(state)); $('storage-warning').hidden=true; $('saved-status').textContent='端末内保存'; return true; }
   catch { storageWarning('端末へ保存できません。設定からバックアップしてください。'); return false; }
 }
@@ -98,6 +98,39 @@ map.on('pointerdrag',()=>{if(!adjustment)stopFollow();});
 map.getViewport().addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','-'].includes(event.key))stopFollow();});
 $('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;
 $('north').addEventListener('click',()=>{if(!adjustment)view.animate({rotation:0,duration:noMotion(),...(measuring?{anchor:rotationAnchor()}:{})});});
+function crosshairCoordinate() {
+  map.renderSync();const line=crosshair.getBoundingClientRect(),bounds=$('map').getBoundingClientRect();
+  return map.getCoordinateFromPixel([line.left+line.width/2-bounds.left,line.top+line.height/2-bounds.top]);
+}
+function startCrosshair(id=null) {
+  if(crosshairEditing||numbering!==null||usage!==null||labelEditing||adjustment)return;
+  const point=id===null?null:state.points.find(p=>p.id===id);if(id!==null&&!point)return;
+  stopFollow();view.cancelAnimations();cancelHold();closeConfirmation();crosshairEditing={id};selectPoint(id);
+  if(point){const position=ol.proj.fromLonLat([point.lon,point.lat]),at=crosshairCoordinate(),center=view.getCenter();view.setCenter([center[0]+position[0]-at[0],center[1]+position[1]-at[1]]);}
+  $('crosshair-caption').textContent=point?`${pointLabel(point)}の位置修正`:'十字線で登録';$('crosshair-save').textContent=point?'確定':'登録';$('crosshair-controls').hidden=false;
+  for(const control of ['points-open','settings-open','measure-open','locate'])$(control).disabled=true;
+}
+function endCrosshair(save=false) {
+  if(!crosshairEditing)return;
+  view.cancelAnimations();map.renderSync();clearTimeout(saveTimer);
+  if(save){
+    let [lon,lat]=ol.proj.toLonLat(crosshairCoordinate());if(lon < -180||lon > 180)lon=((lon+180)%360+360)%360-180;
+    if(!coordinate(lon,lat)){toast('有効な緯度・経度の範囲に合わせてください');return;}
+    const {id}=crosshairEditing,previous=state.points,nextId=state.nextId;
+    if(id===null){
+      if(state.points.length>=2000||!Number.isSafeInteger(nextId+1)||nextId+1>=Number.MAX_SAFE_INTEGER){toast('登録上限に達しています');return;}
+      state.points=[...state.points,{id:nextId,lon,lat,name:'',radius:30,confirmed:false,number:null}];state.nextId++;
+    }else state.points=state.points.map(p=>p.id===id?{...p,lon,lat}:p);
+    if(!persist(true)){state.points=previous;state.nextId=nextId;return;}
+    if(id!==null)entered.delete(id);renderPoints();
+  }
+  crosshairEditing=null;$('crosshair-controls').hidden=true;selectPoint();suppressClickUntil=Date.now()+700;cancelHold();
+  for(const control of ['points-open','settings-open','measure-open','locate'])$(control).disabled=false;
+}
+$('crosshair-register').addEventListener('click',()=>{pointsDialog.addEventListener('close',()=>startCrosshair(),{once:true});pointsDialog.close();});
+$('point-crosshair').addEventListener('click',()=>{if(editingId===null)return;const id=editingId;$('point-dialog').addEventListener('close',()=>startCrosshair(id),{once:true});$('point-dialog').close();});
+$('crosshair-cancel').addEventListener('click',()=>endCrosshair());
+$('crosshair-save').addEventListener('click',()=>endCrosshair(true));
 photoSource.on('tileloaderror',()=>{$('tile-warning').hidden=false;});
 function network() {$('network-status').hidden=navigator.onLine;}
 addEventListener('online',network); addEventListener('offline',network); network();
@@ -114,7 +147,7 @@ function openPoint(point,isNew=false) {
   editingId=isNew?null:point.id; draft={...point}; $('point-title').textContent=isNew?'地点を登録':'地点編集';$('point-editor-number').textContent=point.number??'番号未設定';
   const badge=$('point-editor-number');badge.toggleAttribute('data-numbered',point.number!=null);badge.className=point.used===false?'unused':point.confirmed?'purple':'blue';
   $('point-name').value=point.name; $('point-coordinates').value=[point.lat,point.lon].map(value=>value.toLocaleString('en-US',{useGrouping:false,maximumSignificantDigits:21})).join(', ');
-  $('point-delete').hidden=isNew; $('point-error').textContent='';view.cancelAnimations();closeConfirmation();selectPoint(isNew?null:point.id);for(const id of ['points-open','settings-open','measure-open'])$(id).disabled=true;editorViewportHeight=window.visualViewport?.height??innerHeight;$('point-dialog').show();$('point-title').focus({preventScroll:true});labelLayout();scheduleLabelLayout();
+  $('point-delete').hidden=$('point-crosshair').hidden=isNew; $('point-error').textContent='';view.cancelAnimations();closeConfirmation();selectPoint(isNew?null:point.id);for(const id of ['points-open','settings-open','measure-open'])$(id).disabled=true;editorViewportHeight=window.visualViewport?.height??innerHeight;$('point-dialog').show();$('point-title').focus({preventScroll:true});labelLayout();scheduleLabelLayout();
 }
 function fitCoordinates(){const field=$('point-coordinates');field.style.height='auto';field.style.height=`${field.scrollHeight+field.offsetHeight-field.clientHeight}px`;}
 $('point-coordinates').addEventListener('input',()=>{$('point-error').textContent='';fitCoordinates();scheduleLabelLayout();});
@@ -154,7 +187,7 @@ function endAdjustment(save) {
 viewport.addEventListener('pointerdown',event=>{
   pointers.add(event.pointerId); cancelHold();
   if(pointers.size>1){suppressClickUntil=Date.now()+700;endAdjustment(false);}
-  if($('point-dialog').open)return;
+  if($('point-dialog').open||crosshairEditing)return;
   if(numbering!==null||usage!==null||labelEditing){if(pointers.size===1&&event.isPrimary&&event.button===0)numberingTap={id:event.pointerId,x:event.clientX,y:event.clientY,blocked:false};else if(numberingTap)numberingTap.blocked=true;return;}
   if(!$('confirmation-panel').hidden)return;
   if(numbering!==null||adjustment||pointers.size!==1||!event.isPrimary||event.button!==0)return;
@@ -181,7 +214,7 @@ addEventListener('blur',()=>{cancelHold();pointers.clear();numberingTap=null;end
 viewport.addEventListener('contextmenu',event=>event.preventDefault()); map.on('movestart',()=>{cancelHold();if(numberingTap)numberingTap.blocked=true;});
 const hitPoint=pixel=>map.forEachFeatureAtPixel(pixel,f=>f,{layerFilter:l=>l===pointLayer,hitTolerance:17});
 map.on('singleclick',event=>{
-  if(numbering!==null||usage!==null||labelEditing||draft||adjustment||Date.now()<suppressClickUntil)return;
+  if(numbering!==null||usage!==null||labelEditing||draft||adjustment||crosshairEditing||Date.now()<suppressClickUntil)return;
   const feature=hitPoint(event.pixel),point=feature&&state.points.find(p=>p.id===feature.get('id'));if(!point)return;
   selectPoint(point.id);$('confirmation-number').textContent=point.number??'番号未設定';
   const before=$('confirmation-before'),after=$('confirmation-after');before.textContent=point.confirmed?'確認済':'未確認';after.textContent=point.confirmed?'未確認':'確認済';before.className=point.confirmed?'confirmed':'unconfirmed';after.className=point.confirmed?'unconfirmed':'confirmed';
@@ -190,7 +223,7 @@ map.on('singleclick',event=>{
 function closeConfirmation(){$('confirmation-panel').hidden=true;selectPoint();}
 $('confirmation-cancel').addEventListener('click',closeConfirmation);
 $('confirmation-change').addEventListener('click',()=>{const point=state.points.find(p=>p.id===selectedPoint);if(point&&numbering===null&&usage===null&&!labelEditing){point.confirmed=!point.confirmed;entered.delete(point.id);persist();renderPoints();}closeConfirmation();});
-addEventListener('keydown',event=>{if(event.key==='Escape'){if($('point-dialog').open)$('point-dialog').close();else if(labelEditing)resetLabel();else closeConfirmation();}});
+addEventListener('keydown',event=>{if(event.key==='Escape'){if(crosshairEditing)endCrosshair();else if($('point-dialog').open)$('point-dialog').close();else if(labelEditing)resetLabel();else closeConfirmation();}});
 for(const id of ['points-open','settings-open','measure-open'])$(id).addEventListener('click',closeConfirmation);
 map.on('click',event=>{if(numbering===null&&usage===null&&!labelEditing||!numberingTap||numberingTap.blocked||event.dragging)return;numberingTap=null;suppressClickUntil=Date.now()+350;const feature=hitPoint(event.pixel);if(!feature)return;if(labelEditing){openLabel(feature.get('id'));return;}selectPoint(feature.get('id'));if(usage!==null){const id=feature.get('id');if(usage.has(id))usage.delete(id);else usage.add(id);usageUI();renderPoints();return;}if((!numberingAppend||feature.get('number')===null)&&!numbering.includes(feature.get('id'))){numbering.push(feature.get('id'));numberingUI();renderPoints();}});
 
@@ -339,7 +372,7 @@ function fixCenter(zoom) {
   const size=map.getSize(),anchor=anchorPixel || [size[0]/2,size[1]/2],point=ol.proj.fromLonLat([fix.lon,fix.lat]),r=view.getRotation(),resolution=zoom===undefined?view.getResolution():view.getResolutionForZoom(zoom),dx=anchor[0]-size[0]/2,dy=anchor[1]-size[1]/2;
   return [point[0]-resolution*(Math.cos(r)*dx+Math.sin(r)*dy),point[1]-resolution*(Math.sin(r)*dx-Math.cos(r)*dy)];
 }
-function centerFix(zoom) {if(fix&&!adjustment&&!$('settings-dialog').open&&!pointsDialog.open){const center=fixCenter(zoom);if(measuring){view.cancelAnimations();if(zoom!==undefined)view.setZoom(zoom);view.setCenter(center);}else view.animate({center,...(zoom===undefined?{}:{zoom}),duration:noMotion()});}}
+function centerFix(zoom) {if(fix&&!adjustment&&!crosshairEditing&&!$('settings-dialog').open&&!pointsDialog.open){const center=fixCenter(zoom);if(measuring){view.cancelAnimations();if(zoom!==undefined)view.setZoom(zoom);view.setCenter(center);}else view.animate({center,...(zoom===undefined?{}:{zoom}),duration:noMotion()});}}
 function followFix() {
   if(measuring&&measurementFollow&&fix&&!gpsError&&Date.now()-fix.time<=20000&&!view.getInteracting()&&!adjustment&&!labelEditing&&!draft&&numbering===null&&usage===null&&!$('settings-dialog').open&&!pointsDialog.open)view.setCenter(fixCenter());
 }
