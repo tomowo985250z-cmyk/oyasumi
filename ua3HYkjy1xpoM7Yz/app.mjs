@@ -63,8 +63,14 @@ const crosshairLayer=new ol.layer.Layer({render:()=>{
   return crosshairHost;
 }});
 const map=new ol.Map({target:'map',layers:[baseLayer,crosshairLayer,gpsLayer,adjustmentLayer,pointLayer,labelLayer,distanceLayer,selectionLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
+function rotationPixel() {
+  if(!crosshair.isConnected){const size=map.getSize();return anchorPixel||[size[0]/2,size[1]/2];}
+  // Use the displayed intersection, including WebKit's fractional CSS pixel rounding.
+  const line=crosshair.getBoundingClientRect(),bounds=$('map').getBoundingClientRect();
+  return [line.left+line.width/2-bounds.left,line.top+line.height/2-bounds.top];
+}
 function rotationAnchor() {
-  const size=map.getSize(),pixel=anchorPixel||[size[0]/2,size[1]/2],center=view.getCenter(),r=view.getRotation(),resolution=view.getResolution(),dx=pixel[0]-size[0]/2,dy=pixel[1]-size[1]/2;
+  const size=map.getSize(),pixel=rotationPixel(),center=view.getCenter(),r=view.getRotation(),resolution=view.getResolution(),dx=pixel[0]-size[0]/2,dy=pixel[1]-size[1]/2;
   return [center[0]+resolution*(Math.cos(r)*dx+Math.sin(r)*dy),center[1]+resolution*(Math.sin(r)*dx-Math.cos(r)*dy)];
 }
 function measurementLayout() {
@@ -77,6 +83,7 @@ function measurementLayout() {
   level.style.bottom=`${bounds.bottom-(below.length?Math.min(...below.map(r=>r.top)):Math.max(...lower.map(r=>r.bottom)))+2}px`;
   const next=[bounds.width/2,(compass.getBoundingClientRect().bottom+level.getBoundingClientRect().top)/2-bounds.top],changed=!anchorPixel||next.some((v,i)=>Math.abs(v-anchorPixel[i])>.1);
   anchorPixel=next;
+  crosshair.style.left=`${next[0]}px`;crosshair.style.top=`${next[1]}px`;
   if(hidden){overlay.hidden=true;overlay.style.visibility='';}
   map.render();if(changed&&measurementFollow&&fix&&!labelEditing&&!draft&&numbering===null&&usage===null)centerFix();
 }
@@ -369,7 +376,7 @@ function checkApproach() {
   if(newly.length){try{navigator.vibrate?.([100,70,100]);}catch{}}
 }
 function fixCenter(zoom) {
-  const size=map.getSize(),anchor=anchorPixel || [size[0]/2,size[1]/2],point=ol.proj.fromLonLat([fix.lon,fix.lat]),r=view.getRotation(),resolution=zoom===undefined?view.getResolution():view.getResolutionForZoom(zoom),dx=anchor[0]-size[0]/2,dy=anchor[1]-size[1]/2;
+  const size=map.getSize(),anchor=rotationPixel(),point=ol.proj.fromLonLat([fix.lon,fix.lat]),r=view.getRotation(),resolution=zoom===undefined?view.getResolution():view.getResolutionForZoom(zoom),dx=anchor[0]-size[0]/2,dy=anchor[1]-size[1]/2;
   return [point[0]-resolution*(Math.cos(r)*dx+Math.sin(r)*dy),point[1]-resolution*(Math.sin(r)*dx-Math.cos(r)*dy)];
 }
 function centerFix(zoom) {if(fix&&!adjustment&&!crosshairEditing&&!$('settings-dialog').open&&!pointsDialog.open){const center=fixCenter(zoom);if(measuring){view.cancelAnimations();if(zoom!==undefined)view.setZoom(zoom);view.setCenter(center);}else view.animate({center,...(zoom===undefined?{}:{zoom}),duration:noMotion()});}}
