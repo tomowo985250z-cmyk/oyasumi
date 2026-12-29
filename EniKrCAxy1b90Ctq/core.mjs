@@ -33,6 +33,10 @@ export function crosswind(wind) {
   if (direction === null || direction < 0 || direction > 360 || wind.variable) return null;
   return Math.abs(speed * Math.sin(rad(wrap(direction) - RUNWAY_TRUE)));
 }
+export function gustCrosswind(wind) {
+  const direction = number(wind?.direction);
+  return direction === null || direction < 0 || direction > 360 || wind.variable ? null : crosswind({...wind,speed:wind.gust});
+}
 export function vrbReference(wind) {
   const speed = number(wind?.speed), direction = number(wind?.direction);
   if (classify(wind).code !== 'VRB' || speed === null || speed <= 0 || direction === null || direction < 0 || direction > 360 || wind.variable) return '';

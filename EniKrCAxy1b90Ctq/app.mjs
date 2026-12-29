@@ -1,4 +1,4 @@
-import { RUNWAY_TRUE, number, fresh, classify, crosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution } from './core.mjs';
+import { RUNWAY_TRUE, number, fresh, classify, crosswind, gustCrosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution } from './core.mjs';
 const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.weather.v1', METAR_URL = 'https://raw.githubusercontent.com/tomowo985250z-cmyk/oyasumi/main/EniKrCAxy1b90Ctq/metar.json';
 let saved = {}, busy = false, failures = [], checkedAt = null, settingsScroll = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
@@ -30,7 +30,7 @@ function weatherIcon(weather) {
 }
 function appearance() { const value = ['light','dark'].includes(saved.appearance) ? saved.appearance : 'auto'; $('appearance').value = value; if (value === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = value; }
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} }
-function fit() { for (const n of document.querySelectorAll('.readings strong')) { n.style.fontSize = ''; const max = n.parentElement.clientWidth - (n.nextElementSibling?.getBoundingClientRect().width || 0) - 7; let size = parseFloat(getComputedStyle(n).fontSize); while (n.getBoundingClientRect().width > max && size > 16) n.style.fontSize = `${--size}px`; } }
+function fit() { for (const n of document.querySelectorAll('.readings strong')) { n.style.fontSize = ''; const max = n.parentElement.clientWidth - (n.nextElementSibling?.getBoundingClientRect().width || 0) - (n.previousElementSibling?.getBoundingClientRect().width || 0) - (n.previousElementSibling ? 12 : 7); let size = parseFloat(getComputedStyle(n).fontSize); while (n.getBoundingClientRect().width > max && size > 16) n.style.fontSize = `${--size}px`; } }
 function render() {
   const parsed = parseMetar(saved.metar?.raw, saved.metar?.time), { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測' } = parsed || {};
   const now = Date.now(), observed = parsed && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus } : null, modelData = forecastModel(saved.msm,saved.model,now), model = modelCurrent(modelData), current = observed || (fresh(model, now) ? model : null), result = classify(current);
@@ -38,8 +38,10 @@ function render() {
   $('vrb-reference').textContent = vrbReference(current); $('vrb-reference').hidden = !$('vrb-reference').textContent;
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
   $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? '実況' : 'BM';
-  const cross = crosswind(current);
+  const cross = crosswind(current), gustCross = gustCrosswind(current);
   $('crosswind').textContent = cross === null ? '—' : cross.toFixed(1);
+  $('gust-crosswind').textContent = gustCross === null ? '—' : gustCross.toFixed(1);
+  $('gust-crosswind').title = observed ? 'METARの風向と最大瞬間風速から推定' : current ? `${modelData.modelSource}の風向とBMの最大瞬間風速から推定` : '推定不可';
   $('crosswind-kind').textContent = cross === null ? '欠測' : observed ? '実況' : '推定';
   $('crosswind-kind').title = observed ? 'METAR実況の風から算出' : current ? `${modelData.modelSource}の風から算出（モデル推定）` : '風向・風速欠測';
   $('qnh').textContent = number(current?.qnh) === null ? '—' : current.qnh.toFixed(2); $('qnh-kind').textContent = observed ? '実況' : modelData?.modelSource || '欠測';
@@ -49,9 +51,10 @@ function render() {
   $('ceiling-card').hidden = !observed;
   $('visibility-kind').textContent = number(current?.visibility) === null ? '欠測' : observed ? '実況' : 'BM';
   for (const id of ['gust-kind','visibility-kind']) $(id).title = observed ? 'METAR実況' : 'Open-Meteo Best Match（モデル推定）';
-  for (const [id,kind,value] of [['speed','wind',current?.speed],['crosswind','wind',cross],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling]]) $(id).dataset.caution = caution(kind,value);
+  for (const [id,kind,value] of [['speed','wind',current?.speed],['crosswind','wind',cross],['gust-crosswind','wind',gustCross],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling]]) $(id).dataset.caution = caution(kind,value);
   cardIcon('weather',weatherIcon(current?.weather));
-  for (const [id,type] of [['speed','wind'],['crosswind','wind'],['gust','wind'],['visibility','visibility'],['ceiling','ceiling']]) cardIcon(id,type,$(id).dataset.caution);
+  cardIcon('crosswind','wind',caution('wind',Math.max(cross ?? 0,gustCross ?? 0)));
+  for (const [id,type] of [['speed','wind'],['gust','wind'],['visibility','visibility'],['ceiling','ceiling']]) cardIcon(id,type,$(id).dataset.caution);
   $('observation-time').textContent = `${observed ? '観測' : 'モデル有効'}時刻 ${stamp(current?.time)} JST`;
   $('data-age').textContent = current ? `${observed ? '観測' : 'モデル有効時刻'}から${Math.max(0,Math.floor((now-current.time)/60000))}分経過` : '有効な現在値なし';
   const last = saved.metar?.lastReport || saved.metar;

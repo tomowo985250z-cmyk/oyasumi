@@ -12,3 +12,7 @@
 #next-rain,#forecast-alerts{font-size:16px;font-weight:700;line-height:1.5;margin:8px 0}.forecast-detail{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;text-align:left}
 #vrb-reference{font-size:44px;line-height:1.1;font-weight:700;color:var(--accent)}.hour .vrb-reference{display:block;font-size:24px;line-height:1.2;color:var(--accent);white-space:nowrap}
 html.settings-open{overflow:hidden;overscroll-behavior:none}.settings-open body{position:fixed;top:var(--settings-scroll-top);left:0;width:calc(100% - var(--settings-scrollbar));overflow:hidden}.settings-open #settings{overscroll-behavior:contain}
+#crosswind-card p{position:absolute;left:10px;right:10px;min-height:0;gap:4px}
+#crosswind-card .crosswind-mean{top:34px}#crosswind-card .crosswind-gust{bottom:4px}
+#crosswind-card p small{margin-right:auto;font-size:10px;flex-shrink:0}#crosswind-card strong{font-size:26px;line-height:1}
+#crosswind-card .crosswind-gust strong{font-size:23px}

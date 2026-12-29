@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { RUNWAY_TRUE, HPA_PER_INHG, classify, crosswind, vrbReference, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL } from './core.mjs';
+import { RUNWAY_TRUE, HPA_PER_INHG, classify, crosswind, gustCrosswind, vrbReference, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL } from './core.mjs';
+for(const [offset,expected] of [[0,0],[30,15],[90,30],[180,0],[210,15],[270,30]]) assert.ok(Math.abs(gustCrosswind({direction:RUNWAY_TRUE+offset,speed:10,gust:30})-expected)<1e-12);
+for(const wind of [null,{direction:null,gust:0},{direction:null,gust:30},{direction:361,gust:0},{direction:90,gust:null},{direction:90,gust:-1},{direction:90,gust:NaN},{direction:90,gust:30,variable:true}]) assert.equal(gustCrosswind(wind),null);
+assert.equal(gustCrosswind({direction:90,gust:0}),0);
+assert.ok(gustCrosswind({direction:90,gust:30,speed:null})>29,'Gust estimate does not require mean speed');
+console.log('PASS gust crosswind: true bearing, trigonometric precision, opposite winds, independent gust speed and missing direction/gust');
 for(const [offset,expected] of [[0,0],[30,10],[90,20],[180,0],[210,10],[270,20]]) assert.ok(Math.abs(crosswind({direction:RUNWAY_TRUE+offset,speed:20})-expected)<1e-12);
 assert.equal(crosswind({direction:null,speed:0}),0);
 assert.equal(crosswind({direction:0,speed:10}),crosswind({direction:360,speed:10}));
