@@ -14,9 +14,9 @@
   <link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png?v=9">
   <link rel="stylesheet" href="vendor/ol.css">
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=34">
   <script defer src="vendor/ol.js"></script>
-  <script type="module" src="app.mjs?v=39"></script>
+  <script type="module" src="app.mjs?v=40"></script>
 </head>
 <body>
   <button id="settings-open" class="map-button" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
@@ -36,10 +36,12 @@
     </section>
   </main>
   <section id="crosshair-controls" aria-label="十字線で位置指定" hidden><strong id="crosshair-caption">十字線で登録</strong><div class="actions"><button id="crosshair-cancel" type="button">キャンセル</button><button id="crosshair-save" type="button" class="primary">登録</button></div></section>
-  <section id="confirmation-panel" role="region" aria-label="確認状態の変更" hidden>
+  <section id="confirmation-panel" role="region" aria-label="地点操作" hidden>
+    <button id="confirmation-cancel" type="button" aria-label="地点操作を閉じる">×</button>
     <strong id="confirmation-number"></strong>
+    <div id="confirmation-label"></div>
     <div class="confirmation-states"><span id="confirmation-before"></span><span aria-hidden="true">→</span><span id="confirmation-after"></span></div>
-    <div class="actions"><button id="confirmation-cancel" type="button">キャンセル</button><button id="confirmation-change" type="button">確認済にする</button></div>
+    <div class="confirmation-actions"><button id="confirmation-change" type="button">確認済にする</button><button id="confirmation-label-edit" type="button">ラベル編集</button><button id="confirmation-position" type="button">十字線で位置修正</button><button id="confirmation-delete" type="button" class="danger">地点を削除</button></div>
   </section>
   <section id="label-panel" aria-label="地図上のラベル編集" hidden><form id="label-form" autocomplete="off">
     <div class="label-heading"><strong>ラベル編集</strong><button id="label-done" type="button">完了</button></div>

@@ -172,7 +172,8 @@ $('point-form').addEventListener('submit',event=>{
   if(editingId===null){state.points.push(point);state.nextId=point.id+1;}else state.points=state.points.map(p=>p.id===editingId?point:p);
   entered.delete(point.id); persist(); renderPoints(); $('point-dialog').close(); toast(`${pointLabel(point)} を保存しました`);
 });
-$('point-delete').addEventListener('click',()=>{if(editingId===null||!confirm(`${pointLabel(state.points.find(p=>p.id===editingId))} を削除しますか？`))return;state.points=compactNumbers(state.points.filter(p=>p.id!==editingId));entered.delete(editingId);persist();renderPoints();$('point-dialog').close();toast('地点を削除しました');});
+function deletePoint(id){const point=state.points.find(p=>p.id===id);if(!point||!confirm(`${pointLabel(point)} を削除しますか？`))return false;state.points=compactNumbers(state.points.filter(p=>p.id!==id));entered.delete(id);persist();renderPoints();toast('地点を削除しました');return true;}
+$('point-delete').addEventListener('click',()=>{if(deletePoint(editingId))$('point-dialog').close();});
 for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>button.closest('dialog').close());
 $('point-dialog').addEventListener('close',()=>{if($('point-dialog').contains(document.activeElement))document.activeElement.blur();draft=null;editingId=null;selectPoint();for(const id of ['points-open','settings-open','measure-open'])$(id).disabled=false;for(const property of ['bottom','--editor-max-height'])$('point-dialog').style.removeProperty(property);cancelHold();});
 let holdTimer, holdPoint=null, suppressClickUntil=0;
@@ -228,12 +229,16 @@ map.on('singleclick',event=>{
   if(numbering!==null||usage!==null||labelEditing||draft||adjustment||crosshairEditing||Date.now()<suppressClickUntil)return;
   const feature=hitPoint(event.pixel),point=feature&&state.points.find(p=>p.id===feature.get('id'));if(!point)return;
   selectPoint(point.id);$('confirmation-number').textContent=point.number??'番号未設定';
+  $('confirmation-label').textContent=point.name||'ラベルなし';
   const before=$('confirmation-before'),after=$('confirmation-after');before.textContent=point.confirmed?'確認済':'未確認';after.textContent=point.confirmed?'未確認':'確認済';before.className=point.confirmed?'confirmed':'unconfirmed';after.className=point.confirmed?'unconfirmed':'confirmed';
   $('confirmation-change').textContent=point.confirmed?'未確認に戻す':'確認済にする';$('confirmation-panel').hidden=false;
 });
 function closeConfirmation(){$('confirmation-panel').hidden=true;selectPoint();}
 $('confirmation-cancel').addEventListener('click',closeConfirmation);
 $('confirmation-change').addEventListener('click',()=>{const point=state.points.find(p=>p.id===selectedPoint);if(point&&numbering===null&&usage===null&&!labelEditing){point.confirmed=!point.confirmed;entered.delete(point.id);persist();renderPoints();}closeConfirmation();});
+$('confirmation-label-edit').addEventListener('click',()=>startLabel(selectedPoint));
+$('confirmation-position').addEventListener('click',()=>startCrosshair(selectedPoint));
+$('confirmation-delete').addEventListener('click',()=>{if(deletePoint(selectedPoint))closeConfirmation();});
 addEventListener('keydown',event=>{if(event.key==='Escape'){if(crosshairEditing)endCrosshair();else if($('point-dialog').open)$('point-dialog').close();else if(labelEditing)resetLabel();else closeConfirmation();}});
 for(const id of ['points-open','settings-open','measure-open'])$(id).addEventListener('click',closeConfirmation);
 map.on('click',event=>{if(numbering===null&&usage===null&&!labelEditing||!numberingTap||numberingTap.blocked||event.dragging)return;numberingTap=null;suppressClickUntil=Date.now()+350;const feature=hitPoint(event.pixel);if(!feature)return;if(labelEditing){openLabel(feature.get('id'));return;}selectPoint(feature.get('id'));if(usage!==null){const id=feature.get('id');if(usage.has(id))usage.delete(id);else usage.add(id);usageUI();renderPoints();return;}if((!numberingAppend||feature.get('number')===null)&&!numbering.includes(feature.get('id'))){numbering.push(feature.get('id'));numberingUI();renderPoints();}});
@@ -260,7 +265,8 @@ function openLabel(id){
   const point=state.points.find(p=>p.id===id);if(!point)return;selectPoint(id);$('label-number').textContent=point.number??'番号未設定';$('label-input').value=point.name;for(const key of ['label-input','label-save','label-cancel'])$(key).disabled=false;labelLayout();scheduleLabelLayout();
 }
 $('label-input').addEventListener('focus',scheduleLabelLayout);
-$('label-start').addEventListener('click',()=>{if(numbering!==null||usage!==null||labelEditing||adjustment)return;editorViewportHeight=window.visualViewport?.height??innerHeight;labelEditing=true;selectionControls(true);$('label-panel').hidden=false;resetLabel();});
+function startLabel(id=null){if(numbering!==null||usage!==null||labelEditing||adjustment)return;editorViewportHeight=window.visualViewport?.height??innerHeight;labelEditing=true;selectionControls(true);$('label-panel').hidden=false;resetLabel();if(id!==null)openLabel(id);}
+$('label-start').addEventListener('click',()=>startLabel());
 $('label-cancel').addEventListener('click',resetLabel);
 $('label-form').addEventListener('submit',event=>{event.preventDefault();if(!labelEditing||selectedPoint===null)return;const point=state.points.find(p=>p.id===selectedPoint),name=$('label-input').value.trim();if(!point||name.length>40)return;point.name=name;persist();renderPoints();resetLabel();});
 $('label-done').addEventListener('click',()=>{if(!labelEditing)return;resetLabel();labelEditing=false;cancelAnimationFrame(labelFrame);$('label-panel').hidden=true;$('label-panel').style.removeProperty('bottom');selectionControls(false);});

@@ -1,5 +1,5 @@
-const PREFIX='gps-measure-ua3HYkjy1xpoM7Yz-',CACHE=PREFIX+'v44',TILES=PREFIX+'tiles-v1';
-const ASSETS=['./','./index.html','./style.css?v=33','./app.mjs?v=39','./core.mjs?v=19','./true-north.mjs?v=2','./wmm2025-coefficients.mjs','./vendor/ol.js','./vendor/ol.css','./manifest.webmanifest?v=9','./icon.svg?v=9','./icon-180.png?v=9','./icon-192.png?v=9','./icon-512.png?v=9','./icon-maskable.png?v=9'];
+const PREFIX='gps-measure-ua3HYkjy1xpoM7Yz-',CACHE=PREFIX+'v45',TILES=PREFIX+'tiles-v1';
+const ASSETS=['./','./index.html','./style.css?v=34','./app.mjs?v=40','./core.mjs?v=19','./true-north.mjs?v=2','./wmm2025-coefficients.mjs','./vendor/ol.js','./vendor/ol.css','./manifest.webmanifest?v=9','./icon.svg?v=9','./icon-180.png?v=9','./icon-192.png?v=9','./icon-512.png?v=9','./icon-maskable.png?v=9'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE&&key!==TILES).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 let tileQueue=Promise.resolve();

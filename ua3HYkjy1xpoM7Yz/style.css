@@ -4,7 +4,10 @@
 #label-number { display:block; margin:4px 0 8px; font-size:22px; line-height:1.2; }
 #label-input { width:100%; font-size:16px; }
 #label-panel .actions { margin-top:8px; }
-#confirmation-number { display:block; font-size:30px; line-height:1.1; }
+#confirmation-number { display:block; margin:0 40px; font-size:30px; line-height:1.1; }
+#confirmation-label { margin-top:6px; line-height:1.25; overflow-wrap:anywhere; }
+#confirmation-panel #confirmation-cancel { position:absolute; right:4px; top:4px; width:44px; min-height:44px; padding:0; border:0; background:none; font-size:26px; }
+.confirmation-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
 .confirmation-states { display:flex; justify-content:center; align-items:center; gap:16px; margin-top:8px; font-weight:700; }
 .confirmation-states .unconfirmed { color:#2478dd; }
 .confirmation-states .confirmed { color:#a075ce; }
