@@ -24,9 +24,9 @@
       "name": "気象庁 / IMOC",
       "url": "https://www.imoc.co.jp/SmartPhone/d/metar.php?Area=2&Lang=Eng&Port=RJTU",
       "httpStatus": 200,
-      "latestTime": 1798513200000,
+      "latestTime": 1798531200000,
       "validTime": null,
-      "status": "前回確認：NIL"
+      "status": "NIL"
     }
   ],
   "lastReport": {
