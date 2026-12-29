@@ -16,6 +16,8 @@ main[data-mode=date] { --pending:#8a6200; }
 #date-panel :is(#today,#calendar-open):focus-visible { outline:2px dashed var(--muted); outline-offset:-2px; }
 #date-panel :is(#today,#calendar-open)[aria-pressed=true] { outline:2px solid var(--accent); outline-offset:-2px; }
 #date-panel #start-date { pointer-events:none; user-select:none; -webkit-user-select:none; outline:none; }
+#date-panel .start-row #start-date { grid-area:1 / 1; color:transparent; -webkit-text-fill-color:transparent; }
+#date-panel #start-date-display { grid-area:1 / 1; align-self:center; min-width:0; width:100%; padding:0 8px; font-size:32px; line-height:1.2; text-align:center; white-space:nowrap; pointer-events:none; }
 #date-result-state { display:none; }
 #date-panel .date-state,[data-mode=date] #date-result-state { position:absolute; top:8px; right:12px; font-size:14px; line-height:20px; font-weight:700; color:var(--pending); pointer-events:none; }
 [data-mode=date] #date-result-state { display:block; }

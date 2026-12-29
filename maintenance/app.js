@@ -114,7 +114,8 @@
   const isoDate = date => date.toISOString().slice(0, 10);
   const westernDate = date => isoDate(date).replace(/-/g, '/');
   const japanese = new Intl.DateTimeFormat('ja-JP-u-ca-japanese', { era:'long', year:'numeric', month:'numeric', day:'numeric', weekday:'short', timeZone:'UTC' });
-  function japaneseDate(date) { const parts = Object.fromEntries(japanese.formatToParts(date).map(part => [part.type, part.value])); return `${parts.era}${parts.year === '1' ? '元' : parts.year}年${parts.month}月${parts.day}日（${parts.weekday}）`; }
+  function japaneseDate(date) { const parts = Object.fromEntries(japanese.formatToParts(date).map(part => [part.type, part.value])); return `${parts.era}${parts.year === '1' ? '元' : parts.year}年${parts.month}月${parts.day}日`; }
+  function westernDateLabel(date) { const weekday = japanese.formatToParts(date).find(part => part.type === 'weekday').value; return `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日（${weekday}）`; }
   function parseDate(text) {
     if (/^\d{8}$/.test(text)) text = text.slice(0, 4) + '/' + text.slice(4, 6) + '/' + text.slice(6);
     const match = /^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/.exec(text);
@@ -150,7 +151,7 @@
   let fitFrame = 0;
   function fitDateText() {
     const measure = document.createElement('canvas').getContext('2d');
-    for (const id of ['start-date', 'start-meta', 'result-meta', 'years', 'months', 'days']) {
+    for (const id of ['start-date-display', 'start-meta', 'result-meta', 'years', 'months', 'days']) {
       const element = $(id); element.style.fontSize = '';
       const style = getComputedStyle(element), available = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -180,6 +181,7 @@
         result.dataset.confirmed = String(timeConfirmed && /:\d{2}[+-]\d/.test(text));
       } else {
         $('expression').textContent = '期限日'; $('expression').title = ''; $('start-meta').textContent = '';
+        $('start-date-display').textContent = ''; delete result.dataset.date;
         $('date-panel').dataset.startConfirmed = String(dateStartConfirmed);
         $('date-panel').querySelector('.start-panel').dataset.confirmed = String(dateStartConfirmed && !datePeriodStarted);
         for (const id of ['today', 'calendar-open']) $(id).setAttribute('aria-pressed', String(dateStartConfirmed && dateStartSource === id));
@@ -189,10 +191,10 @@
         $('date-result-state').textContent = dateStartConfirmed && dateWheelActive ? '入力中' : '';
         if (!dateStartConfirmed) { result.dataset.waiting = 'true'; result.textContent = '待機中'; fitResult(); return; }
         const start = parseDate($('start-date').value);
-        $('start-meta').textContent = japaneseDate(start); $('calendar-date').value = isoDate(start);
+        $('start-date-display').textContent = japaneseDate(start); $('start-meta').textContent = westernDateLabel(start); $('calendar-date').value = isoDate(start);
         if (!datePeriodStarted) { result.dataset.waiting = 'true'; result.textContent = '待機中'; fitResult(); return; }
         const date = addPeriod(start, integer('years'), integer('months'), integer('days'));
-        result.textContent = westernDate(date); $('result-meta').textContent = japaneseDate(date);
+        result.textContent = japaneseDate(date); result.dataset.date = isoDate(date); $('result-meta').textContent = westernDateLabel(date);
         result.dataset.confirmed = String(!dateWheelActive);
       }
     } catch (error) { result.textContent = '—'; $('error').textContent = error.message; }

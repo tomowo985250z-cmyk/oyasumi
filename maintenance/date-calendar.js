@@ -8,6 +8,8 @@
   const today = () => { const now = new Date(); return dateAt(now.getFullYear(), now.getMonth(), now.getDate()); };
   const shifted = (date, offset) => dateAt(date.getUTCFullYear(), date.getUTCMonth() + offset);
   const valid = date => date.getUTCFullYear() >= 1 && date.getUTCFullYear() <= 9999;
+  const japanese = new Intl.DateTimeFormat('ja-JP-u-ca-japanese', { era:'long', year:'numeric', month:'numeric', day:'numeric', timeZone:'UTC' });
+  function eraYear(date) { const parts = Object.fromEntries(japanese.formatToParts(date).map(part => [part.type, part.value])); return `${parts.era}${parts.year === '1' ? '元' : parts.year}年`; }
   // Holiday rules copied from leave/, including substitute/citizen holidays.
   const localDate = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const holidayYears = new Map();
@@ -50,8 +52,14 @@
     return days;
   }
   let view, selected, gesture, motion, midnightTimer, suppressClick = false, lastDeadline = '';
-  const deadline = () => ['years','months','days'].some(id => Number($(id).value) > 0) && /^\d{4}\/\d{2}\/\d{2}$/.test($('result').textContent)
-    ? $('result').textContent.replace(/\//g, '-') : '';
+  const deadline = () => ['years','months','days'].some(id => Number($(id).value) > 0) ? $('result').dataset.date || '' : '';
+  function renderYear() {
+    const year = view.getUTCFullYear(), month = view.getUTCMonth();
+    const reference = value => selected && Number(selected.slice(0,4)) === value && Number(selected.slice(5,7)) === month + 1 ? new Date(selected + 'T00:00:00Z') : dateAt(value, month);
+    $('calendar-year').replaceChildren(...Array.from({ length:101 }, (_, index) => year - 50 + index).filter(value => value >= 1 && value <= 9999).map(value => new Option(`${eraYear(reference(value))} (${value})`, value)));
+    $('calendar-year').value = year;
+    $('calendar-announcement').textContent = `${eraYear(reference(year))}（${year}年）${month + 1}月`;
+  }
   function page(date, active) {
     const grid = document.createElement('div'); grid.className = 'calendar-grid';
     grid.inert = !active; grid.setAttribute('aria-hidden', String(!active));
@@ -74,7 +82,7 @@
         if (offset) { const offsetLabel = document.createElement('span'), deadlineLabel = document.createElement('span'); offsetLabel.textContent = `${offset}日後`; deadlineLabel.textContent = '期限日'; label.replaceChildren(offsetLabel, deadlineLabel); }
         else label.textContent = '期限日';
       }
-      button.setAttribute('aria-label', `${day.getUTCFullYear()}年${month + 1}月${day.getUTCDate()}日${offset ? `、今日から${offset}日後` : ''}${value === lastDeadline ? '、期限日' : ''}`);
+      button.setAttribute('aria-label', `${eraYear(day)}（${day.getUTCFullYear()}年）${month + 1}月${day.getUTCDate()}日${offset ? `、今日から${offset}日後` : ''}${value === lastDeadline ? '、期限日' : ''}`);
       number.textContent = day.getUTCDate(); button.append(label, number); grid.append(button);
     }
     return grid;
@@ -86,13 +94,12 @@
   function render() {
     lastDeadline = deadline();
     const year = view.getUTCFullYear(), month = view.getUTCMonth();
-    $('calendar-year').replaceChildren(...Array.from({ length:101 }, (_, index) => year - 50 + index).filter(year => year >= 1 && year <= 9999).map(year => new Option(`${year}年`, year)));
-    $('calendar-year').value = year;
+    renderYear();
     if (!$('calendar-month').options.length) $('calendar-month').replaceChildren(...Array.from({ length:12 }, (_, index) => new Option(`${index + 1}月`, index + 1)));
     $('calendar-month').value = month + 1;
     $('calendar-prev').disabled = !valid(shifted(view, -1)); $('calendar-next').disabled = !valid(shifted(view, 1));
     track.replaceChildren(page(shifted(view, -1), false), page(view, true), page(shifted(view, 1), false));
-    paint(0); $('calendar-announcement').textContent = `${year}年${month + 1}月`;
+    paint(0);
   }
   function finishMotion() {
     if (!motion) return;
@@ -165,6 +172,7 @@
     const button = event.target.closest('#calendar-grid button[data-date]');
     if (!button) return;
     selected = button.dataset.date;
+    renderYear();
     for (const cell of track.querySelectorAll('button[data-date]')) cell.setAttribute('aria-pressed', String(cell.dataset.date === selected));
   }, true);
   function refreshToday() {
