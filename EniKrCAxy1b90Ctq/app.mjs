@@ -31,7 +31,7 @@ function weatherIcon(weather) {
 function helicopter(code) {
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   for (const [key,value] of Object.entries({viewBox:'0 0 64 40',class:'helicopter',fill:'currentColor','aria-hidden':'true','data-facing':code === '19' ? 'left' : 'right'})) svg.setAttribute(key,value);
-  svg.innerHTML=`<g${code === '19' ? ' transform="translate(64 0) scale(-1 1)"' : ''}><path d="M33 14C42 9 57 12 61 20C57 28 42 31 33 26L10 22H4V18H10Z"/><path d="M40 1h3v38h-3ZM24 18.5h36v3H24ZM7 12h3v16H7Z"/></g>`;
+  svg.innerHTML=`<g${code === '19' ? ' transform="translate(64 0) scale(-1 1)"' : ''}><path d="M61 20C61 17 55 16 47 16H39L23 1H16L25 16H13L6 9H2L6 20L2 31H6L13 24H25L16 39H23L39 24H47C55 24 61 23 61 20Z"/></g>`;
   return svg;
 }
 function runwayDisplay(node,code) {
