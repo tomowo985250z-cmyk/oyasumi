@@ -104,7 +104,11 @@ function stopFollow(){measurementFollow=false;recenterOnFix=false;firstFix=false
 map.on('pointerdrag',()=>{if(!adjustment)stopFollow();});
 map.getViewport().addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','-'].includes(event.key))stopFollow();});
 $('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;
-$('north').addEventListener('click',()=>{if(!adjustment)view.animate({rotation:0,duration:noMotion(),...(measuring?{anchor:rotationAnchor()}:{})});});
+$('north').addEventListener('click',()=>{
+  if(adjustment)return;
+  view.cancelAnimations();
+  view.animate({rotation:0,duration:noMotion(),anchor:rotationAnchor()});
+});
 function crosshairCoordinate() {
   map.renderSync();const line=crosshair.getBoundingClientRect(),bounds=$('map').getBoundingClientRect();
   return map.getCoordinateFromPixel([line.left+line.width/2-bounds.left,line.top+line.height/2-bounds.top]);
