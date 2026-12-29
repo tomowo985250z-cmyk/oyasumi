@@ -374,7 +374,7 @@ function fixCenter(zoom) {
 }
 function centerFix(zoom) {if(fix&&!adjustment&&!crosshairEditing&&!$('settings-dialog').open&&!pointsDialog.open){const center=fixCenter(zoom);if(measuring){view.cancelAnimations();if(zoom!==undefined)view.setZoom(zoom);view.setCenter(center);}else view.animate({center,...(zoom===undefined?{}:{zoom}),duration:noMotion()});}}
 function followFix() {
-  if(measuring&&measurementFollow&&fix&&!gpsError&&Date.now()-fix.time<=20000&&!view.getInteracting()&&!adjustment&&!labelEditing&&!draft&&numbering===null&&usage===null&&!$('settings-dialog').open&&!pointsDialog.open)view.setCenter(fixCenter());
+  if(measuring&&measurementFollow&&fix&&!gpsError&&Date.now()-fix.time<=20000&&!view.getInteracting()&&!view.getAnimating()&&!adjustment&&!labelEditing&&!draft&&numbering===null&&usage===null&&!$('settings-dialog').open&&!pointsDialog.open)view.setCenter(fixCenter());
 }
 function receivePosition(position) {
   const {longitude:lon,latitude:lat,accuracy}=position.coords;
@@ -483,7 +483,7 @@ function rotateWithCompass(now) {
   sensorFrame=0;
   sensorHeading=trueHeading(magneticHeading,northDeclination());
   if(sensorHeading===null){compassUI();return;}
-  if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-headingTime>1500||view.getInteracting()||adjustment||numbering!==null||usage!==null||labelEditing||draft||$('settings-dialog').open||pointsDialog.open)return;
+  if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-headingTime>1500||view.getInteracting()||view.getAnimating()||adjustment||numbering!==null||usage!==null||labelEditing||draft||$('settings-dialog').open||pointsDialog.open)return;
   const turn=Math.atan2(Math.sin(sensorHeading+view.getRotation()),Math.cos(sensorHeading+view.getRotation())),weight=1-Math.exp(-Math.min(64,now-sensorPrevious||16)/250);sensorPrevious=now;
   if(Math.abs(turn)>Math.PI/3600){view.adjustRotation(-turn*weight);followFix();sensorFrame=requestAnimationFrame(rotateWithCompass);}
   compassUI(-view.getRotation());
