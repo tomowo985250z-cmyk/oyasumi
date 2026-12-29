@@ -4,9 +4,9 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#263a33">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>RJTU 航空気象</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=7"><script type="module" src="app.mjs?v=7"></script>
+<link rel="stylesheet" href="style.css?v=8"><script type="module" src="app.mjs?v=8"></script>
 </head><body><main>
-<section class="hero" aria-label="風向からの参考判定"><div class="hero-top"><span>RJTU 宇都宮飛行場</span><button id="settings-open" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></div><output id="runway" aria-live="polite">—</output><strong id="runway-reason">取得待ち</strong><span id="kind" class="badge">欠測</span><small>風向による参考判定・使用滑走路ではありません</small></section>
+<section class="hero" aria-label="風向からの参考判定"><div class="hero-top"><span>RJTU 宇都宮飛行場</span><button id="settings-open" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></div><output id="runway" aria-live="polite">—</output><strong id="vrb-reference" hidden aria-describedby="vrb-reference-note"></strong><strong id="runway-reason">取得待ち</strong><span id="kind" class="badge">欠測</span><small id="vrb-reference-note">参考方位は運航・機体配置の指示ではありません。</small></section>
 <div class="toolbar"><span id="observation-time">観測時刻 —</span><button id="refresh">更新</button></div>
 <section class="readings" aria-label="気象情報">
 <article><h2>風向 <small>真方位</small></h2><p><strong id="direction">—</strong><span>°T</span></p></article>

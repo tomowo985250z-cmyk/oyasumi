@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { RUNWAY_TRUE, HPA_PER_INHG, classify, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL } from './core.mjs';
+import { RUNWAY_TRUE, HPA_PER_INHG, classify, vrbReference, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL } from './core.mjs';
 assert.ok(RUNWAY_TRUE > 4.5 && RUNWAY_TRUE < 4.8);
 for (const [direction, speed, code] of [[0,10,'01'],[360,10,'01'],[180,10,'19'],[190,10,'19'],[0,2.99,'VRB'],[0,3,'01'],[null,0,'VRB'],[null,10,'—'],[90,10,'VRB'],[270,10,'VRB'],[999,10,'—']]) assert.equal(classify({direction,speed}).code,code);
 assert.equal(classify({direction:0,speed:null}).code,'—');assert.equal(classify({direction:0,speed:10,variable:true}).code,'VRB');assert.equal(classify({direction:360,speed:10,range:[350,50]}).code,'VRB');
@@ -41,3 +41,8 @@ const staleBm={...bm,current:{...bm.current,time:(time-MAX_AGE-1)/1000}};assert.
 const wrongUnits={...bm,hourly_units:{...bm.hourly_units,wind_gusts_10m:'mph',visibility:'km'}};assert.equal(forecastRows(forecastModel(msmData,wrongUnits,time),time)[0].wind.gust,null);assert.equal(forecastRows(forecastModel(msmData,wrongUnits,time),time)[0].visibility,null);
 assert.equal(new URL(msmURL).searchParams.get('models'),'jma_msm');assert.equal(new URL(msmURL).hostname,'api.open-meteo.com');assert.ok(!new URL(msmURL).searchParams.get('hourly').includes('wind_gusts'));
 console.log('PASS MSM priority, exact timestamp joining, BM gust/visibility provenance, missing/stale/unit errors, fallback and no mutation');
+for(const [direction,speed,expected] of [[RUNWAY_TRUE,2,'↑ 01'],[RUNWAY_TRUE+180,2,'↓ 19'],[0,1,'↑ 01'],[360,1,'↑ 01'],[RUNWAY_TRUE+89,10,'↑ 01'],[RUNWAY_TRUE+91,10,'↓ 19'],[RUNWAY_TRUE+269,10,'↓ 19'],[RUNWAY_TRUE+271,10,'↑ 01'],[RUNWAY_TRUE+90,10,''],[RUNWAY_TRUE+270,10,''],[0,0,''],[null,2,''],[999,2,''],[-1,2,''],[NaN,2,''],[0,null,''],[0,-1,''],[0,10,''],[180,10,''],[0,1e-10,'↑ 01']]) assert.equal(vrbReference({direction,speed}),expected,`${direction}/${speed}`);
+assert.equal(vrbReference({direction:0,speed:2,variable:true}),'');assert.equal(vrbReference({direction:0,speed:10,range:[350,50]}),'↑ 01');
+const vrbModel=structuredClone(data);vrbModel.hourly.wind_speed_10m=Array(12).fill(2);vrbModel.hourly.wind_direction_10m=[0,180,RUNWAY_TRUE+90,null,...Array(8).fill(0)];
+assert.deepEqual(forecastRows(vrbModel,time).slice(0,4).map(row=>[row.code,row.reference]),[['VRB','↑ 01'],['VRB','↓ 19'],['VRB',''],['VRB','']]);
+console.log('PASS VRB references: headwind sign, true runway bearing, calm/unknown/exact crosswind suppression, north wrap and hourly parity');

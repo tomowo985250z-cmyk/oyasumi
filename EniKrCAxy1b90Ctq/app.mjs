@@ -1,6 +1,6 @@
-import { RUNWAY_TRUE, number, fresh, classify, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution } from './core.mjs';
+import { RUNWAY_TRUE, number, fresh, classify, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution } from './core.mjs';
 const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.weather.v1', METAR_URL = 'https://raw.githubusercontent.com/tomowo985250z-cmyk/oyasumi/main/EniKrCAxy1b90Ctq/metar.json';
-let saved = {}, busy = false, failures = [], checkedAt = null;
+let saved = {}, busy = false, failures = [], checkedAt = null, settingsScroll = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
 const stamp = value => number(value) === null ? '—' : new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).format(value);
 const sourceStamp = value => number(value) === null ? '—' : new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).format(value) + ' JST';
@@ -35,6 +35,7 @@ function render() {
   const parsed = parseMetar(saved.metar?.raw, saved.metar?.time), { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測' } = parsed || {};
   const now = Date.now(), observed = parsed && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus } : null, modelData = forecastModel(saved.msm,saved.model,now), model = modelCurrent(modelData), current = observed || (fresh(model, now) ? model : null), result = classify(current);
   $('runway').textContent = result.code; $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? `推定 · ${modelData.modelSource}` : '欠測 · 有効な現在値なし';
+  $('vrb-reference').textContent = vrbReference(current); $('vrb-reference').hidden = !$('vrb-reference').textContent;
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
   $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? '実況' : 'BM';
   $('qnh').textContent = number(current?.qnh) === null ? '—' : current.qnh.toFixed(2); $('qnh-kind').textContent = observed ? '実況' : modelData?.modelSource || '欠測';
@@ -63,7 +64,7 @@ function render() {
   $('hours').replaceChildren(...rows.map(row => {
     const node = document.createElement('div'); node.className = 'hour' + (row.change ? ' change' : '');
     const time = document.createElement('time'); time.dateTime = new Date(row.time).toISOString(); time.textContent = hour(row.time); node.append(time);
-    for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; if (node.children.length === 3) span.dataset.caution=caution('wind',row.wind?.speed); node.append(span); }
+    for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; if (css === 'code' && row.reference) { const ref = document.createElement('strong'); ref.className='vrb-reference'; ref.textContent=row.reference; ref.setAttribute('aria-label','参考方位 ' + row.reference); span.append(ref); } if (node.children.length === 3) span.dataset.caution=caution('wind',row.wind?.speed); node.append(span); }
     if (row.change) { const label = document.createElement('span'); label.className = 'change-label'; label.textContent = '切替予想 ' + row.change; node.append(label); }
     if (row.weather || row.alerts.length) { const label = document.createElement('span'); label.className='forecast-detail'; if(row.weather){ const weather=document.createElement('span'); weather.textContent=row.weather; label.append(weather); } for(const alert of row.alerts){ const n=document.createElement('span'); n.dataset.caution=alert.level; n.textContent=`${alert.label} ${fmt(alert.value)} ${alert.unit} (${alert.source})`; label.append(n); } node.append(label); }
     return node;
@@ -84,7 +85,21 @@ async function refresh() {
 }
 appearance(); $('appearance').addEventListener('change', event => { saved.appearance = event.target.value; store(); appearance(); });
 $('runway-info').textContent = `滑走路01：真方位 ${RUNWAY_TRUE.toFixed(2)}°、19：${(RUNWAY_TRUE + 180).toFixed(2)}°。AIPの磁気偏角参考値8°W（2022年）では磁方位約${(RUNWAY_TRUE + 8).toFixed(2)}°／${(RUNWAY_TRUE + 188).toFixed(2)}°。判定に磁気偏角の固定加算は行いません。`;
-$('settings-open').addEventListener('click', () => $('settings').showModal()); $('settings-close').addEventListener('click', () => $('settings').close()); $('refresh').addEventListener('click', refresh);
+$('settings-open').addEventListener('click', () => {
+  if ($('settings').open) return;
+  const root = document.documentElement;
+  settingsScroll = {x:window.scrollX,y:window.scrollY};
+  root.style.setProperty('--settings-scroll-top',`${-settingsScroll.y}px`);
+  root.style.setProperty('--settings-scrollbar',`${Math.max(0,innerWidth-root.clientWidth)}px`);
+  root.classList.add('settings-open'); $('settings').showModal();
+});
+$('settings').addEventListener('close', () => {
+  if (!settingsScroll) return;
+  const root = document.documentElement, {x,y} = settingsScroll;
+  root.classList.remove('settings-open'); root.style.removeProperty('--settings-scroll-top'); root.style.removeProperty('--settings-scrollbar');
+  settingsScroll = null; window.scrollTo(x,y);
+});
+$('settings-close').addEventListener('click', () => $('settings').close()); $('refresh').addEventListener('click', refresh);
 new ResizeObserver(fit).observe(document.querySelector('.readings')); window.addEventListener('online', refresh); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { render(); if (!document.hidden) refresh(); }, 600000);
 setInterval(() => { if (!document.hidden) render(); }, 60000);

@@ -26,6 +26,13 @@ export function classify(wind) {
   if (Math.abs(along) < Math.max(2, speed * .25)) return { code:'VRB', reason:'横風優勢・方向判定保留', along, cross };
   return { code:along > 0 ? '01' : '19', reason:along > 0 ? '北風優勢' : '南風優勢', along, cross };
 }
+export function vrbReference(wind) {
+  const speed = number(wind?.speed), direction = number(wind?.direction);
+  if (classify(wind).code !== 'VRB' || speed === null || speed <= 0 || direction === null || direction < 0 || direction > 360 || wind.variable) return '';
+  const along = speed * Math.cos(rad(wrap(direction) - RUNWAY_TRUE));
+  // Ignore floating-point residue at an exact 90-degree crosswind.
+  return Math.abs(along) <= speed * 1e-12 ? '' : along > 0 ? '↑ 01' : '↓ 19';
+}
 export function fresh(data, now = Date.now()) { return number(data?.time) !== null && now - data.time >= -300000 && now - data.time <= MAX_AGE; }
 export function parseMetar(raw, time) {
   if (typeof raw !== 'string' || !/^\s*(?:(?:METAR|SPECI)\s+)?RJTU\s+/.test(raw) || !Number.isFinite(time)) return null;
@@ -97,7 +104,7 @@ export function forecastRows(data, now = Date.now()) {
     const rain = index >= 0 && units?.rain === 'mm' ? number(hourly.rain?.[index]) : null, showers = index >= 0 && units?.showers === 'mm' ? number(hourly.showers?.[index]) : null;
     const rainy = data?.modelSource === 'MSM' ? rain !== null ? rain > 0 : null : rain !== null && showers !== null ? rain + showers > 0 : code !== null && ![95,96,99].includes(code) ? [51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code) : null;
     const alerts = [['wind',wind?.speed,'風速'],['wind',wind?.gust,'ガスト'],['visibility',visibility,'視程']].flatMap(([kind,value,label]) => caution(kind,value) ? [{label,value,level:caution(kind,value),unit:kind === 'visibility' ? 'km' : 'kt',source:label === '風速' ? data?.modelSource || 'BM' : 'BM'}] : []);
-    return { time, wind, visibility, rainy, weather:WEATHER[code] || null, alerts, ...result, change };
+    return { time, wind, visibility, rainy, weather:WEATHER[code] || null, alerts, ...result, change, reference:vrbReference(wind) };
   });
 }
 export const forecastURL = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({ latitude:SITE.lat, longitude:SITE.lon, elevation:SITE.elevation, current:'temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m', hourly:'wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,weather_code,rain,showers', wind_speed_unit:'kn', timeformat:'unixtime', timezone:'Asia/Tokyo', forecast_days:'2' });
