@@ -60,7 +60,7 @@ function measurementLayout() {
   const overlay=$('measure-overlay'),hidden=overlay.hidden;
   if(hidden){overlay.style.visibility='hidden';overlay.hidden=false;}
   const bounds=$('map').getBoundingClientRect(),compass=document.querySelector('.compass-card'),level=document.querySelector('.level-card');
-  const horizontal=(a,b)=>a.left<b.right&&a.right>b.left,upper=['measure-open','settings-open','north'].map(id=>$(id).getBoundingClientRect()),lower=['points-open','locate'].map(id=>$(id).getBoundingClientRect());
+  const horizontal=(a,b)=>a.left<b.right&&a.right>b.left,upper=['measure-open','settings-open'].map(id=>$(id).getBoundingClientRect()),lower=['points-open','locate'].map(id=>$(id).getBoundingClientRect());
   const above=upper.filter(r=>horizontal(r,compass.getBoundingClientRect())),below=lower.filter(r=>horizontal(r,level.getBoundingClientRect()));
   compass.style.top=`${(above.length?Math.max(...above.map(r=>r.bottom)):Math.min(...upper.map(r=>r.top)))-bounds.top+2}px`;
   level.style.bottom=`${bounds.bottom-(below.length?Math.min(...below.map(r=>r.top)):Math.max(...lower.map(r=>r.bottom)))+2}px`;
