@@ -28,10 +28,14 @@ function weatherIcon(weather) {
   if (!weather) return 'missing';
   return /雷/.test(weather) ? 'thunder' : /雪|あられ|ひょう/.test(weather) ? 'snow' : /雨/.test(weather) ? 'rain' : /霧|もや|煙/.test(weather) ? 'fog' : /曇|雲/.test(weather) ? 'cloud' : /晴|良好/.test(weather) ? 'sun' : 'missing';
 }
-function helicopter(code) {
+function helicopter(code,hero=false) {
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   for (const [key,value] of Object.entries({viewBox:'0 0 64 40',class:'helicopter',fill:'currentColor','aria-hidden':'true','data-facing':code === '19' ? 'left' : 'right'})) svg.setAttribute(key,value);
   svg.innerHTML=`<g${code === '19' ? ' transform="translate(64 0) scale(-1 1)"' : ''}><path d="M61 20C61 17 55 16 47 16H39L23 1H16L25 16H13L6 9H2L6 20L2 31H6L13 24H25L16 39H23L39 24H47C55 24 61 23 61 20Z"/></g>`;
+  if (hero) {
+    svg.setAttribute('viewBox','0 0 70 60');
+    svg.innerHTML=`<g transform="translate(35 30) rotate(${code === '19' ? -90 : 90}) translate(-30 -35)"><path d="M30 3 Q35 3 35 17 L35 27 L56 43 V49 L35 40 L34 58 L42 64 V68 L30 64 L18 68 V64 L26 58 L25 40 L4 49 V43 L25 27 V17 Q25 3 30 3Z"/></g>`;
+  }
   return svg;
 }
 function runwayDisplay(node,code) {
@@ -44,8 +48,11 @@ function fit() { for (const n of document.querySelectorAll('.readings strong')) 
 function render() {
   const parsed = parseMetar(saved.metar?.raw, saved.metar?.time), { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測' } = parsed || {};
   const now = Date.now(), observed = parsed && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus } : null, modelData = forecastModel(saved.msm,saved.model,now), model = modelCurrent(modelData), current = observed || (fresh(model, now) ? model : null), result = classify(current);
-  runwayDisplay($('runway'),result.code); $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? `推定 · ${modelData.modelSource}` : '欠測 · 有効な現在値なし';
-  const reference=vrbReference(current);runwayDisplay($('vrb-reference'),reference.slice(-2));$('vrb-reference').hidden=!reference;
+  const reference=vrbReference(current),heroDirection=['01','19'].includes(result.code) ? result.code : reference.slice(-2),heroCode=document.createElement('span');
+  heroCode.className='runway-code';heroCode.textContent=result.code;$('runway').replaceChildren(...(heroDirection ? [helicopter(heroDirection,true)] : []),heroCode);
+  $('runway').classList.toggle('has-direction',!!heroDirection);$('runway').dataset.code=result.code;
+  $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? `推定 · ${modelData.modelSource}` : '欠測 · 有効な現在値なし';
+  $('vrb-reference').textContent=reference.slice(-2);$('vrb-reference').hidden=!reference;
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
   $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? '実況' : 'BM';
   const cross = crosswind(current), gustCross = gustCrosswind(current);
