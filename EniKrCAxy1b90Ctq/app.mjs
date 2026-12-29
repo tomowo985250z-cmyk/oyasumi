@@ -5,6 +5,28 @@ try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
 const stamp = value => number(value) === null ? '—' : new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).format(value);
 const hour = value => new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', hour:'2-digit', minute:'2-digit', hour12:false }).format(value);
 const fmt = (value, digits = 1) => number(value) === null ? '—' : value.toFixed(digits).replace(/\.0$/, '');
+const ICONS = {
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  cloud:'<path d="M6 18h12a4 4 0 0 0 .5-8A6.5 6.5 0 0 0 6 8a5 5 0 0 0 0 10Z"/>',
+  rain:'<path d="M6 14h12a3.5 3.5 0 0 0 .5-7A6 6 0 0 0 7 6a4 4 0 0 0-1 8Zm1 3-1 3m7-3-1 3m7-3-1 3"/>',
+  snow:'<path d="M6 13h12a3.5 3.5 0 0 0 .5-7A6 6 0 0 0 7 5a4 4 0 0 0-1 8Zm1 3v6m-2-5 4 4m0-4-4 4m12-5v6m-2-5 4 4m0-4-4 4"/>',
+  thunder:'<path d="M6 14h12a3.5 3.5 0 0 0 .5-7A6 6 0 0 0 7 6a4 4 0 0 0-1 8Zm7 1-3 4h4l-3 4"/>',
+  fog:'<path d="M6 11h12a3.5 3.5 0 0 0 .5-7A6 6 0 0 0 7 3a4 4 0 0 0-1 8ZM3 15h18M5 19h14"/>',
+  missing:'<path d="M9 8a3 3 0 1 1 5 2.2c-1.2.8-2 1.3-2 3.3M12 18h.01"/><circle cx="12" cy="12" r="10"/>',
+  wind:'<path d="M3 8h12a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h5a3 3 0 1 1-3 3"/>',
+  visibility:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  ceiling:'<path d="M6 13h12a3.5 3.5 0 0 0 .5-7A6 6 0 0 0 7 5a4 4 0 0 0-1 8ZM3 21h18m-9-5v3m-2-1 2 2 2-2"/>'
+};
+function cardIcon(id, type, level = '') {
+  const card = $(id).closest('article'); let icon = card.querySelector('.card-icon');
+  if (!icon) { icon = document.createElementNS('http://www.w3.org/2000/svg','svg'); for(const [key,value] of Object.entries({viewBox:'0 0 24 24','aria-hidden':'true',fill:'none',stroke:'currentColor','stroke-width':'1.5','stroke-linecap':'round','stroke-linejoin':'round',class:'card-icon'})) icon.setAttribute(key,value); card.append(icon); }
+  icon.toggleAttribute('hidden',id !== 'weather' && !level); icon.setAttribute('data-caution',level); icon.dataset.symbol=type;
+  if (icon.dataset.drawn !== type) { icon.innerHTML=ICONS[type]; icon.dataset.drawn=type; }
+}
+function weatherIcon(weather) {
+  if (!weather) return 'missing';
+  return /雷/.test(weather) ? 'thunder' : /雪|あられ|ひょう/.test(weather) ? 'snow' : /雨/.test(weather) ? 'rain' : /霧|もや|煙/.test(weather) ? 'fog' : /曇|雲/.test(weather) ? 'cloud' : /晴|良好/.test(weather) ? 'sun' : 'missing';
+}
 function appearance() { const value = ['light','dark'].includes(saved.appearance) ? saved.appearance : 'auto'; $('appearance').value = value; if (value === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = value; }
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} }
 function fit() { for (const n of document.querySelectorAll('.readings strong')) { n.style.fontSize = ''; const max = n.parentElement.clientWidth - (n.nextElementSibling?.getBoundingClientRect().width || 0) - 7; let size = parseFloat(getComputedStyle(n).fontSize); while (n.getBoundingClientRect().width > max && size > 16) n.style.fontSize = `${--size}px`; } }
@@ -13,13 +35,15 @@ function render() {
   const now = Date.now(), observed = saved.metar?.station === 'RJTU' && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus, gustSpread } : null, model = modelCurrent(saved.model), current = observed || (fresh(model, now) ? model : null), result = classify(current);
   $('runway').textContent = result.code; $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? '推定 · 気象モデル' : '欠測 · 有効な現在値なし';
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
-  $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? 'METAR G' : '推定';
+  $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? '実況' : '推定';
   $('qnh').textContent = number(current?.qnh) === null ? '—' : current.qnh.toFixed(2); $('qnh-kind').textContent = observed ? '実況' : '推定';
   $('temperature').textContent = fmt(current?.temperature); $('weather').textContent = current?.weather || '—';
   $('visibility').textContent = `${current?.visibilityQualifier || ''}${fmt(current?.visibility,2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')}`;
-  $('ceiling').textContent = fmt(current?.ceiling,0); $('ceiling-kind').textContent = observed ? current.ceilingStatus || '欠測' : '欠測';
+  $('ceiling').textContent = fmt(current?.ceiling,0); $('ceiling-kind').textContent = observed ? number(current.ceiling) !== null ? '実況' : current.ceilingStatus || '欠測' : '欠測';
   $('gust-spread').textContent = fmt(current?.gustSpread); $('visibility-kind').textContent = number(current?.visibility) === null ? '欠測' : observed ? '実況' : '推定 · 時間値';
   for (const [id,kind,value] of [['speed','wind',current?.speed],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling],['gust-spread','spread',current?.gustSpread]]) $(id).dataset.caution = caution(kind,value);
+  cardIcon('weather',weatherIcon(current?.weather));
+  for (const [id,type] of [['speed','wind'],['gust','wind'],['visibility','visibility'],['ceiling','ceiling'],['gust-spread','wind']]) cardIcon(id,type,$(id).dataset.caution);
   $('observation-time').textContent = `${observed ? '観測' : 'モデル有効'}時刻 ${stamp(current?.time)} JST`;
   $('data-age').textContent = current ? `${observed ? '観測' : 'モデル有効時刻'}から${Math.max(0,Math.floor((now-current.time)/60000))}分経過` : '有効な現在値なし';
   const old = saved.metar?.time && !observed ? `最終METAR ${stamp(saved.metar.time)} JST（古い報告・実況不使用）。` : observed ? '有効なRJTU METARを優先表示。' : '有効なRJTU METARなし。';

@@ -5,6 +5,7 @@
 
 #settings-open svg{display:block;width:25px;height:25px;margin:auto}
 #settings-open{color:inherit}
+.readings article{position:relative}.card-icon{position:absolute;right:3px;top:1px;width:32px;height:32px;color:var(--accent);opacity:.45;pointer-events:none}.card-icon[hidden]{display:none}.card-icon[data-caution]:not([data-caution=""]){opacity:1}
 [data-caution=yellow]{color:var(--yellow)}[data-caution=orange]{color:#a94d00}[data-caution=red]{color:#ba242d}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) [data-caution=orange]{color:#ffad66}:root:not([data-theme=light]) [data-caution=red]{color:#ff858b}}
 :root[data-theme=dark] [data-caution=orange]{color:#ffad66}:root[data-theme=dark] [data-caution=red]{color:#ff858b}
