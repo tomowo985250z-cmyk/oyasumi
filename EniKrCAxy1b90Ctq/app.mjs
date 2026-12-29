@@ -1,4 +1,4 @@
-import { RUNWAY_TRUE, number, fresh, classify, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution } from './core.mjs';
+import { RUNWAY_TRUE, number, fresh, classify, crosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution } from './core.mjs';
 const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.weather.v1', METAR_URL = 'https://raw.githubusercontent.com/tomowo985250z-cmyk/oyasumi/main/EniKrCAxy1b90Ctq/metar.json';
 let saved = {}, busy = false, failures = [], checkedAt = null, settingsScroll = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
@@ -38,6 +38,10 @@ function render() {
   $('vrb-reference').textContent = vrbReference(current); $('vrb-reference').hidden = !$('vrb-reference').textContent;
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
   $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? '実況' : 'BM';
+  const cross = crosswind(current);
+  $('crosswind').textContent = cross === null ? '—' : cross.toFixed(1);
+  $('crosswind-kind').textContent = cross === null ? '欠測' : observed ? '実況' : '推定';
+  $('crosswind-kind').title = observed ? 'METAR実況の風から算出' : current ? `${modelData.modelSource}の風から算出（モデル推定）` : '風向・風速欠測';
   $('qnh').textContent = number(current?.qnh) === null ? '—' : current.qnh.toFixed(2); $('qnh-kind').textContent = observed ? '実況' : modelData?.modelSource || '欠測';
   $('temperature').textContent = fmt(current?.temperature); $('weather').textContent = current?.weather || '—';
   $('visibility').textContent = `${current?.visibilityQualifier || ''}${fmt(current?.visibility,2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')}`;
@@ -100,7 +104,7 @@ $('settings').addEventListener('close', () => {
   settingsScroll = null; window.scrollTo(x,y);
 });
 $('settings-close').addEventListener('click', () => $('settings').close()); $('refresh').addEventListener('click', refresh);
-new ResizeObserver(fit).observe(document.querySelector('.readings')); window.addEventListener('online', refresh); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+new ResizeObserver(() => requestAnimationFrame(fit)).observe(document.querySelector('.readings')); window.addEventListener('online', refresh); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { render(); if (!document.hidden) refresh(); }, 600000);
 setInterval(() => { if (!document.hidden) render(); }, 60000);
 render(); refresh(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' }).catch(() => {});

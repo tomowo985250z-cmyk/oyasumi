@@ -26,6 +26,13 @@ export function classify(wind) {
   if (Math.abs(along) < Math.max(2, speed * .25)) return { code:'VRB', reason:'横風優勢・方向判定保留', along, cross };
   return { code:along > 0 ? '01' : '19', reason:along > 0 ? '北風優勢' : '南風優勢', along, cross };
 }
+export function crosswind(wind) {
+  const speed = number(wind?.speed), direction = number(wind?.direction);
+  if (speed === null || speed < 0) return null;
+  if (speed === 0) return 0;
+  if (direction === null || direction < 0 || direction > 360 || wind.variable) return null;
+  return Math.abs(speed * Math.sin(rad(wrap(direction) - RUNWAY_TRUE)));
+}
 export function vrbReference(wind) {
   const speed = number(wind?.speed), direction = number(wind?.direction);
   if (classify(wind).code !== 'VRB' || speed === null || speed <= 0 || direction === null || direction < 0 || direction > 360 || wind.variable) return '';

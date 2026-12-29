@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
-import { RUNWAY_TRUE, HPA_PER_INHG, classify, vrbReference, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL } from './core.mjs';
+import { RUNWAY_TRUE, HPA_PER_INHG, classify, crosswind, vrbReference, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL } from './core.mjs';
+for(const [offset,expected] of [[0,0],[30,10],[90,20],[180,0],[210,10],[270,20]]) assert.ok(Math.abs(crosswind({direction:RUNWAY_TRUE+offset,speed:20})-expected)<1e-12);
+assert.equal(crosswind({direction:null,speed:0}),0);
+assert.equal(crosswind({direction:0,speed:10}),crosswind({direction:360,speed:10}));
+assert.ok(crosswind({direction:0,speed:2})>0,'Light wind still has a crosswind component');
+for(const wind of [null,{speed:null,direction:90},{speed:NaN,direction:90},{speed:-1,direction:90},{speed:10,direction:null},{speed:10,direction:361},{speed:10,direction:-1},{speed:10,direction:90,variable:true}]) assert.equal(crosswind(wind),null);
+console.log('PASS crosswind: true runway bearing, opposite directions, 30/90-degree precision, calm, light wind and missing inputs');
 assert.ok(RUNWAY_TRUE > 4.5 && RUNWAY_TRUE < 4.8);
 for (const [direction, speed, code] of [[0,10,'01'],[360,10,'01'],[180,10,'19'],[190,10,'19'],[0,2.99,'VRB'],[0,3,'01'],[null,0,'VRB'],[null,10,'—'],[90,10,'VRB'],[270,10,'VRB'],[999,10,'—']]) assert.equal(classify({direction,speed}).code,code);
 assert.equal(classify({direction:0,speed:null}).code,'—');assert.equal(classify({direction:0,speed:10,variable:true}).code,'VRB');assert.equal(classify({direction:360,speed:10,range:[350,50]}).code,'VRB');
