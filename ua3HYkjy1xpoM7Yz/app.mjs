@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id), ol = window.ol;
 let state = freshState(), damaged = null, storageBlocked = false, saveTimer, toastTimer;
 let numbering=null, numberingAppend=false, numberingBase=0, numberingTap=null, adjustment=null, usage=null;
 let selectedPoint=null;
+let measurementFollow=true,anchorPixel=null;
 let labelEditing=false,labelFrame,editorViewportHeight=0;
 const pointUsed=point=>usage===null?point.used!==false:usage.has(point.id);
 const displayNumber=point=>numbering===null?point.number??null:(numbering.includes(point.id)?numberingBase+numbering.indexOf(point.id)+1:numberingAppend?point.number??null:null);
@@ -47,12 +48,27 @@ const view=new ol.View({center:ol.proj.fromLonLat(state.view.center),zoom:state.
 const levelDial=document.querySelector('.level-dial'),crosshair=document.querySelector('.level-crosshair'),crosshairHost=document.createElement('div');
 crosshairHost.className='level-crosshair-layer';crosshairHost.style.cssText='position:absolute;inset:0;pointer-events:none';crosshairHost.append(crosshair);
 const crosshairLayer=new ol.layer.Layer({visible:false,render:()=>{
-  const dial=levelDial.getBoundingClientRect(),bounds=$('map').getBoundingClientRect();
-  crosshair.style.left=`${dial.left+dial.width/2-bounds.left}px`;crosshair.style.top=`${dial.top+dial.height/2-bounds.top}px`;
+  const dial=levelDial.getBoundingClientRect(),bounds=$('map').getBoundingClientRect(),anchor=anchorPixel || [bounds.width/2,bounds.height/2];
+  crosshair.style.left=`${anchor[0]}px`;crosshair.style.top=`${anchor[1]}px`;
+  crosshair.style.setProperty('--mask-x',`calc(50% + ${dial.left+dial.width/2-bounds.left-anchor[0]}px)`);
+  crosshair.style.setProperty('--mask-y',`calc(50% + ${dial.top+dial.height/2-bounds.top-anchor[1]}px)`);
   crosshair.style.setProperty('--crosshair-radius',getComputedStyle(levelDial).getPropertyValue('--crosshair-radius'));
   return crosshairHost;
 }});
 const map=new ol.Map({target:'map',layers:[baseLayer,crosshairLayer,gpsLayer,adjustmentLayer,pointLayer,labelLayer,distanceLayer,selectionLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
+function measurementLayout() {
+  const overlay=$('measure-overlay'),hidden=overlay.hidden;
+  if(hidden){overlay.style.visibility='hidden';overlay.hidden=false;}
+  const bounds=$('map').getBoundingClientRect(),compass=document.querySelector('.compass-card'),level=document.querySelector('.level-card');
+  const horizontal=(a,b)=>a.left<b.right&&a.right>b.left,upper=['measure-open','settings-open','north'].map(id=>$(id).getBoundingClientRect()),lower=['points-open','locate'].map(id=>$(id).getBoundingClientRect());
+  const above=upper.filter(r=>horizontal(r,compass.getBoundingClientRect())),below=lower.filter(r=>horizontal(r,level.getBoundingClientRect()));
+  compass.style.top=`${(above.length?Math.max(...above.map(r=>r.bottom)):Math.min(...upper.map(r=>r.top)))-bounds.top+2}px`;
+  level.style.bottom=`${bounds.bottom-(below.length?Math.min(...below.map(r=>r.top)):Math.max(...lower.map(r=>r.bottom)))+2}px`;
+  const next=[bounds.width/2,(compass.getBoundingClientRect().bottom+level.getBoundingClientRect().top)/2-bounds.top],changed=!anchorPixel||next.some((v,i)=>Math.abs(v-anchorPixel[i])>.1);
+  anchorPixel=next;
+  if(hidden){overlay.hidden=true;overlay.style.visibility='';}
+  map.render();if(changed&&measurementFollow&&fix&&!labelEditing&&!draft&&numbering===null&&usage===null)centerFix();
+}
 map.addInteraction(new ol.interaction.KeyboardPan());
 const noMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?0:200;
 function captureView() {
@@ -65,7 +81,10 @@ function persist() {
   catch { storageWarning('端末へ保存できません。設定からバックアップしてください。'); return false; }
 }
 map.on('moveend',()=>{saveTimer=setTimeout(persist,200);});
-view.on('change:rotation',()=>{$('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;});
+view.on('change:rotation',()=>{$('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;queueMicrotask(followFix);});
+function stopFollow(){measurementFollow=false;recenterOnFix=false;firstFix=false;}
+map.on('pointerdrag',()=>{if(!adjustment)stopFollow();});
+map.getViewport().addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','-'].includes(event.key))stopFollow();});
 $('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;
 $('north').addEventListener('click',()=>{if(!adjustment)view.animate({rotation:0,duration:noMotion()});});
 photoSource.on('tileloaderror',()=>{$('tile-warning').hidden=false;});
@@ -305,11 +324,18 @@ function checkApproach() {
   }
   if(newly.length){try{navigator.vibrate?.([100,70,100]);}catch{}}
 }
-function centerFix(zoom) {if(fix&&!adjustment&&!$('settings-dialog').open&&!pointsDialog.open)view.animate({center:ol.proj.fromLonLat([fix.lon,fix.lat]),...(zoom===undefined?{}:{zoom}),duration:noMotion()});}
+function fixCenter(zoom) {
+  const size=map.getSize(),anchor=anchorPixel || [size[0]/2,size[1]/2],point=ol.proj.fromLonLat([fix.lon,fix.lat]),r=view.getRotation(),resolution=zoom===undefined?view.getResolution():view.getResolutionForZoom(zoom),dx=anchor[0]-size[0]/2,dy=anchor[1]-size[1]/2;
+  return [point[0]-resolution*(Math.cos(r)*dx+Math.sin(r)*dy),point[1]-resolution*(Math.sin(r)*dx-Math.cos(r)*dy)];
+}
+function centerFix(zoom) {if(fix&&!adjustment&&!$('settings-dialog').open&&!pointsDialog.open){const center=fixCenter(zoom);if(measuring){view.cancelAnimations();if(zoom!==undefined)view.setZoom(zoom);view.setCenter(center);}else view.animate({center,...(zoom===undefined?{}:{zoom}),duration:noMotion()});}}
+function followFix() {
+  if(measuring&&measurementFollow&&fix&&!gpsError&&Date.now()-fix.time<=20000&&!view.getInteracting()&&!adjustment&&!labelEditing&&!draft&&numbering===null&&usage===null&&!$('settings-dialog').open&&!pointsDialog.open)view.setCenter(fixCenter());
+}
 function receivePosition(position) {
   const {longitude:lon,latitude:lat,accuracy}=position.coords;
   if(!coordinate(lon,lat)||!Number.isFinite(accuracy)||accuracy<0||accuracy>1e7||!Number.isFinite(position.timestamp)){motion=null;gpsError='有効な測位情報を取得できません';drawFix();gpsUI();checkApproach();return;}
-  fix={lon,lat,accuracy,altitude:position.coords.altitude,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!labelEditing&&!draft&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}gpsUI();checkApproach();northDeclination();if(measuring)refreshTrueHeading();
+  fix={lon,lat,accuracy,altitude:position.coords.altitude,time:position.timestamp,speed:position.coords.speed,heading:position.coords.heading};motion=smoothMotion(motion,fix,state.prefs.accuracyLimit);gpsError='';drawFix();if(!adjustment&&!labelEditing&&!draft&&!$('settings-dialog').open&&!pointsDialog.open&&(firstFix||recenterOnFix)&&Date.now()-fix.time<=20000){const zoom=firstFix?18:undefined;firstFix=false;recenterOnFix=false;centerFix(zoom);}followFix();gpsUI();checkApproach();northDeclination();if(measuring)refreshTrueHeading();
 }
 function stopGPS() {const id=watchId;watchId=null;gpsGeneration++;if(id!==null)navigator.geolocation.clearWatch(id);fix=null;motion=null;gpsSource.clear();entered.clear();gpsError='';updateMarkerDistances();gpsUI();checkApproach();}
 function startGPS() {
@@ -322,7 +348,8 @@ function startGPS() {
   gpsUI();requestWake();
 }
 $('locate').addEventListener('click',()=>{
-  if(watchId!==null){if(usableFix(fix,state.prefs.accuracyLimit))centerFix();else toast('有効な測位更新を待っています');return;}
+  measurementFollow=true;
+  if(watchId!==null){if(usableFix(fix,state.prefs.accuracyLimit))centerFix();else {recenterOnFix=true;toast('有効な測位更新を待っています');}return;}
   recenterOnFix=true;startGPS();
 });
 $('gps-retry').addEventListener('click',()=>{stopGPS();startGPS();});
@@ -412,9 +439,9 @@ function rotateWithCompass(now) {
   sensorFrame=0;
   sensorHeading=trueHeading(magneticHeading,northDeclination());
   if(sensorHeading===null){compassUI();return;}
-  if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-headingTime>1500||adjustment||numbering!==null||usage!==null||labelEditing||draft||$('settings-dialog').open||pointsDialog.open)return;
+  if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-headingTime>1500||view.getInteracting()||adjustment||numbering!==null||usage!==null||labelEditing||draft||$('settings-dialog').open||pointsDialog.open)return;
   const turn=Math.atan2(Math.sin(sensorHeading+view.getRotation()),Math.cos(sensorHeading+view.getRotation())),weight=1-Math.exp(-Math.min(64,now-sensorPrevious||16)/250);sensorPrevious=now;
-  if(Math.abs(turn)>Math.PI/3600){view.setRotation(rotation(view.getRotation()-turn*weight));sensorFrame=requestAnimationFrame(rotateWithCompass);}
+  if(Math.abs(turn)>Math.PI/3600){view.setRotation(rotation(view.getRotation()-turn*weight));followFix();sensorFrame=requestAnimationFrame(rotateWithCompass);}
   compassUI(-view.getRotation());
 }
 function orientationChanged(event) {
@@ -452,7 +479,7 @@ $('measure-open').addEventListener('click',async()=>{
   sensorAllowed=true;listenOrientation();
 });
 setInterval(()=>{if(!measuring)return;const now=performance.now();if(headingTime&&now-headingTime>1500){magneticHeading=null;sensorHeading=null;headingTime=0;cancelAnimationFrame(sensorFrame);sensorFrame=0;compassUI();}else if(headingTime)refreshTrueHeading();if(sensorTime&&now-sensorTime>1500){levelTilt=null;levelUI();}},500);
-new ResizeObserver(()=>map.updateSize()).observe($('gps-panel'));
+new ResizeObserver(()=>{map.updateSize();measurementLayout();}).observe($('gps-panel'));
 new ResizeObserver(levelUI).observe(document.querySelector('.level-card'));
 
 function settingsUI() { $('theme').value=state.prefs.theme;$('accuracy-limit').value=state.prefs.accuracyLimit;$('wake-enabled').checked=state.prefs.wake;$('settings-error').textContent='';$('wake-status').textContent=wake?'スリープ防止：動作中':!state.prefs.wake?'スリープ防止：オフ':!navigator.wakeLock?'スリープ防止：この環境は未対応':'スリープ防止：次の操作で要求';gpsUI(); }
@@ -478,5 +505,5 @@ $('restore-file').addEventListener('change',async()=>{
   }catch(error){$('settings-error').textContent=error instanceof SyntaxError?'JSON形式のバックアップを選択してください。':error.message;}
   finally{$('restore-file').value='';}
 });
-renderPoints();startGPS();
+renderPoints();measurementLayout();startGPS();
 if('serviceWorker' in navigator){const controlled=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>toast('オフライン用の保存を完了できませんでした'));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled)location.reload();});}
