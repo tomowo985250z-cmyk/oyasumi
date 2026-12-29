@@ -14,15 +14,18 @@ assert.equal(modelCurrent(data).temperature,0);assert.equal(modelCurrent(data).w
 const rows=forecastRows(data,time);assert.equal(rows.length,12);assert.equal(rows[0].time,time+3600000);assert.equal(rows[1].change,'01 → 19');assert.equal(rows[2].code,'VRB');assert.equal(rows[3].change,'19 → 01（VRB経由）');assert.equal(forecastRows(null,time).filter(r=>r.code==='—').length,12);
 data.hourly.wind_speed_10m[1]=null;assert.equal(forecastRows(data,time)[1].code,'—');assert.equal(forecastRows(data,time)[3].change,'');
 console.log('PASS: true runway bearing, north/south/calm/cross/variable, METAR units/QNH/negative/zero/missing, freshness, twelve hourly slots, transitions and gaps');
-for (const [kind, cases] of [['wind',[[24.999,''],[25,'yellow'],[34.999,'yellow'],[35,'orange'],[44.999,'orange'],[45,'red']]],['spread',[[14.999,''],[15,'red']]],['visibility',[[0,'red'],[4.999,'red'],[5,'yellow'],[7.999,'yellow'],[8,'']]],['ceiling',[[0,'red'],[1499,'red'],[1500,'yellow'],[1999,'yellow'],[2000,'']]]]) {
+for (const [kind, cases] of [['wind',[[24.999,''],[25,'yellow'],[34.999,'yellow'],[35,'orange'],[44.999,'orange'],[45,'red']]],['visibility',[[0,'red'],[4.999,'red'],[5,'yellow'],[7.999,'yellow'],[8,'']]],['ceiling',[[0,'red'],[1499,'red'],[1500,'yellow'],[1999,'yellow'],[2000,'']]]]) {
   for(const [value,expected] of cases) assert.equal(caution(kind,value),expected,kind+' '+value);
   for(const value of [null,undefined,NaN,-1]) assert.equal(caution(kind,value),'');
 }
-assert.equal(m.visibility,10);assert.equal(m.visibilityQualifier,'≥');assert.equal(m.ceiling,2000);assert.equal(m.gustSpread,null);
+assert.equal(m.visibility,10);assert.equal(m.visibilityQualifier,'≥');assert.equal(m.ceiling,2000);
 const report=body=>parseMetar('RJTU 290000Z 01025G45KT '+body,time);
 for(const [body,expected]of [['5000 BKN015 OVC020',1500],['FEW005 SCT010 BKN019',1900],['9999 VV002',200],['9999 VV000',0],['9999 VV///',null],['9999 BKN/// OVC020',null],['CAVOK',null],['9999 FEW020',null],['9999',null]]) assert.equal(report(body).ceiling,expected,body);
-for(const [body,value,qualifier]of [['8000 BKN020',8,''],['0000 VV001',.05,'<'],['CAVOK',10,'≥'],['1 1/2SM BKN020',1.5*1.609344,''],['P6SM SCT030',6*1.609344,'>'],['M1/4SM VV001',.25*1.609344,'<'],['//// BKN010',null,'']]){const r=report(body);assert.equal(r.visibility,value);assert.equal(r.visibilityQualifier,qualifier);assert.equal(r.gustSpread,null);}
+for(const [body,value,qualifier]of [['8000 BKN020',8,''],['0000 VV001',.05,'<'],['CAVOK',10,'≥'],['1 1/2SM BKN020',1.5*1.609344,''],['P6SM SCT030',6*1.609344,'>'],['M1/4SM VV001',.25*1.609344,'<'],['//// BKN010',null,'']]){const r=report(body);assert.equal(r.visibility,value);assert.equal(r.visibilityQualifier,qualifier);}
 const extended=structuredClone(data);extended.hourly_units={...extended.hourly_units,visibility:'m',rain:'mm',showers:'mm'};extended.hourly.visibility=[8000,5000,4999,...Array(9).fill(null)];extended.hourly.weather_code=[0,3,61,...Array(9).fill(null)];extended.hourly.rain=[0,0,.1,...Array(9).fill(null)];extended.hourly.showers=[0,0,0,...Array(9).fill(null)];extended.hourly.wind_speed_10m=[25,35,45,...Array(9).fill(0)];extended.hourly.wind_gusts_10m=[35,45,null,...Array(9).fill(null)];
 const forecast=forecastRows(extended,time);assert.equal(forecast[0].rainy,false);assert.equal(forecast[2].rainy,true);assert.equal(forecast[3].rainy,null);assert.equal(forecast[0].alerts.length,2);assert.equal(forecast[1].alerts.find(a=>a.label==='視程').level,'yellow');assert.equal(forecast[2].alerts.find(a=>a.label==='視程').level,'red');assert.equal(forecastRows(null,time).some(r=>r.alerts.length||r.rainy),false);
 assert.ok(new URL(forecastURL).searchParams.get('hourly').includes('visibility'));
-console.log('PASS: all caution boundaries, prevailing visibility qualifiers, BKN/OVC/VV ceilings, missing gust range, rain and timed forecast cautions');
+for(const body of ['CAVOK','9999 FEW020','9999 SCT020CB','9999 NSC']) assert.equal(report(body).ceilingStatus,'報告層なし');
+for(const body of ['9999','9999 VV///','9999 BKN///']) assert.equal(report(body).ceilingStatus,'欠測');
+assert.equal(parseMetar('METAR RJTU 290000Z NIL=',time),null);
+console.log('PASS: caution boundaries, visibility, BKN/OVC/VV ceilings, no ceiling vs missing, NIL, rain and timed forecast cautions');

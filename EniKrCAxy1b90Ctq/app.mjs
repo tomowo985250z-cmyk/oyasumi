@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.wea
 let saved = {}, busy = false, failures = [], checkedAt = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
 const stamp = value => number(value) === null ? '—' : new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).format(value);
+const sourceStamp = value => number(value) === null ? '—' : new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).format(value) + ' JST';
 const hour = value => new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', hour:'2-digit', minute:'2-digit', hour12:false }).format(value);
 const fmt = (value, digits = 1) => number(value) === null ? '—' : value.toFixed(digits).replace(/\.0$/, '');
 const ICONS = {
@@ -31,8 +32,8 @@ function appearance() { const value = ['light','dark'].includes(saved.appearance
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} }
 function fit() { for (const n of document.querySelectorAll('.readings strong')) { n.style.fontSize = ''; const max = n.parentElement.clientWidth - (n.nextElementSibling?.getBoundingClientRect().width || 0) - 7; let size = parseFloat(getComputedStyle(n).fontSize); while (n.getBoundingClientRect().width > max && size > 16) n.style.fontSize = `${--size}px`; } }
 function render() {
-  const { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測', gustSpread = null } = parseMetar(saved.metar?.raw, saved.metar?.time) || {};
-  const now = Date.now(), observed = saved.metar?.station === 'RJTU' && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus, gustSpread } : null, model = modelCurrent(saved.model), current = observed || (fresh(model, now) ? model : null), result = classify(current);
+  const parsed = parseMetar(saved.metar?.raw, saved.metar?.time), { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測' } = parsed || {};
+  const now = Date.now(), observed = parsed && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus } : null, model = modelCurrent(saved.model), current = observed || (fresh(model, now) ? model : null), result = classify(current);
   $('runway').textContent = result.code; $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? '推定 · 気象モデル' : '欠測 · 有効な現在値なし';
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
   $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? '実況' : '推定';
@@ -40,16 +41,18 @@ function render() {
   $('temperature').textContent = fmt(current?.temperature); $('weather').textContent = current?.weather || '—';
   $('visibility').textContent = `${current?.visibilityQualifier || ''}${fmt(current?.visibility,2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')}`;
   $('ceiling').textContent = fmt(current?.ceiling,0); $('ceiling-kind').textContent = observed ? number(current.ceiling) !== null ? '実況' : current.ceilingStatus || '欠測' : '欠測';
-  $('gust-spread').textContent = fmt(current?.gustSpread); $('visibility-kind').textContent = number(current?.visibility) === null ? '欠測' : observed ? '実況' : '推定 · 時間値';
-  for (const [id,kind,value] of [['speed','wind',current?.speed],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling],['gust-spread','spread',current?.gustSpread]]) $(id).dataset.caution = caution(kind,value);
+  $('ceiling-card').hidden = !observed;
+  $('visibility-kind').textContent = number(current?.visibility) === null ? '欠測' : observed ? '実況' : '推定 · 時間値';
+  for (const [id,kind,value] of [['speed','wind',current?.speed],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling]]) $(id).dataset.caution = caution(kind,value);
   cardIcon('weather',weatherIcon(current?.weather));
-  for (const [id,type] of [['speed','wind'],['gust','wind'],['visibility','visibility'],['ceiling','ceiling'],['gust-spread','wind']]) cardIcon(id,type,$(id).dataset.caution);
+  for (const [id,type] of [['speed','wind'],['gust','wind'],['visibility','visibility'],['ceiling','ceiling']]) cardIcon(id,type,$(id).dataset.caution);
   $('observation-time').textContent = `${observed ? '観測' : 'モデル有効'}時刻 ${stamp(current?.time)} JST`;
   $('data-age').textContent = current ? `${observed ? '観測' : 'モデル有効時刻'}から${Math.max(0,Math.floor((now-current.time)/60000))}分経過` : '有効な現在値なし';
-  const old = saved.metar?.time && !observed ? `最終METAR ${stamp(saved.metar.time)} JST（古い報告・実況不使用）。` : observed ? '有効なRJTU METARを優先表示。' : '有効なRJTU METARなし。';
+  const last = saved.metar?.lastReport || saved.metar;
+  const old = last?.time && !observed ? `最終METAR ${stamp(last.time)} JST（有効な実況なし）。` : observed ? '有効なRJTU METARを優先表示。' : '有効なRJTU METARなし。';
   $('availability').textContent = old + (current && !observed ? ' 現在値はモデル推定です。' : '') + (failures.length ? ` 取得失敗：${failures.join('・')}。保存値があっても時刻で有効性を判定します。` : '');
-  $('source-status').textContent = `METAR：${saved.metar?.source || '未取得'}（配信確認 ${stamp(saved.metarFetchedAt)} JST）。モデル：${saved.model ? 'Open-Meteo' : '未取得'}（取得 ${stamp(saved.modelFetchedAt)} JST）。${failures.length ? '現在の取得失敗：' + failures.join('・') : ''}`;
-  $('metar-raw').textContent = saved.metar?.raw || 'METAR未取得';
+  $('source-status').textContent = `METAR：${saved.metar?.source || '未取得'}（配信確認 ${stamp(saved.metarFetchedAt)} JST）。モデル：${saved.model ? 'Open-Meteo' : '未取得'}（取得 ${stamp(saved.modelFetchedAt)} JST）。${failures.length ? '現在の取得失敗：' + failures.join('・') : ''}` + (saved.metar?.providers || []).map(p=>` ${p.name}：${p.status}／最新電文 ${sourceStamp(p.latestTime)}／有効観測 ${sourceStamp(p.validTime)}。`).join('');
+  $('metar-raw').textContent = saved.metar?.raw || (saved.metar?.lastReport?.raw ? '参考：古い電文・実況不使用\n' + saved.metar.lastReport.raw : 'METAR未取得');
   const rows = forecastRows(saved.model, now), next = rows.find(row => row.change);
   $('next-change').textContent = next ? `${hour(next.time)}頃から${next.code} · ${next.change}` : rows.some(row => row.wind) ? '12時間内の01／19切替予想なし' : '切替予想 —（予報欠測）';
   const rain = rows.find(row => row.rainy), alerts = rows.flatMap(row => row.alerts.map(alert => ({...alert,time:row.time}))), firstAlerts = alerts.filter((alert,index) => alerts.findIndex(a => a.label === alert.label) === index);
@@ -69,7 +72,7 @@ function render() {
 async function json(url) { const r = await fetch(url, { cache:'no-store', signal:AbortSignal.timeout(12000) }); if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); }
 async function refresh() {
   if (busy) return; busy = true; $('refresh').disabled = true; failures = [];
-  const results = await Promise.allSettled([json(METAR_URL + '?t=' + Math.floor(Date.now() / 300000)), json(forecastURL)]);
+  const results = await Promise.allSettled([json(METAR_URL + '?t=' + Math.floor(Date.now() / 600000)), json(forecastURL)]);
   let success = false;
   if (results[0].status === 'fulfilled' && results[0].value?.station === 'RJTU') { saved.metar = results[0].value; saved.metarFetchedAt = Date.now(); success = true; } else failures.push('METAR配信');
   if (results[1].status === 'fulfilled' && results[1].value?.hourly?.time && results[1].value?.current) { saved.model = results[1].value; saved.modelFetchedAt = Date.now(); success = true; } else failures.push('予報');
@@ -79,6 +82,6 @@ appearance(); $('appearance').addEventListener('change', event => { saved.appear
 $('runway-info').textContent = `滑走路01：真方位 ${RUNWAY_TRUE.toFixed(2)}°、19：${(RUNWAY_TRUE + 180).toFixed(2)}°。AIPの磁気偏角参考値8°W（2022年）では磁方位約${(RUNWAY_TRUE + 8).toFixed(2)}°／${(RUNWAY_TRUE + 188).toFixed(2)}°。判定に磁気偏角の固定加算は行いません。`;
 $('settings-open').addEventListener('click', () => $('settings').showModal()); $('settings-close').addEventListener('click', () => $('settings').close()); $('refresh').addEventListener('click', refresh);
 new ResizeObserver(fit).observe(document.querySelector('.readings')); window.addEventListener('online', refresh); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-setInterval(() => { render(); if (!document.hidden) refresh(); }, 300000);
+setInterval(() => { render(); if (!document.hidden) refresh(); }, 600000);
 setInterval(() => { if (!document.hidden) render(); }, 60000);
 render(); refresh(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' }).catch(() => {});

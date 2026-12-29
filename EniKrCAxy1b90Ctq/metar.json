@@ -1,20 +1,30 @@
 {
   "station": "RJTU",
-  "time": 1774505160000,
-  "raw": "RJTU 260606Z 03006KT 9999 -RA FEW010 SCT015 BKN020 13/11 Q1010 RMK 1ST010 4SC015 6SC020 A2985 FCST AMD 0615 BECMG 1012 NSW",
-  "direction": 30,
-  "speed": 6,
-  "gust": null,
-  "gustSpread": null,
-  "visibility": 10,
-  "visibilityQualifier": "≥",
-  "ceiling": 2000,
-  "ceilingStatus": "BKN・OVC・VV",
-  "variable": false,
-  "range": null,
-  "temperature": 13,
-  "qnh": 29.85,
-  "weather": "弱い雨",
-  "source": "NOAA NWS METAR",
-  "sourceURL": "https://tgftp.nws.noaa.gov/data/observations/metar/stations/RJTU.TXT"
+  "time": null,
+  "raw": null,
+  "source": "有効なMETARなし",
+  "providers": [
+    {
+      "name": "NOAA Aviation Weather Center",
+      "url": "https://aviationweather.gov/api/data/metar?ids=RJTU&format=json&hours=24",
+      "httpStatus": 204,
+      "latestTime": null,
+      "validTime": null,
+      "status": "データなし"
+    },
+    {
+      "name": "NOAA NWS METAR",
+      "url": "https://tgftp.nws.noaa.gov/data/observations/metar/stations/RJTU.TXT",
+      "httpStatus": 200,
+      "latestTime": 1774505160000,
+      "validTime": null,
+      "status": "古い電文"
+    }
+  ],
+  "lastReport": {
+    "station": "RJTU",
+    "time": 1774505160000,
+    "raw": "RJTU 260606Z 03006KT 9999 -RA FEW010 SCT015 BKN020 13/11 Q1010 RMK 1ST010 4SC015 6SC020 A2985 FCST AMD 0615 BECMG 1012 NSW",
+    "source": "NOAA NWS METAR"
+  }
 }

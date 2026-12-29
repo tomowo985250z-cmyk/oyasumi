@@ -1,9 +1,15 @@
 # RJTU 航空気象（参考専用）
 
-既存アプリとは独立したPWA。METAR有効期間90分、画面更新5分、METAR取得Actions約30分。APIのCORS制限のため、ActionsはNOAA/AWCを取得し、このディレクトリのmetar.jsonだけを変更時に保存。画面はCORS対応のraw.githubusercontent.com/mainのJSONを参照するため、ActionsのデータコミットでPages再ビルドを必要としない。取得失敗は保存値を残し、時刻が古い値を実況として使用しない。
+既存アプリとは独立したPWA。METAR有効期間90分、画面取得10分、METAR取得Actions約10分（実行遅延あり）。APIのCORS制限のため、ActionsはNOAA/AWCを並行取得し、最新の有効なRJTU電文を比較採用。このディレクトリのmetar.jsonだけを変更時に保存。画面はCORS対応のraw.githubusercontent.com/mainのJSONを参照するため、ActionsのデータコミットでPages再ビルドを必要としない。全配信元の取得失敗時は保存ファイルを残す。NIL・90分超・未来5分超・UTC日時不整合は実況として使用しない。日だけの電文から現在の月・年を推測せず、配信元の完全な観測日時を検証する。
 
 滑走路真方位は[AIP Japan RJTU AD 2.12の原文写し](https://nagodede.github.io/aip/japan/documents/RJTU_full.pdf)のTHR座標から算出（有効2023-08-10）。01の南端36°30′24.99″N/139°52′13.17″E、19の北端36°31′19.96″N/139°52′18.68″E。AIPの真方位欄は未刊のため、算出値である旨を画面に明示。磁気偏角8°WはAIP 2022年の参考値としてのみ表示し、判定には加算しない。METARは[真方位・kt](https://aviationweather.gov/help/data/)、[Open-Meteo](https://open-meteo.com/en/docs)も地理的な風向として比較する。
 
 モデル現在値は観測ではない。推定QNHは標高102.108mをAPIに指定した地表気圧から標準大気式で算出。モデルの海面更正気圧をQNHとみなさない。METAR欠測項目・未報ガストをモデルや平均風で補完しない。01/19/VRBは風の独自分類であり、滑走路運用の指定ではない。予報は次の正時から12枠、欠測枠も保持する。
 
 検証：`node EniKrCAxy1b90Ctq/core.test.mjs` / `node EniKrCAxy1b90Ctq/browser.test.cjs`。METARデータ更新：`node EniKrCAxy1b90Ctq/update-metar.mjs`。外部依存なし。予報利用はOpen-Meteo無料利用条件（非商用）とCC BY 4.0出典表示に従う。
+
+取得検証（2026-12-29 09:13 JST）：[AWC](https://aviationweather.gov/api/data/metar?ids=RJTU&format=json&hours=24)はHTTP 204（24時間内の該当データなし）。[NOAA](https://tgftp.nws.noaa.gov/data/observations/metar/stations/RJTU.TXT)はHTTP 200だが観測は2026-03-26 06:06 UTC（15:06 JST）、Last-Modifiedも同日で配信内容が古い。ブラウザーの直接取得に必要なCORSヘッダーも両者にないため、従来どおりActions経由を維持。
+
+[IMOC RJTU](https://imoc.co.jp/SmartPhone/d/metar.php?Area=2&Lang=Jpn&Port=RJTU)はHTTP 200、最新掲載は2026-12-28 23:00 UTC（12/29 08:00 JST）のNIL。公開ページ・[案内](https://www.imoc.co.jp/SmartPhone/)・[問い合わせ](https://www.imoc.co.jp/SmartPhone/toiawase.php)で自動取得・再配信の許可条件を確認できず、robots.txtも404。定期取得への組み込みは保留し、他社の利用規約をIMOCの規約として流用しない。IMOCには定期アクセスしない。
+
+シーリングのカードは有効なMETARがある場合のみ表示。BKN/OVC/VVの最低高度を使用し、「報告層なし」と「欠測」を区別。ガスト幅の表示・警戒判定は削除。取得元別の最新電文時刻・有効観測時刻・応答状態はmetar.jsonのprovidersと設定内に表示。配信比較テスト：`node EniKrCAxy1b90Ctq/update-metar.test.mjs`。
