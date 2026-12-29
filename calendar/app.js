@@ -256,6 +256,20 @@
   for (const button of document.querySelectorAll('[data-setting]')) button.addEventListener('click', () => { const next = structuredClone(state), key = button.dataset.setting, value = next.settings[key] + Number(button.dataset.step); if (value < (key === 'eventCount' ? 1 : 9) || value > 20) return; const anchor = visibleWeek(), snapshot = anchor && { date: anchor.dataset.start, top: anchor.getBoundingClientRect().top }; next.settings[key] = value; if (commit(next)) { applySettings(); render(true, snapshot); } });
   const BACKUP_KEY = 'oyasumi:calendar:lastBackup';
   function settingsStatus(text, success = false) { $('settings-status').textContent = text; $('settings-status').classList.toggle('success', success); }
+  $('calendar-sync').addEventListener('click', () => {
+    settingsStatus('');
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved === null) throw new Error('保存データがありません。');
+      const current = validate(JSON.parse(saved));
+      // Stored end dates are inclusive; the all-day handoff uses the next midnight in Japan.
+      const events = current.events.map(({ id, title, start, end }) => ({ id, title, start: `${start}T00:00:00+09:00`, end: `${addDays(end, 1)}T00:00:00+09:00` }));
+      const text = JSON.stringify({ events, ids: events.map(event => event.id) }), link = document.createElement('a');
+      link.href = `shortcuts://run-shortcut?name=${encodeURIComponent('自作カレンダー同期')}&input=text&text=${encodeURIComponent(text)}`;
+      document.body.append(link); link.click(); link.remove();
+      settingsStatus('ショートカットで同期結果・削除候補を確認してください。');
+    } catch { settingsStatus('同期を中止しました。保存データを取得・検証できませんでした。'); }
+  });
   function showBackupTime() {
     let at; try { at = localStorage.getItem(BACKUP_KEY); } catch {}
     $('last-backup').textContent = '最終バックアップ：' + (at && Number.isFinite(Date.parse(at)) ? new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', dateStyle: 'medium', timeStyle: 'medium', hourCycle: 'h23' }).format(new Date(at)) : '未作成');
