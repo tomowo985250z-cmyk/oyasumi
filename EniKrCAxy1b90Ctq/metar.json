@@ -7,10 +7,10 @@
     {
       "name": "NOAA Aviation Weather Center",
       "url": "https://aviationweather.gov/api/data/metar?ids=RJTU&format=json&hours=24",
-      "httpStatus": 204,
+      "status": "取得失敗",
       "latestTime": null,
       "validTime": null,
-      "status": "データなし"
+      "error": "fetch failed"
     },
     {
       "name": "NOAA NWS METAR",
@@ -24,9 +24,9 @@
       "name": "気象庁 / IMOC",
       "url": "https://www.imoc.co.jp/SmartPhone/d/metar.php?Area=2&Lang=Eng&Port=RJTU",
       "httpStatus": 200,
-      "latestTime": 1798531200000,
+      "latestTime": 1798563600000,
       "validTime": null,
-      "status": "前回確認：NIL"
+      "status": "NIL"
     }
   ],
   "lastReport": {
