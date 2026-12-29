@@ -380,8 +380,10 @@ function compassUI(heading=null) {
   const base=Math.floor(degrees/15)*15;
   $('compass-labels').innerHTML=Array.from({length:7},(_,i)=>{const d=base+(i-3)*15,x=150+(d-degrees)*10/3;return `<path d="M${x} 3v20" stroke="#e4eee7"/><text x="${x}" y="40">${(d%360+360)%360}</text>`;}).join('');
 }
+let levelMode='dual';
 function levelUI() {
   $('level-bubble').hidden=!levelTilt;$('level-zero').disabled=!levelTilt;
+  $('level-axis-bubble').hidden=!levelTilt;
   if(!levelTilt){$('level-pitch').textContent='—';$('level-roll').textContent='—';$('level-pitch-state').textContent='';$('level-roll-state').textContent='';$('level-reading').textContent='傾き未取得';return;}
   const roll=levelTilt.roll-state.levelZero.roll,pitch=levelTilt.pitch-state.levelZero.pitch,limit=$('level-bubble').parentElement.clientWidth/2-17;
   let x=-roll/15*limit,y=-pitch/15*limit;const radius=Math.hypot(x,y);if(radius>limit){x*=limit/radius;y*=limit/radius;}
@@ -392,7 +394,16 @@ function levelUI() {
     status.innerHTML=angle==='0.0'?'水平':`<span class="high">${value>0?positive:negative} 高</span><span class="low">${value>0?negative:positive} 低</span>`;
   };
   $('level-bubble').style.transform=`translate(${x}px,${y}px)`;reading('level-pitch',pitch,'前','後');reading('level-roll',roll,'左','右');$('level-reading').textContent='';
+  const bar=$('level-axis'),axisLimit=(levelMode==='pitch'?bar.clientHeight:bar.clientWidth)/2-17;
+  const offset=Math.max(-axisLimit,Math.min(axisLimit,-(levelMode==='pitch'?pitch:roll)/15*axisLimit));
+  $('level-axis-bubble').style.transform=levelMode==='pitch'?`translateY(${offset}px)`:`translateX(${offset}px)`;
 }
+$('level-mode').addEventListener('click',()=>{
+  const modes=['dual','pitch','roll'];levelMode=modes[(modes.indexOf(levelMode)+1)%modes.length];
+  document.querySelector('.level-card').dataset.mode=levelMode;
+  $('level-mode').textContent={dual:'2軸',pitch:'前後固定',roll:'左右固定'}[levelMode];
+  levelUI();
+});
 $('level-zero').addEventListener('click',()=>{if(levelTilt){state.levelZero={roll:levelTilt.roll,pitch:levelTilt.pitch};persist();levelUI();}});
 $('level-reset').addEventListener('click',()=>{state.levelZero={roll:0,pitch:0};persist();levelUI();});
 function rotateWithCompass(now) {

@@ -23,6 +23,32 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
   const arrow=()=>page.evaluate(()=>{const t=motionTest,f=t.gpsSource.getFeatures().find(f=>f.get('motion'));if(!f)return null;t.map.renderSync();const coords=t.gpsLayer.getStyleFunction()(f,t.view.getResolution())[0].getGeometry().getCoordinates()[0],pixels=coords.map(c=>t.map.getPixelFromCoordinate(c));return{length:Math.hypot(pixels[1][0]-pixels[0][0],pixels[1][1]-pixels[0][1]),dx:pixels[1][0]-pixels[0][0],dy:pixels[1][1]-pixels[0][1],heading:f.get('heading')};});
   const gps=async(overrides={})=>page.evaluate(overrides=>window.gpsOK({coords:{longitude:139.8,latitude:36.5,accuracy:5,speed:2,heading:90,...overrides},timestamp:Date.now()}),overrides);
   await page.goto(process.env.GPS_TEST_URL||`http://127.0.0.1:${server.address().port}/${appDir}/`);await page.waitForFunction(()=>!!window.motionTest&&!!document.querySelector('#map canvas'));
+  if(process.env.GPS_LEVEL_MODES_ONLY){
+    await page.locator('#measure-open').tap();
+    const card=page.locator('.level-card'),bounds=await card.boundingBox(),crosshair=await page.locator('.level-crosshair').boundingBox();
+    const input=async(pitch,roll)=>page.evaluate(({pitch,roll})=>{const angle=(screen.orientation?.angle??window.orientation??0)*Math.PI/180;for(let i=0;i<80;i++)window.orientationInput({beta:pitch*Math.cos(angle)+roll*Math.sin(angle),gamma:-pitch*Math.sin(angle)+roll*Math.cos(angle)});},{pitch,roll});
+    const offset=()=>page.locator('#level-axis-bubble').evaluate(n=>{const m=new DOMMatrix(getComputedStyle(n).transform);return [m.m41,m.m42];});
+    await input(0,0);assert.equal(await page.locator('#level-pitch').textContent(),'0.0°');
+    for(const mode of ['pitch','roll','dual']){
+      await page.locator('#level-mode').tap();assert.equal(await card.getAttribute('data-mode'),mode);assert.deepEqual(await card.boundingBox(),bounds);assert.deepEqual(await page.locator('.level-crosshair').boundingBox(),crosshair);
+      for(const sign of [-1,1]){
+        await input(sign*6,sign*4);
+        if(mode!=='dual'){
+          const [x,y]=await offset();assert.ok(mode==='pitch'?x===0&&y*sign<0:y===0&&x*sign<0,'Bubble moves only toward the high side of the selected axis');
+          const original=mode==='pitch'?y:x;await input(mode==='pitch'?sign*6:-sign*6,mode==='roll'?sign*4:-sign*4);const changed=await offset();assert.ok(Math.abs(changed[mode==='pitch'?1:0]-original)<.01,'Other axis must not affect motion');
+          assert.equal(await page.locator(mode==='pitch'?'#level-roll':'#level-pitch').isVisible(),false);
+        }
+      }
+      await input(3,2);await page.locator('#level-zero').tap();const zero=(await saved()).levelZero;
+      assert.equal(await page.locator('#level-pitch').textContent(),'0.0°');assert.equal(await page.locator('#level-roll').textContent(),'0.0°');
+      for(let i=0;i<3;i++)await page.locator('#level-mode').tap();assert.deepEqual((await saved()).levelZero,zero);assert.equal(await card.getAttribute('data-mode'),mode);
+      await page.locator('#level-reset').tap();assert.deepEqual((await saved()).levelZero,{roll:0,pitch:0});await input(0,0);
+      assert.equal(await page.locator('#level-pitch-state').textContent(),'水平');assert.equal(await page.locator('#level-roll-state').textContent(),'水平');
+      await input(6.5,-1.9);await page.screenshot({path:path.join(__dirname,`.verify-level-${mode}-${width}-${theme}.png`)});
+      assert.ok(await card.evaluate(n=>[...n.querySelectorAll('button,.tilt-reading')].filter(e=>getComputedStyle(e).display!=='none').every(e=>{const r=e.getBoundingClientRect(),p=n.getBoundingClientRect();return r.left>=p.left&&r.right<=p.right&&r.top>=p.top&&r.bottom<=p.bottom&&e.scrollWidth<=e.clientWidth;})),'Readings and buttons fit the unchanged card');
+    }
+    assert.deepEqual((await saved()).points,state.points);assert.deepEqual(errors,[]);console.log(`PASS level modes ${width} ${theme}: axis isolation, high-side motion, horizontal state, calibration retained/reset, fixed panel/crosshair and no clipping`);await context.close();continue;
+  }
   if(process.env.GPS_NORTH_STARTUP_ONLY){
     const cacheKey=KEY+':north-cache',secondary=()=>page.locator('#compass-secondary').textContent(),magnetic=()=>page.evaluate(()=>{window.headingSent=performance.now();window.orientationInput({webkitCompassHeading:(90-(screen.orientation?.angle??window.orientation??0)+360)%360,webkitCompassAccuracy:5,beta:0,gamma:0});}),reload=async()=>{await page.reload();await page.waitForFunction(()=>!!window.motionTest);};
     await gps();const previous=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),cacheKey);assert.equal(previous.lat,36.5);assert.equal(previous.lon,139.8);assert.ok(Number.isFinite(previous.time)&&Number.isFinite(previous.evaluatedAt)&&Number.isFinite(previous.declination));
