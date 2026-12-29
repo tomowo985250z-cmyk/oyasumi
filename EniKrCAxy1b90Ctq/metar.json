@@ -10,7 +10,7 @@
       "status": "取得失敗",
       "latestTime": null,
       "validTime": null,
-      "error": "fetch failed"
+      "error": "The operation was aborted due to timeout"
     },
     {
       "name": "NOAA NWS METAR",
@@ -26,7 +26,7 @@
       "httpStatus": 200,
       "latestTime": 1798563600000,
       "validTime": null,
-      "status": "NIL"
+      "status": "前回確認：NIL"
     }
   ],
   "lastReport": {
