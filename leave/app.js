@@ -186,6 +186,9 @@
   const japanDateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
   const japanToday = () => japanDateFormat.format(new Date());
   const shortDate = (date, year = false) => `${year ? date.slice(0, 4) + '年' : ''}${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日(${['日', '月', '火', '水', '木', '金', '土'][new Date(date + 'T12:00:00').getDay()]})`;
+  const calendarJapaneseYear = new Intl.DateTimeFormat('ja-JP-u-ca-japanese', { era:'long', year:'numeric' });
+  function calendarEraYear(date) { const parts = Object.fromEntries(calendarJapaneseYear.formatToParts(date).map(part => [part.type, part.value])); return `${parts.era}${parts.year === '1' ? '元' : parts.year}年`; }
+  const calendarFullDate = (date, western = false) => `${calendarEraYear(new Date(date + 'T12:00:00'))}${western ? ` (${Number(date.slice(0,4))})` : ''}${shortDate(date)}`;
   function shortAmount(minutes, records = []) {
     const parts = records.length === 1 ? records[0].parts : null;
     if (parts && !+parts[0] && !+parts[3] && !+parts[4]) {
@@ -1020,7 +1023,10 @@
     const compRecords = readComp().records.filter(record => record.kind !== 'adjustment'), compSelected = compDraft && el('comp-dialog').open ? compDays() : [];
     el('calendar-title').textContent = ({ 'record-start': '開始日を選択', 'record-end': '終了日を選択', 'record-dates': '取得日を選択・解除', 'entry-date': '取得日を選択', 'adjust-date': '変更日を選択' })[calendarTarget] || '取得カレンダー';
     if (calendarTarget.startsWith('comp-')) el('calendar-title').textContent = calendarTarget === 'comp-dates' ? compDraft.kind === 'accrual' ? '勤務日を選択・解除' : '代休取得日を選択・解除' : '代休の日付を選択';
-    el('calendar-year').replaceChildren(...Array.from({ length: 101 }, (_, index) => calendarYear - 50 + index).filter(year => year >= 1 && year <= 9999).map(year => new Option(`${year}年`, String(year))));
+    el('calendar-year').replaceChildren(...Array.from({ length: 101 }, (_, index) => calendarYear - 50 + index).filter(year => year >= 1 && year <= 9999).map(year => {
+      const reference = new Date(0); reference.setHours(12,0,0,0); reference.setFullYear(year, calendarMonth - 1, Number(calendarDate.slice(0,4)) === year && Number(calendarDate.slice(5,7)) === calendarMonth ? Number(calendarDate.slice(8,10)) : 1);
+      return new Option(`${calendarEraYear(reference)} (${year})`, String(year));
+    }));
     el('calendar-year').value = String(calendarYear);
     if (!el('calendar-month').options.length) el('calendar-month').replaceChildren(...Array.from({ length: 12 }, (_, index) => new Option(`${index + 1}月`, String(index + 1))));
     el('calendar-month').value = String(calendarMonth);
@@ -1066,7 +1072,7 @@
         for (const record of compensatory) badge(`${record.kind === 'accrual' ? '代休発生 +' : '代休 '}${compFormat(record.units)}${record.kind === 'usage' ? key <= currentDay ? ' 済' : ' 予定' : ''}`, record.kind === 'accrual' ? 'cal-accrual' : 'cal-comp');
         if (day) badge(`年休 ${shortAmount(day.minutes, [day])} 選択`, 'cal-annual cal-draft');
         if (compDay) badge(`${compDraft.kind === 'accrual' ? '代休発生' : '代休'} ${compDay.units ? compFormat(compDay.units) : '配分なし'} 選択`, `${compDraft.kind === 'accrual' ? 'cal-accrual' : 'cal-comp'} cal-draft`);
-        button.setAttribute('aria-label', `${shortDate(key, true)} ${amount.textContent}${records.length ? key <= currentDay ? ' 取得済' : ' 取得予定' : ''}${draft.has(key) ? ' 選択中' : ''}`);
+        button.setAttribute('aria-label', `${calendarFullDate(key, true)} ${amount.textContent}${records.length ? key <= currentDay ? ' 取得済' : ' 取得予定' : ''}${draft.has(key) ? ' 選択中' : ''}`);
         button.append(number, amount); grid.append(button);
       }
     }
@@ -1074,7 +1080,7 @@
     const previous = calendarMonthAt(-1), next = calendarMonthAt(1);
     el('calendar-prev').disabled = previous.getFullYear() < 1; el('calendar-next').disabled = next.getFullYear() > 9999;
     const details = el('calendar-details'), records = usage.filter(record => record.date === calendarDate), heading = document.createElement('h3');
-    heading.textContent = shortDate(calendarDate, true); details.replaceChildren(heading);
+    heading.textContent = calendarFullDate(calendarDate); details.replaceChildren(heading);
     const addLine = text => { const p = document.createElement('p'); p.textContent = text; details.append(p); };
     if (records.length) {
       addLine(`${calendarDate <= currentDay ? '取得済' : '取得予定'}：${shortAmount(records.reduce((sum, record) => sum + record.minutes, 0))}（${records.length}件）`);
@@ -1137,6 +1143,9 @@
     const details = el('calendar-details'), content = el('calendar-content').getBoundingClientRect(), grid = el('calendar-grid').getBoundingClientRect();
     const space = content.bottom - 12 - (grid.top + grid.height * 5 / 6);
     let detailScale = 1; details.style.setProperty('--detail-scale', detailScale);
+    const heading = details.querySelector('h3'), style = getComputedStyle(heading), measure = document.createElement('canvas').getContext('2d');
+    measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    heading.textContent = calendarFullDate(calendarDate, measure.measureText(calendarFullDate(calendarDate, true)).width <= details.clientWidth);
     while (details.getBoundingClientRect().height > space && detailScale > .1) { detailScale -= .05; details.style.setProperty('--detail-scale', detailScale); }
     for (const amount of track.querySelectorAll('.calendar-day small')) {
       if (!amount.children.length) continue;

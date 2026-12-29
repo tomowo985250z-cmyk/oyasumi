@@ -140,7 +140,7 @@ html[data-theme="dark"], [data-theme="dark"] body { background: #293d35; }
 
 #settings-status.success { font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--text); }
 #undo { position: fixed; left: 50%; transform: translateX(-50%); z-index: 20; min-height: 44px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); color: var(--blue); font-size: 16px; font-weight: 700; }
-.jump-wheels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; text-align: center; color: var(--text); }
+.jump-wheels { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 12px; padding: 16px; text-align: center; color: var(--text); }
 .jump-wheels label { display: block; margin-bottom: 8px; font-weight: 700; }
 .jump-wheel { height: 220px; overflow-y: auto; padding-block: 88px; scroll-snap-type: y mandatory; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; background: var(--surface); border-radius: 12px; }
 .jump-wheel::-webkit-scrollbar { display: none; }

@@ -150,7 +150,8 @@ input[aria-haspopup="dialog"] { cursor: pointer; }
 #calendar-footer .dialog-actions { position: static; border-top: var(--border-width) solid var(--separator); }
 #calendar-footer button { min-height: 52px; font-size: 1.1rem; }
 #calendar-error:empty { display: none; }
-.calendar-nav { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr) 48px; gap: 6px; margin: 2px 0; }
+.calendar-nav { display: grid; grid-template-columns: 48px minmax(0, 1fr) 70px 48px; gap: 6px; margin: 2px 0; }
+.calendar-nav select { width:100%; margin-left:0; }
 .calendar-nav button, .calendar-nav select { min-width: 0; min-height: 48px; padding: 3px; font-size: 1.1rem; }
 .calendar-legend { display: flex; justify-content: center; gap: 12px; padding: 0; }
 .calendar-legend span { padding: 2px 4px; border-radius: var(--radius-label); font-size: .75rem; font-weight: 700; }

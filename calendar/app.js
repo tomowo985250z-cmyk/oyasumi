@@ -6,6 +6,9 @@
   const $ = id => document.getElementById(id), calendar = $('calendar'), weeks = $('weeks'), weekdays = document.querySelector('.weekdays');
   const localDate = d => `${String(d.getFullYear()).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const dateOf = s => new Date(s + 'T12:00:00'), addDays = (s, n) => { const d = dateOf(s); d.setDate(d.getDate() + n); return localDate(d); };
+  const japaneseYear = new Intl.DateTimeFormat('ja-JP-u-ca-japanese', { era:'long', year:'numeric' });
+  const titleMeasure = document.createElement('canvas').getContext('2d');
+  function eraYear(date) { const parts = Object.fromEntries(japaneseYear.formatToParts(dateOf(date)).map(part => [part.type, part.value])); return `${parts.era}${parts.year === '1' ? '元' : parts.year}年`; }
   const diff = (a, b) => Math.round((Date.parse(a + 'T00:00:00Z') - Date.parse(b + 'T00:00:00Z')) / 86400000);
   const validDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && s >= '1900-01-01' && s <= '2150-12-31' && localDate(dateOf(s)) === s;
   const today = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
@@ -114,7 +117,7 @@
     const week = document.createElement('section'), days = document.createElement('div'), layer = document.createElement('div'); week.className = 'week'; week.dataset.start = start; days.className = 'days'; layer.className = 'week-events';
     const end = addDays(start, 6), now = today(), dates = Array.from({ length: 7 }, (_, i) => addDays(start, i));
     for (const date of dates) {
-      const d = dateOf(date), button = document.createElement('button'), label = document.createElement('span'); button.type = 'button'; button.className = 'day'; button.dataset.date = date; label.textContent = d.getDate(); button.setAttribute('aria-label', date); button.setAttribute('aria-pressed', String(date === selectedDate));
+      const d = dateOf(date), button = document.createElement('button'), label = document.createElement('span'); button.type = 'button'; button.className = 'day'; button.dataset.date = date; label.textContent = d.getDate(); button.setAttribute('aria-label', fullDate(date, true)); button.setAttribute('aria-pressed', String(date === selectedDate));
       if (d.getDay() === 6) button.classList.add('saturday'); if (d.getDay() === 0 || holidays(d.getFullYear()).has(date)) button.classList.add('holiday');
       if (d.getDate() <= 7) button.classList.add('month-edge'); if (d.getDate() === 1) button.classList.add('month-start'); if (date === now) button.setAttribute('aria-current', 'date'); button.append(label); days.append(button);
     }
@@ -142,7 +145,7 @@
     if (date) { const same = weeks.querySelector(`[data-start="${weekStart(date)}"]`); if (same) calendar.scrollTop += same.getBoundingClientRect().top - top; }
     updateActions(); updateMonth();
   }
-  const fullDate = date => `${Number(date.slice(0, 4))}年${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`;
+  const fullDate = (date, western = false) => `${eraYear(date)}${western ? ` (${Number(date.slice(0,4))})` : ''}${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`;
   function updateMonth() {
     const list = weeks.children; if (!list.length) return;
     const reference = calendar.scrollTop + weekdays.getBoundingClientRect().bottom - calendar.getBoundingClientRect().top;
@@ -150,7 +153,11 @@
     while (low < high) { const mid = (low + high + 1) >> 1; if (list[mid].offsetTop <= reference) low = mid; else high = mid - 1; }
     // 月初の境界線は1日を含む週の上端。週末の日付から、その線が示す年月を取得する。
     const activeDate = drag?.target || selectedDate;
-    const date = addDays(list[low].dataset.start, 6), title = validDate(activeDate) ? fullDate(activeDate) : `${Number(date.slice(0, 4))}年${Number(date.slice(5, 7))}月`;
+    const date = validDate(activeDate) ? activeDate : addDays(list[low].dataset.start, 6), heading = $('month-title'), month = `${Number(date.slice(5,7))}月`, basic = validDate(activeDate) ? fullDate(date) : eraYear(date) + month;
+    const combined = validDate(activeDate) ? fullDate(date, true) : `${eraYear(date)} (${Number(date.slice(0,4))})${month}`, style = getComputedStyle(heading);
+    titleMeasure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const title = titleMeasure.measureText(combined).width <= heading.parentElement.clientWidth - 120 ? combined : basic;
+    heading.dataset.date = date; heading.title = fullDate(date, true);
     if ($('month-title').textContent !== title) $('month-title').textContent = title;
   }
   function extend() {
@@ -171,7 +178,7 @@
     if (performance.now() < suppressClickUntil) return;
     const bar = event.target.closest('.event'), more = event.target.closest('[data-more]'), day = event.target.closest('[data-date]');
     if (bar) selectEvent(bar.dataset.id, hitDate(event.clientX, event.clientY));
-    else if (more) { const date = more.dataset.more; $('overflow-title').textContent = date; $('overflow-events').replaceChildren(...state.events.filter(e => e.start <= date && e.end >= date).map(eventButton)); $('overflow').showModal(); }
+    else if (more) { const date = more.dataset.more; $('overflow-title').textContent = fullDate(date); $('overflow-events').replaceChildren(...state.events.filter(e => e.start <= date && e.end >= date).map(eventButton)); $('overflow').showModal(); }
     else if (day) { selectedDate = selectedDate === day.dataset.date && !selectedId ? '' : day.dataset.date; selectedId = ''; render(); }
   });
   $('overflow-events').addEventListener('click', event => { const bar = event.target.closest('.event'); if (bar) { $('overflow').close(); selectEvent(bar.dataset.id, $('overflow-title').textContent); } });
@@ -179,7 +186,7 @@
   function openEditor(event = null, range = null) {
     draft = event ? { ...event } : { id: crypto.randomUUID(), title: '', start: range?.start || selectedDate || today(), end: range?.end || selectedDate || today(), color: 0, done: false, createdAt: Date.now() };
     $('event-form').reset();
-    $('editor-title').textContent = event ? '編集' : '追加'; $('event-title').value = draft.title; $('event-period').textContent = draft.start === draft.end ? fullDate(draft.start) : `${fullDate(draft.start)} 〜\n${fullDate(draft.end)}`; $('editor-error').textContent = ''; renderColors(); $('editor').showModal();
+    $('editor-title').textContent = event ? '編集' : '追加'; $('event-title').value = draft.title; $('event-period').textContent = draft.start === draft.end ? fullDate(draft.start, true) : `${fullDate(draft.start, true)} 〜\n${fullDate(draft.end, true)}`; $('editor-error').textContent = ''; renderColors(); $('editor').showModal();
     $('event-title').setSelectionRange(0, 0); $('event-title').scrollTop = 0;
   }
   function renderColors() { $('colors').replaceChildren(...COLORS.map((color, index) => { const button = document.createElement('button'); button.type = 'button'; button.dataset.color = index; paintEvent(button, index); button.textContent = draft.color === index ? '✓' : ''; button.setAttribute('aria-label', `背景色 ${index + 1}`); button.setAttribute('aria-pressed', String(draft.color === index)); return button; })); }
@@ -192,20 +199,29 @@
   function syncJumpWheel(wheel) {
     const index = Math.max(0, Math.min(wheel.children.length - 1, Math.round(wheel.scrollTop / 44))), option = wheel.children[index];
     wheel.querySelector('[aria-selected="true"]')?.setAttribute('aria-selected', 'false'); option.setAttribute('aria-selected', 'true'); wheel.setAttribute('aria-activedescendant', option.id);
+    if (wheel.id === 'jump-month') updateJumpYears();
     return Number(option.dataset.value);
+  }
+  let jumpReference = '';
+  function updateJumpYears() {
+    const month = $('jump-month').querySelector('[aria-selected="true"]')?.dataset.value || '1';
+    for (const option of $('jump-year').children) {
+      const year = option.dataset.value, date = jumpReference.slice(0,7) === `${year}-${String(month).padStart(2,'0')}` ? jumpReference : `${year}-${String(month).padStart(2,'0')}-01`;
+      option.textContent = `${eraYear(date)} (${year})`;
+    }
   }
   for (const [id, values, suffix] of [['jump-year', Array.from({ length: 251 }, (_, i) => 1900 + i), '\u5e74'], ['jump-month', Array.from({ length: 12 }, (_, i) => i + 1), '\u6708']]) {
     const wheel = $(id);
-    for (const value of values) { const option = document.createElement('div'); option.id = id + '-' + value; option.dataset.value = value; option.setAttribute('role', 'option'); option.setAttribute('aria-selected', 'false'); option.textContent = value + suffix; wheel.append(option); }
+    for (const value of values) { const option = document.createElement('div'); option.id = id + '-' + value; option.dataset.value = value; option.setAttribute('role', 'option'); option.setAttribute('aria-selected', 'false'); option.textContent = id === 'jump-year' ? `${eraYear(`${value}-01-01`)} (${value})` : value + suffix; wheel.append(option); }
     wheel.addEventListener('scroll', () => syncJumpWheel(wheel), { passive: true });
     wheel.addEventListener('click', event => { const option = event.target.closest('[role="option"]'); if (option) { wheel.scrollTop = [...wheel.children].indexOf(option) * 44; syncJumpWheel(wheel); } });
     wheel.addEventListener('keydown', event => { const steps = { ArrowUp: -1, ArrowDown: 1, Home: -251, End: 251 }; if (event.key in steps) { event.preventDefault(); wheel.scrollTop += steps[event.key] * 44; syncJumpWheel(wheel); } });
   }
   function openMonthJump() {
     finishDrag(true);
-    const parts = $('month-title').textContent.match(/^(\d+)\u5e74(\d+)\u6708/);
+    jumpReference = $('month-title').dataset.date; const parts = jumpReference.split('-');
     $('month-jump').showModal();
-    for (const [id, value] of [['jump-year', Number(parts[1])], ['jump-month', Number(parts[2])]]) { const wheel = $(id), index = [...wheel.children].findIndex(option => Number(option.dataset.value) === value); wheel.scrollTop = Math.max(0, index) * 44; syncJumpWheel(wheel); }
+    for (const [id, value] of [['jump-year', Number(parts[0])], ['jump-month', Number(parts[1])]]) { const wheel = $(id), index = [...wheel.children].findIndex(option => Number(option.dataset.value) === value); wheel.scrollTop = Math.max(0, index) * 44; syncJumpWheel(wheel); }
   }
   $('month-title').addEventListener('click', openMonthJump);
   $('month-title').addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMonthJump(); } });
