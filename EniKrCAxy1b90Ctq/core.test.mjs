@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { RUNWAY_TRUE, HPA_PER_INHG, classify, parseMetar, parseNoaa, modelCurrent, forecastRows, fresh, MAX_AGE, caution, forecastURL } from './core.mjs';
+import { RUNWAY_TRUE, HPA_PER_INHG, classify, parseMetar, parseNoaa, modelCurrent, forecastModel, forecastRows, fresh, MAX_AGE, caution, forecastURL, msmURL } from './core.mjs';
 assert.ok(RUNWAY_TRUE > 4.5 && RUNWAY_TRUE < 4.8);
 for (const [direction, speed, code] of [[0,10,'01'],[360,10,'01'],[180,10,'19'],[190,10,'19'],[0,2.99,'VRB'],[0,3,'01'],[null,0,'VRB'],[null,10,'—'],[90,10,'VRB'],[270,10,'VRB'],[999,10,'—']]) assert.equal(classify({direction,speed}).code,code);
 assert.equal(classify({direction:0,speed:null}).code,'—');assert.equal(classify({direction:0,speed:10,variable:true}).code,'VRB');assert.equal(classify({direction:360,speed:10,range:[350,50]}).code,'VRB');
@@ -29,3 +29,15 @@ for(const body of ['CAVOK','9999 FEW020','9999 SCT020CB','9999 NSC']) assert.equ
 for(const body of ['9999','9999 VV///','9999 BKN///']) assert.equal(report(body).ceilingStatus,'欠測');
 assert.equal(parseMetar('METAR RJTU 290000Z NIL=',time),null);
 console.log('PASS: caution boundaries, visibility, BKN/OVC/VV ceilings, no ceiling vs missing, NIL, rain and timed forecast cautions');
+const bm={current_units:{wind_speed_10m:'kn'},current:{time:time/1000,wind_speed_10m:20,wind_direction_10m:180,wind_gusts_10m:35,temperature_2m:20,surface_pressure:1000,weather_code:61},hourly_units:{wind_speed_10m:'kn',wind_gusts_10m:'kn',visibility:'m',rain:'mm',showers:'mm'},hourly:{time:[time/1000,time/1000+3600,time/1000+7200],wind_speed_10m:[20,20,20],wind_direction_10m:[180,180,180],wind_gusts_10m:[35,40,null],visibility:[5000,6000,null],rain:[1,0,0],showers:[0,0,0],weather_code:[61,0,0]}};
+const msmData={current_units:{wind_speed_10m:'kn'},current:{...bm.current,wind_speed_10m:10,wind_direction_10m:0,wind_gusts_10m:99,temperature_2m:3.7,surface_pressure:1010,weather_code:0},hourly_units:{...bm.hourly_units},hourly:{...bm.hourly,wind_speed_10m:[10,10,null],wind_direction_10m:[0,0,null],wind_gusts_10m:[99,99,99],visibility:[99999,99999,99999],rain:[0,.1,null]}};
+const before=structuredClone([msmData,bm]),combined=forecastModel(msmData,bm,time),reading=modelCurrent(combined),hourly=forecastRows(combined,time);
+assert.equal(combined.modelSource,'MSM');assert.equal(reading.speed,10);assert.equal(reading.direction,0);assert.equal(reading.temperature,3.7);assert.equal(reading.qnh,modelCurrent(msmData).qnh);assert.equal(reading.gust,35);assert.equal(reading.visibility,5);
+assert.equal(hourly[0].wind.speed,10);assert.equal(hourly[0].wind.gust,40);assert.equal(hourly[0].visibility,6);assert.equal(hourly[0].rainy,true);assert.equal(hourly[1].rainy,null);assert.equal(hourly[1].code,'—');assert.equal(hourly[1].wind.gust,null);assert.equal(hourly[1].visibility,null);assert.equal(hourly[0].alerts.find(a=>a.label==='ガスト').source,'BM');
+assert.deepEqual([msmData,bm],before);assert.equal(forecastModel(null,bm,time).modelSource,'BM');assert.equal(forecastModel({...msmData,current:{...msmData.current,time:(time-MAX_AGE-1)/1000}},bm,time).modelSource,'BM');
+assert.equal(modelCurrent(forecastModel(msmData,null,time)).gust,null);assert.equal(modelCurrent(forecastModel(msmData,null,time)).visibility,null);assert.equal(forecastModel(null,null,time),null);
+assert.equal(modelCurrent(forecastModel(msmData,{...bm,current:{...bm.current,time:time/1000-900}},time)).gust,null);
+const staleBm={...bm,current:{...bm.current,time:(time-MAX_AGE-1)/1000}};assert.equal(modelCurrent(forecastModel(msmData,staleBm,time)).gust,null);assert.equal(modelCurrent(forecastModel(msmData,staleBm,time)).visibility,null);
+const wrongUnits={...bm,hourly_units:{...bm.hourly_units,wind_gusts_10m:'mph',visibility:'km'}};assert.equal(forecastRows(forecastModel(msmData,wrongUnits,time),time)[0].wind.gust,null);assert.equal(forecastRows(forecastModel(msmData,wrongUnits,time),time)[0].visibility,null);
+assert.equal(new URL(msmURL).searchParams.get('models'),'jma_msm');assert.equal(new URL(msmURL).hostname,'api.open-meteo.com');assert.ok(!new URL(msmURL).searchParams.get('hourly').includes('wind_gusts'));
+console.log('PASS MSM priority, exact timestamp joining, BM gust/visibility provenance, missing/stale/unit errors, fallback and no mutation');

@@ -67,6 +67,16 @@ export function parseNoaa(text) {
   return parseMetar(lines.slice(1).join(' '), time);
 }
 export const WEATHER = { 0:'快晴', 1:'晴れ', 2:'晴れ時々曇り', 3:'曇り', 45:'霧', 48:'着氷性の霧', 51:'弱い霧雨', 53:'霧雨', 55:'強い霧雨', 56:'弱い着氷性霧雨', 57:'着氷性霧雨', 61:'弱い雨', 63:'雨', 65:'強い雨', 66:'弱い着氷性の雨', 67:'着氷性の雨', 71:'弱い雪', 73:'雪', 75:'強い雪', 77:'霧雪', 80:'弱いにわか雨', 81:'にわか雨', 82:'強いにわか雨', 85:'弱いにわか雪', 86:'強いにわか雪', 95:'雷雨', 96:'雷雨・ひょう', 99:'強い雷雨・ひょう' };
+export function forecastModel(msm, existing, now = Date.now()) {
+  if (!fresh(modelCurrent(msm),now)) return existing ? {...existing,modelSource:'BM'} : null;
+  const extraFresh = fresh(modelCurrent(existing),now), times = msm.hourly?.time || [], index = time => existing?.hourly?.time?.indexOf(time) ?? -1;
+  const extra = (key,time,unit) => { const i=index(time); return extraFresh && i >= 0 && existing.hourly_units?.[key] === unit ? number(existing.hourly[key]?.[i]) : null; };
+  return { ...msm, modelSource:'MSM',
+    current:{...msm.current,wind_gusts_10m:extraFresh && existing.current.time === msm.current.time && existing.current_units?.wind_speed_10m === 'kn' ? number(existing.current.wind_gusts_10m) : null},
+    hourly_units:{...msm.hourly_units,visibility:'m'},
+    hourly:{...msm.hourly,wind_gusts_10m:times.map(time=>extra('wind_gusts_10m',time,'kn')),visibility:times.map(time=>extra('visibility',time,'m'))}
+  };
+}
 export function modelCurrent(data) {
   const c = data?.current;
   if (!c || number(c.time) === null) return null;
@@ -85,9 +95,14 @@ export function forecastRows(data, now = Date.now()) {
     const visibility = index >= 0 && units?.visibility === 'm' && number(hourly.visibility?.[index]) !== null ? hourly.visibility[index] / 1000 : null;
     const code = index >= 0 ? number(hourly.weather_code?.[index]) : null;
     const rain = index >= 0 && units?.rain === 'mm' ? number(hourly.rain?.[index]) : null, showers = index >= 0 && units?.showers === 'mm' ? number(hourly.showers?.[index]) : null;
-    const rainy = rain !== null && showers !== null ? rain + showers > 0 : code !== null && ![95,96,99].includes(code) ? [51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code) : null;
-    const alerts = [['wind',wind?.speed,'風速'],['wind',wind?.gust,'ガスト'],['visibility',visibility,'視程']].flatMap(([kind,value,label]) => caution(kind,value) ? [{label,value,level:caution(kind,value),unit:kind === 'visibility' ? 'km' : 'kt'}] : []);
+    const rainy = data?.modelSource === 'MSM' ? rain !== null ? rain > 0 : null : rain !== null && showers !== null ? rain + showers > 0 : code !== null && ![95,96,99].includes(code) ? [51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code) : null;
+    const alerts = [['wind',wind?.speed,'風速'],['wind',wind?.gust,'ガスト'],['visibility',visibility,'視程']].flatMap(([kind,value,label]) => caution(kind,value) ? [{label,value,level:caution(kind,value),unit:kind === 'visibility' ? 'km' : 'kt',source:label === '風速' ? data?.modelSource || 'BM' : 'BM'}] : []);
     return { time, wind, visibility, rainy, weather:WEATHER[code] || null, alerts, ...result, change };
   });
 }
 export const forecastURL = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({ latitude:SITE.lat, longitude:SITE.lon, elevation:SITE.elevation, current:'temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m', hourly:'wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,weather_code,rain,showers', wind_speed_unit:'kn', timeformat:'unixtime', timezone:'Asia/Tokyo', forecast_days:'2' });
+const msm = new URL(forecastURL);
+msm.searchParams.set('models','jma_msm');
+msm.searchParams.set('current','temperature_2m,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m');
+msm.searchParams.set('hourly','wind_speed_10m,wind_direction_10m,temperature_2m,surface_pressure,weather_code,rain');
+export const msmURL = msm.href;

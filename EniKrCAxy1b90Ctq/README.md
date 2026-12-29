@@ -13,3 +13,5 @@
 [IMOC RJTU](https://www.imoc.co.jp/SmartPhone/d/metar.php?Area=2&Lang=Eng&Port=RJTU) は気象庁由来の公開電文を毎時27分のActionsと手動実行時のみ確認。自動取得・再配信の明示的許諾は未確認であり、公開ページの事実データのみ使用する。取得失敗時は再試行を連打せず既存配信元に移行する。掲載の月日・時刻(JST)と電文のUTC時刻を照合し、48時間以内の掲載日時のみ年を補い、90分以内の電文を実況候補にする。NILは実況に使用しない。設定画面に出典を表示する。
 
 シーリングのカードは有効なMETARがある場合のみ表示。BKN/OVC/VVの最低高度を使用し、「報告層なし」と「欠測」を区別。ガスト幅の表示・警戒判定は削除。取得元別の最新電文時刻・有効観測時刻・応答状態はmetar.jsonのprovidersと設定内に表示。配信比較テスト：`node EniKrCAxy1b90Ctq/update-metar.test.mjs`。
+
+予報・推定は無料のOpen-Meteo Forecast APIで`models=jma_msm`を明示し、風向・風速・気温・気圧・降雨を優先取得。[JMA APIの項目説明](https://open-meteo.com/en/docs/jma-api)に従い、非対応のガスト・視程は従来のBest Match（BM）から同時刻の値のみ組み合わせる。BM補助値も現在値の有効性を確認し、欠測を0で埋めない。MSMに有効な保存値がないときは従来のBMへ切り替え、画面と設定に出典を表示。既存保存値は維持し、MSMは別キー`msm`に保存。METARの優先、警戒閾値、10分更新は変更しない。
