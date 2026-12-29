@@ -53,12 +53,13 @@ class CompassView extends ol.View {
 const view=new CompassView({center:ol.proj.fromLonLat(state.view.center),zoom:state.view.zoom,rotation:state.view.rotation,minZoom:0,maxZoom:21,multiWorld:false,constrainOnlyCenter:true,extent:ol.proj.get('EPSG:3857').getExtent()});
 const levelDial=document.querySelector('.level-dial'),crosshair=document.querySelector('.level-crosshair'),crosshairHost=document.createElement('div');
 crosshairHost.className='level-crosshair-layer';crosshairHost.style.cssText='position:absolute;inset:0;pointer-events:none';crosshairHost.append(crosshair);
-const crosshairLayer=new ol.layer.Layer({visible:false,render:()=>{
+const crosshairLayer=new ol.layer.Layer({render:()=>{
   const dial=levelDial.getBoundingClientRect(),bounds=$('map').getBoundingClientRect(),anchor=anchorPixel || [bounds.width/2,bounds.height/2];
   crosshair.style.left=`${anchor[0]}px`;crosshair.style.top=`${anchor[1]}px`;
   crosshair.style.setProperty('--mask-x',`calc(50% + ${dial.left+dial.width/2-bounds.left-anchor[0]}px)`);
   crosshair.style.setProperty('--mask-y',`calc(50% + ${dial.top+dial.height/2-bounds.top-anchor[1]}px)`);
   crosshair.style.setProperty('--crosshair-radius',getComputedStyle(levelDial).getPropertyValue('--crosshair-radius'));
+  crosshair.style.webkitMaskImage=crosshair.style.maskImage=measuring?'':'none';
   return crosshairHost;
 }});
 const map=new ol.Map({target:'map',layers:[baseLayer,crosshairLayer,gpsLayer,adjustmentLayer,pointLayer,labelLayer,distanceLayer,selectionLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
@@ -478,7 +479,7 @@ function resumeOrientation() {
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumeOrientation();else stopOrientation();});
 addEventListener('pagehide',stopOrientation);addEventListener('pageshow',resumeOrientation);
 $('measure-open').addEventListener('click',async()=>{
-  measuring=!measuring;const generation=++measurementGeneration;$('measure-overlay').hidden=!measuring;crosshairLayer.setVisible(measuring);$('measure-open').setAttribute('aria-pressed',String(measuring));
+  measuring=!measuring;const generation=++measurementGeneration;$('measure-overlay').hidden=!measuring;crosshairLayer.changed();$('measure-open').setAttribute('aria-pressed',String(measuring));
   sensorAllowed=false;magneticHeading=null;sensorHeading=null;headingTime=0;sensorTime=0;levelTilt=null;stopOrientation();
   if(!measuring)return;
   startGPS();
