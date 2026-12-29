@@ -49,9 +49,9 @@ function render() {
   $('ceiling-card').hidden = !observed;
   $('visibility-kind').textContent = number(current?.visibility) === null ? '欠測' : observed ? '実況' : 'BM';
   for (const id of ['gust-kind','visibility-kind']) $(id).title = observed ? 'METAR実況' : 'Open-Meteo Best Match（モデル推定）';
-  for (const [id,kind,value] of [['speed','wind',current?.speed],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling]]) $(id).dataset.caution = caution(kind,value);
+  for (const [id,kind,value] of [['speed','wind',current?.speed],['crosswind','wind',cross],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling]]) $(id).dataset.caution = caution(kind,value);
   cardIcon('weather',weatherIcon(current?.weather));
-  for (const [id,type] of [['speed','wind'],['gust','wind'],['visibility','visibility'],['ceiling','ceiling']]) cardIcon(id,type,$(id).dataset.caution);
+  for (const [id,type] of [['speed','wind'],['crosswind','wind'],['gust','wind'],['visibility','visibility'],['ceiling','ceiling']]) cardIcon(id,type,$(id).dataset.caution);
   $('observation-time').textContent = `${observed ? '観測' : 'モデル有効'}時刻 ${stamp(current?.time)} JST`;
   $('data-age').textContent = current ? `${observed ? '観測' : 'モデル有効時刻'}から${Math.max(0,Math.floor((now-current.time)/60000))}分経過` : '有効な現在値なし';
   const last = saved.metar?.lastReport || saved.metar;

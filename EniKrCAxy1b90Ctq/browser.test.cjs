@@ -38,6 +38,13 @@ if(process.env.WEATHER_CROSSWIND){
  assert.equal(await page.locator('#crosswind').textContent(),Math.abs(10*Math.sin((10-RUNWAY_TRUE)*Math.PI/180)).toFixed(1));
  const boxes=await page.locator('.readings article').evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
  assert.ok(boxes.every((b,i)=>b.w===boxes[0].w&&b.h===boxes[0].h&&(i%2===0||b.y===boxes[i-1].y)));
+ const crossIcon=page.locator('#crosswind').locator('..').locator('..').locator('.card-icon');
+ for(const [speed,level] of [[24.99,''],[25,'yellow'],[34.99,'yellow'],[35,'orange'],[44.99,'orange'],[45,'red'],[null,'']]){
+  report={...metar,speed,direction:RUNWAY_TRUE+90};await refresh();assert.equal(await page.locator('#crosswind').getAttribute('data-caution'),level);assert.equal(await crossIcon.isVisible(),!!level);assert.equal(await crossIcon.getAttribute('data-symbol'),'wind');
+  if(level){assert.equal(await crossIcon.evaluate(n=>getComputedStyle(n).color),await page.locator('#crosswind').evaluate(n=>getComputedStyle(n).color));await page.screenshot({path:path.join(__dirname,`.verify-crosswind-caution-${width}-${theme}.png`),fullPage:true});}
+ }
+ assert.deepEqual(await page.locator('.readings article').evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height};})),boxes);
+ assert.match(await page.locator('#settings').textContent(),/独自の気象参考基準/);
  for(const [wind,expected] of [[{speed:0,direction:null},'0.0'],[{speed:10,direction:null},'—'],[{speed:null,direction:90},'—'],[{speed:20,direction:RUNWAY_TRUE+90},'20.0'],[{speed:20,direction:RUNWAY_TRUE+30},'10.0']]){report={...metar,...wind};await refresh();assert.equal(await page.locator('#crosswind').textContent(),expected);}
  await page.screenshot({path:path.join(__dirname,`.verify-crosswind-${width}-${theme}.png`),fullPage:true});
  report={...metar,time:observation-86400000};await refresh();assert.equal(await page.locator('#crosswind-kind').textContent(),'推定');assert.ok(await page.locator('#ceiling-card').isHidden());assert.equal(await page.locator('#crosswind').textContent(),Math.abs(8*Math.sin((180-RUNWAY_TRUE)*Math.PI/180)).toFixed(1));

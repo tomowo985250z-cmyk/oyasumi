@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#263a33">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>RJTU 航空気象</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=9"><script type="module" src="app.mjs?v=9"></script>
+<link rel="stylesheet" href="style.css?v=10"><script type="module" src="app.mjs?v=10"></script>
 </head><body><main>
 <section class="hero" aria-label="風向からの参考判定"><div class="hero-top"><span>RJTU 宇都宮飛行場</span><button id="settings-open" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></div><output id="runway" aria-live="polite">—</output><strong id="vrb-reference" hidden aria-describedby="vrb-reference-note"></strong><strong id="runway-reason">取得待ち</strong><span id="kind" class="badge">欠測</span><small id="vrb-reference-note">参考方位は運航・機体配置の指示ではありません。</small></section>
 <div class="toolbar"><span id="observation-time">観測時刻 —</span><button id="refresh">更新</button></div>
@@ -27,10 +27,10 @@
 <dialog id="settings" aria-labelledby="settings-title"><h2 id="settings-title" tabindex="-1" autofocus>設定・判定について</h2><label for="appearance">外観</label><select id="appearance"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select>
 <p>データは10分ごとに自動取得。METAR配信はGitHub Actionsで約10分ごと、IMOCは毎時27分頃に確認します（遅延する場合があります）。観測から90分を超える電文・NIL・日時不正の電文は実況に使用しません。</p>
 <p>予報・推定の風向・風速・気温・気圧・降雨は気象庁MSM（Open-Meteo）を優先。最大瞬間風速・視程は既存のOpen-Meteo Best Match（BM）を使用します。MSMを取得できず有効な保存値もない場合はBMに切り替え、出典を表示します。MSMの欠測項目は推測で補完しません。無料APIのみ使用します。</p>
-<p>01＝北風優勢、19＝南風優勢、VRB＝風向変動・微風・横風優勢で判定保留。独自の参考基準：3 kt未満、滑走路方向の成分が2 kt未満または風速の25%未満、METARのVRB・風向変動幅はVRB。欠測は「—」です。</p>
+<p>01＝北風優勢、19＝南風優勢、VRB＝風向変動・微風・横風優勢で判定保留。独自の気象参考基準：3 kt未満、滑走路方向の成分が2 kt未満または風速の25%未満、METARのVRB・風向変動幅はVRB。欠測は「—」です。</p>
 <p id="runway-info"></p><p>風は吹いてくる方向です。METARと予報をともに真方位で比較し、磁方位補正を重ねません。1時間予報では時間内の変動を捉えられません。黄色はモデル上の01／19切替予想時刻です。</p>
 <p>有効なMETARがあれば実況を優先し、未報項目は補完しません。METARの最大瞬間風速はG報告時のみ。モデルの現在値は実況ではなく推定値です。推定QNHは指定標高102.108 mの地表気圧から標準大気式で換算し、海面更正気圧をQNHとして流用しません。</p>
-<p>色分けは参考閾値です。480BのRFM提示値・一般的なVFR参考基準と照合し、適用機体の正式なRFMを優先してください。運航・始動可否は断定しません。</p>
+<p>色分けは独自の気象参考基準です。横風成分は風速と共通の基準を使用し、機種固有の横風制限値ではありません。運航判断用ではなく、運航・始動可否は断定しません。</p>
 <p>シーリングは有効なMETARがある場合のみ表示し、BKN・OVC・VVの最下層（地上高）を使います。「報告層なし」と「欠測」を区別し、数値を補完しません。シーリング予報は未提供です。雨は1時間区間の予報で、厳密な開始時刻ではありません。</p>
 <details><summary>情報源・取得状態</summary><p id="source-status"></p><p><a href="https://aviationweather.gov/help/data/">METAR解説（真方位）</a> / <a href="https://open-meteo.com/en/docs">Open-Meteo API仕様</a> / <a href="https://nagodede.github.io/aip/japan/documents/RJTU_full.pdf">AIP Japan RJTU AD 2（写し）</a></p><p>滑走路の真方位はAIP掲載の両端座標から算出した参考値です。最新のAIP・NOTAMによる運航情報を代替しません。</p><pre id="metar-raw">METAR未取得</pre></details>
 <button id="settings-close">閉じる</button></dialog></body></html>
