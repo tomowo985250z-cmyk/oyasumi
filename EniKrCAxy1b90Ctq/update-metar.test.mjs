@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { collectMetar, selectMetar } from './update-metar.mjs';
+import { collectMetar, selectMetar, parseImoc } from './update-metar.mjs';
 import { parseNoaa, parseMetar } from './core.mjs';
 const now=Date.UTC(2027,0,1,0,10), row=(time,body='01010KT 9999 BKN020 03/01 Q1013')=>({obsTime:time/1000,rawOb:`RJTU ${new Date(time).toISOString().slice(8,10)}${new Date(time).toISOString().slice(11,16).replace(':','')}Z ${body}`});
 const awcTime=now-3600000,noaaTime=now-1800000,noaa=()=>`2026/12/31 23:40\n${row(noaaTime).rawOb}`;
@@ -17,3 +17,14 @@ assert.equal(parseNoaa('2028/02/29 23:00\nRJTU 292300Z 01010KT').time,Date.UTC(2
 assert.equal(parseNoaa('2026/12/31 23:40\nRJTU 312340Z 01010KT').time,noaaTime);
 const valid=parseMetar(row(noaaTime).rawOb,noaaTime);assert.equal(selectMetar([valid,{...valid,time:now+86400000}],now).time,noaaTime);
 console.log('PASS both sources always checked, newest valid selection, NIL/empty/stale/future, UTC date validation, year/month/leap-day and failures');
+
+const imocNow=Date.UTC(2027,0,1,0,30), imocTime=Date.UTC(2027,0,1,0,0);
+const imocHtml='<p>01/01 09:00<br>METAR RJTU 010000Z 19009KT 9999 BKN015 02/M01 Q1010 RMK A2983=</p><p>01/01 08:00<br>METAR RJTU 312300Z NIL=</p>';
+let imoc=parseImoc(imocHtml,imocNow);
+assert.equal(imoc.latestTime,imocTime);assert.equal(imoc.reports[0].ceiling,1500);assert.equal(imoc.nil,true);
+assert.equal(parseImoc('<p>12/31 23:00 METAR RJTU 311400Z 01005KT CAVOK Q1012=</p>',imocNow).reports[0].time,Date.UTC(2026,11,31,14));
+for(const html of ['01/01 09:00 METAR RJTU 010100Z 01005KT CAVOK=','01/02 09:00 METAR RJTU 020000Z 01005KT CAVOK=','02/30 09:00 METAR RJTU 280000Z 01005KT CAVOK=','03/26 15:06 METAR RJTU 260606Z 01005KT CAVOK=','01/01 09:00 METAR RJAA 010000Z 01005KT CAVOK=']) assert.equal(parseImoc(html,imocNow).reports.length,0);
+assert.equal(parseImoc('01/01 09:00 METAR RJTU 010000Z NIL=',imocNow).reports.length,0);
+const compare=await collectMetar(async url=>url.includes('imoc.co.jp')?new Response(imocHtml):url.includes('aviationweather')?new Response(null,{status:204}):new Response('2026/12/31 23:40\nRJTU 312340Z 01010KT 9999 BKN020'),imocNow,true);
+assert.equal(compare.providers.length,3);assert.equal(selectMetar(compare.reports,imocNow).source,'気象庁 / IMOC');
+console.log('PASS IMOC date cross-check, source comparison, NIL and year rollover');

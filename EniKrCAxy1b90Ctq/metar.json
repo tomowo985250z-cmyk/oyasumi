@@ -19,12 +19,21 @@
       "latestTime": 1774505160000,
       "validTime": null,
       "status": "古い電文"
+    },
+    {
+      "name": "気象庁 / IMOC",
+      "url": "https://www.imoc.co.jp/SmartPhone/d/metar.php?Area=2&Lang=Eng&Port=RJTU",
+      "httpStatus": 200,
+      "latestTime": 1798502400000,
+      "validTime": null,
+      "status": "NIL"
     }
   ],
   "lastReport": {
     "station": "RJTU",
     "time": 1774505160000,
     "raw": "RJTU 260606Z 03006KT 9999 -RA FEW010 SCT015 BKN020 13/11 Q1010 RMK 1ST010 4SC015 6SC020 A2985 FCST AMD 0615 BECMG 1012 NSW",
-    "source": "NOAA NWS METAR"
+    "source": "NOAA NWS METAR",
+    "sourceURL": "https://tgftp.nws.noaa.gov/data/observations/metar/stations/RJTU.TXT"
   }
 }

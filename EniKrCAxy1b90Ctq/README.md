@@ -10,6 +10,6 @@
 
 取得検証（2026-12-29 09:13 JST）：[AWC](https://aviationweather.gov/api/data/metar?ids=RJTU&format=json&hours=24)はHTTP 204（24時間内の該当データなし）。[NOAA](https://tgftp.nws.noaa.gov/data/observations/metar/stations/RJTU.TXT)はHTTP 200だが観測は2026-03-26 06:06 UTC（15:06 JST）、Last-Modifiedも同日で配信内容が古い。ブラウザーの直接取得に必要なCORSヘッダーも両者にないため、従来どおりActions経由を維持。
 
-[IMOC RJTU](https://imoc.co.jp/SmartPhone/d/metar.php?Area=2&Lang=Jpn&Port=RJTU)はHTTP 200、最新掲載は2026-12-28 23:00 UTC（12/29 08:00 JST）のNIL。公開ページ・[案内](https://www.imoc.co.jp/SmartPhone/)・[問い合わせ](https://www.imoc.co.jp/SmartPhone/toiawase.php)で自動取得・再配信の許可条件を確認できず、robots.txtも404。定期取得への組み込みは保留し、他社の利用規約をIMOCの規約として流用しない。IMOCには定期アクセスしない。
+[IMOC RJTU](https://www.imoc.co.jp/SmartPhone/d/metar.php?Area=2&Lang=Eng&Port=RJTU) は気象庁由来の公開電文を毎時27分のActionsと手動実行時のみ確認。自動取得・再配信の明示的許諾は未確認であり、公開ページの事実データのみ使用する。取得失敗時は再試行を連打せず既存配信元に移行する。掲載の月日・時刻(JST)と電文のUTC時刻を照合し、48時間以内の掲載日時のみ年を補い、90分以内の電文を実況候補にする。NILは実況に使用しない。設定画面に出典を表示する。
 
 シーリングのカードは有効なMETARがある場合のみ表示。BKN/OVC/VVの最低高度を使用し、「報告層なし」と「欠測」を区別。ガスト幅の表示・警戒判定は削除。取得元別の最新電文時刻・有効観測時刻・応答状態はmetar.jsonのprovidersと設定内に表示。配信比較テスト：`node EniKrCAxy1b90Ctq/update-metar.test.mjs`。
