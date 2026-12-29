@@ -192,7 +192,7 @@
   function renderColors() { $('colors').replaceChildren(...COLORS.map((color, index) => { const button = document.createElement('button'); button.type = 'button'; button.dataset.color = index; paintEvent(button, index); button.textContent = draft.color === index ? '✓' : ''; button.setAttribute('aria-label', `背景色 ${index + 1}`); button.setAttribute('aria-pressed', String(draft.color === index)); return button; })); }
   $('colors').addEventListener('click', event => { const button = event.target.closest('[data-color]'); if (button) { draft.color = Number(button.dataset.color); renderColors(); } });
   $('go-today').addEventListener('click', () => {
-    finishDrag(true); selectedDate = today(); selectedId = ''; const start = weekStart(state.settings.monthView ? selectedDate.slice(0, 7) + '-01' : selectedDate), beforeNextMonth = addDays(start, 6).slice(0, 7) !== selectedDate.slice(0, 7), week = weeks.querySelector(`[data-start="${start}"]`);
+    finishDrag(true); selectedDate = ''; selectedId = ''; const date = today(), start = weekStart(state.settings.monthView ? date.slice(0, 7) + '-01' : date), beforeNextMonth = addDays(start, 6).slice(0, 7) !== date.slice(0, 7), week = weeks.querySelector(`[data-start="${start}"]`);
     if (!week || beforeNextMonth && week.offsetTop === 0) { firstWeek = addDays(start, -26 * 7); weekCount = 79; }
     render(false); calendar.scrollTop = weeks.querySelector(`[data-start="${start}"]`).offsetTop - (beforeNextMonth ? 1 : 0); updateMonth();
   });
