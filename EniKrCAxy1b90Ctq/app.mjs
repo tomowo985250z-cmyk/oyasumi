@@ -28,14 +28,24 @@ function weatherIcon(weather) {
   if (!weather) return 'missing';
   return /雷/.test(weather) ? 'thunder' : /雪|あられ|ひょう/.test(weather) ? 'snow' : /雨/.test(weather) ? 'rain' : /霧|もや|煙/.test(weather) ? 'fog' : /曇|雲/.test(weather) ? 'cloud' : /晴|良好/.test(weather) ? 'sun' : 'missing';
 }
+function helicopter(code) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  for (const [key,value] of Object.entries({viewBox:'0 0 64 40',class:'helicopter',fill:'currentColor','aria-hidden':'true','data-facing':code === '19' ? 'left' : 'right'})) svg.setAttribute(key,value);
+  svg.innerHTML=`<g${code === '19' ? ' transform="translate(64 0) scale(-1 1)"' : ''}><path d="M33 14C42 9 57 12 61 20C57 28 42 31 33 26L10 22H4V18H10Z"/><path d="M40 1h3v38h-3ZM24 18.5h36v3H24ZM7 12h3v16H7Z"/></g>`;
+  return svg;
+}
+function runwayDisplay(node,code) {
+  node.textContent=code;
+  if (code === '01' || code === '19') node.prepend(helicopter(code));
+}
 function appearance() { const value = ['light','dark'].includes(saved.appearance) ? saved.appearance : 'auto'; $('appearance').value = value; if (value === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = value; }
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} }
 function fit() { for (const n of document.querySelectorAll('.readings strong')) { n.style.fontSize = ''; const max = n.parentElement.clientWidth - (n.nextElementSibling?.getBoundingClientRect().width || 0) - (n.previousElementSibling?.getBoundingClientRect().width || 0) - (n.previousElementSibling ? 12 : 7); let size = parseFloat(getComputedStyle(n).fontSize); while (n.getBoundingClientRect().width > max && size > 16) n.style.fontSize = `${--size}px`; } }
 function render() {
   const parsed = parseMetar(saved.metar?.raw, saved.metar?.time), { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測' } = parsed || {};
   const now = Date.now(), observed = parsed && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus } : null, modelData = forecastModel(saved.msm,saved.model,now), model = modelCurrent(modelData), current = observed || (fresh(model, now) ? model : null), result = classify(current);
-  $('runway').textContent = result.code; $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? `推定 · ${modelData.modelSource}` : '欠測 · 有効な現在値なし';
-  $('vrb-reference').textContent = vrbReference(current); $('vrb-reference').hidden = !$('vrb-reference').textContent;
+  runwayDisplay($('runway'),result.code); $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? `推定 · ${modelData.modelSource}` : '欠測 · 有効な現在値なし';
+  const reference=vrbReference(current);runwayDisplay($('vrb-reference'),reference.slice(-2));$('vrb-reference').hidden=!reference;
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
   $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? '実況' : 'BM';
   const cross = crosswind(current), gustCross = gustCrosswind(current);
@@ -86,7 +96,7 @@ function render() {
     const node = document.createElement('div'); node.className = 'hour' + (row.change ? ' change' : '');
     const time = document.createElement('time'); time.dateTime = new Date(row.time).toISOString(); time.textContent = hour(row.time); node.append(time);
     time.dataset.caution=caution('wind',Math.max(row.wind?.speed ?? 0,row.wind?.gust ?? 0)) || (row.change ? 'yellow' : '');
-    for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; if (css === 'code' && row.reference) { const ref = document.createElement('strong'); ref.className='vrb-reference'; ref.textContent=row.reference; ref.setAttribute('aria-label','参考方位 ' + row.reference); span.append(ref); } if (node.children.length === 3) span.dataset.caution=caution('wind',row.wind?.speed); node.append(span); }
+    for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; if (css === 'code') { runwayDisplay(span,value);if (row.reference) { const ref = document.createElement('strong'); ref.className='vrb-reference';runwayDisplay(ref,row.reference.slice(-2));ref.setAttribute('aria-label','参考方位 ' + row.reference.slice(-2));span.append(ref); } } if (node.children.length === 3) span.dataset.caution=caution('wind',row.wind?.speed); node.append(span); }
     const weather=document.createElementNS('http://www.w3.org/2000/svg','svg');weather.setAttribute('viewBox','0 0 24 24');weather.setAttribute('class','forecast-weather');weather.setAttribute('role','img');weather.setAttribute('aria-label',row.weather || '天気欠測');weather.innerHTML=ICONS[weatherIcon(row.weather)];node.append(weather);
     if (row.change) { const label = document.createElement('span'); label.className = 'change-label'; label.textContent = '切替予想 ' + row.change; node.append(label); }
     if (row.alerts.length) { const label = document.createElement('span'); label.className='forecast-detail'; for(const alert of row.alerts){ const n=document.createElement('span'); n.dataset.caution=alert.level; n.textContent=`${alert.label} ${fmt(alert.value)} ${alert.unit} (${alert.source})`; label.append(n); } node.append(label); }
