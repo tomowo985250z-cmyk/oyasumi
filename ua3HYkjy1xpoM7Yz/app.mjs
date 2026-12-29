@@ -44,7 +44,13 @@ const gpsLayer=new ol.layer.Vector({source:gpsSource,style:(feature,resolution)=
   }
   return feature.get('dot')?new ol.style.Style({image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:'#1769cf'}),stroke:new ol.style.Stroke({color:'#fff',width:2})}),zIndex:20}):new ol.style.Style({stroke:new ol.style.Stroke({color:feature.get('poor')?'#bb8510':'#2478d0',width:2}),fill:new ol.style.Fill({color:feature.get('poor')?'rgba(232,185,72,.18)':'rgba(36,120,208,.14)'}),zIndex:1});
 }});
-const view=new ol.View({center:ol.proj.fromLonLat(state.view.center),zoom:state.view.zoom,rotation:state.view.rotation,minZoom:0,maxZoom:21,multiWorld:false,constrainOnlyCenter:true,extent:ol.proj.get('EPSG:3857').getExtent()});
+class CompassView extends ol.View {
+  adjustRotationInternal(delta,anchor) { super.adjustRotationInternal(delta,measuring?rotationAnchor():anchor); }
+  endInteraction(duration,direction,anchor) {
+    super.endInteraction(duration,direction,measuring&&this.getConstraints().rotation(this.getRotation())!==this.getRotation()?rotationAnchor():anchor);
+  }
+}
+const view=new CompassView({center:ol.proj.fromLonLat(state.view.center),zoom:state.view.zoom,rotation:state.view.rotation,minZoom:0,maxZoom:21,multiWorld:false,constrainOnlyCenter:true,extent:ol.proj.get('EPSG:3857').getExtent()});
 const levelDial=document.querySelector('.level-dial'),crosshair=document.querySelector('.level-crosshair'),crosshairHost=document.createElement('div');
 crosshairHost.className='level-crosshair-layer';crosshairHost.style.cssText='position:absolute;inset:0;pointer-events:none';crosshairHost.append(crosshair);
 const crosshairLayer=new ol.layer.Layer({visible:false,render:()=>{
@@ -56,6 +62,10 @@ const crosshairLayer=new ol.layer.Layer({visible:false,render:()=>{
   return crosshairHost;
 }});
 const map=new ol.Map({target:'map',layers:[baseLayer,crosshairLayer,gpsLayer,adjustmentLayer,pointLayer,labelLayer,distanceLayer,selectionLayer],view,controls:[],interactions:ol.interaction.defaults.defaults({altShiftDragRotate:true,pinchRotate:true,pinchZoom:true,doubleClickZoom:false,mouseWheelZoom:false,keyboard:false,shiftDragZoom:false})});
+function rotationAnchor() {
+  const size=map.getSize(),pixel=anchorPixel||[size[0]/2,size[1]/2],center=view.getCenter(),r=view.getRotation(),resolution=view.getResolution(),dx=pixel[0]-size[0]/2,dy=pixel[1]-size[1]/2;
+  return [center[0]+resolution*(Math.cos(r)*dx+Math.sin(r)*dy),center[1]+resolution*(Math.sin(r)*dx-Math.cos(r)*dy)];
+}
 function measurementLayout() {
   const overlay=$('measure-overlay'),hidden=overlay.hidden;
   if(hidden){overlay.style.visibility='hidden';overlay.hidden=false;}
@@ -86,7 +96,7 @@ function stopFollow(){measurementFollow=false;recenterOnFix=false;firstFix=false
 map.on('pointerdrag',()=>{if(!adjustment)stopFollow();});
 map.getViewport().addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','-'].includes(event.key))stopFollow();});
 $('north-arrow').style.transform=`rotate(${view.getRotation()}rad)`;
-$('north').addEventListener('click',()=>{if(!adjustment)view.animate({rotation:0,duration:noMotion()});});
+$('north').addEventListener('click',()=>{if(!adjustment)view.animate({rotation:0,duration:noMotion(),...(measuring?{anchor:rotationAnchor()}:{})});});
 photoSource.on('tileloaderror',()=>{$('tile-warning').hidden=false;});
 function network() {$('network-status').hidden=navigator.onLine;}
 addEventListener('online',network); addEventListener('offline',network); network();
@@ -368,7 +378,7 @@ document.addEventListener('visibilitychange',()=>{cancelHold();pointers.clear();
 addEventListener('pagehide',()=>{persist();cancelHold();stopGPS();wake?.release();});
 addEventListener('pageshow',startGPS);
 const NORTH_CACHE_KEY=KEY+':north-cache';
-let measuring=false,measurementGeneration=0,measurementRotations=[],sensorAllowed=false,magneticHeading=null,sensorHeading=null,headingTime=0,sensorTime=0,sensorFrame=0,sensorPrevious=0,levelTilt=null,northKey='',northCorrection=null,northCache=null,northCachedKey='',northCachedCorrection=null,northProvisional=false;
+let measuring=false,measurementGeneration=0,sensorAllowed=false,magneticHeading=null,sensorHeading=null,headingTime=0,sensorTime=0,sensorFrame=0,sensorPrevious=0,levelTilt=null,northKey='',northCorrection=null,northCache=null,northCachedKey='',northCachedCorrection=null,northProvisional=false;
 try{northCache=JSON.parse(localStorage.getItem(NORTH_CACHE_KEY));if(cachedDeclination(northCache,Date.now(),state.prefs.accuracyLimit)===null)northCache=null;}catch{}
 function northDeclination(){
   const now=Date.now(),day=new Date(now).toISOString().slice(0,10);northProvisional=false;
@@ -441,7 +451,7 @@ function rotateWithCompass(now) {
   if(sensorHeading===null){compassUI();return;}
   if(!measuring||sensorHeading===null||document.visibilityState!=='visible'||now-headingTime>1500||view.getInteracting()||adjustment||numbering!==null||usage!==null||labelEditing||draft||$('settings-dialog').open||pointsDialog.open)return;
   const turn=Math.atan2(Math.sin(sensorHeading+view.getRotation()),Math.cos(sensorHeading+view.getRotation())),weight=1-Math.exp(-Math.min(64,now-sensorPrevious||16)/250);sensorPrevious=now;
-  if(Math.abs(turn)>Math.PI/3600){view.setRotation(rotation(view.getRotation()-turn*weight));followFix();sensorFrame=requestAnimationFrame(rotateWithCompass);}
+  if(Math.abs(turn)>Math.PI/3600){view.adjustRotation(-turn*weight);followFix();sensorFrame=requestAnimationFrame(rotateWithCompass);}
   compassUI(-view.getRotation());
 }
 function orientationChanged(event) {
@@ -470,10 +480,9 @@ addEventListener('pagehide',stopOrientation);addEventListener('pageshow',resumeO
 $('measure-open').addEventListener('click',async()=>{
   measuring=!measuring;const generation=++measurementGeneration;$('measure-overlay').hidden=!measuring;crosshairLayer.setVisible(measuring);$('measure-open').setAttribute('aria-pressed',String(measuring));
   sensorAllowed=false;magneticHeading=null;sensorHeading=null;headingTime=0;sensorTime=0;levelTilt=null;stopOrientation();
-  if(!measuring){for(const interaction of measurementRotations)interaction.setActive(true);measurementRotations=[];return;}
+  if(!measuring)return;
   startGPS();
   compassUI();levelUI();
-  measurementRotations=map.getInteractions().getArray().filter(i=>i.getActive()&&(i instanceof ol.interaction.PinchRotate||i instanceof ol.interaction.DragRotate));for(const interaction of measurementRotations)interaction.setActive(false);
   try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission(true)!=='granted')return;}catch{return;}
   if(!measuring||generation!==measurementGeneration)return;
   sensorAllowed=true;listenOrientation();
