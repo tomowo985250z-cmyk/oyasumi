@@ -2458,6 +2458,17 @@
             }
           },
           {
+            "id": "press_2935367",
+            "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+            "category": "資金調達",
+            "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2935367/00.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-30T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
+          },
+          {
             "id": "tanshin_2560283",
             "title": "2025年９月期第１四半期決算短信〔日本基準〕（非連結）",
             "category": "決算・IR",
@@ -2591,20 +2602,20 @@
           }
         ]
       },
-      "hash": "a937c2457e780dd63485b10221fe0f67ee087af5a4595aff74d44442dcde7efc",
-      "observedAt": "2026-12-28T13:43:54.936Z",
+      "hash": "e17781264cbb1ed6d8c3fd132a6050a9cb11dc3f2cb7edd78a87d6baaa535edb",
+      "observedAt": "2026-12-30T12:18:48.957Z",
       "latestChanges": [
         {
-          "id": "a2da32a30698987cad22c342",
+          "id": "c2b9a6c26e08f0287f08fc5f",
           "source": "ir",
-          "entityId": "press_2934911",
-          "title": "Analyst Report Released by Shared Research Inc.",
-          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2934911/00.pdf",
+          "entityId": "press_2935367",
+          "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+          "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2935367/00.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-28T13:43:54.936Z"
+          "confirmedAt": "2026-12-30T12:18:48.957Z"
         }
       ]
     },
@@ -2720,35 +2731,34 @@
               "開示日時": "2026-12-24T16:50:00+09:00",
               "本文確認": "未確認"
             }
+          },
+          {
+            "id": "140120261230505054",
+            "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+            "category": "資金調達",
+            "url": "https://www.release.tdnet.info/inbs/140120261230505054.pdf",
+            "calendar": false,
+            "fields": {
+              "開示日時": "2026-12-30T15:30:00+09:00",
+              "本文確認": "未確認"
+            }
           }
         ]
       },
-      "hash": "bed570740c3b4bbb598035c841b074e44da65b3f73e86fa2d952be87b68e58eb",
-      "observedAt": "2026-12-24T11:57:54.980Z",
+      "hash": "7ad352ef487f0cef0adf0c9bd758a978f606cdf80db3f728346e74d36dfb9c90",
+      "observedAt": "2026-12-30T12:18:48.957Z",
       "latestChanges": [
         {
-          "id": "2ad05a6807474dc01e96479b",
+          "id": "1d7244de54bc602a414388a8",
           "source": "tdnet",
-          "entityId": "140120261224502497",
-          "title": "脊髄損傷急性期に対するHGF（肝細胞増殖因子）の第III相追加臨床試験における最初の症例登録のお知らせ",
-          "url": "https://www.release.tdnet.info/inbs/140120261224502497.pdf",
+          "entityId": "140120261230505054",
+          "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261230505054.pdf",
           "field": "掲載",
           "before": "前回データなし",
           "after": "新たに取得",
           "kind": "added",
-          "confirmedAt": "2026-12-24T11:57:54.980Z"
-        },
-        {
-          "id": "c7e9f4d817a9be704af8a871",
-          "source": "tdnet",
-          "entityId": "140120261224503002",
-          "title": "第25回定時株主総会における議決権行使結果に関するお知らせ",
-          "url": "https://www.release.tdnet.info/inbs/140120261224503002.pdf",
-          "field": "掲載",
-          "before": "前回データなし",
-          "after": "新たに取得",
-          "kind": "added",
-          "confirmedAt": "2026-12-24T11:57:54.980Z"
+          "confirmedAt": "2026-12-30T12:18:48.957Z"
         }
       ]
     },
@@ -3938,6 +3948,30 @@
       "after": "新たに取得",
       "kind": "added",
       "confirmedAt": "2026-12-28T13:43:54.936Z"
+    },
+    {
+      "id": "c2b9a6c26e08f0287f08fc5f",
+      "source": "ir",
+      "entityId": "press_2935367",
+      "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+      "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2935367/00.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-30T12:18:48.957Z"
+    },
+    {
+      "id": "1d7244de54bc602a414388a8",
+      "source": "tdnet",
+      "entityId": "140120261230505054",
+      "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+      "url": "https://www.release.tdnet.info/inbs/140120261230505054.pdf",
+      "field": "掲載",
+      "before": "前回データなし",
+      "after": "新たに取得",
+      "kind": "added",
+      "confirmedAt": "2026-12-30T12:18:48.957Z"
     }
   ],
   "automation": {
@@ -4057,6 +4091,32 @@
         "lastModified": "Thu, 24 Dec 2026 03:29:00 GMT",
         "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261224502497.pdf",
         "observedAt": "2026-12-24T11:57:54.980Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://ssl4.eir-parts.net/doc/4884/tdnet/2935367/00.pdf": {
+        "url": "https://ssl4.eir-parts.net/doc/4884/tdnet/2935367/00.pdf",
+        "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+        "publishedAt": "2026-12-30",
+        "source": "ir",
+        "hash": "d2f378b69f377e4576344964c385ebbaa546dd045364cc6c3490272a03e3bffa",
+        "etag": null,
+        "lastModified": "Wed, 30 Dec 2026 06:32:53 GMT",
+        "resolvedUrl": "https://ssl4.eir-parts.net/doc/4884/tdnet/2935367/00.pdf",
+        "observedAt": "2026-12-30T12:18:48.957Z",
+        "result": "pending",
+        "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
+      },
+      "https://www.release.tdnet.info/inbs/140120261230505054.pdf": {
+        "url": "https://www.release.tdnet.info/inbs/140120261230505054.pdf",
+        "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+        "publishedAt": "2026-12-30",
+        "source": "tdnet",
+        "hash": "d2f378b69f377e4576344964c385ebbaa546dd045364cc6c3490272a03e3bffa",
+        "etag": "\"20852-30386-663d405c0c540\"",
+        "lastModified": "Wed, 30 Dec 2026 06:29:01 GMT",
+        "resolvedUrl": "https://www.release.tdnet.info/inbs/140120261230505054.pdf",
+        "observedAt": "2026-12-30T12:18:48.957Z",
         "result": "pending",
         "reason": "ID・実施済み表現・基準日、または認証表の対応を厳密に確定できません。"
       }
