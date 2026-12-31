@@ -46,6 +46,10 @@ function runwayDisplay(node,code) {
 function appearance() { const value = ['light','dark'].includes(saved.appearance) ? saved.appearance : 'auto'; $('appearance').value = value; if (value === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = value; }
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} }
 function fit() { for (const n of document.querySelectorAll('.readings strong')) { n.style.fontSize = ''; const max = n.parentElement.clientWidth - (n.nextElementSibling?.getBoundingClientRect().width || 0) - (n.previousElementSibling?.getBoundingClientRect().width || 0) - (n.previousElementSibling ? 12 : 7); let size = parseFloat(getComputedStyle(n).fontSize); while (n.getBoundingClientRect().width > max && size > 16) n.style.fontSize = `${--size}px`; } }
+function forecastAlert(alert, tag = 'span', prefix = '') {
+  const node=document.createElement(tag),source=document.createElement('small'),label={'風速':'強風注意','ガスト':'突風注意','視程':'視程低下注意'}[alert.label] || alert.label;
+  node.dataset.caution=alert.level;node.textContent=`${prefix}${label} ${fmt(alert.value)} ${alert.unit} `;source.textContent=`(${alert.source})`;node.append(source);return node;
+}
 function render() {
   const parsed = parseMetar(saved.metar?.raw, saved.metar?.time), { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測' } = parsed || {};
   const now = Date.now(), observed = parsed && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus } : null, modelData = forecastModel(saved.msm,saved.model,now), model = modelCurrent(modelData), current = observed || (fresh(model, now) ? model : null), result = classify(current);
@@ -103,7 +107,7 @@ function render() {
   $('next-change').textContent = next ? `${hour(next.time)}頃から${next.code} · ${next.change}${complete ? '' : '（欠測あり）'}` : complete ? '12時間内の01／19切替・VRB移行予想なし' : '切替予想 —（予報欠測あり）';
   const rainEvents=rows.filter(row=>row.rainChange),alerts = rows.flatMap(row => row.alerts.map(alert => ({...alert,time:row.time}))), firstAlerts = alerts.filter((alert,index) => alerts.findIndex(a => a.label === alert.label) === index);
   $('next-rain').textContent = rainEvents.length ? rainEvents.map(row=>row.rainChange === 'unknown-start' ? `${hour(row.time-3600000)}〜${hour(row.time)}頃 雨の予報（開始時刻不明）` : `${hour(row.time-3600000)}頃 降雨${row.rainChange === 'start' ? '開始' : '終了'}予想`).join(' ／ ') + (rows.some(row=>row.rainy === null) ? '（欠測あり）' : '') : rows.every(row => row.rainy === false) ? '12時間内の降雨予報なし' : rows.every(row=>row.rainy === true) ? '12時間内は降雨予報（開始・終了時刻不明）' : '降雨予報 —（欠測あり）';
-  $('forecast-alerts').replaceChildren(...firstAlerts.map(alert => { const n=document.createElement('p'); n.dataset.caution=alert.level; n.textContent=`${hour(alert.time)}頃 ${alert.label} ${fmt(alert.value)} ${alert.unit} · ${alert.source}注意予報`; return n; }));
+  $('forecast-alerts').replaceChildren(...firstAlerts.map(alert => forecastAlert(alert,'p',`${hour(alert.time)}頃 `)));
   $('hours').replaceChildren(...rows.map(row => {
     const node = document.createElement('div'); node.className = 'hour' + (row.change ? ' change' : '');
     const time = document.createElement('time'); time.dateTime = new Date(row.time).toISOString(); time.textContent = hour(row.time); node.append(time);
@@ -111,7 +115,7 @@ function render() {
     for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; if (css === 'code') { runwayDisplay(span,value);if (row.reference) { const ref = document.createElement('strong'); ref.className='vrb-reference';runwayDisplay(ref,row.reference.slice(-2));ref.setAttribute('aria-label','参考方位 ' + row.reference.slice(-2));span.append(ref); } } if (node.children.length === 3) span.dataset.caution=caution('wind',row.wind?.speed); node.append(span); }
     const weather=document.createElementNS('http://www.w3.org/2000/svg','svg');weather.setAttribute('viewBox','0 0 24 24');weather.setAttribute('class','forecast-weather');weather.setAttribute('role','img');weather.setAttribute('aria-label',row.weather || '天気欠測');weather.innerHTML=ICONS[weatherIcon(row.weather)];node.append(weather);
     if (row.change) { const label = document.createElement('span'); label.className = 'change-label'; label.textContent = '切替予想 ' + row.change; node.append(label); }
-    if (row.alerts.length) { const label = document.createElement('span'); label.className='forecast-detail'; for(const alert of row.alerts){ const n=document.createElement('span'); n.dataset.caution=alert.level; n.textContent=`${alert.label} ${fmt(alert.value)} ${alert.unit} (${alert.source})`; label.append(n); } node.append(label); }
+    if (row.alerts.length) { const label = document.createElement('span'); label.className='forecast-detail'; for(const alert of row.alerts) label.append(forecastAlert(alert)); node.append(label); }
     return node;
   }));
   const sunset=sunsetTime(saved.model,now);
