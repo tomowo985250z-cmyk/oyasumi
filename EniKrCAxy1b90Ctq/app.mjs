@@ -149,6 +149,5 @@ $('settings').addEventListener('close', () => {
 });
 $('settings-close').addEventListener('click', () => $('settings').close()); $('refresh').addEventListener('click', refresh);
 new ResizeObserver(() => requestAnimationFrame(fit)).observe(document.querySelector('.readings')); window.addEventListener('online', refresh); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-setInterval(() => { render(); if (!document.hidden) refresh(); }, 600000);
 setInterval(() => { if (!document.hidden) render(); }, 60000);
 render(); refresh(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' }).catch(() => {});
