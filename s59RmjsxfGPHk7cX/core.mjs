@@ -37,6 +37,42 @@ export function period(from,to) {
   let months=(+end.slice(0,4)-y)*12+ +end.slice(5,7)-m;if(add(months)>end)months--;
   return {sign,years:Math.floor(months/12),months:months%12,days:Math.round((Date.parse(end+'T00:00:00Z')-Date.parse(add(months)+'T00:00:00Z'))/86400000),totalDays:Math.round((Date.parse(to+'T00:00:00Z')-Date.parse(from+'T00:00:00Z'))/86400000)};
 }
+export function eraMonth(y,m) {
+  if(!Number.isInteger(m)||m<1||m>12||y<1873||y>2199)return '―';
+  const first=`${y}-${pad(m)}-01`,last=`${y}-${pad(m)}-${daysInMonth(y,m)}`;
+  return ERAS.filter(e=>e.start<=last&&e.end>=first).map(e=>`${e.name}${y-e.year+1===1?'元':y-e.year+1}年${m}月`).join('／');
+}
+export const MONTHS=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+export function dateInfo(date) {
+  if(!validDate(date))return null;
+  const [y,m,d]=date.split('-').map(Number),time=Date.parse(date+'T00:00:00Z');
+  return {english:`${pad(d)} ${MONTHS[m-1]} ${y}`,weekday:'日月火水木金土'[new Date(time).getUTCDay()]+'曜日',ordinal:Math.floor((time-Date.UTC(y,0,1))/86400000)+1};
+}
+export function recognizeDate(input) {
+  if(typeof input!=='string')return null;
+  const text=input.normalize('NFKC').trim().toUpperCase();let y,m,d,e,match;
+  if((match=text.match(/^(\d{1,2})\s*([A-Z]{3})\s*(\d{4}|\d{2})$/))){d=+match[1];m=MONTHS.indexOf(match[2])+1;y=+match[3]+(match[3].length===2?2000:0);}
+  else {
+    let value=text;const era=value.match(/^(明治|大正|昭和|平成|令和|M|T|S|H|R)\s*(元|\d{1,3})/);
+    if(era){const names={M:'明治',T:'大正',S:'昭和',H:'平成',R:'令和'};e=ERAS.find(e=>e.name===(names[era[1]]||era[1]));y=westernYear(e.name,era[2]==='元'?1:+era[2]);value=value.slice(era[0].length).replace(/^年/,'');if(!y)return null;if(value&&!/^[\s./\-\d]/.test(value))return null;value=value.replace(/^[\s./-]+/,'');}
+    else if(/^\d{8}$/.test(value)){y=+value.slice(0,4);m=+value.slice(4,6);d=+value.slice(6);value='';}
+    else if(/^\d{6}$/.test(value)){y=+value.slice(0,4);m=+value.slice(4,6);value='';}
+    else {match=value.match(/^(\d{4})(?:年|(?=[\s./-])|$)/);if(!match)return null;y=+match[1];value=value.slice(match[0].length).replace(/^[\s./-]+/,'');}
+    if(value){match=value.match(/^(\d{1,2})(?:月|[\s./-])?(?:(\d{1,2})日?)?$/);if(!match)return null;m=+match[1];if(match[2]!==undefined)d=+match[2];}
+  }
+  if(!Number.isInteger(y)||y<1868||y>2199)return null;
+  if(m===undefined)return {precision:'year',year:y};
+  if(y<1873||m<1||m>12)return null;
+  const first=`${y}-${pad(m)}-01`,last=`${y}-${pad(m)}-${daysInMonth(y,m)}`;
+  if(d===undefined)return e&&(last<e.start||first>e.end)?null:{precision:'month',year:y,month:m};
+  const date=`${y}-${pad(m)}-${pad(d)}`;
+  return validDate(date)&&(!e||(date>=e.start&&date<=e.end))?{precision:'day',year:y,month:m,date}:null;
+}
+export function birthdayStatus(birth,at) {
+  if(age(birth,at)===null)return '';
+  const anniversary=birth.slice(5)==='02-29'&&!leap(+at.slice(0,4))?'03-01':birth.slice(5);
+  return anniversary===at.slice(5)?'today':nextBirthday(birth,at)?.days<=30?'soon':'';
+}
 export function age(birth,at) {
   if(!validDate(birth)||!validDate(at)||birth>at)return null;
   // Age at the start of the selected date: Feb 29 reaches its anniversary on Mar 1 in common years.
