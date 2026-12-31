@@ -1,6 +1,8 @@
-import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,age,countedAge,birthYears,zodiac,education,celebrations,unlucky,elapsed,nextBirthday} from './core.mjs?v=2';
+import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,westernDate,age,countedAge,birthYears,zodiac,education,celebrations,unlucky,period,nextBirthday} from './core.mjs?v=3';
 const $=id=>document.getElementById(id),KEY='oyasumi.s59RmjsxfGPHk7cX.v1',today=localToday(),currentYear=+today.slice(0,4);
 let prefs={theme:'auto',size:'normal',zodiac:false},family=[],mode='western',conversionYear=currentYear,conversionEra='令和',conversionNumber=currentYear-2018,conversionAge=30,dialogScroll=0;
+let conversionDates=false,conversionDate=today,periodStart,periodEnd;
+$('family-top').append($('family-list'));
 try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&typeof data==='object'){if(['auto','light','dark'].includes(data.theme))prefs.theme=data.theme;if(['normal','large','largest'].includes(data.size))prefs.size=data.size;prefs.zodiac=data.zodiac===true;if(Array.isArray(data.family))family=data.family.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.length<=40&&validDate(p.birth));}}catch{}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({...prefs,family}));$('storage-status').textContent='';}catch{$('storage-status').textContent='端末に保存できませんでした。空き容量・ブラウザー設定を確認してください。';}}
 function applyPrefs(){if(prefs.theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=prefs.theme;document.documentElement.dataset.size=prefs.size;$('theme').value=prefs.theme;$('font-size').value=prefs.size;$('zodiac').checked=prefs.zodiac;}
@@ -25,10 +27,25 @@ function renderTable(){
  $('year-rows').replaceChildren(...range(1868,Math.min(2199,currentYear+20)).map(y=>{const tr=element('tr');tr.id='year-'+y;if(y===currentYear){tr.className='this-year';tr.setAttribute('aria-current','date');}const western=element('td',String(y)),japanese=element('td',eraYear(y));if(prefs.zodiac)japanese.append(element('small',zodiac(y)+'年'));tr.append(western,japanese,element('td',y>currentYear?'―':String(currentYear-y)));return tr;}));
 }
 function jump(y){const row=$('year-'+y),scroll=$('year-scroll');if(row)scroll.scrollTop+=row.getBoundingClientRect().top-scroll.getBoundingClientRect().top-scroll.querySelector('thead').offsetHeight-1;}
-for(const e of ERAS){const b=element('button',e.name);b.addEventListener('click',()=>jump(e.year));$('era-jumps').append(b);}$('jump-now').addEventListener('click',()=>jump(currentYear));
+function selectEra(name){$('era-jumps').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)));}
+for(const e of ERAS){const b=element('button',e.name);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{jump(e.year);selectEra(e.name);});$('era-jumps').append(b);}$('jump-now').textContent=`今年 ${currentYear}`;$('jump-now').addEventListener('click',()=>{jump(currentYear);selectEra(ERAS.at(-1).name);});
+$('year-scroll').addEventListener('scroll',()=>{const top=$('year-scroll').getBoundingClientRect().top+$('year-scroll').querySelector('thead').offsetHeight+1,row=[...$('year-rows').children].find(n=>n.getBoundingClientRect().bottom>top+1);if(row){const y=+row.id.slice(5);selectEra([...ERAS].reverse().find(e=>y>=e.year).name);}},{passive:true});
+function dateConversion(holder){
+ const out=$('convert-result');
+ function show(value){out.replaceChildren();$('copy-result').disabled=!value;$('copy-status').textContent='';if(!value){out.textContent='この元号では存在しない日付です。';return;}conversionDate=value;const [y,m,d]=value.split('-').map(Number);out.append(element('strong',`${y}年${m}月${d}日`),element('div',eraDate(value)));}
+ $('convert-note').textContent='改元日を含めて変換します。元号年の1は元年。新暦1873〜2199年に対応。';
+ if(mode==='western'){holder.className='date-wheels';let w;w=dateWheels('convert-controls',conversionDate,()=>show(w.get()));show(conversionDate);return;}
+ const e=ERAS.find(e=>conversionDate>=e.start&&conversionDate<=e.end);let name=e.name,n=+conversionDate.slice(0,4)-e.year+1,m=+conversionDate.slice(5,7),d=+conversionDate.slice(8);
+ const select=element('select');select.setAttribute('aria-label','日付の元号');ERAS.forEach(e=>select.append(new Option(e.name,e.name)));select.value=name;const grid=element('div',undefined,'date-wheels');
+ const years=()=>{const e=ERAS.find(e=>e.name===name);return range(Math.max(1,1873-e.year+1),+e.end.slice(0,4)-e.year+1);};
+ const update=()=>{const max=daysInMonth(westernYear(name,n),m);d=Math.min(d,max);dw.replace(range(1,max),d);show(westernDate(name,n,m,d));};
+ const yw=wheel(years(),n,'元号年（1＝元年）',v=>{n=v;update();}),mw=wheel(range(1,12),m,'月',v=>{m=v;update();}),dw=wheel(range(1,daysInMonth(westernYear(name,n),m)),d,'日',v=>{d=v;show(westernDate(name,n,m,d));});
+ select.addEventListener('change',()=>{name=select.value;const options=years();n=Math.min(Math.max(n,options[0]),options.at(-1));yw.replace(options,n);update();});grid.append(yw.node,mw.node,dw.node);holder.append(select,grid);show(conversionDate);
+}
 function conversion(){
- const holder=$('convert-controls');holder.replaceChildren();const out=$('convert-result');
- function render(){out.replaceChildren();if(mode==='age'){const years=birthYears(conversionAge,today);out.append(element('strong',conversionAge+'歳'),...years.map(y=>element('div',`${y}年 · ${eraYear(y)}`)));$('convert-note').textContent='満年齢から求める生年は誕生日により異なります。正確な満年齢は年齢画面で計算できます。';}else{const y=mode==='western'?conversionYear:westernYear(conversionEra,conversionNumber);out.append(element('strong',y?`${y}年`:'―'),element('div',y?eraYear(y):'この元号年は存在しません'),element('div',y&&y<=currentYear?`今年 ${currentYear-y}歳`:'年齢 ―'));$('convert-note').textContent='年齢は今年迎える年齢。改元年は両元号を表示。未来の年齢は「―」。';}}
+ const holder=$('convert-controls');holder.replaceChildren();holder.className='';const out=$('convert-result');$('convert-range').hidden=mode==='age';$('copy-status').textContent='';$('copy-result').disabled=false;
+ if(conversionDates&&mode!=='age'){dateConversion(holder);return;}
+ function render(){$('copy-status').textContent='';out.replaceChildren();if(mode==='age'){const years=birthYears(conversionAge,today);out.append(element('strong',conversionAge+'歳'),...years.map(y=>element('div',`${y}年 · ${eraYear(y)}`)));$('convert-note').textContent='満年齢から求める生年は誕生日により異なります。正確な満年齢は年齢画面で計算できます。';}else{const y=mode==='western'?conversionYear:westernYear(conversionEra,conversionNumber);out.append(element('strong',y?`${y}年`:'―'),element('div',y?eraYear(y):'この元号年は存在しません'),element('div',y&&y<=currentYear?`今年 ${currentYear-y}歳`:'年齢 ―'));$('convert-note').textContent='年齢は今年迎える年齢。改元年は両元号を表示。未来の年齢は「―」。';}}
  if(mode==='western'){holder.append(wheel(range(1868,2199),conversionYear,'西暦',v=>{conversionYear=v;render();}).node);}
  if(mode==='era'){
   const grid=element('div',undefined,'convert-grid'),select=element('select');select.setAttribute('aria-label','元号');ERAS.forEach(e=>select.append(new Option(e.name,e.name)));select.value=conversionEra;
@@ -37,13 +54,16 @@ function conversion(){
  if(mode==='age')holder.append(wheel(range(0,Math.max(0,currentYear-1873)),conversionAge,'満年齢',v=>{conversionAge=v;render();}).node);render();
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));conversion();}));
+document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>{conversionDates=b.dataset.range==='date';document.querySelectorAll('[data-range]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));conversion();}));
+$('copy-result').addEventListener('click',async()=>{const text=[...$('convert-result').children].map(n=>n.textContent).join('\n');if(!text||$('copy-result').disabled)return;try{await navigator.clipboard.writeText(text);$('copy-status').textContent='コピーしました。';}catch{$('copy-status').textContent='コピーできませんでした。結果を選択してコピーしてください。';}});
+function renderPeriod(){if(!periodStart||!periodEnd)return;const value=period(periodStart.get(),periodEnd.get());$('elapsed').replaceChildren();if(value){$('elapsed').append(element('strong',`${value.sign<0?'−':''}${value.years}年${value.months}か月${value.days}日`),element('div',`総日数 ${value.totalDays.toLocaleString('ja-JP')}日`));}}
+periodStart=dateWheels('period-start',today,renderPeriod);periodEnd=dateWheels('period-end',today,renderPeriod);renderPeriod();
 let birth,at;
 function rows(id,values){$(id).replaceChildren(...values.map(([a,b,active])=>{const n=element('div');if(active)n.className='result';n.append(element('span',a),element('strong',b));return n;}));}
 function renderAge(){
  if(!birth||!at)return;const b=birth.get(),date=at.get(),a=age(b,date),school=education(b,date),counted=countedAge(b,date);
  $('full-age').textContent=a===null?'―':`満 ${a} 歳`;$('birth-era').textContent=eraDate(b);$('school-grade').textContent=school.grade;
  rows('school-years',school.events.map(([name,y,m])=>[name,`${eraYear(y)}\n${y}年${m}月`]));
- const passed=elapsed(b,date);$('elapsed').textContent=passed?`${passed.years}年 / ${passed.days.toLocaleString('ja-JP')}日`:'―';
  rows('celebrations',celebrations(b,date).map(e=>[e.name,`${e.year}年（数え${e.age}歳）`,e.current]));
  rows('unlucky',unlucky(b,date,$('yak-sex').value).map(e=>[`${e.age}歳${e.state?' · '+e.state:''}`,`${e.year}年`,!!e.state]));
  if(counted===null){$('celebrations').textContent='―';$('unlucky').textContent='―';}

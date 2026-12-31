@@ -26,6 +26,17 @@ export function westernYear(name,n) {
   const e=ERAS.find(e=>e.name===name),y=e?.year+n-1;
   return e&&Number.isInteger(n)&&n>=1&&y<=+e.end.slice(0,4)?y:null;
 }
+export function westernDate(name,n,m,d) {
+  const year=westernYear(name,n),e=ERAS.find(e=>e.name===name),date=`${year}-${pad(m)}-${pad(d)}`;
+  return year&&validDate(date)&&date>=e.start&&date<=e.end?date:null;
+}
+export function period(from,to) {
+  if(!validDate(from)||!validDate(to))return null;
+  const sign=from>to?-1:1,start=sign<0?to:from,end=sign<0?from:to,[y,m,d]=start.split('-').map(Number);
+  const add=months=>{const total=y*12+m-1+months,year=Math.floor(total/12),month=total%12+1;return `${year}-${pad(month)}-${pad(Math.min(d,daysInMonth(year,month)))}`;};
+  let months=(+end.slice(0,4)-y)*12+ +end.slice(5,7)-m;if(add(months)>end)months--;
+  return {sign,years:Math.floor(months/12),months:months%12,days:Math.round((Date.parse(end+'T00:00:00Z')-Date.parse(add(months)+'T00:00:00Z'))/86400000),totalDays:Math.round((Date.parse(to+'T00:00:00Z')-Date.parse(from+'T00:00:00Z'))/86400000)};
+}
 export function age(birth,at) {
   if(!validDate(birth)||!validDate(at)||birth>at)return null;
   // Age at the start of the selected date: Feb 29 reaches its anniversary on Mar 1 in common years.
