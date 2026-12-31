@@ -1,4 +1,5 @@
 import { RUNWAY_TRUE, number, fresh, classify, crosswind, gustCrosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution, pressureTrend, sunsetTime } from './core.mjs';
+import { fetchAmedas, amedasComparison } from './amedas.mjs';
 const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.weather.v1', METAR_URL = 'https://raw.githubusercontent.com/tomowo985250z-cmyk/oyasumi/main/EniKrCAxy1b90Ctq/metar.json';
 let saved = {}, busy = false, failures = [], checkedAt = null, settingsScroll = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
@@ -53,6 +54,10 @@ function render() {
   $('runway').classList.toggle('has-direction',!!heroDirection);$('runway').dataset.code=result.code;
   $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? `推定 · ${modelData.modelSource}` : '欠測 · 有効な現在値なし';
   $('vrb-reference').textContent=reference.slice(-2);$('vrb-reference').hidden=!reference;
+  const nearby = amedasComparison(failures.includes('周辺観測') ? null : saved.amedas,saved.msm,result.code,now);
+  $('amedas-note').textContent = nearby.text; $('amedas-note').hidden = !nearby.text; $('amedas-note').dataset.caution = nearby.caution;
+  $('amedas-note').title = `宇都宮41277 ${stamp(saved.amedas?.time)} JST 観測 × 同時刻帯MSM（飛行場の実況ではありません）`;
+  $('amedas-status').textContent = `宇都宮41277 観測 ${sourceStamp(saved.amedas?.time)} / 取得 ${stamp(saved.amedasFetchedAt)} JST${nearby.text ? '' : '（有効な比較なし）'}`;
   $('direction').textContent = current?.speed === 0 ? '静穏' : current?.variable ? 'VRB' : fmt(current?.direction, 0); $('direction').nextElementSibling.hidden = current?.speed === 0 || !!current?.variable;
   $('speed').textContent = fmt(current?.speed); $('gust').textContent = fmt(current?.gust); $('gust-kind').textContent = observed ? '実況' : 'BM';
   const cross = crosswind(current), gustCross = gustCrosswind(current);
@@ -117,12 +122,13 @@ function render() {
 async function json(url) { const r = await fetch(url, { cache:'no-store', signal:AbortSignal.timeout(12000) }); if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); }
 async function refresh() {
   if (busy) return; busy = true; $('refresh').disabled = true; failures = [];
-  const results = await Promise.allSettled([json(METAR_URL + '?t=' + Math.floor(Date.now() / 600000)), json(msmURL), json(forecastURL)]);
+  const results = await Promise.allSettled([json(METAR_URL + '?t=' + Math.floor(Date.now() / 600000)), json(msmURL), json(forecastURL), fetchAmedas()]);
   let success = false;
   if (results[0].status === 'fulfilled' && results[0].value?.station === 'RJTU') { const incoming=results[0].value;if (parseMetar(incoming.raw,incoming.time) && parseMetar(saved.metar?.raw,saved.metar?.time) && incoming.time > saved.metar.time) saved.previousMetar=saved.metar;saved.metar = incoming; saved.metarFetchedAt = Date.now(); success = true; } else failures.push('METAR配信');
   for (const [index,key,label] of [[1,'msm','MSM予報'],[2,'model','BM補助予報']]) {
     if (results[index].status === 'fulfilled' && Array.isArray(results[index].value?.hourly?.time) && number(results[index].value?.current?.time) !== null) { saved[key] = results[index].value; saved[key+'FetchedAt'] = Date.now(); success = true; } else failures.push(label);
   }
+  if (results[3].status === 'fulfilled') { saved.amedas = results[3].value; saved.amedasFetchedAt = Date.now(); success = true; } else failures.push('周辺観測');
   checkedAt = Date.now(); if (success) saved.retrievedAt = checkedAt; store(); busy = false; $('refresh').disabled = false; render();
 }
 appearance(); $('appearance').addEventListener('change', event => { saved.appearance = event.target.value; store(); appearance(); });

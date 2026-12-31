@@ -1,5 +1,9 @@
 # RJTU 航空気象（参考専用）
 
+周辺観測：気象庁アメダス宇都宮41277。公開データの`latest_time.txt`と宇都宮のみの3時間ブロックJSONを画面の既存10分更新で取得（CORS対応、サーバー更新・他アプリの変更なし）。風は10分間平均、16方位を真方位に変換し、m/sを1852mの海里に基づきktへ換算。品質フラグ0、30分以内、未来5分以内のみ使用。MSMの有効な取得データの同じJST時刻帯（正時〜59分）の風と比較し、両者3kt以上の場合のみ補足する。観測・MSMの方向判定に従来の滑走路分類を共用し、METAR・MSMの主判定や数値を上書きしない。取得失敗時は保存値を残すが補足を非表示にする。欠測・微風・古い値・対応するMSM時刻なしでも補足しない。
+
+出典：[気象庁アメダス](https://www.jma.go.jp/bosai/amedas/)を加工して作成。[利用条件](https://www.jma.go.jp/jma/kishou/info/coment.html)の公共データ利用規約と出典・加工明示に従う。2026-12-31実通信で宇都宮41277の観測JSON・CORSを確認。補足テスト：`node EniKrCAxy1b90Ctq/amedas.test.mjs`、`WEATHER_AMEDAS=1 node EniKrCAxy1b90Ctq/browser.test.cjs`。
+
 既存アプリとは独立したPWA。METAR有効期間90分、画面取得10分、METAR取得Actions約10分（実行遅延あり）。APIのCORS制限のため、ActionsはNOAA/AWCを並行取得し、最新の有効なRJTU電文を比較採用。このディレクトリのmetar.jsonだけを変更時に保存。画面はCORS対応のraw.githubusercontent.com/mainのJSONを参照するため、ActionsのデータコミットでPages再ビルドを必要としない。全配信元の取得失敗時は保存ファイルを残す。NIL・90分超・未来5分超・UTC日時不整合は実況として使用しない。日だけの電文から現在の月・年を推測せず、配信元の完全な観測日時を検証する。
 
 滑走路真方位は[AIP Japan RJTU AD 2.12の原文写し](https://nagodede.github.io/aip/japan/documents/RJTU_full.pdf)のTHR座標から算出（有効2023-08-10）。01の南端36°30′24.99″N/139°52′13.17″E、19の北端36°31′19.96″N/139°52′18.68″E。AIPの真方位欄は未刊のため、算出値である旨を画面に明示。磁気偏角8°WはAIP 2022年の参考値としてのみ表示し、判定には加算しない。METARは[真方位・kt](https://aviationweather.gov/help/data/)、[Open-Meteo](https://open-meteo.com/en/docs)も地理的な風向として比較する。

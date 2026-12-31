@@ -4,9 +4,9 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#263a33">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>RJTU 航空気象</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=15"><script type="module" src="app.mjs?v=15"></script>
+<link rel="stylesheet" href="style.css?v=16"><script type="module" src="app.mjs?v=16"></script>
 </head><body><main>
-<section class="hero" aria-label="風向からの参考判定"><div class="hero-top"><span>RJTU 宇都宮飛行場</span><button id="settings-open" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></div><output id="runway" aria-live="polite">—</output><strong id="vrb-reference" hidden aria-describedby="vrb-reference-note"></strong><strong id="runway-reason">取得待ち</strong><span id="kind" class="badge">欠測</span><small id="vrb-reference-note">参考方位は運航・機体配置の指示ではありません。</small></section>
+<section class="hero" aria-label="風向からの参考判定"><div class="hero-top"><span>RJTU 宇都宮飛行場</span><button id="settings-open" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></div><output id="runway" aria-live="polite">—</output><strong id="vrb-reference" hidden aria-describedby="vrb-reference-note"></strong><strong id="runway-reason">取得待ち</strong><span id="kind" class="badge">欠測</span><small id="amedas-note" hidden></small><small id="vrb-reference-note">参考方位は運航・機体配置の指示ではありません。</small></section>
 <div class="toolbar"><span id="observation-time">観測時刻 —</span><button id="refresh">更新</button></div>
 <section class="readings" aria-label="気象情報">
 <article><h2>風向 <small>真方位</small></h2><p><strong id="direction">—</strong><span>°T</span></p></article>
@@ -34,4 +34,5 @@
 <p>横風のガスト時推定は最大瞬間風速と表示中の風向から算出します。ガスト時の実際の風向による最大横風成分ではありません。ガスト・風向欠測時は推定しません。</p>
 <p>シーリングは有効なMETARがある場合のみ表示し、BKN・OVC・VVの最下層（地上高）を使います。「報告層なし」と「欠測」を区別し、数値を補完しません。シーリング予報は未提供です。雨は1時間区間の予報で、厳密な開始時刻ではありません。</p>
 <details><summary>情報源・取得状態</summary><p id="source-status"></p><p><a href="https://aviationweather.gov/help/data/">METAR解説（真方位）</a> / <a href="https://open-meteo.com/en/docs">Open-Meteo API仕様</a> / <a href="https://nagodede.github.io/aip/japan/documents/RJTU_full.pdf">AIP Japan RJTU AD 2（写し）</a></p><p>滑走路の真方位はAIP掲載の両端座標から算出した参考値です。最新のAIP・NOTAMによる運航情報を代替しません。</p><pre id="metar-raw">METAR未取得</pre></details>
+<p>周辺観測：<a href="https://www.jma.go.jp/bosai/amedas/">気象庁アメダス宇都宮（41277）</a>を加工して作成（<a href="https://www.jma.go.jp/jma/kishou/info/coment.html">利用条件</a>）。10分ごとに取得し、30分以内の正常な観測と同じ時刻帯（正時〜59分）のMSMを比較します。3 kt未満・欠測・古い値は比較しません。飛行場とは別地点で、実況・風速・横風・01／19判定を置き換えません。VRB時の周辺参考方位も運航・機体配置の指示ではありません。</p><p id="amedas-status" class="status"></p>
 <button id="settings-close">閉じる</button></dialog></body></html>
