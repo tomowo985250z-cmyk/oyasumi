@@ -32,6 +32,12 @@ export function age(birth,at) {
   return +at.slice(0,4)- +birth.slice(0,4)-(at.slice(5)<birth.slice(5)?1:0);
 }
 export function countedAge(birth,at) {return age(birth,at)===null?null:+at.slice(0,4)- +birth.slice(0,4)+1;}
+export function nextBirthday(birth,at) {
+  if(age(birth,at)===null)return null;
+  const birthday=y=>birth.slice(5)==='02-29'&&!leap(y)?`${y}-03-01`:`${y}-${birth.slice(5)}`;
+  let date=birthday(+at.slice(0,4));if(date<=at)date=birthday(+at.slice(0,4)+1);
+  return validDate(date)?{date,days:Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(at+'T00:00:00Z'))/86400000),age:age(birth,date)}:null;
+}
 export function birthYears(n,at) {return Number.isInteger(n)&&n>=0&&validDate(at)?[at.slice(5)==='12-31'?null:+at.slice(0,4)-n-1,+at.slice(0,4)-n].filter(y=>y!==null&&y>=1873):[];}
 export const zodiac = y => '子丑寅卯辰巳午未申酉戌亥'[((y-4)%12+12)%12];
 export function education(birth,at) {

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {nextBirthday} from './core.mjs';
 import {eraDate,eraYear,westernYear,age,education,validDate,daysInMonth,countedAge,birthYears,celebrations,unlucky,elapsed,zodiac} from './core.mjs';
 for(const [before,after,last,first] of [['1912-07-29','1912-07-30','明治45','大正元'],['1926-12-24','1926-12-25','大正15','昭和元'],['1989-01-07','1989-01-08','昭和64','平成元'],['2019-04-30','2019-05-01','平成31','令和元']]){assert.ok(eraDate(before).startsWith(last));assert.ok(eraDate(after).startsWith(first));}
 assert.equal(eraYear(2019),'平成31年／令和元年');assert.equal(eraYear(1989),'昭和64年／平成元年');assert.equal(westernYear('平成',31),2019);assert.equal(westernYear('平成',32),null);assert.equal(westernYear('昭和',1),1926);assert.equal(westernYear('明治',1),1868);
@@ -10,3 +11,9 @@ assert.deepEqual(birthYears(26,'2026-12-31'),[2000]);assert.deepEqual(elapsed('2
 console.log('PASS era boundaries/first years, leap/century days, birthdays/future ages, Apr 1/2 and fiscal school boundaries, school years, counted ages, celebrations/yakudoshi, elapsed dates and zodiac');
 assert.deepEqual(education('2000-04-02','2026-12-31').events.slice(0,4),[['小学校 入学',2007,4],['小学校 卒業',2013,3],['中学校 入学',2013,4],['中学校 卒業',2016,3]]);
 assert.deepEqual(birthYears(26,'2026-06-01'),[1999,2000]);
+assert.deepEqual(nextBirthday('2000-02-29','2025-02-28'),{date:'2025-03-01',days:1,age:25});
+assert.deepEqual(nextBirthday('2000-02-29','2024-02-28'),{date:'2024-02-29',days:1,age:24});
+assert.deepEqual(nextBirthday('2000-02-29','2025-03-01'),{date:'2026-03-01',days:365,age:26});
+assert.deepEqual(nextBirthday('2000-01-01','2026-12-31'),{date:'2027-01-01',days:1,age:27});
+assert.equal(nextBirthday('2030-01-01','2026-12-31'),null);
+console.log('PASS next birthday: year rollover, leap/common years, birthday today and future birth');

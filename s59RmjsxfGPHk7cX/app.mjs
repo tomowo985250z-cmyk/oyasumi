@@ -1,4 +1,4 @@
-import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,age,countedAge,birthYears,zodiac,education,celebrations,unlucky,elapsed} from './core.mjs';
+import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,age,countedAge,birthYears,zodiac,education,celebrations,unlucky,elapsed,nextBirthday} from './core.mjs?v=2';
 const $=id=>document.getElementById(id),KEY='oyasumi.s59RmjsxfGPHk7cX.v1',today=localToday(),currentYear=+today.slice(0,4);
 let prefs={theme:'auto',size:'normal',zodiac:false},family=[],mode='western',conversionYear=currentYear,conversionEra='令和',conversionNumber=currentYear-2018,conversionAge=30,dialogScroll=0;
 try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&typeof data==='object'){if(['auto','light','dark'].includes(data.theme))prefs.theme=data.theme;if(['normal','large','largest'].includes(data.size))prefs.size=data.size;prefs.zodiac=data.zodiac===true;if(Array.isArray(data.family))family=data.family.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.length<=40&&validDate(p.birth));}}catch{}
@@ -49,8 +49,33 @@ function renderAge(){
  if(counted===null){$('celebrations').textContent='―';$('unlucky').textContent='―';}
  renderFamily();
 }
+const familySizer=new ResizeObserver(entries=>requestAnimationFrame(()=>{for(const {target:n}of entries){if(!n.isConnected||!n.clientWidth)continue;const number=n.querySelector('span');number.style.fontSize='';let size=parseFloat(getComputedStyle(number).fontSize),available=n.clientWidth-(n.lastElementChild===number?0:n.lastElementChild.getBoundingClientRect().width+3);while(number.scrollWidth>available&&size>20)number.style.fontSize=`${--size}px`;}}));
 function renderFamily(){
- $('family-list').replaceChildren(...family.map(p=>{const n=element('div',undefined,'family'),load=element('button',p.name,'person'),a=age(p.birth,at.get());load.append(element('small',`${eraDate(p.birth)} · ${a===null?'―':a+'歳'}`));load.addEventListener('click',()=>{birth.set(p.birth);$('family-name').value=p.name;});const del=element('button','削除','delete');del.setAttribute('aria-label',p.name+'を削除');del.addEventListener('click',()=>{if(!confirm(`${p.name}の家族登録を削除しますか？`))return;family=family.filter(x=>x.id!==p.id);persist();renderFamily();});n.append(load,del);return n;}));
+ familySizer.disconnect();
+ const expanded=new Set([...$('family-list').querySelectorAll('details[open]')].map(n=>n.dataset.id)),date=at.get();
+ const western=s=>s.split('-').map((v,i)=>`${+v}${['年','月','日'][i]}`).join('');
+ $('family-list').replaceChildren(...family.map(p=>{
+  const n=element('details',undefined,'family');n.dataset.id=p.id;n.open=expanded.has(p.id);
+  const summary=element('summary',undefined,'person'),identity=element('span',undefined,'family-identity'),a=age(p.birth,date),large=element('strong',undefined,'family-age');
+  identity.append(element('span',p.name,'family-name'),element('small',eraDate(p.birth)));large.append(element('small','満年齢'),element('span',a===null?'―':String(a)));if(a!==null)large.append(element('small','歳'));
+  summary.append(identity,large);n.append(summary);
+  const detail=element('div',undefined,'family-detail'),add=(label,value)=>{const row=element('div',undefined,'family-row');row.append(element('span',label),element('strong',value));detail.append(row);};
+  add('基準日',western(date));add('西暦生年月日',western(p.birth));add('和暦生年月日',eraDate(p.birth));
+  const next=nextBirthday(p.birth,date);add('次の誕生日',next?western(next.date):'―');add('残日数',next?`あと${next.days}日`:'―');add('次の年齢',next?`${next.age}歳`:'―');
+  detail.append(element('p','基準日より後の誕生日。2月29日は平年の3月1日として計算。','note'));
+  const school=education(p.birth,date);add('学年',school.grade);
+  if(school.events.length){detail.append(element('h3','入学・卒業年'));for(const [label,y,m]of school.events)add(label,`${y}年${m}月\n${eraYear(y)}`);detail.append(element('p','通常進級・高校3年・大学4年の目安です。','note'));}
+  detail.append(element('h3','長寿祝い'));const events=celebrations(p.birth,date);if(!events.length)add('長寿祝い','―');for(const e of events)add(e.name,`${e.year}年（数え${e.age}歳）${e.current?' · この年に該当':''}`);
+  detail.append(element('p','数え年の目安（還暦は数え61歳）。地域・慣習で異なります。','note'));
+  const actions=element('div',undefined,'family-actions'),edit=element('button','編集'),del=element('button','削除','delete'),form=element('form',undefined,'family-editor');form.hidden=true;
+  const nameLabel=element('label','名前'),name=element('input');name.value=p.name;name.maxLength=40;name.required=true;name.autocomplete='off';nameLabel.append(name);
+  const birthLabel=element('label','生年月日'),dob=element('input');dob.type='date';dob.min='1873-01-01';dob.max='2199-12-31';dob.value=p.birth;dob.required=true;birthLabel.append(dob);
+  const buttons=element('div',undefined,'family-actions'),save=element('button','保存','primary'),cancel=element('button','キャンセル'),status=element('p',undefined,'note');save.type='submit';cancel.type='button';status.setAttribute('role','status');buttons.append(save,cancel);form.append(nameLabel,birthLabel,buttons,status);
+  edit.addEventListener('click',()=>{form.hidden=false;actions.hidden=true;});cancel.addEventListener('click',()=>{name.value=p.name;dob.value=p.birth;form.hidden=true;actions.hidden=false;status.textContent='';});
+  form.addEventListener('submit',e=>{e.preventDefault();if(!name.value.trim()||!validDate(dob.value)){status.textContent='名前と有効な生年月日を入力してください。';return;}p.name=name.value.trim();p.birth=dob.value;persist();renderFamily();});
+  del.setAttribute('aria-label',p.name+'を削除');del.addEventListener('click',()=>{if(!confirm(`${p.name}の家族登録を削除しますか？`))return;family=family.filter(x=>x.id!==p.id);persist();renderFamily();});actions.append(edit,del);detail.append(actions,form);n.append(detail);return n;
+ }));
+ $('family-list').querySelectorAll('.family-age').forEach(n=>familySizer.observe(n));
 }
 birth=dateWheels('birth-wheel','1990-01-01',renderAge);at=dateWheels('at-wheel',today,renderAge);
 function todayAction(){at.set(localToday());}$('age-today').addEventListener('click',todayAction);$('yak-sex').addEventListener('change',renderAge);
