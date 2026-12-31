@@ -1,4 +1,4 @@
-import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,westernDate,age,birthYears,education,celebrations,period,nextBirthday,eraMonth,dateInfo,recognizeDate,birthdayStatus,anniversaryInfo,adultMilestones,validateBackup} from './core.mjs?v=5';
+import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,westernDate,age,birthYears,education,celebrations,period,nextBirthday,eraMonth,dateInfo,recognizeDate,birthdayStatus,anniversaryInfo,adultMilestones,validateBackup} from './core.mjs?v=6';
 const $=id=>document.getElementById(id),KEY='oyasumi.s59RmjsxfGPHk7cX.v1',today=localToday(),currentYear=+today.slice(0,4);
 let prefs={theme:'auto',size:'normal',sort:'manual'},family=[],anniversaries=[],mode='western',conversionYear=currentYear,conversionEra='令和',conversionNumber=currentYear-2018,conversionAge=30,dialogScroll=0;
 let conversionRange='year',conversionDate=today,familyBirth,familyDay=localToday();
@@ -26,10 +26,13 @@ function dateWheels(id,initial,onChange){
 function renderTable(){
  $('year-rows').replaceChildren(...range(1868,Math.min(2199,currentYear+20)).map(y=>{const tr=element('tr');tr.id='year-'+y;if(y===currentYear){tr.className='this-year';tr.setAttribute('aria-current','date');}const western=element('td',String(y)),japanese=element('td',eraYear(y));tr.append(western,japanese,element('td',y>currentYear?'―':String(currentYear-y)));return tr;}));
 }
-function jump(y){const row=$('year-'+y),scroll=$('year-scroll');if(row)scroll.scrollTop+=row.getBoundingClientRect().top-scroll.getBoundingClientRect().top-scroll.querySelector('thead').offsetHeight-1;}
+let manualYearScroll=false;
+function jump(y){manualYearScroll=false;const row=$('year-'+y),scroll=$('year-scroll');if(row)scroll.scrollTop+=row.getBoundingClientRect().top-scroll.getBoundingClientRect().top-scroll.querySelector('thead').offsetHeight-1;}
 function selectEra(name){$('era-jumps').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)));}
-for(const e of ERAS){const b=element('button',e.name);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{jump(e.year);selectEra(e.name);});$('era-jumps').append(b);}$('jump-now').textContent=`今年 ${currentYear}`;$('jump-now').addEventListener('click',()=>{jump(currentYear);selectEra(ERAS.at(-1).name);});
-$('year-scroll').addEventListener('scroll',()=>{const top=$('year-scroll').getBoundingClientRect().top+$('year-scroll').querySelector('thead').offsetHeight+1,row=[...$('year-rows').children].find(n=>n.getBoundingClientRect().bottom>top+1);if(row){const y=+row.id.slice(5);selectEra([...ERAS].reverse().find(e=>y>=e.year).name);}},{passive:true});
+for(const e of ERAS){const b=element('button',e.name);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{jump(e.year);selectEra(e.name);});$('era-jumps').append(b);}$('jump-now').textContent=`今年 ${currentYear}`;$('jump-now').setAttribute('aria-pressed','false');$('jump-now').addEventListener('click',()=>{$('jump-now').setAttribute('aria-pressed','true');jump(currentYear);selectEra(ERAS.at(-1).name);});
+for(const event of ['wheel','touchmove','pointerdown'])$('year-scroll').addEventListener(event,()=>{manualYearScroll=true;},{passive:true});
+$('year-scroll').addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))manualYearScroll=true;});
+$('year-scroll').addEventListener('scroll',()=>{if(manualYearScroll)$('jump-now').setAttribute('aria-pressed','false');const top=$('year-scroll').getBoundingClientRect().top+$('year-scroll').querySelector('thead').offsetHeight+1,row=[...$('year-rows').children].find(n=>n.getBoundingClientRect().bottom>top+1);if(row){const y=+row.id.slice(5);selectEra([...ERAS].reverse().find(e=>y>=e.year).name);}},{passive:true});
 function dateConversion(holder){
  const out=$('convert-result'),monthOnly=conversionRange==='month';
  function show(value){out.replaceChildren();$('copy-result').disabled=!value;$('copy-status').textContent='';if(!value){out.textContent='この元号では存在しない日付です。';return;}conversionDate=value;const [y,m,d]=value.split('-').map(Number);out.append(element('strong',`${y}年${m}月${monthOnly?'':d+'日'}`),element('div',monthOnly?eraMonth(y,m):eraDate(value)));if(!monthOnly)appendDateInfo(out,value);else out.append(element('div',`${MONTHS_LABEL(m)} ${y}`,'english-date'));}
