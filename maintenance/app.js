@@ -162,9 +162,18 @@
   function fitResult() { if (fitFrame) return; fitFrame = requestAnimationFrame(() => {
     fitFrame = 0; result.style.fontSize = '';
     const panelStyle = mode === 'calculator' ? getComputedStyle(result.parentElement) : null;
-    const width = result.parentElement.clientWidth - (panelStyle ? parseFloat(panelStyle.paddingLeft) + parseFloat(panelStyle.paddingRight) : 24), size = parseFloat(getComputedStyle(result).fontSize);
+    const style = getComputedStyle(result), width = result.parentElement.clientWidth - (panelStyle ? parseFloat(panelStyle.paddingLeft) + parseFloat(panelStyle.paddingRight) : 24);
+    let size = parseFloat(style.fontSize);
     let measured = result.scrollWidth;
-    if (mode === 'calculator') { const range = document.createRange(); range.selectNodeContents(result); measured = range.getBoundingClientRect().width; }
+    if (mode === 'calculator') {
+      const reference = document.createElement('span'); reference.textContent = '0000:00'; reference.setAttribute('aria-hidden', 'true');
+      Object.assign(reference.style, { position:'absolute', visibility:'hidden', whiteSpace:'nowrap', fontFamily:style.fontFamily, fontSize:style.fontSize, fontWeight:style.fontWeight, fontStyle:style.fontStyle, fontSynthesis:style.fontSynthesis, fontVariantNumeric:style.fontVariantNumeric, letterSpacing:style.letterSpacing });
+      result.parentElement.append(reference);
+      const timeWidth = result.parentElement.clientWidth - 24, referenceWidth = reference.scrollWidth; reference.remove();
+      if (referenceWidth > timeWidth) size = Math.floor(size * timeWidth / referenceWidth);
+      result.style.fontSize = size + 'px';
+      const range = document.createRange(); range.selectNodeContents(result); measured = range.getBoundingClientRect().width;
+    }
     if (measured > width) result.style.fontSize = Math.floor(size * width / measured) + 'px';
     for (const id of ['years', 'months', 'days']) { const input = $(id); input.style.fontSize = input.value.length > 4 && input.clientWidth ? Math.floor((input.clientWidth - 16) / (input.value.length * .65)) + 'px' : ''; }
     if (mode === 'date') fitDateText(); $('expression').scrollLeft = $('expression').scrollWidth;
