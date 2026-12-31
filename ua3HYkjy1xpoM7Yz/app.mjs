@@ -479,7 +479,7 @@ function levelUI() {
 $('level-mode').addEventListener('click',()=>{
   const modes=['dual','pitch','roll'];levelMode=modes[(modes.indexOf(levelMode)+1)%modes.length];
   document.querySelector('.level-card').dataset.mode=levelMode;
-  $('level-mode').textContent={dual:'2軸',pitch:'前後固定',roll:'左右固定'}[levelMode];
+  $('level-mode').textContent={dual:'2軸',pitch:'前後',roll:'左右'}[levelMode];
   levelUI();
 });
 $('level-zero').addEventListener('click',()=>{if(levelTilt){state.levelZero={roll:levelTilt.roll,pitch:levelTilt.pitch};state.levelCalibrated=true;persist();levelUI();}});

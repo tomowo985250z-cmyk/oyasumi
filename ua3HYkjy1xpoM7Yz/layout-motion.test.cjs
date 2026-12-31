@@ -178,6 +178,11 @@ const server=http.createServer((req,res)=>{const root=path.resolve(__dirname,'..
     }
     assert.deepEqual((await saved()).points,state.points);assert.deepEqual(errors,[]);console.log(`PASS follow layout ${width} ${theme}: unchanged controls/calibration, all level modes, shared midpoint, GPS/rotation/resize follow, real touch drag/pinch suspension, locate resume and stable toggles`);await context.close();continue;
   }
+  if(process.env.GPS_LEVEL_LABELS_ONLY){
+    await page.locator('#measure-open').tap();await page.waitForTimeout(100);const card=page.locator('.level-card'),button=page.locator('#level-mode'),bounds=await card.boundingBox(),buttonBounds=await button.boundingBox(),before=await saved();assert.equal(await button.textContent(),'2軸');
+    for(const [mode,label]of [['pitch','前後'],['roll','左右'],['dual','2軸']]){await button.tap();assert.equal(await button.textContent(),label);assert.equal(await card.getAttribute('data-mode'),mode);assert.deepEqual(await card.boundingBox(),bounds);assert.deepEqual(await button.boundingBox(),buttonBounds);assert.ok(await button.evaluate(b=>b.scrollWidth<=b.clientWidth));}
+    assert.deepEqual(await saved(),before);assert.deepEqual(errors,[]);await page.screenshot({path:path.join(__dirname,`.verify-level-labels-${width}-${theme}.png`)});console.log(`PASS level labels WebKit ${width} ${theme}: 2-axis/pitch/roll labels, switching, geometry and saved data unchanged`);await context.close();continue;
+  }
   if(process.env.GPS_LEVEL_MODES_ONLY){
     await page.locator('#measure-open').tap();
     const selected=async calibrated=>{
