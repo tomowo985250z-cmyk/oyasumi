@@ -159,7 +159,16 @@
       if (available > 0 && width > available) element.style.fontSize = Math.floor(parseFloat(style.fontSize) * available / width) + 'px';
     }
   }
-  function fitResult() { if (fitFrame) return; fitFrame = requestAnimationFrame(() => { fitFrame = 0; result.style.fontSize = ''; const width = result.parentElement.clientWidth - 24, size = parseFloat(getComputedStyle(result).fontSize); if (result.scrollWidth > width) result.style.fontSize = Math.floor(size * width / result.scrollWidth) + 'px'; for (const id of ['years', 'months', 'days']) { const input = $(id); input.style.fontSize = input.value.length > 4 && input.clientWidth ? Math.floor((input.clientWidth - 16) / (input.value.length * .65)) + 'px' : ''; } if (mode === 'date') fitDateText(); $('expression').scrollLeft = $('expression').scrollWidth; }); }
+  function fitResult() { if (fitFrame) return; fitFrame = requestAnimationFrame(() => {
+    fitFrame = 0; result.style.fontSize = '';
+    const panelStyle = mode === 'calculator' ? getComputedStyle(result.parentElement) : null;
+    const width = result.parentElement.clientWidth - (panelStyle ? parseFloat(panelStyle.paddingLeft) + parseFloat(panelStyle.paddingRight) : 24), size = parseFloat(getComputedStyle(result).fontSize);
+    let measured = result.scrollWidth;
+    if (mode === 'calculator') { const range = document.createRange(); range.selectNodeContents(result); measured = range.getBoundingClientRect().width; }
+    if (measured > width) result.style.fontSize = Math.floor(size * width / measured) + 'px';
+    for (const id of ['years', 'months', 'days']) { const input = $(id); input.style.fontSize = input.value.length > 4 && input.clientWidth ? Math.floor((input.clientWidth - 16) / (input.value.length * .65)) + 'px' : ''; }
+    if (mode === 'date') fitDateText(); $('expression').scrollLeft = $('expression').scrollWidth;
+  }); }
   document.addEventListener('maintenance-fit', fitResult);
   document.fonts.ready.then(fitResult);
   function calculate() {
