@@ -1,4 +1,4 @@
-import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,westernDate,age,birthYears,education,celebrations,period,nextBirthday,eraMonth,dateInfo,recognizeDate,birthdayStatus,anniversaryInfo,adultMilestones,validateBackup} from './core.mjs?v=7';
+import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,westernDate,age,birthYears,education,celebrations,period,nextBirthday,eraMonth,dateInfo,recognizeDate,birthdayStatus,anniversaryInfo,adultMilestones,validateBackup} from './core.mjs?v=8';
 const $=id=>document.getElementById(id),KEY='oyasumi.s59RmjsxfGPHk7cX.v1',today=localToday(),currentYear=+today.slice(0,4);
 let prefs={theme:'auto',size:'normal',sort:'manual'},family=[],anniversaries=[],mode='western',conversionYear=currentYear,conversionEra='令和',conversionNumber=currentYear-2018,conversionAge=30,dialogScroll=0;
 let conversionRange='year',conversionDate=today,familyBirth,familyDay=localToday(),familyReference=today,familyFollowsToday=true;
@@ -80,7 +80,9 @@ function renderAge(){
  renderFamily();
 }
 const familySizer=new ResizeObserver(entries=>requestAnimationFrame(()=>{for(const {target:n}of entries){if(!n.isConnected||!n.clientWidth)continue;const number=n.querySelector('span');number.style.fontSize='';let size=parseFloat(getComputedStyle(number).fontSize),available=n.clientWidth-(n.querySelector('.age-unit')?.getBoundingClientRect().width+3||0);while(number.scrollWidth>available&&size>20)number.style.fontSize=`${--size}px`;}}));
+function renderFamilyReference(){$('family-today').setAttribute('aria-pressed',String($('family-at').value===localToday()));}
 function renderFamily(){
+ renderFamilyReference();
  familySizer.disconnect();
  const expanded=new Set([...$('family-list').querySelectorAll('details[open]')].map(n=>n.dataset.id)),date=familyReference;
  const western=s=>s.split('-').map((v,i)=>`${+v}${['年','月','日'][i]}`).join('');
@@ -144,7 +146,7 @@ $('family-save').addEventListener('click',()=>{const name=$('family-name').value
 let tableOpened=false;
 function showTab(id){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('[data-tab]').forEach(n=>{if(n.dataset.tab===id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});window.scrollTo(0,0);if(id==='convert')conversion();if(id==='family')refreshFamilyDay();if(id==='table'&&!tableOpened){tableOpened=true;requestAnimationFrame(()=>jump(currentYear));}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function refreshFamilyDay(){if(familyDay!==localToday()){familyDay=localToday();if(familyFollowsToday){familyReference=familyDay;$('family-at').value=familyReference;renderFamily();}renderAnniversaries();}}
+function refreshFamilyDay(){if(familyDay!==localToday()){familyDay=localToday();if(familyFollowsToday){familyReference=familyDay;$('family-at').value=familyReference;renderFamily();}renderFamilyReference();renderAnniversaries();}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFamilyDay();});setInterval(refreshFamilyDay,60000);
 $('settings-open').addEventListener('click',()=>{if($('settings').open)return;dialogScroll=scrollY;document.body.style.setProperty('--scroll-top',`${-dialogScroll}px`);document.body.classList.add('settings-open');$('settings').showModal();});
 $('settings-close').addEventListener('click',()=>$('settings').close());$('settings').addEventListener('close',()=>{document.body.classList.remove('settings-open');document.body.style.removeProperty('--scroll-top');scrollTo(0,dialogScroll);});
