@@ -1,7 +1,7 @@
-import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,westernDate,age,birthYears,education,celebrations,period,nextBirthday,eraMonth,dateInfo,recognizeDate,birthdayStatus,anniversaryInfo,adultMilestones,validateBackup} from './core.mjs?v=6';
+import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,westernDate,age,birthYears,education,celebrations,period,nextBirthday,eraMonth,dateInfo,recognizeDate,birthdayStatus,anniversaryInfo,adultMilestones,validateBackup} from './core.mjs?v=7';
 const $=id=>document.getElementById(id),KEY='oyasumi.s59RmjsxfGPHk7cX.v1',today=localToday(),currentYear=+today.slice(0,4);
 let prefs={theme:'auto',size:'normal',sort:'manual'},family=[],anniversaries=[],mode='western',conversionYear=currentYear,conversionEra='令和',conversionNumber=currentYear-2018,conversionAge=30,dialogScroll=0;
-let conversionRange='year',conversionDate=today,familyBirth,familyDay=localToday();
+let conversionRange='year',conversionDate=today,familyBirth,familyDay=localToday(),familyReference=today,familyFollowsToday=true;
 $('family-top').append($('family-list'));
 try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&typeof data==='object'){if(['auto','light','dark'].includes(data.theme))prefs.theme=data.theme;if(['normal','large','largest'].includes(data.size))prefs.size=data.size;if(['manual','birthday'].includes(data.sort))prefs.sort=data.sort;if(Array.isArray(data.family))family=data.family.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.length<=40&&validDate(p.birth));if(Array.isArray(data.anniversaries))anniversaries=data.anniversaries.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.length<=40&&validDate(p.date));}}catch{}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({...prefs,family,anniversaries}));$('storage-status').textContent='';}catch{$('storage-status').textContent='端末に保存できませんでした。空き容量・ブラウザー設定を確認してください。';}}
@@ -79,16 +79,16 @@ function renderAge(){
  rows('school-years',school.events.map(([name,y,m])=>[name,`${eraYear(y)}\n${y}年${m}月`]));
  renderFamily();
 }
-const familySizer=new ResizeObserver(entries=>requestAnimationFrame(()=>{for(const {target:n}of entries){if(!n.isConnected||!n.clientWidth)continue;const number=n.querySelector('span');number.style.fontSize='';let size=parseFloat(getComputedStyle(number).fontSize),available=n.clientWidth-(n.lastElementChild===number?0:n.lastElementChild.getBoundingClientRect().width+3);while(number.scrollWidth>available&&size>20)number.style.fontSize=`${--size}px`;}}));
+const familySizer=new ResizeObserver(entries=>requestAnimationFrame(()=>{for(const {target:n}of entries){if(!n.isConnected||!n.clientWidth)continue;const number=n.querySelector('span');number.style.fontSize='';let size=parseFloat(getComputedStyle(number).fontSize),available=n.clientWidth-(n.querySelector('.age-unit')?.getBoundingClientRect().width+3||0);while(number.scrollWidth>available&&size>20)number.style.fontSize=`${--size}px`;}}));
 function renderFamily(){
  familySizer.disconnect();
- const expanded=new Set([...$('family-list').querySelectorAll('details[open]')].map(n=>n.dataset.id)),date=localToday();
+ const expanded=new Set([...$('family-list').querySelectorAll('details[open]')].map(n=>n.dataset.id)),date=familyReference;
  const western=s=>s.split('-').map((v,i)=>`${+v}${['年','月','日'][i]}`).join('');
  const order=prefs.sort==='birthday'?[...family].sort((a,b)=>birthdayDistance(a.birth,date)-birthdayDistance(b.birth,date)):family;
  $('family-list').replaceChildren(...order.map(p=>{
   const n=element('details',undefined,'family');n.dataset.id=p.id;n.open=expanded.has(p.id);
   const summary=element('summary',undefined,'person'),identity=element('span',undefined,'family-identity'),a=age(p.birth,date),large=element('strong',undefined,'family-age');
-  identity.append(element('span',p.name,'family-name'),element('small',eraDate(p.birth)));large.append(element('small','満年齢'),element('span',a===null?'―':String(a)));if(a!==null)large.append(element('small','歳'));
+  identity.append(element('span',p.name,'family-name'),element('small',eraDate(p.birth)));large.append(element('small','満年齢'),element('span',a===null?'―':String(a)));if(a!==null)large.append(element('small','歳','age-unit'));large.append(element('small',`今年 ${a===null?'―':+date.slice(0,4)- +p.birth.slice(0,4)+'歳'}`,'family-year-age'));
   summary.append(identity,large);n.append(summary);
   const detail=element('div',undefined,'family-detail'),add=(label,value)=>{const row=element('div',undefined,'family-row');row.append(element('span',label),element('strong',value));detail.append(row);};
   add('基準日',western(date));add('西暦生年月日',western(p.birth));add('和暦生年月日',eraDate(p.birth));
@@ -113,15 +113,16 @@ function renderFamily(){
 function birthdayDistance(birth,date){return birthdayStatus(birth,date)==='today'?0:nextBirthday(birth,date)?.days??Infinity;}
 $('family-sort').addEventListener('change',()=>{prefs.sort=$('family-sort').value;persist();renderFamily();});
 function renderFamilyTools(){
- const future=$('future-at').value;$('future-ages').replaceChildren(...family.map(p=>{const row=element('div'),a=age(p.birth,future);row.append(element('span',p.name),element('strong',a===null?'―':`${a}歳`));return row;}));
  for(const id of ['difference-a','difference-b']){const select=$(id),previous=select.value;select.replaceChildren(...family.map(p=>new Option(p.name,p.id)));select.value=family.some(p=>p.id===previous)?previous:family[id==='difference-b'&&family.length>1?1:0]?.id||'';select.disabled=family.length<2;}
  renderDifference();
 }
 function renderDifference(){
  const a=family.find(p=>p.id===$('difference-a').value),b=family.find(p=>p.id===$('difference-b').value),out=$('age-difference');out.replaceChildren();if(!a||!b||family.length<2){out.textContent='家族を2人以上登録してください。';return;}
- const gap=period(a.birth,b.birth),first=age(a.birth,localToday()),second=age(b.birth,localToday());out.append(element('strong',`満年齢差 ${first===null||second===null?'―':Math.abs(first-second)+'歳'}`),element('div',`生年月日の差 ${gap.years}年${gap.months}か月${gap.days}日`));
+ const gap=period(a.birth,b.birth),first=age(a.birth,familyReference),second=age(b.birth,familyReference);out.append(element('strong',`満年齢差 ${first===null||second===null?'―':Math.abs(first-second)+'歳'}`),element('div',`生年月日の差 ${gap.years}年${gap.months}か月${gap.days}日`));
 }
-$('future-at').addEventListener('input',renderFamilyTools);for(const id of ['difference-a','difference-b'])$(id).addEventListener('change',renderDifference);
+$('family-at').addEventListener('input',()=>{const value=$('family-at').value;if(!validDate(value))return;familyReference=value;familyFollowsToday=value===localToday();renderFamily();});
+$('family-today').addEventListener('click',()=>{familyReference=localToday();familyFollowsToday=true;$('family-at').value=familyReference;renderFamily();});
+for(const id of ['difference-a','difference-b'])$(id).addEventListener('change',renderDifference);
 function renderAnniversaries(){
  $('anniversary-list').replaceChildren(...anniversaries.map(p=>{
   const card=element('details',undefined,'anniversary'),summary=element('summary',p.name),info=anniversaryInfo(p.date,localToday()),content=element('div',undefined,'anniversary-detail');
@@ -143,10 +144,10 @@ $('family-save').addEventListener('click',()=>{const name=$('family-name').value
 let tableOpened=false;
 function showTab(id){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('[data-tab]').forEach(n=>{if(n.dataset.tab===id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});window.scrollTo(0,0);if(id==='convert')conversion();if(id==='family')refreshFamilyDay();if(id==='table'&&!tableOpened){tableOpened=true;requestAnimationFrame(()=>jump(currentYear));}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function refreshFamilyDay(){if(familyDay!==localToday()){familyDay=localToday();renderFamily();renderAnniversaries();}}
+function refreshFamilyDay(){if(familyDay!==localToday()){familyDay=localToday();if(familyFollowsToday){familyReference=familyDay;$('family-at').value=familyReference;renderFamily();}renderAnniversaries();}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFamilyDay();});setInterval(refreshFamilyDay,60000);
 $('settings-open').addEventListener('click',()=>{if($('settings').open)return;dialogScroll=scrollY;document.body.style.setProperty('--scroll-top',`${-dialogScroll}px`);document.body.classList.add('settings-open');$('settings').showModal();});
 $('settings-close').addEventListener('click',()=>$('settings').close());$('settings').addEventListener('close',()=>{document.body.classList.remove('settings-open');document.body.style.removeProperty('--scroll-top');scrollTo(0,dialogScroll);});
 for(const [id,key] of [['theme','theme'],['font-size','size']])$(id).addEventListener('change',()=>{prefs[key]=$(id).value;applyPrefs();persist();});
-$('future-at').value=localToday();applyPrefs();renderTable();renderAge();renderAnniversaries();showTab('family');requestAnimationFrame(()=>jump(currentYear));
+$('family-at').value=familyReference;applyPrefs();renderTable();renderAge();renderAnniversaries();showTab('family');requestAnimationFrame(()=>jump(currentYear));
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
