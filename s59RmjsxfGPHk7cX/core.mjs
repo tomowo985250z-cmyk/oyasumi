@@ -86,7 +86,6 @@ export function nextBirthday(birth,at) {
   return validDate(date)?{date,days:Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(at+'T00:00:00Z'))/86400000),age:age(birth,date)}:null;
 }
 export function birthYears(n,at) {return Number.isInteger(n)&&n>=0&&validDate(at)?[at.slice(5)==='12-31'?null:+at.slice(0,4)-n-1,+at.slice(0,4)-n].filter(y=>y!==null&&y>=1873):[];}
-export const zodiac = y => '子丑寅卯辰巳午未申酉戌亥'[((y-4)%12+12)%12];
 export function education(birth,at) {
   if(age(birth,at)===null)return {grade:'―',events:[]};
   const y=+birth.slice(0,4)+(birth.slice(5)<='04-01'?6:7),fiscal=+at.slice(0,4)-(at.slice(5)<'04-01'?1:0),n=fiscal-y;
@@ -98,12 +97,21 @@ export function celebrations(birth,at) {
   const n=countedAge(birth,at);if(n===null)return [];
   return CELEBRATIONS.map(([a,name])=>({name,age:a,year:+birth.slice(0,4)+a-1,current:n===a}));
 }
-export function unlucky(birth,at,sex) {
-  const n=countedAge(birth,at);if(n===null)return [];
-  return (sex==='female'?[19,33,37,61]:[25,42,61]).map(a=>({age:a,year:+birth.slice(0,4)+a-1,state:n===a?'本厄':n===a-1?'前厄':n===a+1?'後厄':''}));
+export function anniversaryInfo(start,at) {
+  if(!validDate(start)||!validDate(at))return null;
+  if(start>at)return {elapsed:null,next:{date:start,days:Math.round((Date.parse(start+'T00:00:00Z')-Date.parse(at+'T00:00:00Z'))/86400000)},today:false};
+  return {elapsed:period(start,at),next:nextBirthday(start,at),today:birthdayStatus(start,at)==='today'};
 }
-export function elapsed(from,to) {
-  if(!validDate(from)||!validDate(to))return null;
-  const sign=from>to?-1:1,a=sign<0?to:from,b=sign<0?from:to;
-  return {years:age(a,b)*sign,days:Math.round((Date.parse(to+'T00:00:00Z')-Date.parse(from+'T00:00:00Z'))/86400000)};
+export function adultMilestones(birth) {
+  if(!validDate(birth))return [];
+  const anniversary=n=>{const y=+birth.slice(0,4)+n;return birth.slice(5)==='02-29'&&!leap(y)?`${y}-03-01`:`${y}-${birth.slice(5)}`;};
+  const twenty=anniversary(20),eighteen=anniversary(18),change='2022-04-01',adult=twenty<change?twenty:eighteen<change?change:eighteen;
+  return [['成人',adult],['二十歳のお祝い',twenty]].filter(([,date])=>validDate(date)).map(([name,date])=>({name,date,age:age(birth,date)}));
+}
+export function validateBackup(raw) {
+  if(!raw||raw.app!=='oyasumi-family'||raw.version!==1||!raw.data||typeof raw.data!=='object')throw Error('対応するバックアップ形式ではありません。');
+  const {family,anniversaries,theme,size,sort}=raw.data;
+  if(!['auto','light','dark'].includes(theme)||!['normal','large','largest'].includes(size)||!['manual','birthday'].includes(sort))throw Error('設定の形式が不正です。');
+  const list=(items,key)=>{if(!Array.isArray(items)||items.length>1000)throw Error('登録データの形式が不正です。');const ids=new Set();return items.map(p=>{if(!p||typeof p.id!=='string'||!p.id.trim()||p.id.length>128||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>40||!validDate(p[key]))throw Error('名前・ID・日付に不正または重複があります。');ids.add(p.id);return {id:p.id,name:p.name,[key]:p[key]};});};
+  return {family:list(family,'birth'),anniversaries:list(anniversaries,'date'),theme,size,sort};
 }
