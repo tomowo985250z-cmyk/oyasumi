@@ -49,7 +49,25 @@ function pitchDiagram(){
  const wave=Array.from({length:6},(_,i)=>{const x=24+i*48;return `${i?'L':'M'}${x} 70h8l16 20h8l16-20`;}).join('');
  return svg(metal(`<path d="${wave}V138H24Z"/>`)+green('<path d="M124 70V34M172 70V34"/>')+horizontal(124,172,35)+text('隣り合う山頂間＝1ピッチ',180,166,true,14),'ねじ山の拡大図。隣り合う山頂間のピッチ',184);
 }
+function plugGuide(){
+ // Drawing coordinates only: equal X/Y scale, 1:16 diameter taper (1:32 per side).
+ const top=x=>80+(x-100)/32,bottom=x=>232-top(x),depth=8*Math.sqrt(3),points=[[100,depth]];
+ for(let i=0;i<8;i++){const x=112+24*i;points.push([x-10,depth],[x-2,0],[x+2,0],[x+10,depth],[x+14,depth]);}points.push([302,0],[304,0]);
+ const profile=points.map(([x,d],i)=>`${i?'L':'M'}${x} ${top(x)+d}`).join('')+'L316 104L316 128'+points.slice().reverse().map(([x,d])=>`L${x} ${bottom(x)-d}`).join('')+'Z';
+ const part=metal(hex(24,76)+'<path d="M76 94h24v44H76Z"/>')+metal(`<path data-plug-profile="" d="${profile}"/>`);
+ const mark=n=>{const x=304-24*n;return `<g data-full-thread="${n}" aria-label="先端から${n}番目の完全ねじ山の外径">${vertical(x,top(x),bottom(x))}</g>`;};
+ const footer=text('頭部・面取り・不完全山は対象外',180,199,false,11);
+ const counts=Array.from({length:8},(_,i)=>text(String(i+1),280-24*i,177,i===3||i===4,12)).join('');
+ const compare=part+[8,4,1].map(n=>mark(n)+text(n===8?'最後':n+'番目',304-24*n,49,true,13)).join('')+text('頭部側 ← 完全ねじ山を先端から数える',180,179,false,12)+footer;
+ const measure=part+mark(4)+mark(5)+text('4番目 または 5番目の外径（mm）',180,43,true,14)+counts+footer;
+ const pitchPoints=[];for(let x=24;x<312;x+=48)pitchPoints.push([x,0],[x+8,0],[x+24,16*Math.sqrt(3)],[x+32,16*Math.sqrt(3)]);pitchPoints.push([312,0]);
+ const pitch=metal(`<path d="${pitchPoints.map(([x,d],i)=>`${i?'L':'M'}${x} ${78+(x-24)/32+d}`).join('')}V145H24Z"/>`)+green('<path d="M124 81.125V36M172 82.625V36"/>')+horizontal(124,172,37)+text('1ピッチ',148,25,true,14)+text('山数をTPI（山／インチ）で確認',180,179,true,13);
+ const verify=part+mark(4)+text('実測外径（mm）＋ TPI',180,43,true,14)+text('≠ 呼び径',180,179,true,15)+footer;
+ const steps=[['① 外径を比較',compare,'先端側から1番目・4番目・最後の完全ねじ山の外径を比較します。面取り・不完全ねじ山は数えません。'],['② 外径を測定（mm）',measure,'4番目または5番目の完全ねじ山の山頂間外径を、どちらか一方で測定します。'],['③ ピッチ（TPI）を確認',pitch,'ねじ山に一致するピッチを照合し、TPIを確認します。図の山数は実物のTPIを表しません。'],['④ 呼び径・NPT規格を照合',verify,'実測外径・TPI・テーパーを資料と照合し、下の欄で呼び径とNPT規格を確認します。実測外径を呼び径として扱いません。']];
+ return steps.map(([title,body,note],i)=>`<div class="plug-step" data-plug-step="${i+1}"><h3>${title}</h3>${svg(body,title+'。NPTテーパー形状の例')}<p class="hint">${note}</p></div>`).join('');
+}
 function diagram(kind){
+ if(kind==='plug')return plugGuide();
  let body='',caption='ねじ外径',other='頭部・軸部は対象外';
  if(kind==='tube'){
   body+=metal('<path d="M58 80H310v72H58Z"/><ellipse cx="58" cy="116" rx="27" ry="36"/><ellipse cx="58" cy="116" rx="17" ry="24" fill="var(--field)"/>')+diameterMark(298);caption='管外径';other='穴径・肉厚は対象外';
@@ -60,14 +78,10 @@ function diagram(kind){
   if(kind==='pitot')body+=metal('<path d="M24 94h70v44H24Z"/>'+hex(94,156)+'<path d="M156 84h24v64h-24Z"/>')+vertical(44,94,138)+text('管外径',57,45,true,14);
   if(kind==='lock')body+=metal('<path d="M24 96l18-12h34l18 12v40l-18 12H42l-18-12Z"/><circle cx="59" cy="116" r="18" fill="var(--field)"/>'+hex(120,168)+'<path d="M168 82h12v68h-12Z"/>');
   if(kind==='gasket')body+=metal('<ellipse cx="61" cy="116" rx="32" ry="42"/><ellipse cx="61" cy="116" rx="18" ry="26" fill="var(--field)"/>'+hex(122,170)+'<path d="M170 84h10v64h-10Z"/>');
-  if(kind==='plug'){
-   body+=metal(hex(42,110)+'<path d="M110 82h46v68h-46Z"/>')+screw(156,300,16)+vertical(180,80+24*16/144,152-24*16/144)+vertical(276,80+120*16/144,152-120*16/144);caption='ねじ外径・テーパー';other='頭部は対象外・呼び径とは異なる';
-  }else{
-   body+=screw(180,kind==='hose'?288:300);
-   if(kind==='hose')body+=metal('<path d="M288 80l28 24v24l-28 24Z"/><path d="M316 104v24" fill="none"/>');
-   if(kind==='gasket'){caption='対応部品のねじ';other='ガスケット径・厚さは対象外';}
-   else body+=diameterMark();
-  }
+  body+=screw(180,kind==='hose'?288:300);
+  if(kind==='hose')body+=metal('<path d="M288 80l28 24v24l-28 24Z"/><path d="M316 104v24" fill="none"/>');
+  if(kind==='gasket'){caption='対応部品のねじ';other='ガスケット径・厚さは対象外';}
+  else body+=diameterMark();
   if(kind==='hose')other='ホース径・六角部・シール面は対象外';if(kind==='jam')other='Oリング・六角部は対象外';if(kind==='pitot')other='六角部は対象外';if(kind==='lock')other='対応ボルトを測定・ナットは対象外';
  }
  body+=text(caption,kind==='plug'||kind==='gasket'?235:260,kind==='gasket'?28:45,true,14)+text(other,180,186,false,12)+text('形状例・縮尺なし',180,205,false,10);

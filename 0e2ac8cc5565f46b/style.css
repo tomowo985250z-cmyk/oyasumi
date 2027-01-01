@@ -6,3 +6,5 @@
 #bolt-identify{display:grid;gap:10px}#guide-diagram{display:grid;justify-items:center;gap:8px}#guide-diagram .pitch-detail{max-width:300px}#guide-form{gap:12px}#guide-fields>div{min-width:0}#guide-results .candidate strong{font-size:clamp(24px,7vw,34px);overflow-wrap:anywhere}#guide-results .candidate p{text-align:left;line-height:1.55}#guide-form>button{width:100%}
 
 #hose-secondary{text-align:left;border-top:1px solid var(--line);padding-top:10px}#hose-secondary summary{cursor:pointer;font-size:14px;font-weight:700;padding:8px 0;color:var(--muted)}#hose-secondary .fields{margin-top:10px}#guide-diagram .pitch-detail{max-width:360px}
+
+#guide-diagram .plug-step{display:grid;width:100%;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}#guide-diagram .plug-step:first-child{padding-top:0}#guide-diagram .plug-step:last-child{padding-bottom:0;border-bottom:0}
