@@ -78,7 +78,10 @@ function diagram(kind){
  }
  let body='',caption='ねじ外径',other='頭部・軸部は対象外';
  if(kind==='tube'){
-  body+=metal('<path d="M58 80H310v72H58Z"/><ellipse cx="58" cy="116" rx="27" ry="36"/><ellipse cx="58" cy="116" rx="17" ry="24" fill="var(--field)"/>')+diameterMark(298);caption='管外径';other='穴径・肉厚は対象外';
+  const pipe=metal('<path d="M24 74L44 88.8H300V143.2H44L24 158Z"/>');
+  const nut=metal(hex(100,152)+'<path d="M100 76l10-12H142l10 12v14H100Z" fill="#fff" stroke="none" opacity=".12"/><path d="M100 142H152v14l-10 12H110l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M100 90H152M100 142H152M142 64v104" fill="none" opacity=".45"/>');
+  const measure='<g aria-label="直管部の管外径">'+vertical(241.5,88.8,143.2)+'</g>';
+  return svg(pipe+nut+measure+text('管外径',241.5,45,true,14)+text('フレア部・ナット・穴径・肉厚は対象外',180,186,false,12)+text('形状例・縮尺なし',180,205,false,10),kinds.tube.title);
  }else{
   if(kind==='hose')body+=metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/>'+hex(120,174)+'<path d="M174 84h6v64h-6Z"/>');
   if(kind==='jam')body+=metal('<path d="M28 88h70v56H28Z"/>'+hex(98,158)+'<path d="M158 82h22v68h-22Z"/><rect x="166" y="76" width="9" height="80" rx="4" fill="var(--field)"/>');
