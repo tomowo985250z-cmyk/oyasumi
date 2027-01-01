@@ -1,5 +1,29 @@
 # 測定図の参考資料
 
+## 全測定図の個別再設計（2027-01-01）
+
+公式ショップの型番別商品写真を優先して取得・目視確認し、写真と独自SVGを左右に並べて個別照合した。写真・ロゴは本サイトに転載・埋込せず、検証用資料は公開対象外。主図は測定軸を保った側面図、必要箇所は端面図を併記。六角部は面ごとに陰影を付け、材質・表面処理の見た目は参照写真の一例として表現した。全図・全ピッチ拡大図をレンダリングして確認。
+
+| 図 | 優先した型番別商品写真 | 照合した固有形状・測定位置 |
+| --- | --- | --- |
+| ボルト | [AN3-7A](https://shop.enstromhelicopter.com/product/mach-bolt-10-32-x-0-906/) | 薄い六角頭、座面、平滑軸、短いねじ部、先端の面取り。外径矢印は完全ねじ山の山頂間。頭部端面も別表示。 |
+| 配管継手 | [AN818-4D](https://shop.enstromhelicopter.com/product/tube-nut-0-250-al/)・[AN816-4D](https://shop.enstromhelicopter.com/product/1-4mt-x1-8mpal-nipple/) | 青い六角ナットと円筒状の口元を別に描き、継手本体・ナットから延びた管の外径を測る。管の穴は端面図で区別。 |
+| ホース継手 | [4122026-3](https://shop.enstromhelicopter.com/product/hose-assy-fuel-filter-airframe/)・[AN816-4D](https://shop.enstromhelicopter.com/product/1-4mt-x1-8mpal-nipple/) | ホース端の雌スイベルと接続相手の雄側を離して表示。ナットの開口、雄ねじ、円すいシール面、内部流路を区別。矢印は雄側の完全ねじ山に限定。ホース写真の角度付き端部を直線形状と同一視せず、接続構造の参考とした。 |
+| Oリング付き継手 | [MS51525-B4-6](https://shop.enstromhelicopter.com/product/str-adapter-1-4mtx3-8morb/)・[MS51525B4S](https://shop.enstromhelicopter.com/product/str-adapter-1-4mtx1-4morb-ss/) | 中央の六角部、両側の異なる接続、ボス側ねじ根元のOリングを描き分ける。写真では保護キャップで隠れるねじ・シール構造はMS-13-77の31ページで補完し、キャップを製品形状として描かない。 |
+| ナイロン継手 | [268N04X02](https://shop.enstromhelicopter.com/product/str-adapter-1-4mtx1-8mp-nyl/) | 白い樹脂製ナット、本体六角、管側ねじ、反対側の小径配管ねじ。1/4管用ナットの7/16-20は管側接続であり、1/8配管ねじと混同しない。ナットを外した配置で管外径と管側ねじ外径を表示。 |
+| 管用ねじプラグ | [AN913シリーズ（専門店）](https://www.aircraftspruce.com/catalog/hapages/an913.php) | 公式ショップでは該当型番の写真を確認できず専門店で補完。角頭、横穴、先端の凹部を区別。NPTの直径1:16テーパー、第4／5完全山での外径、隣接する山頂のピッチを4枚の図で示す。凹部の深さや貫通穴とは断定しない。 |
+| 圧潰式ガスケット | [MS35769-11](https://shop.enstromhelicopter.com/product/metallic-gasket-625-i-d/) | 銅色の薄い環、穴、丸めた外周・縁。正面と側面を描き分け、測定矢印は別に描いた対応部品の隣接ねじ山に置く。ガスケットの径・厚さを測らない。 |
+| 再使用ナット | [MS21044N04](https://shop.enstromhelicopter.com/product/self-locking-nut-4-40-nc-2b/) | 低い六角部、丸い緩み止め部、挿入部と穴を区別。ナットと対応ボルトを別々に描き、矢印はボルトの完全ねじ山のみ。緩み止め機構は一例で、再使用可否は図で判定しない。 |
+
+補完資料：
+
+- [AN3〜AN20規格図](https://airfasco.com/drawings/AN/AN3-AN20/AN3-AN20%20Series%20Print.pdf)、1ページ：六角頭、座面、平滑軸、ねじ部。
+- [Swagelok MS-13-77](https://www.swagelok.com/downloads/webcatalogs/en/ms-13-77.pdf)、7〜9ページ：完全山、外径、ピッチ。30〜31ページ：37°フレアとOリングボスの接続断面。製品別の適用・トルクは転用しない。
+- [製造元Nylo-Seal仕様書（販売元掲載）](https://www.dgfg.eu/wp-content/uploads/2018/02/Nylo-Seal-Flareless-Specsheet.pdf)、261-N／268-N：管側ナットと配管側の区別。[型番別の寸法表](https://www.aircraftspruce.com.au/catalog/pnpages/268-N04X02.php)の261-N04は1/4管用・7/16-20、268-N04X02の配管側は1/8。図だけを修正し、既存の識別寸法やトルク値は変更しない。
+- [Univair AN Hardware Guide](https://www.univair.com/content/anhardwareguide.pdf)、AN900・AN913の項：環状ガスケットと角頭プラグ。専門店の写真はシリーズ例であり、個別部品の内部寸法を推定しない。
+
+寸法・ねじ山数・面取り角・塗色は図の縮尺や適合保証ではない。全図を「形状例・縮尺なし」として扱い、汎用ボルトの本体形状を継手・ナット・ガスケットへ流用しない。共通化は描画プリミティブ（面の陰影、ねじの表現、測定矢印）に限定。機種名は画面・図に表示しない。変更対象は測定図、検証、出典、キャッシュ更新のみ。
+
 ## サイズ欄の寸法併記（2027-01-01確認）
 
 通常のねじ外径・管外径は既存の掲載寸法を25.4 mm/inで表示換算し、種類を明示。ホース継手は雄ねじ外径・TPI入力に限定し、サイズ・ねじ寸法・外径（mm、小数点以下最大2桁）のみ表示する。ホース内径の入力・表示は行わない。ガスケットのサイズは径ではなくTPIであり、1山間隔のin/mmを参考併記する。表示整形は識別判定・トルク値・測定図には使用しない。
