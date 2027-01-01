@@ -2,21 +2,14 @@
 <main><header><h1>ボルト・標準トルク</h1><select id="theme" aria-label="外観"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select><nav aria-label="画面切替"><button data-tab="identify" aria-pressed="true">識別</button><button data-tab="torque" aria-pressed="false">標準トルク</button><button data-tab="list" aria-pressed="false">早見表</button></nav></header>
 <section id="identify" aria-label="部品識別">
  <div class="panel fields"><label for="part-type">部品の種類</label><select id="part-type"></select></div>
- <div id="bolt-identify">
- <div class="steps" aria-label="測定の進行"><span data-step="1" class="active">1 外径</span><span data-step="2">2 ピッチ</span><span data-step="3">3 識別結果</span></div>
- <div id="step1" class="panel guide">
- <h2>ねじ外径を測る</h2>
-<div id="bolt-diagram"></div>
- <p>ノギスで、ねじ山の頂点から反対側の頂点までを測ります。頭部や谷径は測りません。</p>
- <form id="diameter-form"><label for="diameter">測定した外径（mm）</label><div class="entry"><input id="diameter" inputmode="decimal" type="text" autocomplete="off" placeholder="未入力" aria-describedby="dia-hint"><span>mm</span></div><div id="dia-hint" class="hint" aria-live="polite">測定値から掲載サイズの候補を検索します。</div><button class="primary" type="submit">ピッチの測定へ</button></form>
- </div>
- <div id="step2" class="panel guide" hidden><h2>ねじピッチを確認</h2>
- <div class="measure-summary" id="dia-summary"></div>
-<div id="bolt-pitch-diagram"></div>
- <p>ピッチゲージをねじ山に合わせて山数（TPI）を確認します。</p>
- <form id="pitch-form"><label for="pitch" id="pitch-label">ねじ山数（TPI）</label><div class="entry"><input id="pitch" type="text" inputmode="numeric" autocomplete="off" placeholder="未入力"><span id="pitch-unit">TPI</span></div><div class="hint" id="pitch-hint" aria-live="polite"></div><div class="actions"><button type="button" id="back1">戻る</button><button class="primary" type="submit">識別する</button></div></form></div>
- <div id="step3" class="panel guide" hidden><h2>ねじサイズの候補</h2><div id="candidate-results" aria-live="polite"></div><p class="hint">外径・ピッチは候補の絞り込みです。規格、材質、強度、表面処理は特定できません。</p><div class="actions"><button id="back2">戻る</button><button id="restart">最初から</button></div></div>
- <p class="footnote">参考値。実作業時は適用機種の管理マニュアルを確認。掲載されたインチねじのみ検索。他の規格・メートルねじとの区別は別途確認。外径±0.30 mmは検索用の幅であり、規格公差ではありません。</p>
+ <div id="bolt-identify" class="panel guide">
+ <h2>ねじ外径・ピッチを測る</h2>
+ <div id="bolt-diagrams"><div id="bolt-diagram"></div><div id="bolt-pitch-diagram"></div></div>
+ <p>ノギスで、ねじ山の頂点から反対側の頂点までを測ります。頭部や谷径は測りません。ピッチゲージをねじ山に合わせて山数（TPI）を確認します。</p>
+ <form id="bolt-form"><div id="bolt-fields" class="fields"><div><label for="diameter">測定した外径（mm）</label><div class="entry"><input id="diameter" inputmode="decimal" type="text" autocomplete="off" placeholder="未入力" aria-describedby="dia-hint"><span>mm</span></div><div id="dia-hint" class="hint" aria-live="polite">測定値から掲載サイズの候補を検索します。</div></div><div><label for="pitch" id="pitch-label">ねじ山数（TPI）</label><div class="entry"><input id="pitch" type="text" inputmode="numeric" autocomplete="off" placeholder="未入力" aria-describedby="pitch-hint"><span id="pitch-unit">TPI</span></div><div class="hint" id="pitch-hint" aria-live="polite"></div></div></div><button class="primary" type="submit">掲載候補を確認</button><p id="bolt-status" class="hint" role="status"></p></form>
+ <div id="candidate-results" aria-live="polite"></div>
+ <p class="hint">外径・ピッチは候補の絞り込みです。規格、材質、強度、表面処理は特定できません。</p>
+ <p class="hint">参考値。実作業時は適用機種の管理マニュアルを確認。掲載されたインチねじのみ検索。他の規格・メートルねじとの区別は別途確認。外径±0.30 mmは検索用の幅であり、規格公差ではありません。</p>
  </div>
  <div id="part-guide" class="panel guide" hidden><h2 id="guide-title"></h2><div id="guide-diagram"></div><p id="guide-text"></p><form id="guide-form"><div id="guide-fields" class="fields"></div><button type="submit" class="primary">掲載候補を確認</button><p id="guide-status" class="hint" role="status"></p></form><div id="guide-results" aria-live="polite"></div><p class="hint">参考値。実作業時は適用機種の管理マニュアルを確認。候補は掲載表のインチ・TPI表記（呼びサイズを含む）です。寸法は候補の絞り込みです。規格・材質・部品番号・適用条件を資料と照合してください。外径の検索幅±0.30 mmは規格公差ではありません。</p></div>
 </section>
