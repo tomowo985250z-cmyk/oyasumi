@@ -83,7 +83,7 @@ function diagram(kind){
   const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#tube-metal)" stroke="var(--metal-line)" stroke-width="1.2" stroke-linejoin="round"/>`;
   const defs=`<defs><linearGradient id="tube-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
   const nut=`<g data-hex-faces="" stroke="var(--metal-line)" stroke-width="1" stroke-linejoin="round"><path d="M115 103l5-5h49l5 5V117.25H115Z" fill="${light}"/><path d="M115 117.25h59V155.75H115Z" fill="var(--metal)"/><path d="M115 155.75h59V170l-5 5H120l-5-5Z" fill="${dark}"/><path d="M120 98V175m49-77V175" opacity=".3"/></g>`;
-  const pipe=skin('M76 108L88 117H115V156H88L76 165Z','data-tube-flare=""')+nut+skin('M174 112h9v49h-9Z')+skin('M183 121H330v31H183Z','data-tube-od=""')+'<path d="M183 126H330" fill="none" stroke="var(--metal-line)" stroke-width="1.1"/>';
+  const pipe=`<g transform="translate(115 136.5) scale(${31/39}) translate(-115 -136.5)">`+skin('M76 108L88 117H115V156H88L76 165Z','data-tube-flare=""')+'</g>'+nut+skin('M174 112h9v49h-9Z')+skin('M183 121H330v31H183Z','data-tube-od=""')+'<path d="M183 126H330" fill="none" stroke="var(--metal-line)" stroke-width="1.1"/>';
   const measure='<g aria-label="直管部の管外径">'+vertical(266,121,152)+'</g>';
   return svg(defs+pipe+measure+text('管外径',236,30,true,14)+text('側面図',236,52,false,10)+text('継手本体・穴径・肉厚は対象外',180,208,false,11)+text('形状例・縮尺なし',180,230,false,10),kinds.tube.title,240);
  }else{
