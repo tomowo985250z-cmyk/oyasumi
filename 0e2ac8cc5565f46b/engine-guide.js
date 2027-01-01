@@ -12,17 +12,17 @@ function original(kind){
  const ellipse=(x,y,rx,ry,fill=face)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="var(--metal-line)" stroke-width="1"/>`;
  const line=(d,stroke=dark,width=1)=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
  const defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${dark}"/><stop offset=".19" stop-color="${light}"/><stop offset=".4" stop-color="var(--metal)"/><stop offset=".57" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="${id}-face" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="${light}"/><stop offset=".48" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
- // Rounded helical crests across the visible cylinder, with a chamfered tip.
+ // Circular faces share a 0.48 projection ratio and the same y=0 axis.
  function thread(a,b,r=21){
   const pitch=10,top=[],bottom=[];
   for(let x=a;x<=b-8;x+=pitch){top.push([x,-r+3],[x+3,-r],[x+6,-r],[x+9,-r+3]);bottom.push([x,r-3],[x+3,r],[x+6,r],[x+9,r-3]);}
-  const outline=top.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+`L${b} ${-r+6}V${r-6}`+bottom.reverse().map(([x,y])=>`L${x} ${y}`).join('')+'Z';
+  const outline=top.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+`L${b} ${-r+6}A${(r-6)*.48} ${r-6} 0 0 1 ${b} ${r-6}`+bottom.reverse().map(([x,y])=>`L${x} ${y}`).join('')+'Z';
   let ridges='';
   for(let x=a+3;x<=b-8;x+=pitch){
    ridges+=line(`M${x+3} ${-r+1}C${x+13} ${-r*.5} ${x+13} ${r*.5} ${x+3} ${r-1}`,deep,1.9);
    ridges+=line(`M${x} ${-r+1}C${x+9} ${-r*.5} ${x+9} ${r*.5} ${x} ${r-1}`,light,1.05);
   }
-  return skin(outline)+ridges;
+  return skin(outline)+ridges+`<g data-thread-tip="">${ellipse(b,0,(r-6)*.48,r-6)}</g>`;
  }
  // Draw a full-width straight screwdriver slot recessed into the visible face.
  const slot=(cx,r,rx)=>{
@@ -37,24 +37,20 @@ function original(kind){
  }
  if(kind==='round'){
   // Domed head with rounded crown and a flat bearing surface at the shank.
-  const dome='M28 -35C4 -37 -24 -22 -24 0C-24 22 4 37 28 35Q41 0 28 -35Z';
-  part=thread(26,240)+skin(dome,face)+
-   line('M27 -34Q40 0 27 34',dark,1.4)+
-   '<defs><clipPath id="'+id+'-dome"><path d="'+dome+'"/></clipPath></defs>'+
-   skin('M-14 -37L-6 -38L10 36L2 38Z',deep,'data-slot-recess="" clip-path="url(#'+id+'-dome)"')+
-   line('M-18 -8Q-15 -20 -5 -25',light,1.25);
+  const dome='M28 -35C12 -42 -16 -31 -16 0C-16 31 12 42 28 35A16.8 35 0 0 0 28 -35Z';
+  part=thread(26,240)+skin(dome,face)+line('M28 -35A16.8 35 0 0 1 28 35',dark,1.4)+
+   ellipse(2,0,35*.48,35)+slot(2,35,35*.48)+line('M-10 -8Q-9 -20 -3 -25',light,1.25);
  }
  if(kind==='fillister'){
   // Tall, straight-sided cylindrical head with a gently rounded top edge.
-  part=thread(40,240)+skin('M2 -31Q19 -35 42 -31V31Q19 35 2 31Z')+
-   ellipse(2,0,16,31)+slot(2,31,16)+line('M40 -30Q46 0 40 30',dark,1.4);
+  part=thread(40,240)+skin('M2 -31H42A14.88 31 0 0 1 42 31H2Z')+
+   ellipse(2,0,31*.48,31)+slot(2,31,31*.48);
  }
  if(kind==='socket'){
   // Cylindrical cap and a clearly visible six-sided internal wrench recess.
-  part=thread(51,240)+skin('M2 -35H54V35H2Z')+ellipse(2,0,19,35)+
+  part=thread(51,240)+skin('M2 -35H54A16.8 35 0 0 1 54 35H2Z')+ellipse(2,0,35*.48,35)+
    skin('M-2 -23L10 -13L15 10L3 23L-9 13L-14 -10Z',deep,'data-socket=""')+
-   line('M-2 -23L0 -12L8 -7M3 23L2 12L-7 7',dark,1.4)+
-   line('M53 -34Q60 0 53 34',dark,1.5);
+   line('M-2 -23L0 -12L8 -7M3 23L2 12L-7 7',dark,1.4);
  }
  if(kind==='sheetnut'){
   // Thin stamped hexagonal shell with six radially relieved locking tabs.

@@ -18,6 +18,8 @@ assert.equal(D.matches(6.35,28)[0].id,'1/4-28');assert.deepEqual(D.tables.bolt.r
 for(const kind of ['countersunk','round','fillister','socket','sheetnut']){const s=H.diagram(kind);assert.match(s,new RegExp(`data-eng-part="${kind}"`));assert.match(s,/rotate\(-20\)|rotate\(-8\)/);assert.match(s,/側面測定図/);assert.match(s,/data-thread-diameter/);assert.ok(s.endsWith(G.pitchDiagram()));}
 for(const kind of ['countersunk','round','fillister']){assert.match(H.diagram(kind),/data-slot-recess/);assert.doesNotMatch(H.diagram(kind),/data-cross-recess/);}
 assert.match(H.diagram('socket'),/data-socket/);assert.match(H.diagram('sheetnut'),/data-locking-tabs/);
+for(const kind of ['countersunk','round','fillister','socket']){const s=H.diagram(kind),tips=[...s.matchAll(/<g data-thread-tip=""><ellipse cx="([\d.]+)" cy="([\d.]+)" rx="([\d.]+)" ry="([\d.]+)"/g)];assert.equal(tips.length,1);assert.equal(Number(tips[0][1]),240);assert.equal(Number(tips[0][2]),0);assert.ok(Math.abs(Number(tips[0][3])/Number(tips[0][4])-.48)<1e-10);}
+for(const kind of ['round','fillister','socket']){const s=H.diagram(kind),head=[...s.matchAll(/<ellipse cx="2" cy="0" rx="([\d.]+)" ry="([\d.]+)"/g)];assert.equal(head.length,1);assert.ok(Math.abs(Number(head[0][1])/Number(head[0][2])-.48)<1e-10);}
 assert.match(H.diagram('connection'),/data-oring-fitting="flared"/);assert.doesNotMatch(H.diagram('connection'),/data-oring-fitting="hex-head"/);assert.equal((H.diagram('connection').match(/data-o-ring=/g)||[]).length,1);
 for(const kind of ['bolt','tube','lock'])assert.equal(H.diagram(kind),G.diagram(kind));
 // Mutation of the ENG registry must never modify existing airframe records.
