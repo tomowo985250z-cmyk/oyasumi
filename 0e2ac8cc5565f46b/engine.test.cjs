@@ -9,6 +9,9 @@ for(const [kind,t]of Object.entries(E.tables)){
 }
 assert.deepEqual(E.matches(6.35,28),[]);assert.deepEqual(E.candidates(6.35),[]);assert.deepEqual(E.factors,{});
 assert.equal(E.tables.lock.kind,'minimum');assert.equal(E.tables.lock.source.targetTable,'304');assert.equal(E.tables.tube.source.targetTable,'306');assert.equal(E.tables.connection.source.targetTable,'307');
+assert.equal(E.tables.sheetnut.kind,'angle');assert.match(E.tables.sheetnut.options[0],/指締め後.*角度/);assert.match(H.kinds.sheetnut.guide,/トルク値へ換算しません/);
+assert.deepEqual(E.tables.nut.options,['通常ナット（締付）','セルフロッキングナット（締付）']);assert.match(E.tables.nut.note,/最低回転抵抗とは区別/);
+for(const id of ['countersunk','round','fillister']){assert.deepEqual(E.tables[id].verificationHolds,[{thread:'1/4-28',reason:'source-unit-disagreement',resolution:'official-source-required'}]);assert.match(H.kinds[id].guide,/採用・補正しません/);assert.deepEqual(E.tables[id].rows,[]);}
 for(const kind of ['bolt','nut','countersunk','round','fillister','socket','sheetnut'])assert.equal(E.tables[kind].source.targetTable,'305');
 assert.doesNotMatch(H.diagram('nut'),/再使用/);
 assert.equal(D.matches(6.35,28)[0].id,'1/4-28');assert.deepEqual(D.tables.bolt.rows.find(r=>r.id==='1/4-28').values[0],[50,70,100]);
