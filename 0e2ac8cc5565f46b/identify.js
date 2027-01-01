@@ -88,9 +88,30 @@ function oRingGuide(){
  const measure=(x,top,bottom)=>`<g data-oring-measure="" aria-label="右側の完全ねじ山の山頂間外径">${vertical(x,top,bottom)}</g>`;
  return svg(defs+upper+lower+text('① フレア付き形状',100,25,false,12)+text('② 六角頭付き形状',100,205,false,12)+text('雄ねじ外径',250.525,49,true,12)+measure(250.525,67.84,152.16)+text('雄ねじ外径',206.125,238,true,12)+measure(206.125,250.5,329.5)+text('六角部・Oリング・フレア・面取りは対象外',180,378,false,11)+text('形状例・縮尺なし',180,399,false,10),'Oリング付き継手2種。右側の雄ねじ外径を測る',410);
 }
+function hoseGuide(){
+ const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
+ const skin=d=>`<path d="${d}" fill="url(#hose-union-metal)" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ const line=d=>`<path d="${d}" fill="none" stroke="var(--metal-line)" stroke-width=".65" opacity=".45" vector-effect="non-scaling-stroke"/>`;
+ const face=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ function threads(a,b,pitch){
+  const points=[[a,420]],crests=[];
+  for(let x=a+8;x+4<=b-6;x+=pitch){crests.push(x);for(const [dx,dy]of [[0,0],[4,0],[11,14],[pitch-4,14]])if(x+dx<b-5)points.push([x+dx,406+dy]);}
+  points.push([b,420]);
+  const profile=points.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+points.slice().reverse().map(([x,y])=>`L${x} ${1145-y}`).join('')+'Z';
+  return `<g data-union-thread="" data-top="406" data-bottom="739">${skin(profile)}${line(crests.map(x=>`M${x+2} 407L${x+7} 738`).join(''))}</g>`;
+ }
+ const defs=`<defs><linearGradient id="hose-union-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
+ const coupling='<g data-hose-coupling="">'+metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/><g data-coupling-hex="">'+hex(98,174)+'</g>')+'</g>';
+ // Trace the supplied union photograph in its own coordinates, then scale the whole part equally on both axes.
+ const union=skin('M12 488L81 429H140V716H81L12 657Z')+line('M81 429V716')+skin('M266 425H326V720H266Z')+skin('M438 424H495V721H438Z')+skin('M614 424H676L746 486V659L676 721H614Z')+line('M676 424V721')+threads(140,266,28)+threads(495,614,22)+`<g data-union-hex="">${face('M329 304H429Q443 366 438 453H326Q305 366 329 304Z',light)}${face('M326 453H438Q454 590 438 727H326Q305 590 326 453Z','var(--metal)')}${face('M326 727H438Q445 798 429 841H329Q312 793 326 727Z',dark)}</g>`;
+ const scale=104/537,part=`<g data-flare-union="" transform="translate(184 116) scale(${scale}) translate(-12 -572.5)">${union}</g>`;
+ const measure='<g data-hose-measure="" aria-label="ユニオン右側の完全ねじ山の山頂間外径">'+vertical(288,116-166.5*scale,116+166.5*scale)+'</g>';
+ return svg(defs+coupling+part+measure+text('ねじ外径',288,45,true,14)+text('ホース径・六角部・シール面は対象外',180,186,false,12)+text('形状例・縮尺なし',180,205,false,10),kinds.hose.title);
+}
 function diagram(kind){
  if(kind==='plug')return plugGuide();
  if(kind==='jam')return oRingGuide()+pitchDiagram();
+ if(kind==='hose')return hoseGuide()+pitchDiagram();
  if(kind==='bolt'){
   const head=metal(hex(24,76)+'<path d="M24 76l10-12H66l10 12v14H24Z" fill="#fff" stroke="none" opacity=".12"/><path d="M24 142H76v14l-10 12H34l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M24 90H76M24 142H76M66 64v104" fill="none" opacity=".45"/>');
   const shaft=metal('<path d="M76 82h104v68H76Z"/>');
