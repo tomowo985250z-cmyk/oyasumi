@@ -1,4 +1,4 @@
-/* Identification uses only dimensions already present in the supplied tables. */
+
 (function(root){
 'use strict';
 const D=typeof module!=='undefined'?require('./data.js'):root.FastenerData;
@@ -8,7 +8,7 @@ const kinds={
  hose:{name:'ホース継手',title:'接続部の雄ねじを測る',measure:'接続部の雄ねじ外径',pitch:true,size:true,guide:'接続部の雄ねじの山頂間外径とピッチを優先して照合します。ホース側が雌ねじなら接続相手の雄ねじを対象にし、穴径・ナット幅・シール面は測りません。測れない場合のみ補助入力を使用します。ねじ寸法未登録の照合保留行は推定しません。'},
  jam:{name:'Oリング付き継手',title:'ねじ外径・ピッチを測る',measure:'ねじ外径',pitch:true,guide:'ねじ山の頂点同士の外径とピッチを確認します。Oリング径ではありません。鋼製・ストレートねじ・Oリングボス等の適用条件は寸法と別に確認してください。'},
  pitot:{name:'ナイロン継手',title:'管外径・ねじ寸法を確認',measure:'管外径',thread:true,pitch:true,guide:'接続する管の外径と、継手のねじ外径・ピッチをそれぞれ確認します。掲載された指定ナイロン継手に限る候補であり、材質や部品の適合を寸法だけで確定できません。'},
- plug:{name:'管用ねじプラグ',title:'TPI・NPT規格を確認',measure:'実測外径（補助・任意）',pitch:true,spec:true,guide:'TPIを優先して掲載候補を絞り込みます。11.5 TPIにも対応。テーパーねじのため測定位置により外径が変化します。外径は補助情報です。刻印・図面とNPT規格・テーパーの照合は必須です。識別結果は候補として適用条件を確認してください。'},
+ plug:{name:'管用ねじプラグ',title:'TPI・NPT規格を確認',measure:'実測外径（補助・任意）',pitch:true,spec:true,guide:'TPIを優先して掲載候補を絞り込みます。テーパーねじのため測定位置により外径が変化します。外径は補助情報です。刻印・図面とNPT規格・テーパーの照合は必須です。識別結果は候補として適用条件を確認してください。'},
  gasket:{name:'圧潰式ガスケット（クラッシュワッシャー）',title:'対応ねじのピッチを確認',pitch:true,guide:'ガスケットを取り付ける部品のねじ山数またはピッチを確認します。ガスケットの径や厚さではありません。検索先は材質別の締付角度であり、トルク値ではありません。'},
  lock:{name:'再使用ナット',title:'対応ボルトの外径・ピッチを測る',measure:'対応ボルトのねじ外径',pitch:true,guide:'ナット内径ではなく、対応するボルトのねじ外径とピッチを確認します。AN行はAN規格の適用も資料で確認してください。着座トルクと回転抵抗の最小／最大を区別して表示します。'}
 };
@@ -35,7 +35,6 @@ function matches(kind,input){
   return true;
  });
 }
-// Original, unscaled SVGs; verification references are retained in _internal/REFERENCES.md.
 const text=(s,x,y,active=false,size=12)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="var(--${active?'accent':'muted'})" font-size="${size}" font-weight="700">${s}</text>`;
 const metal=s=>`<g fill="var(--metal)" stroke="var(--metal-line)" stroke-width="1.6" stroke-linejoin="round">${s}</g>`;
 const green=s=>`<g fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${s}</g>`;
@@ -44,7 +43,6 @@ const horizontal=(a,b,y)=>green(`<path d="M${a} ${y}H${b}M${a+7} ${y-5}l-7 5 7 5
 const hex=(a,b)=>`<path d="M${a} 76l10-12H${b-10}l10 12v80l-10 12H${a+10}l-10-12Z"/><path d="M${a+10} 64v104" fill="none" opacity=".45"/>`;
 function screw(a=180,b=300,taper=0){const points=[];for(let x=a;x<b;x+=12)for(const [offset,depth]of [[0,0],[3,0],[6,6],[9,6]])points.push([x+offset,depth+(x+offset-a)*taper/(b-a)]);points.push([b,taper]);return metal(`<path d="${points.map(([x,d],i)=>`${i?'L':'M'}${x} ${80+d}`).join('')}${points.reverse().map(([x,d])=>`L${x} ${152-d}`).join('')}Z"/>`);}
 const diameterMark=(from=288,x=334,top=80,bottom=152)=>green(`<path d="M${from} ${top}H${x+7}M${from} ${bottom}H${x+7}"/>`)+vertical(x,top,bottom);
-// Shared top-lit metal finish; only paint changes, so every outline and measurement coordinate stays intact.
 const svg=(body,label,height=210)=>{
  const id='guide-metal-'+Array.from(label).reduce((n,c)=>(Math.imul(n,31)+c.codePointAt(0))>>>0,0).toString(36),scope=`svg[data-guide-style="${id}"]`;
  const finish=`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="color-mix(in srgb,var(--metal) 70%,white)"/><stop offset=".27" stop-color="color-mix(in srgb,var(--metal) 85%,white)"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="color-mix(in srgb,var(--metal) 60%,var(--metal-line))"/></linearGradient></defs><style>${scope} [fill="var(--metal)"],${scope} [fill$="-metal)"]{fill:url(#${id})}${scope} [stroke="var(--metal-line)"],${scope} [stroke="var(--metal-line)"] :is(path,rect,ellipse,circle){stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}${scope} [stroke="var(--metal-line)"] [fill="none"],${scope} [stroke="var(--metal-line)"][fill="none"]{stroke-width:.65}</style>`;
@@ -55,7 +53,6 @@ function pitchDiagram(){
  return svg(metal(`<path d="${wave}V138H24Z"/>`)+green('<path d="M124 70V34M172 70V34"/>')+horizontal(124,172,35)+text('隣り合う山頂間＝1ピッチ',180,166,true,14),'ねじ山の拡大図。隣り合う山頂間のピッチ',184);
 }
 function plugGuide(){
- // Drawing coordinates only: equal X/Y scale, 1:16 diameter taper (1:32 per side).
  const top=x=>78+(x-100)/32,bottom=x=>352-top(x),depth=8*Math.sqrt(3),points=[[100,depth]];
  for(let i=0;i<8;i++){const x=112+24*i;points.push([x-10,depth],[x-2,0],[x+2,0],[x+10,depth],[x+14,depth]);}points.push([302,0],[304,0]);
  const profile=points.map(([x,d],i)=>`${i?'L':'M'}${x} ${top(x)+d}`).join('')+'L316 100L316 252'+points.slice().reverse().map(([x,d])=>`L${x} ${bottom(x)-d}`).join('')+'Z';
@@ -88,7 +85,6 @@ function oRingGuide(single=false){
   return `<g data-male-thread="" data-top="${top}" data-bottom="${bottom}">${skin(profile)}${line(crests.map(x=>`M${x+2} ${top+1}L${x+5} ${bottom-1}`).join(''))}</g>`;
  }
  const defs=`<defs><linearGradient id="oring-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="oring-rubber"><stop stop-color="#c65b0c"/><stop offset=".4" stop-color="#ffad42"/><stop offset="1" stop-color="#c65b0c"/></linearGradient></defs>`;
- // Coordinates follow the two supplied photographs; each whole part is scaled uniformly.
  const adapter=skin('M68 549L126 487.5H175V733.5H126L68 672Z','data-flare=""')+line('M126 487.5V733.5')+skin('M286 488H327V733H286Z')+threads(175,289,474.5,746.5,18,11)+ring('M476 467Q487 449 498 467C507 493 507 729 498 754Q487 773 476 754C467 729 467 493 476 467Z')+threads(503,647,474.5,746.5,18,11)+`<g data-hex-faces="">${face('M337 421H461L474 455V520H325V455Z',light)}${face('M325 520H474V713H325Z','var(--metal)')}${face('M325 713H474V765L461 800H337L325 765Z',dark)}</g>`;
  const plug=ring('M326 506Q349 473 367 494C383 517 383 815 369 838Q350 860 329 836C310 811 310 535 326 506Z')+threads(375,553,510.5,826.5,21,14,32)+line('M547 548Q557 668.5 547 789')+`<g data-hex-faces="">${face('M215 432L301 430Q319 454 327 494L308 545L177 543Q182 465 215 432Z',light)}${face('M177 543L308 545L289 798L177 800Q168 692 177 543Z','var(--metal)')}${face('M177 800L289 798L301 905L215 907Q184 872 177 800Z',dark)}${face('M301 430Q327 463 329 506L331 824Q325 878 301 905L289 798L308 545L327 494Z',dark)}</g>`;
  const upper=`<g data-oring-fitting="flared" transform="translate(180 110) scale(.31) translate(-357.5 -610.5)">${adapter}</g>`;
@@ -111,7 +107,6 @@ function hoseGuide(){
  }
  const defs=`<defs><linearGradient id="hose-union-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
  const coupling='<g data-hose-coupling="">'+metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/>')+`<g data-coupling-hex="">${face('M108 64H164L174 76V92.86H98V76Z',light)}${face('M98 92.86H174V145.92H98Z','var(--metal)')}${face('M98 145.92H174V156L164 168H108L98 156Z',dark)}</g></g>`;
- // Trace the supplied union photograph in its own coordinates, then scale the whole part equally on both axes.
  const union=skin('M12 488L81 429H140V716H81L12 657Z')+line('M81 429V716')+skin('M266 425H326V720H266Z')+skin('M438 424H495V721H438Z')+skin('M614 424H676L746 486V659L676 721H614Z')+line('M676 424V721')+threads(140,266,28)+threads(495,614,22)+`<g data-union-hex="">${face('M329 304H429Q443 366 438 453H326Q305 366 329 304Z',light)}${face('M326 453H438Q454 590 438 727H326Q305 590 326 453Z','var(--metal)')}${face('M326 727H438Q445 798 429 841H329Q312 793 326 727Z',dark)}</g>`;
  const scale=104/537,part=`<g data-flare-union="" transform="translate(184 116) scale(${scale}) translate(-12 -572.5)">${union}</g>`;
  const measureX=184+(206-12)*scale,measure='<g data-hose-measure="" aria-label="カップリングに接続するユニオン左側の完全ねじ山の山頂間外径">'+vertical(measureX,116-166.5*scale,116+166.5*scale)+'</g>';
@@ -123,7 +118,6 @@ function nylonGuide(){
  const line=d=>`<path d="${d}" fill="none" stroke="var(--metal-line)" stroke-width=".65" opacity=".4" vector-effect="non-scaling-stroke"/>`;
  const face=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
  const defs=`<defs><linearGradient id="nylon-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="nylon-tube" x2="0" y2="1"><stop stop-color="#192d22"/><stop offset=".35" stop-color="#233d2e"/><stop offset="1" stop-color="#09110d"/></linearGradient></defs>`;
- // Trace the supplied elbow photograph; preserve its proportions with one uniform scale.
  const elbow=skin('M225 430L358 432L369 435V562H310Q286 562 285 586L283 650H155L158 496Q158 433 225 430Z','data-nylon-elbow=""');
  const lowerPoints=[[156,644]];for(let y=656;y<=734;y+=13)lowerPoints.push([156,y-5],[148,y],[156,y+5]);
  const lowerProfile=lowerPoints.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+'L156 748L164 758L271 762L282 753L282 748'+lowerPoints.slice().reverse().map(([x,y])=>`L${438-x} ${y}`).join('')+'Z';
@@ -145,7 +139,6 @@ function gasketGuide(){
  const line=d=>`<path d="${d}" fill="none" stroke="var(--metal-line)" stroke-width=".65" opacity=".4" vector-effect="non-scaling-stroke"/>`;
  const face=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
  const defs=`<defs><linearGradient id="gasket-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
- // Preserve the photographed bolt proportions with a uniform scale.
  const shoulder=skin('M245 724H294Q301 724 301 732V853Q301 861 294 861H245Z','data-gasket-shoulder=""')+line('M246 744H300M246 842H300');
  const neck=skin('M301 734H368V852H301ZM310 795a19 20 0 1 0 38 0a19 20 0 1 0 -38 0Z','data-gasket-neck="" fill-rule="evenodd"')+'<ellipse data-gasket-side-hole="" cx="329" cy="795" rx="19" ry="20" fill="none" stroke="var(--metal-line)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>';
  const points=[[368,736]],crests=[];for(let x=376;x<=551;x+=17.5){crests.push(x);for(const [dx,dy]of [[0,0],[3,0],[8,10],[13,10]])if(x+dx<559)points.push([x+dx,726+dy]);}points.push([559,736],[562,732]);
@@ -177,14 +170,12 @@ function diagram(kind){
  if(kind==='bolt'){
   const head=metal(hex(24,76)+'<path d="M24 76l10-12H66l10 12v14H24Z" fill="#fff" stroke="none" opacity=".12"/><path d="M24 142H76v14l-10 12H34l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M24 90H76M24 142H76M66 64v104" fill="none" opacity=".45"/>');
   const shaft=metal('<path d="M76 82h104v68H76Z"/>');
-  // Keep the 12-unit thread spacing and 300-unit tip; bevel only the final 12 units.
   const thread=screw(180,288).replace('L288 80L288 152','L288 80L300 92L300 140L288 152');
   const measure='<g aria-label="完全ねじ山の山頂間外径">'+vertical(241.5,87.2,144.8)+'</g>';
   return svg(head+'<g transform="translate(0 116) scale(1 .8) translate(0 -116)">'+shaft+thread+'</g>'+measure+text('ねじ外径',241.5,45,true,14)+text('頭部・軸部・面取り・不完全ねじ山は対象外',180,186,false,12)+text('形状例・縮尺なし',180,205,false,10),'ボルトのねじ山頂間外径');
  }
  let body='',caption='ねじ外径',other='頭部・軸部は対象外';
  if(kind==='tube'){
-  // Preserve the reference drawing's nut, collar and straight-tube geometry (1e41e85).
   const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
   const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#tube-metal)" stroke="var(--metal-line)" stroke-width="1.2" stroke-linejoin="round"/>`;
   const defs=`<defs><linearGradient id="tube-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;

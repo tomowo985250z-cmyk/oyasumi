@@ -1,4 +1,4 @@
-/* Original schematic geometry; dimensions and applicability are not certified by these illustrations. */
+
 (function(root){
 'use strict';
 const D=typeof module!=='undefined'?require('./engine-data.js'):root.EngineFastenerData;
@@ -12,7 +12,6 @@ function original(kind){
  const ellipse=(x,y,rx,ry,fill=face)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="var(--metal-line)" stroke-width="1"/>`;
  const line=(d,stroke=dark,width=1)=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
  const defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${dark}"/><stop offset=".19" stop-color="${light}"/><stop offset=".4" stop-color="var(--metal)"/><stop offset=".57" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="${id}-face" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="${light}"/><stop offset=".48" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
- // Round the cylinder tip in its silhouette, without an elliptical end face.
  function thread(a,b,r=21){
   const pitch=10,top=[],bottom=[];
   for(let x=a;x<=b-12;x+=pitch){top.push([x,-r+3],[x+3,-r],[x+6,-r],[x+9,-r+3]);bottom.push([x,r-3],[x+3,r],[x+6,r],[x+9,r-3]);}
@@ -24,7 +23,6 @@ function original(kind){
   }
   return skin(outline,metal,'data-rounded-tip=""')+ridges;
  }
- // Draw a full-width straight screwdriver slot recessed into the visible face.
  const slot=(cx,r,rx)=>{
   const top=-r*.91,end=r*.91,w=rx*.28;
   return skin(`M${cx-w-3} ${top}L${cx+1} ${-r}L${cx+w+3} ${end}L${cx+1} ${r}Z`,deep,'data-slot-recess=""')+
@@ -32,11 +30,9 @@ function original(kind){
  };
  let part='';
  if(kind==='countersunk'){
-  // Flat top with a conical underside, not a cylindrical flange.
   part=thread(28,240)+skin('M0 -38L38 -20V20L0 38Z')+ellipse(0,0,18,38)+slot(0,38,18);
  }
  if(kind==='round'){
-  // Domed head with rounded crown and a flat bearing surface at the shank.
   const dome='M28 -35C4 -35 -14.8 -19.33 -14.8 0C-14.8 19.33 4 35 28 35A16.8 35 0 0 0 28 -35Z';
   const groove=skin('M-16 -5C0 -11 19 -10 34 -4Q42 -1 46 3L45 10Q38 5 31 3C15 -3 -2 -3 -16 3Z',dark,'data-slot-recess="" data-domed-slot="" data-slot-rotation="90"')+
    skin('M-16 -1C0 -7 18 -6 33 0Q41 3 45 7L45 10Q38 5 31 3C15 -3 -2 -3 -16 3Z',deep,'data-slot-floor=""')+
@@ -46,18 +42,15 @@ function original(kind){
    `<defs><clipPath id="${id}-dome"><path d="${dome}"/></clipPath></defs><g clip-path="url(#${id}-dome)">${groove}</g>`+line('M-9 -8Q-7 -20 4 -25',light,1.25);
  }
  if(kind==='fillister'){
-  // Straight-sided cylindrical head at half the original axial thickness.
   part=thread(20,240)+skin('M2 -31H22A14.88 31 0 0 1 22 31H2Z')+
    ellipse(2,0,31*.48,31)+slot(2,31,31*.48);
  }
  if(kind==='socket'){
-  // Cylindrical cap and a clearly visible six-sided internal wrench recess.
   part=thread(51,240)+skin('M2 -35H54A16.8 35 0 0 1 54 35H2Z')+ellipse(2,0,35*.48,35)+
    skin('M-2 -23L10 -13L15 10L3 23L-9 13L-14 -10Z',deep,'data-socket=""')+
    line('M-2 -23L0 -12L8 -7M3 23L2 12L-7 7',dark,1.4);
  }
  part=`<g transform="translate(68 108) rotate(-20)">${part}</g>`;
- // Keep diameter measurement orthogonal and apart from the oblique visual.
  const visual=`<svg class="diagram" data-eng-part="${kind}" viewBox="0 0 360 170" role="img" aria-label="${name}の斜め立体形状例">${defs}${part}<text x="180" y="164" text-anchor="middle" fill="var(--muted)" font-size="10">形状例・縮尺なし</text></svg>`;
  const p=[];
  for(let x=70;x<270;x+=12)p.push([x,35],[x+3,35],[x+7,41],[x+10,41]);
