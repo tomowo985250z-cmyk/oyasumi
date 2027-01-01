@@ -17,3 +17,6 @@ nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{font-size:calc(18px
 .era-date-input{display:block;width:100%;text-align:left;white-space:normal}.era-date-input span{display:block;font-weight:700}.era-date-input small{display:block;font-size:13px;font-weight:400;color:var(--muted)}.era-date-dialog>div>select,#family-birth>select,#birth-wheel>select,#at-wheel>select{width:100%}#family-birth,#birth-wheel,#at-wheel{display:block}.era-date-dialog .date-wheels{margin-bottom:8px}.era-date-dialog .note{display:block}.era-date-dialog .family-actions button{min-height:52px}
 
 .era-date-dialog>h2:focus{outline:none}
+
+.family-editing .family-detail>:not(.family-actions):not(.family-editor){display:none}
+.wheel{overflow-anchor:none}

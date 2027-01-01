@@ -1,7 +1,7 @@
 import {ERAS,pad,localToday,daysInMonth,validDate,eraDate,eraYear,westernYear,westernDate,age,birthYears,education,celebrations,period,nextBirthday,eraMonth,dateInfo,recognizeDate,birthdayStatus,anniversaryInfo,adultMilestones,validateBackup} from './core.mjs?v=9';
 const $=id=>document.getElementById(id),KEY='oyasumi.s59RmjsxfGPHk7cX.v1',today=localToday(),currentYear=+today.slice(0,4);
 let prefs={theme:'auto',size:'normal',sort:'manual'},family=[],anniversaries=[],mode='era',conversionYear=currentYear,conversionEra='令和',conversionNumber=currentYear-2018,conversionAge=30,dialogScroll=0;
-let conversionRange='year',conversionDate=today,familyBirth,familyDay=localToday(),familyReference=today,familyFollowsToday=true;
+let conversionRange='year',conversionDate=today,familyBirth,familyDay=localToday(),familyReference=today,familyFollowsToday=true,familyEditing=false,familyExpanded=new Set();
 $('family-top').append($('family-list'));
 try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&typeof data==='object'){if(['auto','light','dark'].includes(data.theme))prefs.theme=data.theme;if(['normal','large','largest'].includes(data.size))prefs.size=data.size;if(['manual','birthday'].includes(data.sort))prefs.sort=data.sort;if(Array.isArray(data.family))family=data.family.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.length<=40&&validDate(p.birth));if(Array.isArray(data.anniversaries))anniversaries=data.anniversaries.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.length<=40&&validDate(p.date));}}catch{}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({...prefs,family,anniversaries}));$('storage-status').textContent='';}catch{$('storage-status').textContent='端末に保存できませんでした。空き容量・ブラウザー設定を確認してください。';}}
@@ -9,13 +9,22 @@ function applyPrefs(){if(prefs.theme==='auto')delete document.documentElement.da
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 function element(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function wheel(values,value,label,onChange,format=String){
- const field=element('div',undefined,'wheel-field'),caption=element('span',label),scroller=element('div',undefined,'wheel');scroller.tabIndex=0;scroller.setAttribute('role','listbox');scroller.setAttribute('aria-label',label);let selected=value,items=values,buttons=[];
- function paint(){buttons.forEach((n,i)=>n.setAttribute('aria-selected',String(items[i]===selected)));}
- function populate(next,val){items=next;selected=items.includes(val)?val:items[0];buttons=items.map((v,i)=>{const b=element('button',format(v));b.type='button';b.tabIndex=-1;b.setAttribute('role','option');b.addEventListener('click',()=>scroller.scrollTo({top:i*42,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));return b;});scroller.replaceChildren(...buttons);paint();scroller.scrollTop=items.indexOf(selected)*42;}
- populate(values,value);scroller.addEventListener('scroll',()=>{if(!visible||!scroller.clientHeight)return;const v=items[Math.max(0,Math.min(items.length-1,Math.round(scroller.scrollTop/42)))];if(v!==selected){selected=v;paint();onChange(v);}}, {passive:true});
- scroller.addEventListener('keydown',e=>{const index=items.indexOf(selected),next=e.key==='ArrowDown'?index+1:e.key==='ArrowUp'?index-1:e.key==='Home'?0:e.key==='End'?items.length-1:null;if(next===null)return;e.preventDefault();scroller.scrollTop=Math.max(0,Math.min(items.length-1,next))*42;});
- let visible=false;new ResizeObserver(()=>{const shown=scroller.clientHeight>0;if(shown&&!visible)scroller.scrollTop=items.indexOf(selected)*42;visible=shown;}).observe(scroller);
- field.append(caption,scroller);return {node:field,get:()=>selected,set:v=>populate(items,v),replace:populate};
+ const field=element('div',undefined,'wheel-field'),caption=element('span',label),scroller=element('div',undefined,'wheel');scroller.tabIndex=0;scroller.setAttribute('role','listbox');scroller.setAttribute('aria-label',label);let selected=value,items=[],buttons=[],visible=false,timer,touching=false,moved=false,startY=0;
+ const top=i=>buttons[i].offsetTop-(scroller.clientHeight-buttons[i].offsetHeight)/2;
+ const index=()=>Math.max(0,Math.min(items.length-1,Math.round((scroller.scrollTop-top(0))/42)));
+ function paint(v=selected){buttons.forEach((n,i)=>n.setAttribute('aria-selected',String(items[i]===v)));}
+ function commit(){clearTimeout(timer);if(!visible||!scroller.clientHeight)return;const i=index(),v=items[i];scroller.scrollTop=top(i);paint(v);if(v!==selected){selected=v;onChange(v);}}
+ function settle(){clearTimeout(timer);timer=setTimeout(()=>{if(!touching)commit();},180);}
+ function populate(next,val){const v=next.includes(val)?val:next[0],same=next.length===items.length&&next.every((n,i)=>n===items[i]);if(same&&v===selected)return;clearTimeout(timer);items=next;selected=v;if(!same){buttons=items.map((v,i)=>{const b=element('button',format(v));b.type='button';b.tabIndex=-1;b.setAttribute('role','option');b.addEventListener('click',e=>{if(moved){e.preventDefault();return;}scroller.scrollTo({top:top(i),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});settle();});return b;});scroller.replaceChildren(...buttons);}paint();if(scroller.clientHeight)scroller.scrollTop=top(items.indexOf(selected));}
+ populate(values,value);scroller.addEventListener('scroll',()=>{if(!visible||!scroller.clientHeight)return;paint(items[index()]);settle();},{passive:true});
+ scroller.addEventListener('scrollend',()=>{if(!touching)commit();});
+ scroller.addEventListener('touchstart',e=>{touching=true;moved=false;startY=e.touches[0].clientY;clearTimeout(timer);},{passive:true});
+ scroller.addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientY-startY)>6)moved=true;},{passive:true});
+ for(const event of ['touchend','touchcancel'])scroller.addEventListener(event,()=>{touching=false;settle();},{passive:true});
+ scroller.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')moved=false;},{passive:true});
+ scroller.addEventListener('keydown',e=>{const i=index(),next=e.key==='ArrowDown'?i+1:e.key==='ArrowUp'?i-1:e.key==='Home'?0:e.key==='End'?items.length-1:null;if(next===null)return;e.preventDefault();moved=false;scroller.scrollTop=top(Math.max(0,Math.min(items.length-1,next)));settle();});
+ new ResizeObserver(()=>{const shown=scroller.clientHeight>0;if(shown&&!visible)scroller.scrollTop=top(items.indexOf(selected));visible=shown;}).observe(scroller);
+ field.append(caption,scroller);return {node:field,get:()=>selected,flush:commit,set:v=>populate(items,v),replace:populate};
 }
 function westernDateWheels(id,initial,onChange){
  let [y,m,d]=initial.split('-').map(Number);const holder=$(id);let yw,mw,dw;
@@ -36,11 +45,11 @@ function dateWheels(id,initial,onChange){
  const changed=()=>{sync();onChange();};
  yw=wheel(years(),y-era.year+1,'年',v=>{y=era.year+v-1;changed();},v=>v===1?'元年':String(v));mw=wheel(range(1,12),m,'月',v=>{m=v;changed();});dw=wheel(range(1,daysInMonth(y,m)),d,'日',v=>{d=v;changed();});
  select.addEventListener('change',()=>{const n=y-era.year+1;era=ERAS.find(e=>e.name===select.value);y=era.year+Math.min(Math.max(n,years()[0]),years().at(-1))-1;changed();});grid.append(yw.node,mw.node,dw.node);holder.append(select,grid,note);sync();
- return {get:()=>value,set:s=>{if(!validDate(s))return;value=s;[y,m,d]=s.split('-').map(Number);era=ERAS.find(e=>s>=e.start&&s<=e.end);changed();}};
+ return {get:(settle=false)=>{if(settle){yw.flush();mw.flush();dw.flush();}return value;},set:s=>{if(!validDate(s))return;value=s;[y,m,d]=s.split('-').map(Number);era=ERAS.find(e=>s>=e.start&&s<=e.end);changed();}};
 }
 const dateInputs=new WeakMap(),dateDialog=element('dialog'),dateTitle=element('h2','日付を選択'),dateHolder=element('div'),dateActions=element('div',undefined,'family-actions'),dateCancel=element('button','キャンセル'),dateApply=element('button','決定','primary');
 let activeDateInput,datePicker;dateDialog.className='era-date-dialog';dateTitle.tabIndex=-1;dateTitle.autofocus=true;dateActions.append(dateCancel,dateApply);dateDialog.append(dateTitle,dateHolder,dateActions);document.body.append(dateDialog);
-dateCancel.addEventListener('click',()=>dateDialog.close());dateApply.addEventListener('click',()=>{if(!activeDateInput)return;activeDateInput.value=datePicker.get();activeDateInput.dispatchEvent(new Event('input',{bubbles:true}));activeDateInput.dispatchEvent(new Event('change',{bubbles:true}));dateDialog.close();});
+dateCancel.addEventListener('click',()=>dateDialog.close());dateApply.addEventListener('click',()=>{if(!activeDateInput)return;activeDateInput.value=datePicker.get(true);activeDateInput.dispatchEvent(new Event('input',{bubbles:true}));activeDateInput.dispatchEvent(new Event('change',{bubbles:true}));dateDialog.close();});
 function syncDateInput(input){const button=dateInputs.get(input);if(!button)return;button.replaceChildren(element('span',validDate(input.value)?eraDate(input.value):'日付を選択'));if(validDate(input.value))button.append(element('small',input.value.replaceAll('-','/')));}
 function attachDateInput(input){
  input.type='hidden';const button=element('button',undefined,'era-date-input');button.type='button';if(input.id)button.id=input.id+'-display';button.setAttribute('aria-label',input.getAttribute('aria-label')||input.closest('label')?.firstChild.textContent||'基準日');input.after(button);dateInputs.set(input,button);syncDateInput(input);
@@ -107,12 +116,14 @@ const familySizer=new ResizeObserver(entries=>requestAnimationFrame(()=>{for(con
 function renderFamilyReference(){syncDateInput($('family-at'));$('family-today').setAttribute('aria-pressed',String($('family-at').value===localToday()));}
 function renderFamily(){
  renderFamilyReference();
+ if(!family.length)familyEditing=false;
+ $('family-edit').textContent=familyEditing?'完了':'編集';$('family-edit').setAttribute('aria-pressed',String(familyEditing));$('family-edit').disabled=!family.length;$('family-list').classList.toggle('family-editing',familyEditing);
  familySizer.disconnect();
  const expanded=new Set([...$('family-list').querySelectorAll('details[open]')].map(n=>n.dataset.id)),date=familyReference;
  const western=s=>s.split('-').map((v,i)=>`${+v}${['年','月','日'][i]}`).join('');
- const order=prefs.sort==='birthday'?[...family].sort((a,b)=>birthdayDistance(a.birth,date)-birthdayDistance(b.birth,date)):family;
+ const order=prefs.sort==='birthday'&&!familyEditing?[...family].sort((a,b)=>birthdayDistance(a.birth,date)-birthdayDistance(b.birth,date)):family;
  $('family-list').replaceChildren(...order.map(p=>{
-  const n=element('details',undefined,'family');n.dataset.id=p.id;n.open=expanded.has(p.id);
+  const n=element('details',undefined,'family');n.dataset.id=p.id;n.open=familyEditing||expanded.has(p.id);
   const summary=element('summary',undefined,'person'),identity=element('span',undefined,'family-identity'),a=age(p.birth,date),large=element('strong',undefined,'family-age');
   identity.append(element('span',p.name,'family-name'),element('small',eraDate(p.birth)));large.append(element('small','満年齢'),element('span',a===null?'―':String(a)));if(a!==null)large.append(element('small','歳','age-unit'));large.append(element('small',`今年 ${a===null?'―':+date.slice(0,4)- +p.birth.slice(0,4)+'歳'}`,'family-year-age'));
   summary.append(identity,large);n.append(summary);
@@ -134,11 +145,12 @@ ${western(next.date)}`:'―');add('残日数',next?`あと${next.days}日`:'―'
   edit.addEventListener('click',()=>{form.hidden=false;actions.hidden=true;});cancel.addEventListener('click',()=>{name.value=p.name;dob.value=p.birth;syncDateInput(dob);form.hidden=true;actions.hidden=false;status.textContent='';});
   form.addEventListener('submit',e=>{e.preventDefault();if(!name.value.trim()||!validDate(dob.value)){status.textContent='名前と有効な生年月日を入力してください。';return;}p.name=name.value.trim();p.birth=dob.value;persist();renderFamily();});
   del.setAttribute('aria-label',p.name+'を削除');del.addEventListener('click',()=>{if(!confirm(`${p.name}の家族登録を削除しますか？`))return;family=family.filter(x=>x.id!==p.id);persist();renderFamily();});actions.append(edit,del);
-  const order=element('div',undefined,'family-actions');for(const [delta,label]of [[-1,'上へ'],[1,'下へ']]){const move=element('button',label);move.disabled=prefs.sort==='birthday'||family.indexOf(p)+delta<0||family.indexOf(p)+delta>=family.length;move.addEventListener('click',()=>{const index=family.indexOf(p);[family[index],family[index+delta]]=[family[index+delta],family[index]];persist();renderFamily();});order.append(move);}detail.append(element('h3','並び替え'),order,actions,form);n.append(detail);return n;
+  const order=element('div',undefined,'family-actions');for(const [delta,label]of [[-1,'上へ'],[1,'下へ']]){const move=element('button',label);move.disabled=(!familyEditing&&prefs.sort==='birthday')||family.indexOf(p)+delta<0||family.indexOf(p)+delta>=family.length;move.addEventListener('click',()=>{const index=family.indexOf(p);[family[index],family[index+delta]]=[family[index+delta],family[index]];persist();renderFamily();});order.append(move);}detail.append(element('h3','並び替え'),order,actions,form);n.append(detail);return n;
  }));
  $('family-list').querySelectorAll('.family-age').forEach(n=>familySizer.observe(n));renderFamilyTools();
 }
 function birthdayDistance(birth,date){return birthdayStatus(birth,date)==='today'?0:nextBirthday(birth,date)?.days??Infinity;}
+$('family-edit').addEventListener('click',()=>{if(!familyEditing)familyExpanded=new Set([...$('family-list').querySelectorAll('details[open]')].map(n=>n.dataset.id));else $('family-list').querySelectorAll('details').forEach(n=>n.open=familyExpanded.has(n.dataset.id));familyEditing=!familyEditing;renderFamily();});
 $('family-sort').addEventListener('change',()=>{prefs.sort=$('family-sort').value;persist();renderFamily();});
 function renderFamilyTools(){
  for(const id of ['difference-a','difference-b']){const select=$(id),previous=select.value;select.replaceChildren(...family.map(p=>new Option(p.name,p.id)));select.value=family.some(p=>p.id===previous)?previous:family[id==='difference-b'&&family.length>1?1:0]?.id||'';select.disabled=family.length<2;}
@@ -168,7 +180,7 @@ $('backup-file').addEventListener('change',async()=>{
 familyBirth=dateWheels('family-birth','1990-01-01',()=>{});
 birth=dateWheels('birth-wheel','1990-01-01',renderAge);at=dateWheels('at-wheel',today,renderAge);
 function todayAction(){at.set(localToday());}$('age-today').addEventListener('click',todayAction);
-$('family-save').addEventListener('click',()=>{const name=$('family-name').value.trim();if(!name){$('storage-status').textContent='名前を入力してください。';return;}const existing=family.find(p=>p.name===name);if(existing){existing.birth=familyBirth.get();}else family.push({id:crypto.randomUUID(),name,birth:familyBirth.get()});persist();renderFamily();});
+$('family-save').addEventListener('click',()=>{const name=$('family-name').value.trim();if(!name){$('storage-status').textContent='名前を入力してください。';return;}const existing=family.find(p=>p.name===name);if(existing){existing.birth=familyBirth.get(true);}else family.push({id:crypto.randomUUID(),name,birth:familyBirth.get(true)});persist();renderFamily();});
 let tableOpened=false;
 function showTab(id){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('[data-tab]').forEach(n=>{if(n.dataset.tab===id)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});window.scrollTo(0,0);if(id==='convert')conversion();if(id==='family')refreshFamilyDay();if(id==='table'&&!tableOpened){tableOpened=true;requestAnimationFrame(()=>jump(currentYear));}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
