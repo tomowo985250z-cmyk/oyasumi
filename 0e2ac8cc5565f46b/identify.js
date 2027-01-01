@@ -8,7 +8,7 @@ const kinds={
  hose:{name:'ホース継手',title:'接続部の雄ねじを測る',measure:'接続部の雄ねじ外径',pitch:true,size:true,guide:'接続部の雄ねじの山頂間外径とピッチを優先して照合します。ホース側が雌ねじなら接続相手の雄ねじを対象にし、穴径・ナット幅・シール面は測りません。測れない場合のみ補助入力を使用します。ねじ寸法未登録の照合保留行は推定しません。'},
  jam:{name:'Oリング付き継手',title:'ねじ外径・ピッチを測る',measure:'ねじ外径',pitch:true,guide:'ねじ山の頂点同士の外径とピッチを確認します。Oリング径ではありません。鋼製・ストレートねじ・Oリングボス等の適用条件は寸法と別に確認してください。'},
  pitot:{name:'ナイロン継手',title:'管外径・ねじ寸法を確認',measure:'管外径',thread:true,pitch:true,guide:'接続する管の外径と、継手のねじ外径・ピッチをそれぞれ確認します。掲載された指定ナイロン継手に限る候補であり、材質や部品の適合を寸法だけで確定できません。'},
- plug:{name:'管用ねじプラグ',title:'ねじ寸法・テーパー・規格を確認',size:true,spec:true,guide:'刻印・図面で呼びねじ寸法、山数、テーパーとNPT規格を照合してください。呼び径を実測外径として扱わず、他規格を推定しません。Rev.30有効ページ・表2-11の掲載行のみ表示します。'},
+ plug:{name:'管用ねじプラグ',title:'実測外径・TPI・NPT規格を確認',measure:'第4〜5完全ねじ山の実測外径',pitch:true,spec:true,guide:'実測外径とTPIから候補を絞り込みます。11.5 TPIにも対応。外径は参考値であり、呼び径・検査公差ではありません。刻印・図面とNPT規格・テーパーの照合は必須です。Rev.30有効ページ・表2-11の掲載行のみ表示します。'},
  gasket:{name:'圧潰式ガスケット',title:'対応ねじのピッチを確認',pitch:true,guide:'ガスケットを取り付ける部品のねじ山数またはピッチを確認します。ガスケットの径や厚さではありません。検索先は材質別の締付角度であり、トルク値ではありません。'},
  lock:{name:'再使用ナット',title:'対応ボルトの外径・ピッチを測る',measure:'対応ボルトのねじ外径',pitch:true,guide:'ナット内径ではなく、対応するボルトのねじ外径とピッチを確認します。AN行はAN規格の適用も資料で確認してください。Rev.30有効ページ・表2-13の着座トルクと回転抵抗の最小／最大を区別して表示します。'}
 };
@@ -20,7 +20,7 @@ const pitchMatches=(tpi,input)=>tpi&&Number.isFinite(input.pitch)&&input.pitch>0
 function matches(kind,input){
  const config=kinds[kind];if(!config||kind==='bolt')return [];
  return D.tables[kind].rows.filter(row=>{
-  if(config.spec)return input.size===row.id&&input.standard==='NPT'&&input.taper==='confirmed';
+  if(config.spec)return near(input.mm,row.referenceMM)&&input.mode!=='mm'&&input.pitch===row.tpi&&input.standard==='NPT'&&input.taper==='confirmed';
   if(kind==='hose'){
    const primary=[input.mm,input.pitch].some(v=>v!==undefined&&!Number.isNaN(v));
    if(primary){const t=thread(kind,row);if(!t||!near(input.mm,t.mm)||!pitchMatches(t.tpi,input))return false;}

@@ -12,3 +12,5 @@
 .fields,.fields>*{min-width:0}.fields select{max-width:100%}.fields .hint{overflow-wrap:anywhere}
 
 #torque>.fields,#guide-fields{overflow:hidden}
+
+.list-row .item.reused strong{font-size:22px}

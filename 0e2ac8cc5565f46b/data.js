@@ -1,4 +1,4 @@
-/* 表2-11・2-13は公式Rev.30の有効ページと照合。他表は提供資料の読み取り値。推測による補完なし。 */
+/* 掲載8表は公式Rev.30の有効ページと照合。疑義のあるホース3サイズは保留を維持。 */
 (function (root) {
 'use strict';
 const fine = [
@@ -9,12 +9,14 @@ const bolts = [fine,coarse].flatMap((group,i)=>group.map(([id,mm,a,b,c,d,e,f,est
 const rows=(data)=>data.map(([id,label,...values])=>({id,label,values}));
 const blocked=(id,label)=>({id,label,blocked:true,values:[]});
 const source=page=>({revision:'30',revisionDate:'2026-10-28',page,pageRevision:'26',pageDate:'2020-02-28'});
+// Swagelok MS-13-77 p.13: male NPT reference OD (in / mm) and TPI; identification aid only.
+const nptOD={'1/16-27':['0.308','7.84',27],'1/8-27':['0.401','10.18',27],'1/4-18':['0.533','13.54',18],'3/8-18':['0.668','16.98',18],'1/2-14':['0.832','21.14',14],'3/4-14':['1.043','26.49',14],'1-11-1/2':['1.305','33.14',11.5]};
 const tables={
  bolt:{name:'ボルト・ナット',table:'2-5',field:'ねじサイズ',option:'ナットの種類',options:['引張型 MS20365 / AN310','せん断型 MS20364 / AN320'],kind:'range',note:'油分のないカドミウムめっきねじが対象。主にせん断荷重を受けるボルトの取付推奨値。ねじ山数と座面面積が同程度の鋼製カドミウムめっきナットに適用。許容最大値は締付目標ではありません。',rows:bolts},
  tube:{name:'配管継手',table:'2-6',field:'継手サイズ・管外径',option:'配管材質',options:['アルミ合金 6061-O / 5052-O','鋼製'],kind:'range',note:'管外径（インチ）を基準に、継手またはナットの締付トルクを選択。',rows:rows([
  ['-2','-2 ／ 外径 1/8',[20,30],[75,85]],['-3','-3 ／ 外径 3/16',[25,35],[95,105]],['-4','-4 ／ 外径 1/4',[50,65],[135,150]],['-5','-5 ／ 外径 5/16',[70,90],[170,200]],['-6','-6 ／ 外径 3/8',[110,130],[270,300]],['-8','-8 ／ 外径 1/2',[230,260],[450,500]],['-10','-10 ／ 外径 5/8',[330,360],[650,700]],['-12','-12 ／ 外径 3/4',[460,500],[900,1000]]])},
- hose:{name:'ホース継手',table:'2-7',field:'継手サイズ・ホース内径・ねじ',option:'継手の種類・材質',options:['柔軟ホース／6061-T6 アルミ合金','鋼製'],kind:'range',note:'柔軟ホースまたは配管継手（ナイロン製ピトー静圧配管を除く）。ホース内径または継手サイズで選択。-6・-8・-12 は提供資料のねじ寸法に疑義があるため未登録。',rows:[...rows([['-3','-3 ／ 3/16 ／ 3/8-24',[30,70],[90,140]],['-4','-4 ／ 1/4 ／ 7/16-20',[70,120],[135,185]],['-5','-5 ／ 5/16 ／ 1/2-20',[70,120],[180,230]]]),blocked('-6','-6 ／ 3/8（照合保留）'),blocked('-8','-8 ／ 1/2（照合保留）'),...rows([['-10','-10 ／ 5/8 ／ 7/8-14',[430,550],[650,750]]]),blocked('-12','-12 ／ 3/4（照合保留）')]},
- jam:{name:'ロックナット・Oリング付き鋼製継手',table:'2-9',field:'管サイズ・ねじサイズ',options:['締付トルク'],kind:'range',note:'鋼製で、ロックナットまたはストレートねじのOリングボスを使用する継手が対象。後続版との共通掲載行のみ。例：AN814、AN932、MS51525、MS20913。',rows:rows([['-03','-03 ／ 3/8-24',[95,105]],['-04','-04 ／ 7/16-20',[155,180]],['-05','-05 ／ 1/2-20',[170,180]],['-06','-06 ／ 9/16-18',[275,290]],['-08','-08 ／ 3/4-16',[480,515]],['-10','-10 ／ 7/8-14',[515,575]]])},
+ hose:{name:'ホース継手',table:'2-7',field:'継手サイズ・ホース内径・ねじ',option:'継手の種類・材質',options:['柔軟ホース／6061-T6 アルミ合金','鋼製'],kind:'range',note:'柔軟ホースまたは配管継手（ナイロン製ピトー静圧配管を除く）。ホース内径または継手サイズで選択。-6・-8・-12 は公式表のねじ寸法に疑義が残るため照合保留。',rows:[...rows([['-3','-3 ／ 3/16 ／ 3/8-24',[30,70],[90,140]],['-4','-4 ／ 1/4 ／ 7/16-20',[70,120],[135,185]],['-5','-5 ／ 5/16 ／ 1/2-20',[70,120],[180,230]]]),blocked('-6','-6 ／ 3/8（照合保留）'),blocked('-8','-8 ／ 1/2（照合保留）'),...rows([['-10','-10 ／ 5/8 ／ 7/8-14',[430,550],[650,750]]]),blocked('-12','-12 ／ 3/4（照合保留）')]},
+ jam:{name:'ロックナット・Oリング付き鋼製継手',table:'2-9',field:'管サイズ・ねじサイズ',options:['締付トルク'],kind:'range',note:'鋼製で、ロックナットまたはストレートねじのOリングボスを使用する継手が対象。公式有効ページの掲載行のみ。例：AN814、AN932、MS51525、MS20913。',rows:rows([['-02','-02 ／ 5/16-24',[72,84]],['-03','-03 ／ 3/8-24',[95,105]],['-04','-04 ／ 7/16-20',[155,180]],['-05','-05 ／ 1/2-20',[170,180]],['-06','-06 ／ 9/16-18',[275,290]],['-08','-08 ／ 3/4-16',[480,515]],['-10','-10 ／ 7/8-14',[515,575]]])},
  pitot:{name:'ピトー静圧系統ナイロン継手',table:'2-10',field:'管外径・ねじサイズ',options:['締付トルク'],kind:'range',note:'指定のナイロン製継手。例：268N04X02、264N04、269N04X02。',rows:rows([['1/4','1/4 ／ 7/16-20',[7,10]]])},
  plug:{name:'管用ねじプラグ',table:'2-11',field:'管用ねじサイズ',options:['締付トルク'],kind:'range',source:source('MM-2-20'),note:'NPT規格の掲載サイズのみ。実測外径を呼び径として扱わない。個別指定・部品メーカーの規定を優先。エンジンハウジングは該当するエンジンのマニュアルを参照。',rows:rows([
  ['1/16-27','1/16-27 NPT',[40,44]],['1/8-27','1/8-27 NPT',[40,44]],['1/4-18','1/4-18 NPT',[85,94]],['3/8-18','3/8-18 NPT',[110,121]],['1/2-14','1/2-14 NPT',[160,176]],['3/4-14','3/4-14 NPT',[230,252]],['1-11-1/2','1-11-1/2 NPT',[315,347]]])},
@@ -22,12 +24,14 @@ const tables={
  lock:{name:'再使用セルフロッキングナット',table:'2-13',field:'対応ボルト・ねじサイズ',option:'確認するトルク',options:['着座トルク（±10%）','回転抵抗：最小（締付・取外し）','回転抵抗：最大（締付・取外し）'],kind:'reused',source:source('MM-2-21'),note:'再使用セルフロッキングナットが対象。着座トルク（±10%）と、締付時・取外し時の回転抵抗の最小／最大は別項目。回転抵抗は締付目標ではありません。AN行は対応ねじだけでなくAN規格の適用も確認。個別指定を優先し、掲載外の数値・再使用可否は推定しません。',rows:[
  ['4-40','4-40',8,.5,5],['6-32','6-32',15,1,8],['8-32','8-32',28,1.5,12],['AN3','10-32',45,2,18],['AN4','1/4-28',110,3,40],['AN5','5/16-24',190,5,85],['AN6','3/8-24',345,9,110],['AN7','7/16-20',545,12,150],['AN8','1/2-20',850,16,220]
  ].map(([id,threadId,seating,min,max])=>({id,threadId,label:id===threadId?id:id+' ／ '+threadId,values:[[seating],[min],[max]]}))} };
+for(const [id,page] of Object.entries({bolt:'MM-2-18',tube:'MM-2-18',hose:'MM-2-19',jam:'MM-2-20',pitot:'MM-2-20',plug:'MM-2-20',gasket:'MM-2-21',lock:'MM-2-21'}))tables[id].source=source(page);
+for(const row of tables.plug.rows){row.referenceMM=Number(nptOD[row.id][1]);row.tpi=nptOD[row.id][2];}
 // 識別用のねじ寸法のみ。AN対応は規格図、#4・#6は公開ねじ表を照合（REFERENCES.md）。
 const extra=[['4-40',2.8448],['6-32',3.5052]].map(([id,mm])=>({id,label:id+'（並目）',mm,tpi:Number(id.split('-')[1]),series:'並目'}));
 const threads=[...bolts,...extra];
 const DIA_WINDOW=.30, PITCH_WINDOW=.03;
 function candidates(mm){return Number.isFinite(mm)&&mm>0?threads.filter(r=>Math.abs(r.mm-mm)<=DIA_WINDOW+1e-9).sort((a,b)=>Math.abs(a.mm-mm)-Math.abs(b.mm-mm)||a.tpi-b.tpi):[];}
 function matches(mm,pitch,mode='tpi'){return Number.isFinite(pitch)&&pitch>0?candidates(mm).filter(r=>mode==='tpi'?Number.isInteger(pitch)&&r.tpi===pitch:Math.abs(25.4/r.tpi-pitch)<=PITCH_WINDOW+1e-9):[];}
-const api={tables,threads,candidates,matches,DIA_WINDOW,PITCH_WINDOW,factors:{'in-lb':1,'ft-lb':1/12,'N·m':0.1129848290276167,'kgf·cm':1.1521246198}};
+const api={tables,threads,candidates,matches,nptOD,DIA_WINDOW,PITCH_WINDOW,factors:{'in-lb':1,'ft-lb':1/12,'N·m':0.1129848290276167,'kgf·cm':1.1521246198}};
 if(typeof module!=='undefined')module.exports=api;else root.FastenerData=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
