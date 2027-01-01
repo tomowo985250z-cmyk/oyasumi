@@ -51,20 +51,23 @@ function pitchDiagram(){
 }
 function plugGuide(){
  // Drawing coordinates only: equal X/Y scale, 1:16 diameter taper (1:32 per side).
- const top=x=>80+(x-100)/32,bottom=x=>232-top(x),depth=8*Math.sqrt(3),points=[[100,depth]];
+ const top=x=>78+(x-100)/32,bottom=x=>352-top(x),depth=8*Math.sqrt(3),points=[[100,depth]];
  for(let i=0;i<8;i++){const x=112+24*i;points.push([x-10,depth],[x-2,0],[x+2,0],[x+10,depth],[x+14,depth]);}points.push([302,0],[304,0]);
- const profile=points.map(([x,d],i)=>`${i?'L':'M'}${x} ${top(x)+d}`).join('')+'L316 104L316 128'+points.slice().reverse().map(([x,d])=>`L${x} ${bottom(x)-d}`).join('')+'Z';
- const part=metal(hex(24,76)+'<path d="M76 94h24v44H76Z"/>')+metal(`<path data-plug-profile="" d="${profile}"/>`);
+ const profile=points.map(([x,d],i)=>`${i?'L':'M'}${x} ${top(x)+d}`).join('')+'L316 100L316 252'+points.slice().reverse().map(([x,d])=>`L${x} ${bottom(x)-d}`).join('')+'Z';
+ const head=metal('<g data-plug-head=""><path d="M34 56H92Q108 86 100 116H30Q22 86 34 56Z" fill="color-mix(in srgb,var(--metal) 70%,white)"/><path d="M30 116H100Q108 176 100 236H30Q22 176 30 116Z"/><path d="M30 236H100Q108 266 92 296H34Q22 266 30 236Z" fill="color-mix(in srgb,var(--metal) 60%,var(--metal-line))"/></g>');
+ const flanks=metal(`<path data-plug-flanks="" d="${Array.from({length:8},(_,i)=>{const x=112+24*i;return `M${x+2} ${top(x+2)}L${x+10} ${bottom(x+10)-depth}`;}).join('')}" fill="none" stroke-width="1" opacity=".5"/>`);
+ const taper=green(`<g data-plug-taper="" stroke-width="1.5"><path d="M100 78H344M100 78L344 ${top(344)}"/><path d="M335 59L341 73l-6-3m6 3 1-7M335 109l6-18-6 4m6-4 1 7"/></g>`);
+ const part=metal(`<path data-plug-profile="" d="${profile}"/>`)+flanks+head+taper;
  const mark=n=>{const x=304-24*n;return `<g data-full-thread="${n}" aria-label="先端から${n}番目の完全ねじ山の外径">${vertical(x,top(x),bottom(x))}</g>`;};
- const footer=text('頭部・面取り・不完全山は対象外',180,199,false,11);
- const counts=Array.from({length:8},(_,i)=>text(String(i+1),280-24*i,177,i===3||i===4,12)).join('');
- const compare=part+[8,4,1].map(n=>mark(n)+text(n===8?'最後':n+'番目',304-24*n,49,true,13)).join('')+text('頭部側 ← 完全ねじ山を先端から数える',180,179,false,12)+footer;
- const measure=part+mark(4)+mark(5)+text('4番目 または 5番目の外径（mm）',180,43,true,14)+counts+footer;
+ const footer=text('頭部・面取り・不完全山は対象外',180,339,false,11);
+ const counts=Array.from({length:8},(_,i)=>text(String(i+1),280-24*i,315,i===3||i===4,12)).join('');
+ const compare=part+[8,4,1].map(n=>mark(n)+text(n===8?'最後':n+'番目',304-24*n,36,true,13)).join('')+text('頭部側 ← 完全ねじ山を先端から数える',180,315,false,12)+footer;
+ const measure=part+mark(4)+mark(5)+text('4番目 または 5番目の外径（mm）',180,36,true,14)+counts+footer;
  const pitchPoints=[];for(let x=24;x<312;x+=48)pitchPoints.push([x,0],[x+8,0],[x+24,16*Math.sqrt(3)],[x+32,16*Math.sqrt(3)]);pitchPoints.push([312,0]);
  const pitch=metal(`<path d="${pitchPoints.map(([x,d],i)=>`${i?'L':'M'}${x} ${78+(x-24)/32+d}`).join('')}V145H24Z"/>`)+green('<path d="M124 81.125V36M172 82.625V36"/>')+horizontal(124,172,37)+text('1ピッチ',148,25,true,14)+text('山数をTPI（山／インチ）で確認',180,179,true,13);
- const verify=part+mark(4)+text('実測外径（mm）＋ TPI',180,43,true,14)+text('≠ 呼び径',180,179,true,15)+footer;
+ const verify=part+mark(4)+text('実測外径（mm）＋ TPI',180,36,true,14)+text('≠ 呼び径',180,315,true,15)+footer;
  const steps=[['① 外径を比較',compare,'先端側から1番目・4番目・最後の完全ねじ山の外径を比較します。面取り・不完全ねじ山は数えません。'],['② 外径を測定（mm）',measure,'4番目または5番目の完全ねじ山の山頂間外径を、どちらか一方で測定します。'],['③ ピッチ（TPI）を確認',pitch,'ねじ山に一致するピッチを照合し、TPIを確認します。図の山数は実物のTPIを表しません。'],['④ 呼び径・NPT規格を照合',verify,'実測外径・TPI・テーパーを資料と照合し、下の欄で呼び径とNPT規格を確認します。実測外径を呼び径として扱いません。']];
- return steps.map(([title,body,note],i)=>`<div class="plug-step" data-plug-step="${i+1}"><h3>${title}</h3>${svg(body,title+'。NPTテーパー形状の例')}<p class="hint">${note}</p></div>`).join('');
+ return steps.map(([title,body,note],i)=>`<div class="plug-step" data-plug-step="${i+1}"><h3>${title}</h3>${svg(body,title+'。NPTテーパー形状の例',i===2?210:350)}<p class="hint">${note}</p></div>`).join('');
 }
 function oRingGuide(){
  const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
