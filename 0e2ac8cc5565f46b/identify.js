@@ -78,10 +78,14 @@ function diagram(kind){
  }
  let body='',caption='ねじ外径',other='頭部・軸部は対象外';
  if(kind==='tube'){
-  const pipe=metal('<path d="M24 74L44 88.8H300V143.2H44L24 158Z"/>');
-  const nut=metal(hex(100,152)+'<path d="M100 76l10-12H142l10 12v14H100Z" fill="#fff" stroke="none" opacity=".12"/><path d="M100 142H152v14l-10 12H110l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M100 90H152M100 142H152M142 64v104" fill="none" opacity=".45"/>');
-  const measure='<g aria-label="直管部の管外径">'+vertical(241.5,88.8,143.2)+'</g>';
-  return svg(pipe+nut+measure+text('管外径',241.5,45,true,14)+text('フレア部・ナット・穴径・肉厚は対象外',180,186,false,12)+text('形状例・縮尺なし',180,205,false,10),kinds.tube.title);
+  // Preserve the reference drawing's nut, collar and straight-tube geometry (1e41e85).
+  const light='color-mix(in srgb,var(--metal) 75%,white)',dark='color-mix(in srgb,var(--metal) 75%,var(--metal-line))';
+  const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#tube-metal)" stroke="var(--metal-line)" stroke-width="1.2" stroke-linejoin="round"/>`;
+  const defs=`<defs><linearGradient id="tube-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
+  const nut=`<g data-hex-faces="" stroke="var(--metal-line)" stroke-width="1" stroke-linejoin="round"><path d="M115 103l5-5h49l5 5V117.25H115Z" fill="${light}"/><path d="M115 117.25h59V155.75H115Z" fill="var(--metal)"/><path d="M115 155.75h59V170l-5 5H120l-5-5Z" fill="${dark}"/><path d="M120 98V175m49-77V175" opacity=".3"/></g>`;
+  const pipe=skin('M76 108L88 117H115V156H88L76 165Z','data-tube-flare=""')+nut+skin('M174 112h9v49h-9Z')+skin('M183 121H330v31H183Z','data-tube-od=""')+'<path d="M183 126H330" fill="none" stroke="var(--metal-line)" stroke-width="1.1"/>';
+  const measure='<g aria-label="直管部の管外径">'+vertical(266,121,152)+'</g>';
+  return svg(defs+pipe+measure+text('管外径',236,30,true,14)+text('側面図',236,52,false,10)+text('継手本体・穴径・肉厚は対象外',180,208,false,11)+text('形状例・縮尺なし',180,230,false,10),kinds.tube.title,240);
  }else{
   if(kind==='hose')body+=metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/>'+hex(120,174)+'<path d="M174 84h6v64h-6Z"/>');
   if(kind==='jam')body+=metal('<path d="M28 88h70v56H28Z"/>'+hex(98,158)+'<path d="M158 82h22v68h-22Z"/><rect x="166" y="76" width="9" height="80" rx="4" fill="var(--field)"/>');
