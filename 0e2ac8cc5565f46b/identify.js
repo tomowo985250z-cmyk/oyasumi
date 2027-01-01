@@ -44,7 +44,12 @@ const horizontal=(a,b,y)=>green(`<path d="M${a} ${y}H${b}M${a+7} ${y-5}l-7 5 7 5
 const hex=(a,b)=>`<path d="M${a} 76l10-12H${b-10}l10 12v80l-10 12H${a+10}l-10-12Z"/><path d="M${a+10} 64v104" fill="none" opacity=".45"/>`;
 function screw(a=180,b=300,taper=0){const points=[];for(let x=a;x<b;x+=12)for(const [offset,depth]of [[0,0],[3,0],[6,6],[9,6]])points.push([x+offset,depth+(x+offset-a)*taper/(b-a)]);points.push([b,taper]);return metal(`<path d="${points.map(([x,d],i)=>`${i?'L':'M'}${x} ${80+d}`).join('')}${points.reverse().map(([x,d])=>`L${x} ${152-d}`).join('')}Z"/>`);}
 const diameterMark=(from=288,x=334,top=80,bottom=152)=>green(`<path d="M${from} ${top}H${x+7}M${from} ${bottom}H${x+7}"/>`)+vertical(x,top,bottom);
-const svg=(body,label,height=210)=>`<svg class="diagram" viewBox="0 0 360 ${height}" role="img" aria-label="${label}">${body}</svg>`;
+// Shared top-lit metal finish; only paint changes, so every outline and measurement coordinate stays intact.
+const svg=(body,label,height=210)=>{
+ const id='guide-metal-'+Array.from(label).reduce((n,c)=>(Math.imul(n,31)+c.codePointAt(0))>>>0,0).toString(36),scope=`svg[data-guide-style="${id}"]`;
+ const finish=`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="color-mix(in srgb,var(--metal) 70%,white)"/><stop offset=".27" stop-color="color-mix(in srgb,var(--metal) 85%,white)"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="color-mix(in srgb,var(--metal) 60%,var(--metal-line))"/></linearGradient></defs><style>${scope} [fill="var(--metal)"],${scope} [fill$="-metal)"]{fill:url(#${id})}${scope} [stroke="var(--metal-line)"],${scope} [stroke="var(--metal-line)"] :is(path,rect,ellipse,circle){stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}${scope} [stroke="var(--metal-line)"] [fill="none"],${scope} [stroke="var(--metal-line)"][fill="none"]{stroke-width:.65}</style>`;
+ return `<svg class="diagram" data-guide-style="${id}" viewBox="0 0 360 ${height}" role="img" aria-label="${label}">${finish}${body}</svg>`;
+};
 function pitchDiagram(){
  const wave=Array.from({length:6},(_,i)=>{const x=24+i*48;return `${i?'L':'M'}${x} 70h8l16 20h8l16-20`;}).join('');
  return svg(metal(`<path d="${wave}V138H24Z"/>`)+green('<path d="M124 70V34M172 70V34"/>')+horizontal(124,172,35)+text('隣り合う山頂間＝1ピッチ',180,166,true,14),'ねじ山の拡大図。隣り合う山頂間のピッチ',184);
@@ -179,7 +184,7 @@ function diagram(kind){
  let body='',caption='ねじ外径',other='頭部・軸部は対象外';
  if(kind==='tube'){
   // Preserve the reference drawing's nut, collar and straight-tube geometry (1e41e85).
-  const light='color-mix(in srgb,var(--metal) 75%,white)',dark='color-mix(in srgb,var(--metal) 75%,var(--metal-line))';
+  const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
   const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#tube-metal)" stroke="var(--metal-line)" stroke-width="1.2" stroke-linejoin="round"/>`;
   const defs=`<defs><linearGradient id="tube-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
   const nut=`<g data-hex-faces="" stroke="var(--metal-line)" stroke-width="1" stroke-linejoin="round"><path d="M115 103l5-5h49l5 5V117.25H115Z" fill="${light}"/><path d="M115 117.25h59V155.75H115Z" fill="var(--metal)"/><path d="M115 155.75h59V170l-5 5H120l-5-5Z" fill="${dark}"/><path d="M120 98V175m49-77V175" opacity=".3"/></g>`;
