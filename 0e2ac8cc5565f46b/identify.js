@@ -68,11 +68,17 @@ function plugGuide(){
 }
 function diagram(kind){
  if(kind==='plug')return plugGuide();
+ if(kind==='bolt'){
+  const head=metal(hex(24,76)+'<path d="M24 76l10-12H66l10 12v14H24Z" fill="#fff" stroke="none" opacity=".12"/><path d="M24 142H76v14l-10 12H34l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M24 90H76M24 142H76M66 64v104" fill="none" opacity=".45"/><path d="M76 82h104v68H76Z"/>');
+  // Keep the 12-unit thread spacing and 300-unit tip; bevel only the final 12 units.
+  const thread=screw(180,288).replace('L288 80L288 152','L288 80L300 92L300 140L288 152');
+  const measure='<g aria-label="完全ねじ山の山頂間外径">'+vertical(241.5,80,152)+'</g>';
+  return svg(head+thread+measure+text('ねじ外径',241.5,45,true,14)+text('頭部・軸部・面取り・不完全ねじ山は対象外',180,186,false,12)+text('形状例・縮尺なし',180,205,false,10),'ボルトのねじ山頂間外径');
+ }
  let body='',caption='ねじ外径',other='頭部・軸部は対象外';
  if(kind==='tube'){
   body+=metal('<path d="M58 80H310v72H58Z"/><ellipse cx="58" cy="116" rx="27" ry="36"/><ellipse cx="58" cy="116" rx="17" ry="24" fill="var(--field)"/>')+diameterMark(298);caption='管外径';other='穴径・肉厚は対象外';
  }else{
-  if(kind==='bolt')body+=metal(hex(24,76)+'<path d="M76 82h104v68H76Z"/>');
   if(kind==='hose')body+=metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/>'+hex(120,174)+'<path d="M174 84h6v64h-6Z"/>');
   if(kind==='jam')body+=metal('<path d="M28 88h70v56H28Z"/>'+hex(98,158)+'<path d="M158 82h22v68h-22Z"/><rect x="166" y="76" width="9" height="80" rx="4" fill="var(--field)"/>');
   if(kind==='pitot')body+=metal('<path d="M24 94h70v44H24Z"/>'+hex(94,156)+'<path d="M156 84h24v64h-24Z"/>')+vertical(44,94,138)+text('管外径',57,45,true,14);
