@@ -3,7 +3,7 @@
 'use strict';
 const D=typeof module!=='undefined'?require('./engine-data.js'):root.EngineFastenerData;
 const G=typeof module!=='undefined'?require('./identify.js'):root.FastenerGuide;
-const kinds=Object.fromEntries(Object.entries(D.tables).map(([id,t])=>[id,{name:t.name,title:id==='tube'?'管外径を測る':'対応するねじ外径・ピッチを測る',measure:id==='tube'?'管外径':id==='nut'||id==='lock'||id==='sheetnut'?'対応ボルトのねじ外径':'ねじ外径',pitch:id!=='tube',guide:(id==='tube'?'接続する管の外径を測ります。継手本体やナット幅は測りません。':id==='nut'||id==='lock'||id==='sheetnut'?'ナット内径ではなく、対応するボルトの完全ねじ山の山頂間外径とTPIを確認します。':'完全ねじ山の山頂間外径とTPIを確認します。頭部・軸部・面取りは測りません。')+(id==='sheetnut'?' 図は形状例です。指締め後の角度指定として扱い、トルク値へ換算しません。角度・適用条件は未登録です。':' 図は形状例です。寸法・適用条件・標準トルクは未登録です。')+(t.verificationHolds?' 1/4-28の原資料の単位換算は確認保留です。両単位の数値を採用・補正しません。':'')}]));
+const kinds=Object.fromEntries(Object.entries(D.tables).map(([id,t])=>[id,{name:t.name,title:id==='tube'?'管外径を測る':'対応するねじ外径・ピッチを測る',measure:id==='tube'?'管外径':id==='nut'||id==='lock'||id==='sheetnut'?'対応ボルトのねじ外径':'ねじ外径',pitch:id!=='tube',guide:(id==='tube'?'接続する管の外径を測ります。継手本体やナット幅は測りません。':id==='nut'||id==='lock'||id==='sheetnut'?'ナット内径ではなく、対応するボルトの完全ねじ山の山頂間外径とTPIを確認します。':'完全ねじ山の山頂間外径とTPIを確認します。頭部・軸部・面取りは測りません。')+(id==='sheetnut'?' 図は形状例です。指締め後の角度指定として扱い、トルク値へ換算しません。角度・適用条件は未登録です。':' 図は形状例です。寸法・適用条件・標準トルクは未登録です。')}]));
 const light='color-mix(in srgb,var(--metal) 64%,white)',dark='color-mix(in srgb,var(--metal) 60%,#22332c)',deep='color-mix(in srgb,var(--metal) 34%,#182b23)';
 function original(kind){
  const name=kinds[kind].name,id='eng-metal-'+kind,caption=kind==='sheetnut'?'対応ボルトのねじ外径':'ねじ外径';
@@ -82,6 +82,7 @@ function original(kind){
  return visual+side;
 }
 function diagram(kind){
+ if(kind==='screw')return G.diagram('bolt')+G.pitchDiagram();
  if(kind==='connection')return G.connectionDiagram()+G.pitchDiagram();
  if(kind==='nut')return G.diagram('lock').replace('再使用六角ナット','六角ナット');
  if(['bolt','lock','tube'].includes(kind))return G.diagram(kind);

@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),D=require('./data.js'),E=require('./engine-data.js'),G=require('./identify.js'),H=require('./engine-guide.js');
-assert.equal(Object.keys(E.tables).length,10);
+assert.equal(Object.keys(E.tables).length,11);
 assert.deepEqual(Object.keys(E.tables),Object.keys(H.kinds));
 assert.notEqual(E.tables,D.tables);assert.notEqual(E.threads,D.threads);assert.notEqual(E.factors,D.factors);
 for(const [kind,t]of Object.entries(E.tables)){
@@ -8,11 +8,12 @@ for(const [kind,t]of Object.entries(E.tables)){
  assert.ok(!Object.values(D.tables).includes(t));
 }
 assert.deepEqual(E.matches(6.35,28),[]);assert.deepEqual(E.candidates(6.35),[]);assert.deepEqual(E.factors,{});
-assert.equal(E.tables.lock.kind,'minimum');assert.equal(E.tables.lock.source.targetTable,'304');assert.equal(E.tables.tube.source.targetTable,'306');assert.equal(E.tables.connection.source.targetTable,'307');
+assert.deepEqual(E.threads,[]);assert.deepEqual(E.nptOD,{});assert.equal(E.privateReview,undefined);
+assert.equal(E.tables.lock.kind,'minimum');for(const t of Object.values(E.tables)){assert.equal(t.source.targetTable,undefined);assert.equal(t.verificationHolds,undefined);}
 assert.equal(E.tables.sheetnut.kind,'angle');assert.match(E.tables.sheetnut.options[0],/指締め後.*角度/);assert.match(H.kinds.sheetnut.guide,/トルク値へ換算しません/);
 assert.deepEqual(E.tables.nut.options,['通常ナット（締付）','セルフロッキングナット（締付）']);assert.match(E.tables.nut.note,/最低回転抵抗とは区別/);
-for(const id of ['countersunk','round','fillister']){assert.deepEqual(E.tables[id].verificationHolds,[{thread:'1/4-28',reason:'source-unit-disagreement',resolution:'official-source-required'}]);assert.match(H.kinds[id].guide,/採用・補正しません/);assert.deepEqual(E.tables[id].rows,[]);}
-for(const kind of ['bolt','nut','countersunk','round','fillister','socket','sheetnut'])assert.equal(E.tables[kind].source.targetTable,'305');
+for(const id of ['countersunk','round','fillister']){assert.match(E.tables[id].note,/単位に不整合.*登録保留/);assert.deepEqual(E.tables[id].rows,[]);}
+assert.equal(H.diagram('screw'),G.diagram('bolt')+G.pitchDiagram());assert.deepEqual(E.tables.tube.options,['鋼製継手・鋼製カップリング']);assert.deepEqual(E.tables.connection.options,['接続継手']);
 assert.doesNotMatch(H.diagram('nut'),/再使用/);
 assert.equal(D.matches(6.35,28)[0].id,'1/4-28');assert.deepEqual(D.tables.bolt.rows.find(r=>r.id==='1/4-28').values[0],[50,70,100]);
 for(const kind of ['countersunk','round','fillister','socket','sheetnut']){const s=H.diagram(kind);assert.match(s,new RegExp(`data-eng-part="${kind}"`));assert.match(s,/rotate\(-20\)|rotate\(-8\)/);assert.match(s,/側面測定図/);assert.match(s,/data-thread-diameter/);assert.ok(s.endsWith(G.pitchDiagram()));}
@@ -25,4 +26,4 @@ assert.match(H.diagram('connection'),/data-oring-fitting="flared"/);assert.doesN
 for(const kind of ['bolt','tube','lock'])assert.equal(H.diagram(kind),G.diagram(kind));
 // Mutation of the ENG registry must never modify existing airframe records.
 E.tables.bolt.rows.push({id:'test',values:[[999]]});assert.equal(D.tables.bolt.rows.some(r=>r.id==='test'),false);E.tables.bolt.rows.pop();
-console.log('PASS ENG: 10 empty independent registries, no units/values/candidates fallback, five original oblique SVGs, upper fitting only, unchanged reused diagrams');
+console.log('PASS ENG: 11 independent unverified registries, no private values/source identifiers, unchanged diagrams and airframe data');
