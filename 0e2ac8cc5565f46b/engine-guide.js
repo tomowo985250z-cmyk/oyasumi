@@ -38,9 +38,9 @@ function original(kind){
  if(kind==='round'){
   // Domed head with rounded crown and a flat bearing surface at the shank.
   const dome='M28 -35C4 -35 -14.8 -19.33 -14.8 0C-14.8 19.33 4 35 28 35A16.8 35 0 0 0 28 -35Z';
-  const groove=skin('M14 -36C3 -12 7 12 22 36L29 36C14 12 10 -12 21 -36Z',dark,'data-slot-recess="" data-domed-slot=""')+
-   skin('M17 -36C6 -12 10 12 25 36L29 36C14 12 10 -12 21 -36Z',deep,'data-slot-floor=""')+
-   line('M14 -36C3 -12 7 12 22 36',deep,1.6)+line('M21 -36C10 -12 14 12 29 36',light,.9);
+  const groove=skin('M-16 -5C0 -11 19 -10 34 -4Q42 -1 46 3L45 10Q38 5 31 3C15 -3 -2 -3 -16 3Z',dark,'data-slot-recess="" data-domed-slot="" data-slot-rotation="90"')+
+   skin('M-16 -1C0 -7 18 -6 33 0Q41 3 45 7L45 10Q38 5 31 3C15 -3 -2 -3 -16 3Z',deep,'data-slot-floor=""')+
+   line('M-16 -5C0 -11 19 -10 34 -4Q42 -1 46 3',deep,1.6)+line('M-16 3C-2 -3 15 -3 31 3Q38 5 45 10',light,.9);
   part=`<defs><radialGradient id="${id}-dome-face" cx=".3" cy=".28" r=".85"><stop stop-color="${light}"/><stop offset=".55" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></radialGradient></defs>`+
    thread(26,240)+skin(dome,`url(#${id}-dome-face)`,'data-rounded-head=""')+line('M40 -20Q48 0 40 20',deep,1.1)+
    `<defs><clipPath id="${id}-dome"><path d="${dome}"/></clipPath></defs><g clip-path="url(#${id}-dome)">${groove}</g>`+line('M-9 -8Q-7 -20 4 -25',light,1.25);
