@@ -38,12 +38,14 @@ function original(kind){
  if(kind==='round'){
   // Domed head with rounded crown and a flat bearing surface at the shank.
   const dome='M28 -35C4 -35 -14.8 -19.33 -14.8 0C-14.8 19.33 4 35 28 35A16.8 35 0 0 0 28 -35Z';
+  const groove=skin('M14 -36C3 -12 7 12 22 36L29 36C14 12 10 -12 21 -36Z',deep,'data-slot-recess="" data-domed-slot=""')+
+   line('M14 -36C3 -12 7 12 22 36',dark,2)+line('M21 -36C10 -12 14 12 29 36',light,1);
   part=thread(26,240)+skin(dome,face,'data-rounded-head=""')+line('M28 -35A16.8 35 0 0 1 28 35',dark,1.4)+
-   `<defs><clipPath id="${id}-dome"><path d="${dome}"/></clipPath></defs><g clip-path="url(#${id}-dome)">${slot(20,35,35*.48)}</g>`+line('M-9 -8Q-7 -20 4 -25',light,1.25);
+   `<defs><clipPath id="${id}-dome"><path d="${dome}"/></clipPath></defs><g clip-path="url(#${id}-dome)">${groove}</g>`+line('M-9 -8Q-7 -20 4 -25',light,1.25);
  }
  if(kind==='fillister'){
-  // Tall, straight-sided cylindrical head with a gently rounded top edge.
-  part=thread(40,240)+skin('M2 -31H42A14.88 31 0 0 1 42 31H2Z')+
+  // Straight-sided cylindrical head at half the original axial thickness.
+  part=thread(20,240)+skin('M2 -31H22A14.88 31 0 0 1 22 31H2Z')+
    ellipse(2,0,31*.48,31)+slot(2,31,31*.48);
  }
  if(kind==='socket'){
