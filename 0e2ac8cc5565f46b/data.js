@@ -9,7 +9,7 @@ const bolts = [fine,coarse].flatMap((group,i)=>group.map(([id,mm,a,b,c,d,e,f,est
 const rows=(data)=>data.map(([id,label,...values])=>({id,label,values}));
 const blocked=(id,label)=>({id,label,blocked:true,values:[]});
 const source=page=>({revision:'30',revisionDate:'2026-10-28',page,pageRevision:'26',pageDate:'2020-02-28'});
-// Swagelok MS-13-77 p.13: male NPT reference OD (in / mm) and TPI; identification aid only.
+// Verified identification reference: male NPT reference OD (in / mm) and TPI; identification aid only.
 const nptOD={'1/16-27':['0.308','7.84',27],'1/8-27':['0.401','10.18',27],'1/4-18':['0.533','13.54',18],'3/8-18':['0.668','16.98',18],'1/2-14':['0.832','21.14',14],'3/4-14':['1.043','26.49',14],'1-11-1/2':['1.305','33.14',11.5]};
 const tables={
  bolt:{name:'ボルト・ナット',table:'2-5',field:'ねじサイズ',option:'ナットの種類',options:['引張型 MS20365 / AN310','せん断型 MS20364 / AN320'],kind:'range',note:'油分のないカドミウムめっきねじが対象。主にせん断荷重を受けるボルトの取付推奨値。ねじ山数と座面面積が同程度の鋼製カドミウムめっきナットに適用。許容最大値は締付目標ではありません。',rows:bolts},

@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),D=require('./data.js'),E=require('./engine-data.js'),G=require('./identify.js'),H=require('./engine-guide.js');
+assert.equal(Object.keys(E.tables).length,10);
+assert.deepEqual(Object.keys(E.tables),Object.keys(H.kinds));
+assert.notEqual(E.tables,D.tables);assert.notEqual(E.threads,D.threads);assert.notEqual(E.factors,D.factors);
+for(const [kind,t]of Object.entries(E.tables)){
+ assert.deepEqual(t.rows,[]);assert.equal(t.registration,'unverified');assert.equal(t.source.permission,'unverified');assert.deepEqual(H.matches(kind,{mm:6.35,pitch:28}),[]);
+ assert.match(H.diagram(kind),/role="img"/);assert.match(H.diagram(kind),/var\(--accent\)/);
+ assert.ok(!Object.values(D.tables).includes(t));
+}
+assert.deepEqual(E.matches(6.35,28),[]);assert.deepEqual(E.candidates(6.35),[]);assert.deepEqual(E.factors,{});
+assert.equal(E.tables.lock.kind,'minimum');assert.equal(E.tables.lock.source.targetTable,'304');assert.equal(E.tables.tube.source.targetTable,'306');assert.equal(E.tables.connection.source.targetTable,'307');
+for(const kind of ['bolt','nut','countersunk','round','fillister','socket','sheetnut'])assert.equal(E.tables[kind].source.targetTable,'305');
+assert.doesNotMatch(H.diagram('nut'),/再使用/);
+assert.equal(D.matches(6.35,28)[0].id,'1/4-28');assert.deepEqual(D.tables.bolt.rows.find(r=>r.id==='1/4-28').values[0],[50,70,100]);
+for(const kind of ['countersunk','round','fillister','socket','sheetnut']){const s=H.diagram(kind);assert.match(s,new RegExp(`data-eng-part="${kind}"`));assert.match(s,/skewY\(-14\)/);assert.match(s,/data-thread-diameter/);assert.ok(s.endsWith(G.pitchDiagram()));}
+assert.match(H.diagram('socket'),/data-socket/);assert.match(H.diagram('sheetnut'),/data-locking-tabs/);
+assert.match(H.diagram('connection'),/data-oring-fitting="flared"/);assert.doesNotMatch(H.diagram('connection'),/data-oring-fitting="hex-head"/);assert.equal((H.diagram('connection').match(/data-o-ring=/g)||[]).length,1);
+for(const kind of ['bolt','tube','lock'])assert.equal(H.diagram(kind),G.diagram(kind));
+// Mutation of the ENG registry must never modify existing airframe records.
+E.tables.bolt.rows.push({id:'test',values:[[999]]});assert.equal(D.tables.bolt.rows.some(r=>r.id==='test'),false);E.tables.bolt.rows.pop();
+console.log('PASS ENG: 10 empty independent registries, no units/values/candidates fallback, five original oblique SVGs, upper fitting only, unchanged reused diagrams');

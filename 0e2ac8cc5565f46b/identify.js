@@ -74,7 +74,7 @@ function plugGuide(){
  const steps=[['① 外径を比較',compare,'先端側から1番目・4番目・最後の完全ねじ山の外径を比較します。面取り・不完全ねじ山は数えません。'],['② 外径を測定（mm）',measure,'4番目または5番目の完全ねじ山の山頂間外径を、どちらか一方で測定します。'],['③ ピッチ（TPI）を確認',pitch,'ねじ山に一致するピッチを照合し、TPIを確認します。図の山数は実物のTPIを表しません。'],['④ 呼び径・NPT規格を照合',verify,'実測外径・TPI・テーパーを資料と照合し、下の欄で呼び径とNPT規格を確認します。実測外径を呼び径として扱いません。']];
  return steps.map(([title,body,note],i)=>`<div class="plug-step" data-plug-step="${i+1}"><h3>${title}</h3>${svg(body,title+'。NPTテーパー形状の例',i===2?210:350)}<p class="hint">${note}</p></div>`).join('');
 }
-function oRingGuide(){
+function oRingGuide(single=false){
  const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
  const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#oring-metal)" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
  const line=d=>`<path d="${d}" fill="none" stroke="var(--metal-line)" stroke-width=".65" opacity=".45" vector-effect="non-scaling-stroke"/>`;
@@ -94,6 +94,7 @@ function oRingGuide(){
  const upper=`<g data-oring-fitting="flared" transform="translate(180 110) scale(.31) translate(-357.5 -610.5)">${adapter}</g>`;
  const lower=`<g data-oring-fitting="hex-head" transform="translate(180 290) scale(.25) translate(-365 -668.5)">${plug}</g>`;
  const measure=(x,top,bottom)=>`<g data-oring-measure="" aria-label="右側の完全ねじ山の山頂間外径">${vertical(x,top,bottom)}</g>`;
+ if(single)return svg(defs+upper+text('雄ねじ外径',250.525,49,true,12)+measure(250.525,67.84,152.16)+text('六角部・Oリング・フレア・面取りは対象外',180,188,false,11)+text('接続継手の代表形状例・縮尺なし',180,208,false,10),'機体・ENG間接続継手の代表例。右側の雄ねじ外径',220);
  return svg(defs+upper+lower+text('① フレア付き形状',100,25,false,12)+text('② 六角頭付き形状',100,205,false,12)+text('雄ねじ外径',250.525,49,true,12)+measure(250.525,67.84,152.16)+text('雄ねじ外径',206.125,238,true,12)+measure(206.125,250.5,329.5)+text('六角部・Oリング・フレア・面取りは対象外',180,378,false,11)+text('形状例・縮尺なし',180,399,false,10),'Oリング付き継手2種。右側の雄ねじ外径を測る',410);
 }
 function hoseGuide(){
@@ -205,5 +206,5 @@ function diagram(kind){
  body+=text(caption,kind==='plug'||kind==='gasket'?235:260,kind==='gasket'?28:45,true,14)+text(other,180,186,false,12)+text('形状例・縮尺なし',180,205,false,10);
  return svg(body,kinds[kind].title||'ボルトのねじ山頂間外径')+(['hose','jam','pitot','lock','gasket'].includes(kind)?pitchDiagram():'');
 }
-const api={kinds,matches,diagram,pitchDiagram};if(typeof module!=='undefined')module.exports=api;else root.FastenerGuide=api;
+const api={kinds,matches,diagram,pitchDiagram,connectionDiagram:()=>oRingGuide(true)};if(typeof module!=='undefined')module.exports=api;else root.FastenerGuide=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

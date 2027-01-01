@@ -15,3 +15,5 @@ select:is(#part-type,#category,#list-category):has(>option[value="gasket"]:check
 #torque>.fields,#bolt-fields,#guide-fields{overflow:hidden}
 
 .list-row .item.reused strong{font-size:22px}
+
+header h1{font-size:clamp(15px,4.3vw,20px);line-height:1.4}.application-mode{grid-column:1/-1;align-items:center}.application-mode span{flex:none;font-size:11px;color:var(--muted);padding:0 6px}.reference-note{font-size:11px;color:var(--muted);line-height:1.5;margin:2px 0 10px}#engine-notice{margin-bottom:8px}
