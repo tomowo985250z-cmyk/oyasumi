@@ -8,9 +8,9 @@ const kinds={
  hose:{name:'ホース継手',title:'接続部の雄ねじを測る',measure:'接続部の雄ねじ外径',pitch:true,size:true,guide:'接続部の雄ねじの山頂間外径とピッチを優先して照合します。ホース側が雌ねじなら接続相手の雄ねじを対象にし、穴径・ナット幅・シール面は測りません。測れない場合のみ補助入力を使用します。ねじ寸法未登録の照合保留行は推定しません。'},
  jam:{name:'Oリング付き継手',title:'ねじ外径・ピッチを測る',measure:'ねじ外径',pitch:true,guide:'ねじ山の頂点同士の外径とピッチを確認します。Oリング径ではありません。鋼製・ストレートねじ・Oリングボス等の適用条件は寸法と別に確認してください。'},
  pitot:{name:'ナイロン継手',title:'管外径・ねじ寸法を確認',measure:'管外径',thread:true,pitch:true,guide:'接続する管の外径と、継手のねじ外径・ピッチをそれぞれ確認します。掲載された指定ナイロン継手に限る候補であり、材質や部品の適合を寸法だけで確定できません。'},
- plug:{name:'管用ねじプラグ',title:'実測外径・TPI・NPT規格を確認',measure:'第4〜5完全ねじ山の実測外径',pitch:true,spec:true,guide:'実測外径とTPIから候補を絞り込みます。11.5 TPIにも対応。外径は参考値であり、呼び径・検査公差ではありません。刻印・図面とNPT規格・テーパーの照合は必須です。Rev.30有効ページ・表2-11の掲載行のみ表示します。'},
+ plug:{name:'管用ねじプラグ',title:'実測外径・TPI・NPT規格を確認',measure:'第4〜5完全ねじ山の実測外径',pitch:true,spec:true,guide:'実測外径とTPIから候補を絞り込みます。11.5 TPIにも対応。外径は参考値であり、呼び径・検査公差ではありません。刻印・図面とNPT規格・テーパーの照合は必須です。掲載範囲のみ表示します。'},
  gasket:{name:'圧潰式ガスケット',title:'対応ねじのピッチを確認',pitch:true,guide:'ガスケットを取り付ける部品のねじ山数またはピッチを確認します。ガスケットの径や厚さではありません。検索先は材質別の締付角度であり、トルク値ではありません。'},
- lock:{name:'再使用ナット',title:'対応ボルトの外径・ピッチを測る',measure:'対応ボルトのねじ外径',pitch:true,guide:'ナット内径ではなく、対応するボルトのねじ外径とピッチを確認します。AN行はAN規格の適用も資料で確認してください。Rev.30有効ページ・表2-13の着座トルクと回転抵抗の最小／最大を区別して表示します。'}
+ lock:{name:'再使用ナット',title:'対応ボルトの外径・ピッチを測る',measure:'対応ボルトのねじ外径',pitch:true,guide:'ナット内径ではなく、対応するボルトのねじ外径とピッチを確認します。AN行はAN規格の適用も資料で確認してください。着座トルクと回転抵抗の最小／最大を区別して表示します。'}
 };
 const fraction=s=>{const m=String(s).match(/\d+(?:\/\d+)?/);if(!m)return null;const [a,b=1]=m[0].split('/').map(Number);return a/b;};
 function diameter(kind,row){const inches=fraction(kind==='pitot'?row.id:row.label.split('／')[1]);return inches===null?null:inches*25.4;}
@@ -35,7 +35,7 @@ function matches(kind,input){
   return true;
  });
 }
-// Original, unscaled SVGs; measurement-method references are listed in REFERENCES.md.
+// Original, unscaled SVGs; verification references are retained in _internal/REFERENCES.md.
 const text=(s,x,y,active=false,size=12)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="var(--${active?'accent':'muted'})" font-size="${size}" font-weight="700">${s}</text>`;
 const metal=s=>`<g fill="var(--metal)" stroke="var(--metal-line)" stroke-width="1.6" stroke-linejoin="round">${s}</g>`;
 const green=s=>`<g fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${s}</g>`;
