@@ -5,6 +5,7 @@ export const STEP = 5 * 60000, NOWCAST_MAX_AGE = 15 * 60000;
 // Raw hrpns PNG colours, not the map's 75%-opacity composited colours.
 const COLOURS = [[242,242,255],[160,210,255],[33,140,255],[0,65,255],[255,245,0],[255,153,0],[255,40,0],[180,0,104]];
 export const INTENSITIES = ['降水域なし','1 mm/h未満','1〜5 mm/h未満','5〜10 mm/h未満','10〜20 mm/h未満','20〜30 mm/h未満','30〜50 mm/h未満','50〜80 mm/h未満','80 mm/h以上'];
+export function nowcastColor(level) { return !Number.isInteger(level) || level < 0 || level > 8 ? 'gray' : level >= 6 ? 'red' : level >= 5 ? 'orange' : level > 0 ? 'yellow' : 'green'; }
 export function nowcastTime(stamp) {
   if (typeof stamp !== 'string' || !/^\d{14}$/.test(stamp)) return null;
   const time = Date.parse(`${stamp.slice(0,4)}-${stamp.slice(4,6)}-${stamp.slice(6,8)}T${stamp.slice(8,10)}:${stamp.slice(10,12)}:${stamp.slice(12,14)}Z`);

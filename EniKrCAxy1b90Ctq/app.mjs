@@ -1,6 +1,7 @@
-import { RUNWAY_TRUE, number, fresh, classify, crosswind, gustCrosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution, pressureTrend, sunsetTime } from './core.mjs';
+import { RUNWAY_TRUE, number, fresh, classify, crosswind, gustCrosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution, pressureTrend, sunsetTime, weatherAttention, higherWeatherColor, hourlyRain } from './core.mjs';
 import { fetchAmedas, amedasComparison } from './amedas.mjs';
-import { fetchNowcast, nowcastView } from './nowcast.mjs';
+import { fetchNowcast, nowcastView, nowcastColor } from './nowcast.mjs';
+import { PHENOMENA, phenomenonStates, phenomenonWindows, windowText } from './phenomena.mjs';
 const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.weather.v1', METAR_URL = 'https://raw.githubusercontent.com/tomowo985250z-cmyk/oyasumi/main/EniKrCAxy1b90Ctq/metar.json';
 let saved = {}, busy = false, failures = [], checkedAt = null, settingsScroll = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
@@ -15,6 +16,7 @@ const ICONS = {
   snow:'<path d="M6 13h12a3.5 3.5 0 0 0 .5-7A6 6 0 0 0 7 5a4 4 0 0 0-1 8Zm1 3v6m-2-5 4 4m0-4-4 4m12-5v6m-2-5 4 4m0-4-4 4"/>',
   thunder:'<path d="M6 14h12a3.5 3.5 0 0 0 .5-7A6 6 0 0 0 7 6a4 4 0 0 0-1 8Zm7 1-3 4h4l-3 4"/>',
   fog:'<path d="M6 11h12a3.5 3.5 0 0 0 .5-7A6 6 0 0 0 7 3a4 4 0 0 0-1 8ZM3 15h18M5 19h14"/>',
+  dry:'<path d="M12 2C10 6 5 10 5 15a7 7 0 0 0 12 5M19 15c0-2-1-4-2-5M3 21L21 3"/>',
   missing:'<path d="M9 8a3 3 0 1 1 5 2.2c-1.2.8-2 1.3-2 3.3M12 18h.01"/><circle cx="12" cy="12" r="10"/>',
   wind:'<path d="M3 8h12a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h5a3 3 0 1 1-3 3"/>',
   visibility:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -51,10 +53,30 @@ function forecastAlert(alert, tag = 'span', prefix = '') {
   const node=document.createElement(tag),source=document.createElement('small'),label={'風速':'強風注意','ガスト':'突風注意','視程':'視程低下注意'}[alert.label] || alert.label;
   node.dataset.caution=alert.level;node.textContent=`${prefix}${label} ${fmt(alert.value)} ${alert.unit} `;source.textContent=`(${alert.source})`;node.append(source);return node;
 }
-function renderNowcast(now) {
+function weatherPeriod(kind,events,source,currentSource,now,currentColor,tag='p') {
+  const node=document.createElement(tag),icon=document.createElementNS('http://www.w3.org/2000/svg','svg'),label=document.createElement('small');node.className='weather-period';node.dataset.phenomenon=kind;
+  node.dataset.weatherColor=higherWeatherColor(...events.map(e=>e.color),events.some(e=>e.active)?currentColor:'');
+  for(const [key,value]of Object.entries({viewBox:'0 0 24 24',class:'attention-icon',fill:'none',stroke:'currentColor','stroke-width':'1.5','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))icon.setAttribute(key,value);icon.innerHTML=ICONS[PHENOMENA[kind].icon];node.append(icon,PHENOMENA[kind].name+' '+events.map(e=>(e.active?currentSource+'・':'予報 ')+windowText(e,now)).join(' ／ '));label.textContent='（'+source+'）';node.append(label);return node;
+}
+function renderWeatherTiming(modelData,rows,observed,current,now) {
+  const hourStep=3600000,states=phenomenonStates(current?.weather?modelData?.current?.weather_code:null,current?.weather?observed?.raw:undefined),currentColor=weatherAttention(current?.weather?modelData?.current?.weather_code:null,current?.weather?observed?.raw:undefined,current?.visibility),currentSource=observed?'実況で発生中':'モデル推定で発生中';
+  const samples=rows.map(row=>{const index=modelData?.hourly?.time?.indexOf(row.time/1000)??-1,rain=hourlyRain(modelData,index),code=modelData?.hourly?.weather_code?.[index];return {time:row.time,states:phenomenonStates(code,undefined,rain),color:weatherAttention(code,undefined,row.visibility,rain)};});
+  for(const kind of ['thunder','fog','mist']){const events=phenomenonWindows(samples.map(s=>({...s,state:s.states[kind]})),states[kind],hourStep,now);if(events.length)$('forecast-alerts').append(weatherPeriod(kind,events,kind==='mist'?'予報未提供':(modelData?.modelSource||'欠測')+'・1時間予報',currentSource,now,currentColor));}
+  const view=nowcastView(failures.includes('短時間降雨')?null:saved.nowcast,now),rainLines=[];
+  if(view){const raw=saved.nowcast.samples,level=view.current?raw.find(s=>s.time===view.current.time)?.level:null,active=level===null?states.rain:level>0,near=raw.filter(s=>s.time>now).map(s=>({time:s.time,state:s.level===null?null:s.level>0,color:higherWeatherColor(nowcastColor(s.level),caution('visibility',current?.visibility))})),events=phenomenonWindows(near,active,300000,now);
+    if(events.length){const nearSource=level===null?currentSource:'ナウキャスト解析で発生中',nearColor=higherWeatherColor(currentColor,nowcastColor(level));rainLines.push(weatherPeriod('rain',events,'気象庁ナウキャスト・5分予想',nearSource,now,nearColor,'span'));$('nowcast-summary').replaceChildren(weatherPeriod('rain',events,'気象庁ナウキャスト・5分予想',nearSource,now,nearColor,'span'));}}
+  const far=samples.filter(s=>!view||s.time>view.until),events=phenomenonWindows(far.map(s=>({...s,state:s.states.rain})),view?null:states.rain,hourStep,now);
+  if(events.length)rainLines.push(weatherPeriod('rain',events,(modelData?.modelSource||'欠測')+'・1時間予報'+(view?'（ナウキャスト範囲より先）':''),currentSource,now,currentColor,'span'));
+  if(rainLines.length)$('next-rain').replaceChildren(...rainLines);
+}
+function renderNowcast(now, visibility) {
   const view = nowcastView(failures.includes('短時間降雨') ? null : saved.nowcast,now);
   $('nowcast-intensity').textContent = view?.current ? `${hour(view.current.time)}の降雨強度：${view.current.intensity}` : '降雨強度 —（有効な情報なし）';
   $('nowcast-summary').textContent = !view ? '開始・終了予想 —（未取得・欠測・古い情報）' : view.events.length ? view.events.slice(0,2).map(e => `${hour(e.from)}〜${hour(e.to)}頃 降雨${e.type === 'start' ? '開始' : '終了'}予想`).join(' ／ ') + (view.complete ? '' : '（欠測あり）') : view.complete ? view.rainy ? `${hour(view.until)}まで降雨継続予想` : `${hour(view.until)}まで降水域の予想なし` : '開始・終了予想 —（欠測あり）';
+  const currentLevel=view?.current ? saved.nowcast.samples.find(s=>s.time===view.current.time)?.level : null,future=view ? saved.nowcast.samples.filter(s=>s.time>now&&s.level!==null) : [],maximum=future.length ? Math.max(...future.map(s=>s.level)) : null;
+  const visibilityColor=caution('visibility',visibility),currentColor=higherWeatherColor(nowcastColor(currentLevel),visibilityColor),futureColor=higherWeatherColor(nowcastColor(!view?.complete&&maximum===0?null:maximum),visibilityColor);
+  $('nowcast-intensity').dataset.weatherColor=currentColor;$('nowcast-summary').dataset.weatherColor=futureColor;
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const [key,value]of Object.entries({viewBox:'0 0 24 24',class:'nowcast-weather',fill:'none',stroke:'currentColor','stroke-width':'1.5','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true','data-symbol':currentLevel===null?'missing':currentLevel>0?'rain':'dry'}))icon.setAttribute(key,value);icon.innerHTML=ICONS[icon.dataset.symbol];$('nowcast-intensity').prepend(icon);
   $('nowcast-time').textContent = view ? `解析 ${sourceStamp(view.base)} ／ ${stamp(view.until)} JSTまでの予想（5分間隔）` : '予報時刻 —。更新して最新情報を確認してください。';
 }
 function render() {
@@ -66,7 +88,7 @@ function render() {
   $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? `推定 · ${modelData.modelSource}` : '欠測 · 有効な現在値なし';
   $('vrb-reference').textContent=reference.slice(-2);$('vrb-reference').hidden=!reference;
   const nearby = amedasComparison(failures.includes('周辺観測') ? null : saved.amedas,saved.msm,result.code,now);
-  renderNowcast(now);
+  renderNowcast(now,current?.visibility);
   $('amedas-note').textContent = nearby.text; $('amedas-note').hidden = !nearby.text; $('amedas-note').dataset.caution = nearby.caution;
   $('amedas-note').title = `宇都宮41277 ${stamp(saved.amedas?.time)} JST 観測 × 同時刻帯MSM（飛行場の実況ではありません）`;
   $('amedas-status').textContent = `宇都宮41277 観測 ${sourceStamp(saved.amedas?.time)} / 取得 ${stamp(saved.amedasFetchedAt)} JST${nearby.text ? '' : '（有効な比較なし）'}`;
@@ -99,7 +121,9 @@ function render() {
   $('visibility-kind').textContent = number(current?.visibility) === null ? '欠測' : observed ? '実況' : 'BM';
   for (const id of ['gust-kind','visibility-kind']) $(id).title = observed ? 'METAR実況' : 'Open-Meteo Best Match（モデル推定）';
   for (const [id,kind,value] of [['speed','wind',current?.speed],['crosswind','wind',cross],['gust-crosswind','wind',gustCross],['gust','wind',current?.gust],['visibility','visibility',current?.visibility],['ceiling','ceiling',current?.ceiling]]) $(id).dataset.caution = caution(kind,value);
-  cardIcon('weather',weatherIcon(current?.weather));
+  const weatherTone=weatherAttention(current?.weather ? modelData?.current?.weather_code : null,current?.weather ? observed?.raw : undefined,current?.visibility);
+  $('weather').dataset.weatherColor=weatherTone;cardIcon('weather',weatherIcon(current?.weather));
+  $('weather').closest('article').querySelector('.card-icon').dataset.weatherColor=weatherTone;
   cardIcon('crosswind','wind',caution('wind',Math.max(cross ?? 0,gustCross ?? 0)));
   for (const [id,type] of [['speed','wind'],['gust','wind'],['visibility','visibility'],['ceiling','ceiling']]) cardIcon(id,type,$(id).dataset.caution);
   $('observation-time').textContent = `${observed ? '観測' : 'モデル有効'}時刻 ${stamp(current?.time)} JST`;
@@ -116,12 +140,13 @@ function render() {
   const rainEvents=rows.filter(row=>row.rainChange),alerts = rows.flatMap(row => row.alerts.map(alert => ({...alert,time:row.time}))), firstAlerts = alerts.filter((alert,index) => alerts.findIndex(a => a.label === alert.label) === index);
   $('next-rain').textContent = rainEvents.length ? rainEvents.map(row=>row.rainChange === 'unknown-start' ? `${hour(row.time-3600000)}〜${hour(row.time)}頃 雨の予報（開始時刻不明）` : `${hour(row.time-3600000)}頃 降雨${row.rainChange === 'start' ? '開始' : '終了'}予想`).join(' ／ ') + (rows.some(row=>row.rainy === null) ? '（欠測あり）' : '') : rows.every(row => row.rainy === false) ? '12時間内の降雨予報なし' : rows.every(row=>row.rainy === true) ? '12時間内は降雨予報（開始・終了時刻不明）' : '降雨予報 —（欠測あり）';
   $('forecast-alerts').replaceChildren(...firstAlerts.map(alert => forecastAlert(alert,'p',`${hour(alert.time)}頃 `)));
+  renderWeatherTiming(modelData,rows,observed,current,now);
   $('hours').replaceChildren(...rows.map(row => {
     const node = document.createElement('div'); node.className = 'hour' + (row.change ? ' change' : '');
     const time = document.createElement('time'); time.dateTime = new Date(row.time).toISOString(); time.textContent = hour(row.time); node.append(time);
     time.dataset.caution=caution('wind',Math.max(row.wind?.speed ?? 0,row.wind?.gust ?? 0)) || (row.change ? 'yellow' : '');
     for (const [value, css] of [[row.code,'code'],[fmt(row.wind?.direction,0),''],[fmt(row.wind?.speed),'']]) { const span = document.createElement('span'); span.textContent = value; span.className = css; if (css === 'code') { runwayDisplay(span,value);if (row.reference) { const ref = document.createElement('strong'); ref.className='vrb-reference';runwayDisplay(ref,row.reference.slice(-2));ref.setAttribute('aria-label','参考方位 ' + row.reference.slice(-2));span.append(ref); } } if (node.children.length === 3) span.dataset.caution=caution('wind',row.wind?.speed); node.append(span); }
-    const weather=document.createElementNS('http://www.w3.org/2000/svg','svg');weather.setAttribute('viewBox','0 0 24 24');weather.setAttribute('class','forecast-weather');weather.setAttribute('role','img');weather.setAttribute('aria-label',row.weather || '天気欠測');weather.innerHTML=ICONS[weatherIcon(row.weather)];node.append(weather);
+    const weather=document.createElementNS('http://www.w3.org/2000/svg','svg');weather.setAttribute('viewBox','0 0 24 24');weather.setAttribute('class','forecast-weather');weather.setAttribute('role','img');weather.setAttribute('aria-label',row.weather || '天気欠測');const symbol=weatherIcon(row.weather),short={sun:'晴',cloud:/晴/.test(row.weather)?'晴曇':'曇',rain:'雨',snow:'雪',thunder:'雷',fog:/もや/.test(row.weather)?'靄':'霧',missing:'—'}[symbol];weather.innerHTML='<g transform="translate(4 0) scale(.68)">'+ICONS[symbol]+'</g>';const text=document.createElementNS('http://www.w3.org/2000/svg','text');for(const [key,value]of Object.entries({x:'12',y:'23','text-anchor':'middle','font-size':'8',stroke:'none',fill:'currentColor'}))text.setAttribute(key,value);text.textContent=short;weather.append(text);const weatherIndex=modelData?.hourly?.time?.indexOf(row.time/1000) ?? -1;weather.dataset.weatherColor=weatherAttention(row.weather ? modelData?.hourly?.weather_code?.[weatherIndex] : null,undefined,row.visibility,hourlyRain(modelData,weatherIndex));node.append(weather);
     if (row.change) { const label = document.createElement('span'); label.className = 'change-label'; label.textContent = '切替予想 ' + row.change; node.append(label); }
     if (row.alerts.length) { const label = document.createElement('span'); label.className='forecast-detail'; for(const alert of row.alerts) label.append(forecastAlert(alert)); node.append(label); }
     return node;

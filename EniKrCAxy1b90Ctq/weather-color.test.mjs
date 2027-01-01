@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {weatherColor,weatherAttention,rainColor,hourlyRain,higherWeatherColor,parseMetar,caution} from './core.mjs';
+import {nowcastColor} from './nowcast.mjs';
+for(const [color,codes]of [['green',[0,1,2,3]],['yellow',[51,53,56,61,63,66,71,73,77,80,81,85]],['orange',[45,48,55,57,65,67,75,86]],['red',[82,95,96,97,99]],['gray',[null,undefined,NaN,-1,999,'0']]])for(const code of codes)assert.equal(weatherColor(code),color,String(code));
+for(const [token,color]of [['CLR','green'],['FEW020','green'],['OVC020','green'],['CAVOK','green'],['-RA','yellow'],['RA','yellow'],['+RA','orange'],['+SHRA','orange'],['SN','yellow'],['+SN','orange'],['FG','orange'],['FZFG','orange'],['BR','yellow'],['-TSRA','red'],['VCTS','red'],['+TSRASN','red'],['BR +RA','orange'],['FG BR','orange'],['','gray']])assert.equal(weatherColor(null,`RJTU 020000Z 01010KT 9999 ${token} 02/00 Q1013`),color,token);
+assert.equal(weatherColor(null,'RJTU 020000Z 01010KT 9999 CLR 02/00 Q1013 RMK TSRA TEMPO FG'),'green','Forecast/remarks never become current weather');
+for(const [visibility,expected]of [[null,'green'],[NaN,'green'],[-1,'green'],[8,'green'],[7.999,'yellow'],[5,'yellow'],[4.999,'red'],[0,'red']])assert.equal(weatherAttention(0,undefined,visibility),expected);
+assert.equal(weatherAttention(45,undefined,6),'orange');assert.equal(weatherAttention(45,undefined,4.999),'red');assert.equal(weatherAttention(95,undefined,8),'red');assert.equal(weatherAttention(null,undefined,null),'gray');assert.equal(weatherAttention(null,undefined,4),'red','Known low visibility colors missing weather without inventing a phenomenon');
+for(const [value,color]of [[null,'gray'],[NaN,'gray'],[-1,'gray'],[0,'green'],[.001,'yellow'],[19.999,'yellow'],[20,'orange'],[29.999,'orange'],[30,'red'],[80,'red']])assert.equal(rainColor(value),color);
+for(const [level,color]of [[null,'gray'],[NaN,'gray'],[-1,'gray'],[9,'gray'],[0,'green'],[1,'yellow'],[4,'yellow'],[5,'orange'],[6,'red'],[8,'red']])assert.equal(nowcastColor(level),color);
+const data={modelSource:'BM',hourly_units:{rain:'mm',showers:'mm'},hourly:{rain:[10,0,-1],showers:[10,null,0]}};assert.equal(hourlyRain(data,0),20);assert.equal(hourlyRain(data,1),null);assert.equal(hourlyRain(data,2),null);assert.equal(hourlyRain(data,-1),null);assert.equal(hourlyRain({...data,modelSource:'MSM'},1),0);assert.equal(hourlyRain({...data,hourly_units:{rain:'in',showers:'mm'}},0),null);
+assert.equal(higherWeatherColor('yellow','orange','red'),'red');assert.equal(caution('visibility',5),'yellow');assert.equal(caution('wind',35),'orange');assert.equal(caution('ceiling',1500),'yellow');
+assert.equal(parseMetar('RJTU 020000Z 01010KT 4000 02/00 Q1013',Date.UTC(2027,0,2)).weather,null,'Low visibility alone is neither fog nor thunder');
+console.log('PASS weather colors: WMO/METAR, mixed phenomena, visibility/rain boundaries, raw nowcast bins, units and missing guards');

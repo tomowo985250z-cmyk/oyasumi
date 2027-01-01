@@ -5,11 +5,11 @@
 
 #settings-open svg{display:block;width:25px;height:25px;margin:auto}
 #settings-open{color:inherit}
-#amedas-note{font-size:13px;font-weight:700;line-height:1.4}#amedas-note[data-caution=yellow]{color:var(--yellow)}
+#amedas-note{font-size:13px;font-weight:700;line-height:1.4}#amedas-note:is([data-caution=yellow],[data-weather-color=yellow]){color:var(--yellow)}
 .readings article{position:relative}.card-icon{position:absolute;right:3px;top:1px;width:32px;height:32px;color:var(--accent);opacity:.45;pointer-events:none}.card-icon[hidden]{display:none}.card-icon[data-caution]:not([data-caution=""]){opacity:1}
-[data-caution=yellow]{color:var(--yellow)}[data-caution=orange]{color:#a94d00}[data-caution=red]{color:#ba242d}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) [data-caution=orange]{color:#ffad66}:root:not([data-theme=light]) [data-caution=red]{color:#ff858b}}
-:root[data-theme=dark] [data-caution=orange]{color:#ffad66}:root[data-theme=dark] [data-caution=red]{color:#ff858b}
+:is([data-caution=yellow],[data-weather-color=yellow]){color:var(--yellow)}:is([data-caution=orange],[data-weather-color=orange]){color:#a94d00}:is([data-caution=red],[data-weather-color=red]){color:#ba242d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is([data-caution=orange],[data-weather-color=orange]){color:#ffad66}:root:not([data-theme=light]) :is([data-caution=red],[data-weather-color=red]){color:#ff858b}}
+:root[data-theme=dark] :is([data-caution=orange],[data-weather-color=orange]){color:#ffad66}:root[data-theme=dark] :is([data-caution=red],[data-weather-color=red]){color:#ff858b}
 #next-rain,#forecast-alerts{font-size:16px;font-weight:700;line-height:1.5;margin:8px 0}.forecast-detail{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;text-align:left}
 .nowcast>p:not(.status){font-size:16px;font-weight:700;line-height:1.5;margin:8px 0}.nowcast .status{overflow-wrap:anywhere}
 #vrb-reference{font-size:44px;line-height:1.1;font-weight:700;color:var(--accent)}.hour .vrb-reference{display:block;font-size:24px;line-height:1.2;color:var(--accent);white-space:nowrap}
@@ -27,3 +27,9 @@ html.settings-open{overflow:hidden;overscroll-behavior:none}.settings-open body{
 #runway.has-direction[data-code=VRB]>.runway-code{font-size:clamp(60px,19vw,84px)}
 #vrb-reference{align-self:flex-end;width:50%}
 .hour .helicopter{width:20px;height:16px;margin-right:4px}
+
+[data-weather-color=green]{color:var(--accent)}[data-weather-color=gray]{color:var(--muted)}.card-icon[data-weather-color]:not([data-weather-color=""]){opacity:1}.hour .forecast-weather[data-weather-color]:not([data-weather-color=""]){stroke:currentColor;opacity:1}
+
+.nowcast-weather{width:20px;height:20px;vertical-align:-4px;margin-right:5px}.nowcast [data-weather-color]{font-weight:700}
+
+.attention-icon{width:20px;height:20px;vertical-align:-4px;margin-right:5px}.weather-period{display:block;overflow-wrap:anywhere}.weather-period small{font-size:11px;color:inherit}

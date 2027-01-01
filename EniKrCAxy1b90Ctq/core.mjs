@@ -54,7 +54,7 @@ export function parseMetar(raw, time) {
   const value = token => token && /^\d+$/.test(token) ? +token * factor : null;
   const temperature = text.match(/\b(M?\d{2})\/(?:M?\d{2}|\/\/)?(?=\s|$)/), a = raw.split(/\b(?:FCST|TEMPO|BECMG)\b/)[0].match(/\bA(\d{4})\b/), q = text.match(/\bQ(\d{4})\b/);
   let direction = wind && /^\d+$/.test(wind[1]) && +wind[1] <= 360 ? +wind[1] : null;
-  const codes = text.split(/\s+/).filter(token => /^[+-]?(?:VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS){1,3}$/.test(token));
+  const codes = metarWeatherCodes(text);
   const cloud = ['OVC','BKN','SCT','FEW'].find(code => new RegExp('\\b' + code + '\\d').test(text));
   const weather = codes.length ? codes.map(token => weatherToken(token)).join('・') : /\bCAVOK\b/.test(text) ? '良好（CAVOK）' : /\b(?:CLR|SKC|NSC)\b/.test(text) ? '晴れ' : cloud ? ({ OVC:'曇り', BKN:'雲多め', SCT:'散在する雲', FEW:'少量の雲' })[cloud] : null;
   // Only the prevailing visibility immediately after wind/variation; never RVR or cloud digits.
@@ -71,6 +71,46 @@ export function parseMetar(raw, time) {
   const ceilingStatus = ceilingUnknown ? '欠測' : ceiling !== null ? 'BKN・OVC・VV' : /\b(?:CAVOK|NSC|NCD|CLR|SKC|(?:FEW|SCT)\d{3}(?:CB|TCU)?)\b/.test(text) ? '報告層なし' : '欠測';
   return { station:'RJTU', time, raw:raw.trim(), direction, speed:value(wind?.[2]), gust:value(wind?.[3]), visibility, visibilityQualifier, ceiling, ceilingStatus, variable:wind?.[1] === 'VRB', range:range ? [+range[1], +range[2]] : null, temperature:temperature ? +(temperature[1].replace('M','-')) : null, qnh:a ? +a[1] / 100 : q ? +q[1] / HPA_PER_INHG : null, weather };
 }
+function metarWeatherCodes(text) { return text.split(/\s+/).filter(token => /^(?:VC)?TS$/.test(token) || /^[+-]?(?:VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS){1,3}$/.test(token)); }
+// Presentation colors only; independent of wind/visibility/ceiling caution thresholds.
+export function weatherColor(code, raw) {
+  if (typeof raw === 'string') {
+    const text=raw.split(/\b(?:RMK|TEMPO|BECMG|NOSIG)\b/)[0],codes=metarWeatherCodes(text);
+    if (codes.some(c=>c.includes('TS'))) return 'red';
+    if (codes.some(c=>c.includes('FG'))) return 'orange';
+    const precipitation=c=>/(?:DZ|RA|SN|SG|IC|PL|GR|GS)/.test(c);
+    if (codes.some(c=>c.startsWith('+')&&precipitation(c))) return 'orange';
+    if (codes.some(precipitation)) return 'yellow';
+    if (codes.some(c=>c.includes('BR'))) return 'yellow';
+    if (codes.length) return '';
+    return /\b(?:CAVOK|CLR|SKC|NSC|(?:FEW|SCT|BKN|OVC)\d{3}(?:CB|TCU)?)\b/.test(text) ? 'green' : 'gray';
+  }
+  if ([0,1,2,3].includes(code)) return 'green';
+  if ([82,95,96,97,99].includes(code)) return 'red';
+  if ([55,57,65,67,75,86].includes(code)) return 'orange';
+  if ([51,53,56,61,63,66,71,73,77,80,81,85].includes(code)) return 'yellow';
+  return [45,48].includes(code) ? 'orange' : 'gray';
+}
+export function higherWeatherColor(...colors) {
+  const rank={'':-1,gray:0,green:1,yellow:2,orange:3,red:4};
+  return colors.reduce((a,b)=>rank[b]>rank[a]?b:a,'');
+}
+export function rainColor(value) { return number(value) === null || value < 0 ? 'gray' : value >= 30 ? 'red' : value >= 20 ? 'orange' : value > 0 ? 'yellow' : 'green'; }
+export function weatherAttention(code,raw,visibility,rain=null) { return higherWeatherColor(weatherColor(code,raw),caution('visibility',visibility),rain === null || rain === 0 ? '' : rainColor(rain)); }
+export function hourlyRain(data,index) {
+  if (index < 0) return null;
+  const rain=data?.hourly_units?.rain === 'mm' ? number(data.hourly?.rain?.[index]) : null,showers=data?.hourly_units?.showers === 'mm' ? number(data.hourly?.showers?.[index]) : null;
+  return rain === null || rain < 0 ? null : data.modelSource === 'MSM' ? rain : showers === null || showers < 0 ? null : rain+showers;
+}
+export function weatherPhenomena(code,raw) {
+  if (typeof raw === 'string') {
+    const text=raw.split(/\b(?:RMK|TEMPO|BECMG|NOSIG)\b/)[0],codes=metarWeatherCodes(text);
+    if (!codes.length && weatherColor(null,text) === 'gray') return null;
+    return [['thunder',/TS/],['fog',/FG/],['mist',/BR/],['rain',/DZ|RA/]].filter(([,pattern])=>codes.some(c=>pattern.test(c))).map(([kind])=>kind);
+  }
+  if (number(code) === null || !Object.hasOwn(WEATHER,code)) return null;
+  return [['thunder',[95,96,97,99]],['fog',[45,48]],['rain',[51,53,55,56,57,61,63,65,66,67,80,81,82]]].filter(([,codes])=>codes.includes(code)).map(([kind])=>kind);
+}
 function weatherToken(token) {
   const names = [['TS','雷'],['RA','雨'],['DZ','霧雨'],['SN','雪'],['GR','ひょう'],['GS','あられ'],['FG','霧'],['BR','もや'],['HZ','煙霧'],['SQ','スコール'],['FC','ろうと雲'],['FU','煙']];
   const found = names.filter(([code]) => token.includes(code)).map(([,name]) => name).join('・');
@@ -84,7 +124,7 @@ export function parseNoaa(text) {
   if ([date.getUTCFullYear(),date.getUTCMonth()+1,date.getUTCDate(),date.getUTCHours(),date.getUTCMinutes()].some((part,i)=>part !== +stamp[i+1])) return null;
   return parseMetar(lines.slice(1).join(' '), time);
 }
-export const WEATHER = { 0:'快晴', 1:'晴れ', 2:'晴れ時々曇り', 3:'曇り', 45:'霧', 48:'着氷性の霧', 51:'弱い霧雨', 53:'霧雨', 55:'強い霧雨', 56:'弱い着氷性霧雨', 57:'着氷性霧雨', 61:'弱い雨', 63:'雨', 65:'強い雨', 66:'弱い着氷性の雨', 67:'着氷性の雨', 71:'弱い雪', 73:'雪', 75:'強い雪', 77:'霧雪', 80:'弱いにわか雨', 81:'にわか雨', 82:'強いにわか雨', 85:'弱いにわか雪', 86:'強いにわか雪', 95:'雷雨', 96:'雷雨・ひょう', 99:'強い雷雨・ひょう' };
+export const WEATHER = { 0:'快晴', 1:'晴れ', 2:'晴れ時々曇り', 3:'曇り', 45:'霧', 48:'着氷性の霧', 51:'弱い霧雨', 53:'霧雨', 55:'強い霧雨', 56:'弱い着氷性霧雨', 57:'着氷性霧雨', 61:'弱い雨', 63:'雨', 65:'強い雨', 66:'弱い着氷性の雨', 67:'着氷性の雨', 71:'弱い雪', 73:'雪', 75:'強い雪', 77:'霧雪', 80:'弱いにわか雨', 81:'にわか雨', 82:'強いにわか雨', 85:'弱いにわか雪', 86:'強いにわか雪', 95:'雷雨', 96:'雷雨・ひょう', 97:'強い雷雨', 99:'強い雷雨・ひょう' };
 export function forecastModel(msm, existing, now = Date.now()) {
   if (!fresh(modelCurrent(msm),now)) return existing ? {...existing,modelSource:'BM'} : null;
   const extraFresh = fresh(modelCurrent(existing),now), times = msm.hourly?.time || [], index = time => existing?.hourly?.time?.indexOf(time) ?? -1;
