@@ -105,8 +105,8 @@ function hoseGuide(){
  // Trace the supplied union photograph in its own coordinates, then scale the whole part equally on both axes.
  const union=skin('M12 488L81 429H140V716H81L12 657Z')+line('M81 429V716')+skin('M266 425H326V720H266Z')+skin('M438 424H495V721H438Z')+skin('M614 424H676L746 486V659L676 721H614Z')+line('M676 424V721')+threads(140,266,28)+threads(495,614,22)+`<g data-union-hex="">${face('M329 304H429Q443 366 438 453H326Q305 366 329 304Z',light)}${face('M326 453H438Q454 590 438 727H326Q305 590 326 453Z','var(--metal)')}${face('M326 727H438Q445 798 429 841H329Q312 793 326 727Z',dark)}</g>`;
  const scale=104/537,part=`<g data-flare-union="" transform="translate(184 116) scale(${scale}) translate(-12 -572.5)">${union}</g>`;
- const measure='<g data-hose-measure="" aria-label="ユニオン右側の完全ねじ山の山頂間外径">'+vertical(288,116-166.5*scale,116+166.5*scale)+'</g>';
- return svg(defs+coupling+part+measure+text('ねじ外径',288,45,true,14)+text('ホース径・六角部・シール面は対象外',180,186,false,12)+text('形状例・縮尺なし',180,205,false,10),kinds.hose.title);
+ const measureX=184+(206-12)*scale,measure='<g data-hose-measure="" aria-label="カップリングに接続するユニオン左側の完全ねじ山の山頂間外径">'+vertical(measureX,116-166.5*scale,116+166.5*scale)+'</g>';
+ return svg(defs+coupling+part+measure+text('ねじ外径',measureX,45,true,14)+text('ホース径・六角部・シール面は対象外',180,186,false,12)+text('形状例・縮尺なし',180,205,false,10),kinds.hose.title);
 }
 function diagram(kind){
  if(kind==='plug')return plugGuide();
