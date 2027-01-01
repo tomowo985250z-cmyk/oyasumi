@@ -11,9 +11,17 @@ function moveTop(){window.scrollTo({top:0,behavior:'auto'});}
 function setTab(tab){for(const id of ['identify','torque','list'])$(id).hidden=id!==tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));moveTop();}
 function uniqueDiameters(c){return [...new Set(c.map(x=>x.mm))].map(mm=>{const r=c.find(x=>x.mm===mm);let size=r.id.slice(0,r.id.lastIndexOf('-'));if(['4','6','8','10'].includes(size))size='#'+size;return `${size}（${fmt(mm,4)} mm）`;});}
 function boltMatches(rows){return state.mode==='engine'?rows.filter(r=>D.tables.bolt.rows.some(x=>x.id===r.id)||D.tables.lock.rows.some(x=>x.id===r.id)):rows;}
-function diameterHint(){const raw=$('diameter').value, n=numeric(raw), c=boltMatches(D.candidates(n));$('dia-hint').textContent=!raw?'測定値から掲載サイズの候補を検索します。':!Number.isFinite(n)||n<=0?'正の数値を入力してください。':c.length?'外径候補：'+uniqueDiameters(c).join(' ／ '):'掲載サイズに該当する候補がありません。';return c;}
+function pitchChoices(select,values){const previous=select.value,available=[...new Set(values)].sort((a,b)=>a-b);fill(select,available.map(n=>[String(n),String(n)]),'未入力');select.value=available.some(n=>String(n)===previous)?previous:'';select.disabled=!available.length;}
+function guidePitchChoices(){
+ const select=$('guide-pitch');if(!select)return;const config=G.kinds[state.kind],mm=numeric($(config.thread?'guide-thread-mm':'guide-mm')?.value||''),rows=D.tables[state.kind].rows;
+ let values;if(state.kind==='gasket')values=rows.map(r=>Number(r.id));
+ else if(config.spec)values=rows.filter(r=>Number.isFinite(mm)&&mm>0&&Math.abs(r.referenceMM-mm)<=D.DIA_WINDOW+1e-9).map(r=>r.tpi);
+ else{const ids=new Set(rows.map(r=>state.mode==='engine'?r.id:state.kind==='hose'?r.label.split('／')[2]?.trim():['jam','pitot'].includes(state.kind)?r.label.split('／')[1]?.trim():r.threadId||r.id));values=D.candidates(mm).filter(r=>ids.has(r.id)).map(r=>r.tpi);}
+ pitchChoices(select,values);
+}
+function diameterHint(){const raw=$('diameter').value, n=numeric(raw), c=boltMatches(D.candidates(n));pitchChoices($('pitch'),c.map(r=>r.tpi));$('dia-hint').textContent=!raw?'測定値から掲載サイズの候補を検索します。':!Number.isFinite(n)||n<=0?'正の数値を入力してください。':c.length?'外径候補：'+uniqueDiameters(c).join(' ／ '):'掲載サイズに該当する候補がありません。';return c;}
 function clearBolt(){$('candidate-results').replaceChildren();$('bolt-status').textContent='';}
-function pitchHint(){const mm=numeric($('diameter').value),c=boltMatches(D.candidates(mm)),raw=$('pitch').value,n=numeric(raw),available=[...new Set(c.map(x=>x.tpi))];if(raw&&(!Number.isFinite(n)||n<=0||!Number.isInteger(n))){$('pitch-hint').textContent='正しい山数（TPI）を入力してください。';return;}const matched=boltMatches(D.matches(mm,n,'tpi'));$('pitch-hint').textContent=raw?(matched.length?`${matched.length} 件の識別候補`:'一致候補なし。測定値を再確認してください。'):available.length?'掲載候補：'+available.join(' ／ ')+' TPI':'外径を入力すると候補の山数を確認できます。';}
+function pitchHint(){const mm=numeric($('diameter').value),c=boltMatches(D.candidates(mm)),raw=$('pitch').value,n=numeric(raw),available=[...new Set(c.map(x=>x.tpi))].sort((a,b)=>a-b);if(raw&&(!Number.isFinite(n)||n<=0||!Number.isInteger(n))){$('pitch-hint').textContent='正しい山数（TPI）を入力してください。';return;}const matched=boltMatches(D.matches(mm,n,'tpi'));$('pitch-hint').textContent=raw?(matched.length?`${matched.length} 件の識別候補`:'一致候補なし。測定値を再確認してください。'):available.length?'掲載候補：'+available.join(' ／ ')+' TPI':'外径を入力すると候補の山数を確認できます。';}
 $('diameter').addEventListener('input',()=>{clearBolt();diameterHint();pitchHint();});
 $('pitch').addEventListener('input',()=>{clearBolt();pitchHint();});
 $('bolt-form').addEventListener('submit',e=>{e.preventDefault();clearBolt();const mm=numeric($('diameter').value),n=numeric($('pitch').value);diameterHint();pitchHint();if(!Number.isFinite(mm)||mm<=0){$('dia-hint').textContent='正の測定値を入力してください。';$('bolt-status').textContent='外径を正の数値で入力してください。';return;}if(!Number.isFinite(n)||n<=0||!Number.isInteger(n)){$('bolt-status').textContent='正しい山数（TPI）を入力してください。';return;}if(D.tables.bolt.registration==='unverified'){$('bolt-status').textContent=D.notice;return;}const c=boltMatches(D.matches(mm,n,'tpi'));const box=$('candidate-results');if(!c.length){box.innerHTML='<p class="error">該当候補なし。再測定してください。</p>';return;}for(const r of c){const item=document.createElement('div');item.className='candidate';item.innerHTML=`<strong>${esc(r.id)}</strong><div>${esc(r.series)}（掲載表区分）</div><div class="measure">呼び外径 ${fmt(r.mm,4)} mm ／ ${r.tpi} TPI<br>ピッチ ${fmt(25.4/r.tpi,4)} mm</div>`;const bolt=D.tables.bolt.rows.some(x=>x.id===r.id),lock=D.tables.lock.rows.find(x=>(x.threadId||x.id)===r.id&&!x.blocked);if(bolt){const b=document.createElement('button');b.className='primary';b.textContent='標準トルクへ';b.onclick=()=>selectTorque('bolt',r.id);item.append(b);}if(lock){const b=document.createElement('button');b.className='secondary';b.textContent='再使用ナットの確認値へ';b.onclick=()=>selectTorque('lock',lock.id);item.append(b);}box.append(item);}});
@@ -51,13 +59,13 @@ function chooseKind(kind){
  $('guide-title').textContent=config.title;$('guide-text').textContent=kind==='hose'?config.guide.replace('測れない場合のみ補助入力を使用します。',''):config.guide;$('guide-diagram').innerHTML=G.diagram(kind);let html='';
  if(config.measure)html+=guideField('guide-mm',config.measure+'（mm）');
  if(config.thread)html+=guideField('guide-thread-mm','継手のねじ外径（mm）');
- if(config.pitch)html+=guideField('guide-pitch','ねじ山数（TPI）','TPI');
+ if(config.pitch)html+='<div><label for="guide-pitch">ねじ山数（TPI）</label><div class="entry"><select id="guide-pitch"><option value="">未入力</option></select><span>TPI</span></div></div>';
  if(config.size&&kind!=='hose')html+=`<label for="guide-size">ねじ寸法（刻印・図面の表示）</label><select id="guide-size"></select><div id="guide-size-detail" class="hint" hidden></div>`;
  if(config.spec)html+='<label for="guide-standard">ねじ規格の照合</label><select id="guide-standard"><option value="">確認してください</option><option value="NPT">資料・刻印でNPTを確認</option><option value="other">他規格・不明</option></select><label for="guide-taper">テーパーの照合</label><select id="guide-taper"><option value="">確認してください</option><option value="confirmed">資料・実物でテーパーを確認</option><option value="unknown">平行ねじ・不明</option></select>';
- $('guide-fields').innerHTML=html;if(config.size&&kind!=='hose')fill($('guide-size'),D.tables[kind].rows.map(r=>[r.id,sizeLabel(kind,r)]),'選択してください');if(config.pitch)$('guide-pitch').inputMode=kind==='plug'?'decimal':'numeric';
+ $('guide-fields').innerHTML=html;if(config.size&&kind!=='hose')fill($('guide-size'),D.tables[kind].rows.map(r=>[r.id,sizeLabel(kind,r)]),'選択してください');guidePitchChoices();
 }
 fill($('part-type'),Object.entries(G.kinds).map(([id,c])=>[id,c.name]));$('part-type').onchange=()=>chooseKind($('part-type').value);
-$('guide-form').addEventListener('input',clearGuide);$('guide-form').addEventListener('change',clearGuide);
+const updateGuide=()=>{guidePitchChoices();clearGuide();};$('guide-form').addEventListener('input',updateGuide);$('guide-form').addEventListener('change',updateGuide);
 $('guide-form').addEventListener('submit',e=>{
  e.preventDefault();clearGuide();const config=G.kinds[state.kind],read=id=>numeric($(id)?.value||''),input={mm:read('guide-mm'),threadMM:read('guide-thread-mm'),pitch:read('guide-pitch'),mode:'tpi',size:$('guide-size')?.value||'',standard:$('guide-standard')?.value||'',taper:$('guide-taper')?.value||''};
  const invalid=['guide-mm','guide-thread-mm','guide-pitch'].some(id=>$(id)?.value.trim()&&(!Number.isFinite(read(id))||read(id)<=0));
@@ -66,7 +74,7 @@ $('guide-form').addEventListener('submit',e=>{
  if(D.tables[state.kind].registration==='unverified'){$('guide-status').textContent=D.notice;return;}const candidates=G.matches(state.kind,input);$('guide-status').textContent=candidates.length?`${candidates.length} 件の掲載候補。${candidates.length>1?'複数候補から選択してください。自動確定しません。':'適用条件を確認してください。'}`:'掲載候補なし。寸法・規格・測定箇所を再確認してください。';
  for(const row of candidates){const card=document.createElement('div');card.className='candidate';const title=document.createElement('strong');title.textContent=state.kind==='hose'?sizeLabel('hose',row):row.label;const note=document.createElement('p');note.className=row.blocked?'error':'hint';note.textContent=row.blocked?'照合保留：トルク値は表示しません。':tableNote(state.kind);const button=document.createElement('button');button.className='primary';button.textContent=row.blocked?'照合保留の内容へ':state.kind==='lock'?(state.mode==='engine'?'最小ドラグトルクへ':'着座トルク・回転抵抗へ'):state.kind==='gasket'?'締付角度・適用条件へ':'標準トルク・適用条件へ';const kind=state.kind;button.onclick=()=>selectTorque(kind,row.id);card.append(title,note,button);$('guide-results').append(card);}
 });
-chooseKind('bolt');
+chooseKind('bolt');diameterHint();pitchHint();
 $('bolt-diagram').innerHTML=G.diagram('bolt');$('bolt-pitch-diagram').innerHTML=G.pitchDiagram();
 
 function setMode(mode){
