@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {webkit,chromium}=require('../../webkit-tools/core/package');
 let previousCache=true;
-const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',file=path.resolve(__dirname,name);if(!file.startsWith(__dirname+path.sep)||!fs.existsSync(file))return res.writeHead(404).end();res.setHeader('Content-Type',({'.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'})[path.extname(file)]||'application/octet-stream');const data=fs.readFileSync(file);res.end(name==='sw.js'&&previousCache?data.toString().replace("CACHE=PREFIX+'v48'","CACHE=PREFIX+'v47'"):data);});
+const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',file=path.resolve(__dirname,name);if(!file.startsWith(__dirname+path.sep)||!fs.existsSync(file))return res.writeHead(404).end();res.setHeader('Content-Type',({'.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'})[path.extname(file)]||'application/octet-stream');const data=fs.readFileSync(file);res.end(name==='sw.js'&&previousCache?data.toString().replace("CACHE=PREFIX+'v49'","CACHE=PREFIX+'v48'"):data);});
 async function check(page){
  return page.evaluate(()=>{
   const errors=[],same=(a,b,label)=>{if(JSON.stringify(a)!==JSON.stringify(b))errors.push({label,expected:b,actual:a});},$=id=>document.getElementById(id),set=(id,value)=>{$(id).value=String(value);$(id).dispatchEvent(new Event('input',{bubbles:true}));},options=id=>[...$(id).options].filter(o=>o.value).map(o=>Number(o.value)),sorted=ns=>[...new Set(ns)].sort((a,b)=>a-b);
@@ -13,7 +13,7 @@ async function check(page){
     if(kind==='pitot'){same([...$('guide-fields').querySelectorAll('select')].length,0,'nylon no wheels');same(['guide-mm','guide-thread-mm','guide-pitch'].map(id=>Number($(id).value)),[6.35,11.1125,20],'fixed registered nylon values');same(['guide-mm','guide-thread-mm','guide-pitch'].every(id=>$(id).readOnly),true,'fixed readonly');same($('guide-results').children.length,0,'nylon never auto confirms');same($('guide-fixed-note').textContent,'実測値と一致することを確認','exact measurement reminder');$('guide-form').requestSubmit();same($('guide-results').querySelectorAll('.candidate').length,1,'nylon manual candidate');continue;}
     if(config.spec){
      const pitches=sorted(D.tables.plug.rows.map(r=>r.tpi));same(options('guide-pitch'),pitches,'NPT independent TPI wheel');same($('guide-mm').tagName,'INPUT','NPT diameter remains optional measurement');same($('guide-text').textContent.includes('テーパーねじのため測定位置により外径が変化します。'),true,'NPT notice');
-     for(const pitch of pitches)for(const mm of ['',1,999,'abc',-1]){set('guide-mm',mm);set('guide-pitch',pitch);$('guide-standard').value='NPT';$('guide-taper').value='confirmed';$('guide-form').requestSubmit();same($('guide-results').querySelectorAll('.candidate').length,D.tables.plug.rows.filter(r=>r.tpi===pitch).length,'NPT TPI-only candidates');same($('guide-thread-warning').hidden,true,'NPT diameter no warning');same($('guide-mm').hasAttribute('aria-invalid'),false,'NPT diameter no red border');same(options('guide-pitch'),pitches,'NPT diameter never filters TPI');cases++;}
+     for(const pitch of pitches)for(const mm of ['',1,999,'abc',-1]){set('guide-mm',mm);set('guide-pitch',pitch);$('guide-standard').value='NPT';$('guide-taper').value='confirmed';$('guide-form').requestSubmit();same($('guide-results').querySelectorAll('.candidate').length,D.tables.plug.rows.filter(r=>r.tpi===pitch).length,'NPT TPI-only candidates');same($('guide-mm').hasAttribute('aria-invalid'),false,'NPT diameter no red border');same(options('guide-pitch'),pitches,'NPT diameter never filters TPI');cases++;}
      set('guide-pitch','');same(options('guide-pitch'),pitches,'NPT reset');continue;
     }
     const d=kind==='bolt'?'diameter':kind==='gasket'?null:config.thread?'guide-thread-mm':'guide-mm',p=kind==='bolt'?'pitch':'guide-pitch';
@@ -37,21 +37,20 @@ async function check(page){
  });
 }
 async function checkCommittedValidation(page){
- const result=await page.evaluate(()=>{
-  const errors=[],$=id=>document.getElementById(id),warning='測定値を確認してください。該当する登録規格がありません。',expect=(ok,label)=>{if(!ok)errors.push(label);},fire=(id,type)=>$(id).dispatchEvent(new Event(type,{bubbles:true})),inject=(id,value)=>{const option=new Option(String(value),String(value));$(id).add(option);$(id).value=String(value);};
+ const errors=await page.evaluate(()=>{
+  const errors=[],$=id=>document.getElementById(id),expect=(ok,label)=>{if(!ok)errors.push(label);},fire=(id,type)=>$(id).dispatchEvent(new Event(type,{bubbles:true})),set=(id,value)=>{$(id).value=String(value);fire(id,'input');fire(id,'change');};
   for(const mode of ['airframe','engine']){
-   document.querySelector('[data-mode='+mode+']').click();document.querySelector('[data-tab=identify]').click();const D=mode==='engine'?EngineFastenerData:FastenerData;
-   for(const kind of ['bolt','lock',...(mode==='engine'?['round','socket']:['plug','gasket'])]){
-    $('part-type').value=kind;fire('part-type','change');const d=kind==='gasket'||kind==='plug'?null:kind==='bolt'?'diameter':kind==='pitot'?'guide-thread-mm':'guide-mm',p=kind==='bolt'?'pitch':'guide-pitch',w=kind==='bolt'?'bolt-thread-warning':'guide-thread-warning';
-    const mm=d?Number([...$(d).options].find(o=>o.value).value):null;if(d){$(d).value=String(mm);fire(d,'input');}const tpi=Number([...$(p).options].find(o=>o.value).value);$(p).value=String(tpi);fire(p,'input');fire(p,'change');expect($(w).hidden,mode+' '+kind+' valid no warning');
-    inject(p,999);fire(p,'input');expect($(w).hidden,'no warning during input');inject(p,999);fire(p,'focusout');expect(!$(w).hidden&&$(w).textContent===warning,'committed unknown TPI warning');expect($(p).getAttribute('aria-invalid')==='true','TPI red flag');expect(getComputedStyle($(p).closest('.entry')).borderTopColor==='rgb(217, 56, 56)','red entry border');
-    $(p).value=String(tpi);fire(p,'input');fire(p,'change');expect($(w).hidden&&!$(p).hasAttribute('aria-invalid'),'valid TPI clears warning');
-    if(d){inject(d,mm+D.DIA_WINDOW);fire(d,'focusout');expect($(w).hidden,'existing tolerance boundary accepted');inject(d,mm+D.DIA_WINDOW+.0001);fire(d,'focusout');expect(!$(w).hidden&&$(d).getAttribute('aria-invalid')==='true','outside tolerance rejected');$(d).value=String(mm);fire(d,'input');fire(d,'change');expect($(w).hidden&&!$(d).hasAttribute('aria-invalid'),'valid diameter clears warning');
-     inject(d,999);fire(d,'change');expect(!$(w).hidden,'change commits warning');$(d).value='';fire(d,'input');fire(d,'change');expect($(w).hidden,'empty reset clears warning');}
-   }
+   document.querySelector('[data-mode='+mode+']').click();document.querySelector('[data-tab=identify]').click();set('part-type','bolt');
+   expect(!$('diameter').dataset.selection,'unselected ordinary');fire('diameter','focusin');expect($('diameter').dataset.selection==='editing','operation yellow');
+   set('diameter','6.35');expect($('diameter').dataset.selection==='committed','committed green');set('pitch','28');
+   $('bolt-form').requestSubmit();expect($('candidate-results').querySelector('.result-shown'),'candidate result green');expect(!document.querySelector('#bolt-fields [data-selection]'),'inputs ordinary after result');fire('pitch','focusout');expect(!$('pitch').dataset.selection,'blur after result stays ordinary');
+   fire('pitch','focusin');expect(!document.querySelector('#candidate-results .result-shown'),'edit removes result green');expect($('pitch').dataset.selection==='editing','reedit yellow');set('pitch','');expect(!$('pitch').dataset.selection,'empty ordinary');
+   expect(!document.querySelector('[aria-invalid=true],.thread-warning'),'legacy invalid red judgement removed');
+   document.querySelector('[data-tab=torque]').click();set('category','bolt');set('size','1/4-28');set('option','0');expect($('torque-result').classList.contains('result-shown'),'torque result green');expect(!document.querySelector('#torque [data-selection]'),'torque inputs ordinary');fire('size','focusin');expect(!$('torque-result').classList.contains('result-shown')&&!$('torque-result').classList.contains('confirmed'),'torque edit removes green');
+   document.querySelector('[data-tab=identify]').click();if(mode==='airframe'){set('part-type','pitot');expect(!document.querySelector('#guide-fields [data-selection]'),'nylon never auto confirms');$('guide-form').requestSubmit();expect($('guide-results').querySelector('.result-shown'),'nylon manual result');expect(!document.querySelector('#guide-fields [data-selection]'),'nylon fixed inputs ordinary');}
   }
-  document.querySelector('[data-mode=airframe]').click();expect($('bolt-thread-warning').hidden&&$('guide-thread-warning').hidden,'mode switch clears errors');return errors;
- });assert.deepEqual(result,[],'Committed validation, input silence, tolerance and recovery');
+  document.querySelector('[data-mode=airframe]').click();document.querySelector('[data-tab=identify]').click();return errors;
+ });assert.deepEqual(errors,[],'Interaction, confirmation, result display, reedit and fixed values');
 }
 async function checkMergedEngine(page){
  await page.locator('[data-mode=engine]').tap();for(const id of ['part-type','category','list-category']){assert.equal(await page.locator('#'+id+' option[value=nut]').count(),0);assert.equal(await page.locator('#'+id+' option[value=bolt]').textContent(),'ボルト・ナット');assert.equal(await page.locator('#'+id+' option[value=lock]').count(),1);}
@@ -93,10 +92,10 @@ async function checkFooter(page){
   await page.locator('#diameter').selectOption('6.35');await page.locator('#pitch').selectOption('28');await page.locator('#bolt-form>button').tap();assert.deepEqual(await page.locator('#candidate-results strong').allTextContents(),['1/4-28']);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(name==='edge'){
    await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-   if(!process.env.TPI_URL&&previousCache){assert.deepEqual(await page.evaluate(()=>caches.keys()),['fastener-guide-0e2ac8cc5565f46b-v47']);previousCache=false;await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration(),changed=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));await r.update();await changed;});}
-   for(let attempt=0;attempt<100;attempt++){if(JSON.stringify(await page.evaluate(()=>caches.keys()))===JSON.stringify(['fastener-guide-0e2ac8cc5565f46b-v48']))break;await page.waitForTimeout(100);}
-   assert.deepEqual(await page.evaluate(()=>caches.keys()),['fastener-guide-0e2ac8cc5565f46b-v48']);await context.setOffline(true);await page.reload();const offline=await check(page);assert.deepEqual(offline.errors,[]);await checkCommittedValidation(page);await checkMergedEngine(page);await checkOrdering(page);await checkFooter(page);
+   if(!process.env.TPI_URL&&previousCache){assert.deepEqual(await page.evaluate(()=>caches.keys()),['fastener-guide-0e2ac8cc5565f46b-v48']);previousCache=false;await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration(),changed=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));await r.update();await changed;});}
+   for(let attempt=0;attempt<100;attempt++){if(JSON.stringify(await page.evaluate(()=>caches.keys()))===JSON.stringify(['fastener-guide-0e2ac8cc5565f46b-v49']))break;await page.waitForTimeout(100);}
+   assert.deepEqual(await page.evaluate(()=>caches.keys()),['fastener-guide-0e2ac8cc5565f46b-v49']);await context.setOffline(true);await page.reload();const offline=await check(page);assert.deepEqual(offline.errors,[]);await checkCommittedValidation(page);await checkMergedEngine(page);await checkOrdering(page);await checkFooter(page);
   }
-  assert.deepEqual(errors,[]);console.log(`PASS ${name} ${width} ${theme}: ${result.cases} bidirectional cases, ascending registered wheels, reset/unlock, unchanged matching, committed validation${name==='edge'?', v48 cache and offline':''}`);await context.close();
+  assert.deepEqual(errors,[]);console.log(`PASS ${name} ${width} ${theme}: ${result.cases} bidirectional cases, ascending registered wheels, reset/unlock, unchanged matching, committed validation${name==='edge'?', v49 cache and offline':''}`);await context.close();
  }}finally{await browser.close();}
 }}finally{server.close();}})().catch(e=>{console.error(e);process.exitCode=1;server.close();});
