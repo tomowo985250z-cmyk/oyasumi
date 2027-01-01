@@ -17,3 +17,7 @@ select:is(#part-type,#category,#list-category):has(>option[value="gasket"]:check
 .list-row .item.reused strong{font-size:22px}
 
 header h1{font-size:clamp(15px,4.3vw,20px);line-height:1.4}.application-mode{grid-column:1/-1;align-items:center}.application-mode span{flex:none;font-size:11px;color:var(--muted);padding:0 6px}.reference-note{font-size:11px;color:var(--muted);line-height:1.5;margin:2px 0 10px}#engine-notice{margin-bottom:8px}
+
+.entry:has([aria-invalid="true"]){border-color:#d93838;box-shadow:0 0 0 1px #d93838}.thread-warning{color:#d93838;font-size:13px;font-weight:700;line-height:1.55;text-align:left}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .thread-warning{color:#ff8e8e}}:root[data-theme="dark"] .thread-warning{color:#ff8e8e}
+
+main{display:flex;flex-direction:column}#reference-footer{margin-top:auto;padding:12px 0 0;border:0;background:none}#reference-footer .reference-note{margin:0;padding:0;border:0;background:none;color:var(--muted);font-size:12px;line-height:1.55;text-align:left}

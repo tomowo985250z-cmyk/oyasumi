@@ -2,17 +2,17 @@
 (function(root){
 'use strict';
 const notice='参考値。個別の整備指定値を優先し、実作業時は適用する管理マニュアルを確認してください。掲載外の数値・条件は推定しません。';
-const names={bolt:'ボルト',nut:'ナット',lock:'再使用ナット',tube:'配管継手',connection:'機体・ENG間接続継手',screw:'ねじ（頭部指定なし）',countersunk:'皿頭ねじ',round:'丸頭ねじ',fillister:'フィリスター頭ねじ',socket:'六角穴付きボルト'};
+const names={bolt:'ボルト・ナット',lock:'再使用ナット',tube:'配管継手',connection:'機体・ENG間接続継手',screw:'ねじ（頭部指定なし）',countersunk:'皿頭ねじ',round:'丸頭ねじ',fillister:'フィリスター頭ねじ',socket:'六角穴付きボルト'};
 const tables=Object.fromEntries(Object.entries(names).map(([id,name])=>[id,{name,field:id==='tube'?'管外径':'ねじサイズ',options:['締付トルク'],kind:'range',registration:'verified',note:notice,rows:[]}]));
 const general=[
- ['8-32',['screw','bolt','nut'],12,15],['8-36',['screw'],17,20],
- ['10-24',['screw'],12,22],['10-24',['bolt','nut'],25,30],
- ['10-32',['screw'],22,26],['10-32',['bolt','nut'],35,40],
- ['1/4-20',['bolt','nut'],60,65],['1/4-28',['countersunk','round','fillister'],55,58],
- ['1/4-28',['bolt','nut','socket'],70,85],['5/16-24',['bolt','nut'],120,150]
+ ['8-32',['screw','bolt'],12,15],['8-36',['screw'],17,20],
+ ['10-24',['screw'],12,22],['10-24',['bolt'],25,30],
+ ['10-32',['screw'],22,26],['10-32',['bolt'],35,40],
+ ['1/4-20',['bolt'],60,65],['1/4-28',['countersunk','round','fillister'],55,58],
+ ['1/4-28',['bolt','socket'],70,85],['5/16-24',['bolt'],120,150]
 ];
-for(const [id,kinds,low,high]of general)for(const kind of kinds)tables[kind].rows.push({id,label:id,values:kind==='nut'?[[low,high],null]:[[low,high]]});
-tables.nut.option='ナットの種類';tables.nut.options=['通常ナット（締付）','セルフロッキングナット（締付）'];tables.nut.note=notice+' 締付と最小ドラグトルク（回転抵抗）は別項目です。未登録の条件には適用しません。';
+for(const [id,kinds,low,high]of general)for(const kind of kinds)tables[kind].rows.push({id,label:id,values:kind==='bolt'?[[low,high],null]:[[low,high]]});
+tables.bolt.option='適用条件';tables.bolt.options=['ボルト・通常ナット（締付）','セルフロッキングナット（締付）'];tables.bolt.note=notice+' 締付と最小ドラグトルク（回転抵抗）は別項目です。未登録の条件には適用しません。';
 tables.lock.kind='minimum';tables.lock.options=['最小ドラグトルク（回転抵抗）'];tables.lock.note=notice+' 再使用ナットの最小ドラグトルクであり、締付・着座トルクではありません。再使用可否を単独で判断しません。';
 tables.lock.rows=[['8-32',.7],['8-36',.7],['10-24',1],['10-32',1],['1/4-20',2],['1/4-28',2],['5/16-18',3],['5/16-24',3],['3/8-16',5],['3/8-24',5],['7/16-20',8],['1/2-20',10]].map(([id,value])=>({id,label:id,values:[[value]]}));
 tables.screw.note=notice+' 頭部形式の指定がないねじの区分です。特定の頭部形式へ転用しません。';
