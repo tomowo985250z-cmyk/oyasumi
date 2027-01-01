@@ -108,10 +108,33 @@ function hoseGuide(){
  const measureX=184+(206-12)*scale,measure='<g data-hose-measure="" aria-label="カップリングに接続するユニオン左側の完全ねじ山の山頂間外径">'+vertical(measureX,116-166.5*scale,116+166.5*scale)+'</g>';
  return svg(defs+coupling+part+measure+text('ねじ外径',measureX,45,true,14)+text('ホース径・六角部・シール面は対象外',180,186,false,12)+text('形状例・縮尺なし',180,205,false,10),kinds.hose.title);
 }
+function nylonGuide(){
+ const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
+ const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#nylon-metal)" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ const line=d=>`<path d="${d}" fill="none" stroke="var(--metal-line)" stroke-width=".65" opacity=".4" vector-effect="non-scaling-stroke"/>`;
+ const face=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ const defs=`<defs><linearGradient id="nylon-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="nylon-tube" x2="0" y2="1"><stop stop-color="#192d22"/><stop offset=".35" stop-color="#233d2e"/><stop offset="1" stop-color="#09110d"/></linearGradient></defs>`;
+ // Trace the supplied elbow photograph; preserve its proportions with one uniform scale.
+ const elbow=skin('M225 430L358 432L369 435V562H310Q286 562 285 586L283 650H155L158 496Q158 433 225 430Z','data-nylon-elbow=""');
+ const lowerPoints=[[156,644]];for(let y=656;y<=734;y+=13)lowerPoints.push([156,y-5],[148,y],[156,y+5]);
+ const lowerProfile=lowerPoints.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+'L156 748L164 758L271 762L282 753L282 748'+lowerPoints.slice().reverse().map(([x,y])=>`L${438-x} ${y}`).join('')+'Z';
+ const lower=skin(lowerProfile,'data-nylon-lower-thread=""')+line(Array.from({length:7},(_,i)=>`M149 ${656+13*i}L289 ${663+13*i}`).join(''));
+ const points=[[366,434]];for(let x=374;x<=416;x+=14)points.push([x,426],[x+4,426],[x+9,434],[x+11,434]);points.push([429,434]);
+ const profile=points.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+points.slice().reverse().map(([x,y])=>`L${x} ${1002-y}`).join('')+'Z';
+ const thread=skin(profile,'data-nylon-measured-thread=""')+line([374,388,402,416].map(x=>`M${x+2} 427L${x+5} 575`).join(''));
+ const nut=`<g data-nylon-nut="">${face('M439 390L572 392L579 407Q601 408 603 431L600 454H430Q432 408 439 390Z',light)}${face('M430 454H600V558H429Z','var(--metal)')}${face('M429 558H600L598 580Q596 601 576 606L568 618L435 615Q429 594 429 558Z',dark)}</g>`;
+ const collar=skin('M600 458L617 453Q627 451 628 462V548Q628 562 619 562L601 558Z','data-nylon-collar=""');
+ const tube='<path data-nylon-tube="" d="M628 478H735Q746 478 746 490V526Q746 541 735 541H628Z" fill="url(#nylon-tube)" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+ const scale=.47,x=source=>180+(source-447)*scale,y=source=>137+(source-576)*scale;
+ const part=`<g data-nylon-fitting="" transform="translate(180 137) scale(${scale}) translate(-447 -576)">${elbow+lower+thread+tube+collar+nut}</g>`;
+ const measure=(name,sourceX,top,bottom)=>`<g data-nylon-measure="${name}" aria-label="${name==='thread'?'ねじ外径':'管外径'}">${vertical(x(sourceX),y(top),y(bottom))}</g>`;
+ return svg(defs+part+measure('thread',404,426,576)+measure('tube',645,478,541)+text('ねじ外径',x(404),28,true,14)+text('管外径',x(645),28,true,14)+text('六角部・曲管部は対象外',180,247,false,12)+text('形状例・縮尺なし',180,266,false,10),'ナイロン90度エルボ継手。画像のねじ外径と管外径を測る',270);
+}
 function diagram(kind){
  if(kind==='plug')return plugGuide();
  if(kind==='jam')return oRingGuide()+pitchDiagram();
  if(kind==='hose')return hoseGuide()+pitchDiagram();
+ if(kind==='pitot')return nylonGuide()+pitchDiagram();
  if(kind==='bolt'){
   const head=metal(hex(24,76)+'<path d="M24 76l10-12H66l10 12v14H24Z" fill="#fff" stroke="none" opacity=".12"/><path d="M24 142H76v14l-10 12H34l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M24 90H76M24 142H76M66 64v104" fill="none" opacity=".45"/>');
   const shaft=metal('<path d="M76 82h104v68H76Z"/>');
