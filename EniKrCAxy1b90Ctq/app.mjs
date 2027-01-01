@@ -1,5 +1,6 @@
 import { RUNWAY_TRUE, number, fresh, classify, crosswind, gustCrosswind, vrbReference, modelCurrent, forecastModel, forecastRows, forecastURL, msmURL, parseMetar, caution, pressureTrend, sunsetTime } from './core.mjs';
 import { fetchAmedas, amedasComparison } from './amedas.mjs';
+import { fetchNowcast, nowcastView } from './nowcast.mjs';
 const $ = id => document.getElementById(id), KEY = 'oyasumi.EniKrCAxy1b90Ctq.weather.v1', METAR_URL = 'https://raw.githubusercontent.com/tomowo985250z-cmyk/oyasumi/main/EniKrCAxy1b90Ctq/metar.json';
 let saved = {}, busy = false, failures = [], checkedAt = null, settingsScroll = null;
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
@@ -50,6 +51,12 @@ function forecastAlert(alert, tag = 'span', prefix = '') {
   const node=document.createElement(tag),source=document.createElement('small'),label={'風速':'強風注意','ガスト':'突風注意','視程':'視程低下注意'}[alert.label] || alert.label;
   node.dataset.caution=alert.level;node.textContent=`${prefix}${label} ${fmt(alert.value)} ${alert.unit} `;source.textContent=`(${alert.source})`;node.append(source);return node;
 }
+function renderNowcast(now) {
+  const view = nowcastView(failures.includes('短時間降雨') ? null : saved.nowcast,now);
+  $('nowcast-intensity').textContent = view?.current ? `${hour(view.current.time)}の降雨強度：${view.current.intensity}` : '降雨強度 —（有効な情報なし）';
+  $('nowcast-summary').textContent = !view ? '開始・終了予想 —（未取得・欠測・古い情報）' : view.events.length ? view.events.slice(0,2).map(e => `${hour(e.from)}〜${hour(e.to)}頃 降雨${e.type === 'start' ? '開始' : '終了'}予想`).join(' ／ ') + (view.complete ? '' : '（欠測あり）') : view.complete ? view.rainy ? `${hour(view.until)}まで降雨継続予想` : `${hour(view.until)}まで降水域の予想なし` : '開始・終了予想 —（欠測あり）';
+  $('nowcast-time').textContent = view ? `解析 ${sourceStamp(view.base)} ／ ${stamp(view.until)} JSTまでの予想（5分間隔）` : '予報時刻 —。更新して最新情報を確認してください。';
+}
 function render() {
   const parsed = parseMetar(saved.metar?.raw, saved.metar?.time), { visibility = null, visibilityQualifier = '', ceiling = null, ceilingStatus = '欠測' } = parsed || {};
   const now = Date.now(), observed = parsed && fresh(saved.metar, now) ? { ...saved.metar, visibility, visibilityQualifier, ceiling, ceilingStatus } : null, modelData = forecastModel(saved.msm,saved.model,now), model = modelCurrent(modelData), current = observed || (fresh(model, now) ? model : null), result = classify(current);
@@ -59,6 +66,7 @@ function render() {
   $('runway-reason').textContent = result.reason; $('kind').textContent = observed ? '実況 · METAR' : current ? `推定 · ${modelData.modelSource}` : '欠測 · 有効な現在値なし';
   $('vrb-reference').textContent=reference.slice(-2);$('vrb-reference').hidden=!reference;
   const nearby = amedasComparison(failures.includes('周辺観測') ? null : saved.amedas,saved.msm,result.code,now);
+  renderNowcast(now);
   $('amedas-note').textContent = nearby.text; $('amedas-note').hidden = !nearby.text; $('amedas-note').dataset.caution = nearby.caution;
   $('amedas-note').title = `宇都宮41277 ${stamp(saved.amedas?.time)} JST 観測 × 同時刻帯MSM（飛行場の実況ではありません）`;
   $('amedas-status').textContent = `宇都宮41277 観測 ${sourceStamp(saved.amedas?.time)} / 取得 ${stamp(saved.amedasFetchedAt)} JST${nearby.text ? '' : '（有効な比較なし）'}`;
@@ -126,13 +134,14 @@ function render() {
 async function json(url) { const r = await fetch(url, { cache:'no-store', signal:AbortSignal.timeout(12000) }); if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); }
 async function refresh() {
   if (busy) return; busy = true; $('refresh').disabled = true; failures = [];
-  const results = await Promise.allSettled([json(METAR_URL + '?t=' + Math.floor(Date.now() / 600000)), json(msmURL), json(forecastURL), fetchAmedas()]);
+  const results = await Promise.allSettled([json(METAR_URL + '?t=' + Math.floor(Date.now() / 600000)), json(msmURL), json(forecastURL), fetchAmedas(), fetchNowcast()]);
   let success = false;
   if (results[0].status === 'fulfilled' && results[0].value?.station === 'RJTU') { const incoming=results[0].value;if (parseMetar(incoming.raw,incoming.time) && parseMetar(saved.metar?.raw,saved.metar?.time) && incoming.time > saved.metar.time) saved.previousMetar=saved.metar;saved.metar = incoming; saved.metarFetchedAt = Date.now(); success = true; } else failures.push('METAR配信');
   for (const [index,key,label] of [[1,'msm','MSM予報'],[2,'model','BM補助予報']]) {
     if (results[index].status === 'fulfilled' && Array.isArray(results[index].value?.hourly?.time) && number(results[index].value?.current?.time) !== null) { saved[key] = results[index].value; saved[key+'FetchedAt'] = Date.now(); success = true; } else failures.push(label);
   }
   if (results[3].status === 'fulfilled') { saved.amedas = results[3].value; saved.amedasFetchedAt = Date.now(); success = true; } else failures.push('周辺観測');
+  if (results[4].status === 'fulfilled') { saved.nowcast = results[4].value; success = true; } else { saved.nowcast = null; failures.push('短時間降雨'); }
   checkedAt = Date.now(); if (success) saved.retrievedAt = checkedAt; store(); busy = false; $('refresh').disabled = false; render();
 }
 appearance(); $('appearance').addEventListener('change', event => { saved.appearance = event.target.value; store(); appearance(); });
@@ -152,6 +161,7 @@ $('settings').addEventListener('close', () => {
   settingsScroll = null; window.scrollTo(x,y);
 });
 $('settings-close').addEventListener('click', () => $('settings').close()); $('refresh').addEventListener('click', refresh);
-new ResizeObserver(() => requestAnimationFrame(fit)).observe(document.querySelector('.readings')); window.addEventListener('online', refresh); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+new ResizeObserver(() => requestAnimationFrame(fit)).observe(document.querySelector('.readings')); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+window.addEventListener('pageshow', event => { if (event.persisted && !document.hidden) refresh(); });
 setInterval(() => { if (!document.hidden) render(); }, 60000);
 render(); refresh(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' }).catch(() => {});

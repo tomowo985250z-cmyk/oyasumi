@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#263a33">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>RJTU 航空気象</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=18"><script type="module" src="app.mjs?v=18"></script>
+<link rel="stylesheet" href="style.css?v=20"><script type="module" src="app.mjs?v=20"></script>
 </head><body><main>
 <section class="hero" aria-label="風向からの参考判定"><div class="hero-top"><span>RJTU 宇都宮飛行場</span><button id="settings-open" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M10 4V2h4v2l2 1 2-2 3 3-2 2 1 2h2v4h-2l-1 2 2 2-3 3-2-2-2 1v2h-4v-2l-2-1-2 2-3-3 2-2-1-2H2v-4h2l1-2-2-2 3-3 2 2Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></div><output id="runway" aria-live="polite">—</output><strong id="vrb-reference" hidden aria-describedby="vrb-reference-note"></strong><strong id="runway-reason">取得待ち</strong><span id="kind" class="badge">欠測</span><small id="amedas-note" hidden></small><small id="vrb-reference-note">参考方位は運航・機体配置の指示ではありません。</small></section>
 <div class="toolbar"><span id="observation-time">観測時刻 —</span><button id="refresh">更新</button></div>
@@ -21,11 +21,12 @@
 </section>
 <p id="data-age" class="status">有効な現在値なし</p>
 <p id="availability" class="status" role="status">気象データを確認しています。</p>
+<section class="forecast nowcast" aria-label="宇都宮飛行場の短時間降雨予想"><h2>この先1時間の雨 <span>宇都宮飛行場</span></h2><p id="nowcast-intensity">降雨強度 —</p><p id="nowcast-summary" role="status">開始・終了予想 —</p><p id="nowcast-time" class="status">予報時刻 —</p><p class="status"><a href="https://www.jma.go.jp/bosai/nowc/">気象庁 高解像度降水ナウキャスト</a>を本アプリで加工。降水域の予想で、実際の降雨と異なる場合があります。</p></section>
 <section class="forecast"><h2>今後12時間 <span id="forecast-model">MSM予報</span></h2><p id="next-change">切替予想 —</p><p id="next-rain">降雨予報 —</p><div id="forecast-alerts"></div><div class="table-head"><span>時刻（JST）</span><span>判定</span><span>風向°T</span><span>風速 kt</span><span>天気</span></div><div id="hours"></div><p id="sunset" class="status"></p></section>
 <footer><span id="updated">更新 —</span><p>運航判断用ではない参考情報です。実際の滑走路運用・最新の航空気象・管制指示を優先してください。</p><span>気象データ：<a href="https://aviationweather.gov/" rel="noopener noreferrer">NOAA / AWC</a>・<a href="https://www.imoc.co.jp/SmartPhone/d/metar.php?Area=2&amp;Lang=Eng&amp;Port=RJTU" rel="noopener noreferrer">気象庁 / IMOC</a>・<a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a>（CC BY 4.0）</span></footer>
 </main>
 <dialog id="settings" aria-labelledby="settings-title"><h2 id="settings-title" tabindex="-1" autofocus>設定・判定について</h2><label for="appearance">外観</label><select id="appearance"><option value="auto">自動</option><option value="light">ライト</option><option value="dark">ダーク</option></select>
-<p>データは10分ごとに自動取得。METAR配信はGitHub Actionsで約10分ごと、IMOCは毎時27分頃に確認します（遅延する場合があります）。観測から90分を超える電文・NIL・日時不正の電文は実況に使用しません。</p>
+<p>データ取得は起動時・画面復帰時・更新ボタン操作時のみ。表示中の定期自動取得は行いません。METAR配信はGitHub Actionsで約10分ごと、IMOCは毎時27分頃に確認します（遅延する場合があります）。観測から90分を超える電文・NIL・日時不正の電文は実況に使用しません。</p>
 <p>予報・推定の風向・風速・気温・気圧・降雨は気象庁MSM（Open-Meteo）を優先。最大瞬間風速・視程は既存のOpen-Meteo Best Match（BM）を使用します。MSMを取得できず有効な保存値もない場合はBMに切り替え、出典を表示します。MSMの欠測項目は推測で補完しません。無料APIのみ使用します。</p>
 <p>01＝北風優勢、19＝南風優勢、VRB＝風向変動・微風・横風優勢で判定保留。独自の気象参考基準：3 kt未満、滑走路方向の成分が2 kt未満または風速の25%未満、METARのVRB・風向変動幅はVRB。欠測は「—」です。</p>
 <p id="runway-info"></p><p>風は吹いてくる方向です。METARと予報をともに真方位で比較し、磁方位補正を重ねません。1時間予報では時間内の変動を捉えられません。黄色はモデル上の01／19切替・VRB移行予想時刻です。</p>
@@ -34,5 +35,6 @@
 <p>横風のガスト時推定は最大瞬間風速と表示中の風向から算出します。ガスト時の実際の風向による最大横風成分ではありません。ガスト・風向欠測時は推定しません。</p>
 <p>シーリングは有効なMETARがある場合のみ表示し、BKN・OVC・VVの最下層（地上高）を使います。「報告層なし」と「欠測」を区別し、数値を補完しません。シーリング予報は未提供です。雨は1時間区間の予報で、厳密な開始時刻ではありません。</p>
 <details><summary>情報源・取得状態</summary><p id="source-status"></p><p><a href="https://aviationweather.gov/help/data/">METAR解説（真方位）</a> / <a href="https://open-meteo.com/en/docs">Open-Meteo API仕様</a> / <a href="https://nagodede.github.io/aip/japan/documents/RJTU_full.pdf">AIP Japan RJTU AD 2（写し）</a></p><p>滑走路の真方位はAIP掲載の両端座標から算出した参考値です。最新のAIP・NOTAMによる運航情報を代替しません。</p><pre id="metar-raw">METAR未取得</pre></details>
-<p>周辺観測：<a href="https://www.jma.go.jp/bosai/amedas/">気象庁アメダス宇都宮（41277）</a>を加工して作成（<a href="https://www.jma.go.jp/jma/kishou/info/coment.html">利用条件</a>）。10分ごとに取得し、30分以内の正常な観測と同じ時刻帯（正時〜59分）のMSMを比較します。3 kt未満・欠測・古い値は比較しません。飛行場とは別地点で、実況・風速・横風・01／19判定を置き換えません。VRB時の周辺参考方位も運航・機体配置の指示ではありません。</p><p id="amedas-status" class="status"></p>
+<p>周辺観測：<a href="https://www.jma.go.jp/bosai/amedas/">気象庁アメダス宇都宮（41277）</a>を加工して作成（<a href="https://www.jma.go.jp/jma/kishou/info/coment.html">利用条件</a>）。起動・復帰・手動更新時に取得し、30分以内の正常な観測と同じ時刻帯（正時〜59分）のMSMを比較します。3 kt未満・欠測・古い値は比較しません。飛行場とは別地点で、実況・風速・横風・01／19判定を置き換えません。VRB時の周辺参考方位も運航・機体配置の指示ではありません。</p><p id="amedas-status" class="status"></p>
+<p>短時間降雨：気象庁「高解像度降水ナウキャスト」を本アプリで加工（上記利用条件）。宇都宮飛行場の座標を含む地点の色区分を用い、解析基準から15分超の情報・欠測領域・取得失敗・未知の色は使用しません。30分先まで250 m、35〜60分先は1 kmの予想です。開始・終了は隣り合う5分枠の降水域の変化を示し、欠測をまたいで推測しません。雨雪の区別・地上の降雨開始を断定するものではありません。01／19判定と12時間予報は変更しません。</p>
 <button id="settings-close">閉じる</button></dialog></body></html>
