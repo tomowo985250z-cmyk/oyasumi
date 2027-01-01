@@ -8,6 +8,7 @@
 #hose-secondary{text-align:left;border-top:1px solid var(--line);padding-top:10px}#hose-secondary summary{cursor:pointer;font-size:14px;font-weight:700;padding:8px 0;color:var(--muted)}#hose-secondary .fields{margin-top:10px}#guide-diagram .pitch-detail{max-width:360px}
 
 #guide-diagram .plug-step{display:grid;width:100%;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}#guide-diagram .plug-step:first-child{padding-top:0}#guide-diagram .plug-step:last-child{padding-bottom:0;border-bottom:0}
+select:is(#part-type,#category,#list-category):has(>option[value="gasket"]:checked){font-size:clamp(11px,3.5vw,16px)}
 
 .fields,.fields>*{min-width:0}.fields select{max-width:100%}.fields .hint{overflow-wrap:anywhere}
 

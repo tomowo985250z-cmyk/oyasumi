@@ -9,7 +9,7 @@ const kinds={
  jam:{name:'Oリング付き継手',title:'ねじ外径・ピッチを測る',measure:'ねじ外径',pitch:true,guide:'ねじ山の頂点同士の外径とピッチを確認します。Oリング径ではありません。鋼製・ストレートねじ・Oリングボス等の適用条件は寸法と別に確認してください。'},
  pitot:{name:'ナイロン継手',title:'管外径・ねじ寸法を確認',measure:'管外径',thread:true,pitch:true,guide:'接続する管の外径と、継手のねじ外径・ピッチをそれぞれ確認します。掲載された指定ナイロン継手に限る候補であり、材質や部品の適合を寸法だけで確定できません。'},
  plug:{name:'管用ねじプラグ',title:'実測外径・TPI・NPT規格を確認',measure:'第4〜5完全ねじ山の実測外径',pitch:true,spec:true,guide:'実測外径とTPIから候補を絞り込みます。11.5 TPIにも対応。外径は参考値であり、呼び径・検査公差ではありません。刻印・図面とNPT規格・テーパーの照合は必須です。掲載範囲のみ表示します。'},
- gasket:{name:'圧潰式ガスケット',title:'対応ねじのピッチを確認',pitch:true,guide:'ガスケットを取り付ける部品のねじ山数またはピッチを確認します。ガスケットの径や厚さではありません。検索先は材質別の締付角度であり、トルク値ではありません。'},
+ gasket:{name:'圧潰式ガスケット（クラッシュワッシャー）',title:'対応ねじのピッチを確認',pitch:true,guide:'ガスケットを取り付ける部品のねじ山数またはピッチを確認します。ガスケットの径や厚さではありません。検索先は材質別の締付角度であり、トルク値ではありません。'},
  lock:{name:'再使用ナット',title:'対応ボルトの外径・ピッチを測る',measure:'対応ボルトのねじ外径',pitch:true,guide:'ナット内径ではなく、対応するボルトのねじ外径とピッチを確認します。AN行はAN規格の適用も資料で確認してください。着座トルクと回転抵抗の最小／最大を区別して表示します。'}
 };
 const fraction=s=>{const m=String(s).match(/\d+(?:\/\d+)?/);if(!m)return null;const [a,b=1]=m[0].split('/').map(Number);return a/b;};
@@ -154,7 +154,7 @@ function gasketGuide(){
  const bolt='<g data-gasket-bolt="">'+shoulder+neck+thread+head+'</g>';
  const part=`<g data-gasket-arrangement="" transform="translate(180 135) scale(.6) translate(-368 -794.5)">${bolt}</g>`;
  const measureX=180+(465-368)*.6,measure='<g data-gasket-measure="" aria-label="ボルトの完全ねじ山の山頂間外径">'+vertical(measureX,135+(726-794.5)*.6,135+(858-794.5)*.6)+'</g>';
- return svg(defs+part+measure+text('ねじ外径',measureX,48,true,14)+text('頭部・段付き軸部・側面穴は対象外',180,240,false,12)+text('形状例・縮尺なし',180,263,false,10),'圧潰式ガスケット用の穴付きボルト。完全ねじ山の外径を測る',270);
+ return svg(defs+part+measure+text('ねじ外径',measureX,48,true,14)+text('頭部・段付き軸部・側面穴は対象外',180,240,false,12)+text('形状例・縮尺なし',180,263,false,10),'圧潰式ガスケット（クラッシュワッシャー）用の穴付きボルト。完全ねじ山の外径を測る',270);
 }
 function lockGuide(){
  const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
