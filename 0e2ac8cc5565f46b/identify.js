@@ -79,7 +79,7 @@ function oRingGuide(){
  const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#oring-metal)" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
  const line=d=>`<path d="${d}" fill="none" stroke="var(--metal-line)" stroke-width=".65" opacity=".45" vector-effect="non-scaling-stroke"/>`;
  const face=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="var(--metal-line)" stroke-width=".9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
- const ring=d=>`<path data-o-ring="" d="${d}" fill="url(#oring-rubber)" stroke="color-mix(in srgb,var(--metal) 35%,black)" stroke-width=".7" vector-effect="non-scaling-stroke"/>`;
+ const ring=d=>`<path data-o-ring="" d="${d}" fill="url(#oring-rubber)" stroke="#a84c0b" stroke-width=".7" vector-effect="non-scaling-stroke"/>`;
  function threads(a,b,top,bottom,pitch,depth,bevel=8){
   const points=[[a,top+depth]],crests=[];
   for(let x=a+8;x+4<=b-6;x+=pitch){crests.push(x);for(const [dx,dy]of [[0,0],[4,0],[9,depth],[pitch-4,depth]])if(x+dx<b-5)points.push([x+dx,top+dy]);}
@@ -87,7 +87,7 @@ function oRingGuide(){
   const profile=points.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+points.slice().reverse().map(([x,y])=>`L${x} ${top+bottom-y}`).join('')+'Z';
   return `<g data-male-thread="" data-top="${top}" data-bottom="${bottom}">${skin(profile)}${line(crests.map(x=>`M${x+2} ${top+1}L${x+5} ${bottom-1}`).join(''))}</g>`;
  }
- const defs=`<defs><linearGradient id="oring-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="oring-rubber"><stop stop-color="#0b1911"/><stop offset=".4" stop-color="#34493b"/><stop offset="1" stop-color="#0b1911"/></linearGradient></defs>`;
+ const defs=`<defs><linearGradient id="oring-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="oring-rubber"><stop stop-color="#c65b0c"/><stop offset=".4" stop-color="#ffad42"/><stop offset="1" stop-color="#c65b0c"/></linearGradient></defs>`;
  // Coordinates follow the two supplied photographs; each whole part is scaled uniformly.
  const adapter=skin('M68 549L126 487.5H175V733.5H126L68 672Z','data-flare=""')+line('M126 487.5V733.5')+skin('M286 488H327V733H286Z')+threads(175,289,474.5,746.5,18,11)+ring('M476 467Q487 449 498 467C507 493 507 729 498 754Q487 773 476 754C467 729 467 493 476 467Z')+threads(503,647,474.5,746.5,18,11)+`<g data-hex-faces="">${face('M337 421H461L474 455V520H325V455Z',light)}${face('M325 520H474V713H325Z','var(--metal)')}${face('M325 713H474V765L461 800H337L325 765Z',dark)}</g>`;
  const plug=ring('M326 506Q349 473 367 494C383 517 383 815 369 838Q350 860 329 836C310 811 310 535 326 506Z')+threads(375,553,510.5,826.5,21,14,32)+line('M547 548Q557 668.5 547 789')+`<g data-hex-faces="">${face('M215 432L301 430Q319 454 327 494L308 545L177 543Q182 465 215 432Z',light)}${face('M177 543L308 545L289 798L177 800Q168 692 177 543Z','var(--metal)')}${face('M177 800L289 798L301 905L215 907Q184 872 177 800Z',dark)}${face('M301 430Q327 463 329 506L331 824Q325 878 301 905L289 798L308 545L327 494Z',dark)}</g>`;
