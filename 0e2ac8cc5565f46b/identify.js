@@ -41,33 +41,37 @@ const metal=s=>`<g fill="var(--metal)" stroke="var(--metal-line)" stroke-width="
 const green=s=>`<g fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${s}</g>`;
 const vertical=(x,a,b)=>green(`<path d="M${x} ${a}V${b}M${x-5} ${a+8}l5-8 5 8M${x-5} ${b-8}l5 8 5-8"/>`);
 const horizontal=(a,b,y)=>green(`<path d="M${a} ${y}H${b}M${a+7} ${y-5}l-7 5 7 5M${b-7} ${y-5}l7 5-7 5"/>`);
-const hex=(a,b)=>`<path d="M${a} 112l12-18H${b-12}l12 18v48l-12 18H${a+12}l-12-18Z"/>`;
-function screw(taper=false){let top='M165 114',bottom='';for(let x=165;x<285;x+=10){const d=taper?(x-165)*.1:0;top+=`l5 ${5+(taper?.5:0)} 5 ${-5+(taper?.5:0)}`;bottom=`L${x+5} ${158-d-5}L${x} ${158-d}`+bottom;}return metal(`<path d="${top}L285 ${taper?146:158}${bottom}Z"/>`);}
-function caliper(top=114,bottom=158){return metal(`<rect x="328" y="35" width="9" height="183" rx="2"/><path d="M328 ${top-20}h-14v9h-69v11h83Z"/><path d="M316 ${bottom-8}h27v28h-27v-8h-71v-12h71Z"/><rect x="320" y="${bottom-4}" width="18" height="12" rx="2" fill="var(--panel)"/>`)+`<g stroke="var(--metal-line)" stroke-width="1">${Array.from({length:16},(_,i)=>`<path d="M328 ${43+i*10}h${i%5?4:8}"/>`).join('')}</g>`+text('ノギス',310,25)+green(`<path d="M222 ${top}h26M222 ${bottom}h26"/><circle cx="245" cy="${top}" r="2"/><circle cx="245" cy="${bottom}" r="2"/>`)+vertical(225,top,bottom);}
-const svg=(body,label,height=245)=>`<svg class="diagram" viewBox="0 0 360 ${height}" role="img" aria-label="${label}">${body}</svg>`;
+const hex=(a,b)=>`<path d="M${a} 76l10-12H${b-10}l10 12v80l-10 12H${a+10}l-10-12Z"/><path d="M${a+10} 64v104" fill="none" opacity=".45"/>`;
+function screw(a=180,b=300,taper=0){const points=[];for(let x=a;x<b;x+=12)for(const [offset,depth]of [[0,0],[3,0],[6,6],[9,6]])points.push([x+offset,depth+(x+offset-a)*taper/(b-a)]);points.push([b,taper]);return metal(`<path d="${points.map(([x,d],i)=>`${i?'L':'M'}${x} ${80+d}`).join('')}${points.reverse().map(([x,d])=>`L${x} ${152-d}`).join('')}Z"/>`);}
+const diameterMark=(from=288,x=334,top=80,bottom=152)=>green(`<path d="M${from} ${top}H${x+7}M${from} ${bottom}H${x+7}"/>`)+vertical(x,top,bottom);
+const svg=(body,label,height=210)=>`<svg class="diagram" viewBox="0 0 360 ${height}" role="img" aria-label="${label}">${body}</svg>`;
 function pitchDiagram(){
- const wave=Array.from({length:24},(_,i)=>`${i?'L':'M'}${40+i*12} ${i%2?92:108}`).join(''),edge=Array.from({length:17},(_,i)=>`L${280-i*12} ${i%2?92:108}`).join('');
- const thread=metal(`<path d="${wave}V125H40Z"/>`),gauge=metal(`<path d="M88 40H280${edge}Z" fill="var(--field)"/><circle cx="102" cy="56" r="4" fill="var(--panel)"/>`);
- return svg(thread+gauge+text('ピッチゲージの歯をすき間なく合わせる',180,18,true)+green('<path d="M100 87V29M124 87V29"/>')+horizontal(100,124,30)+text('隣り合う山頂の間隔＝1ピッチ',180,143,true)+text('mmピッチ／TPIを確認（ゲージの板幅は測らない）',180,164), 'ねじ山にピッチゲージを合わせ、隣接する山頂間を確認',176);
+ const wave=Array.from({length:6},(_,i)=>{const x=24+i*48;return `${i?'L':'M'}${x} 70h8l16 20h8l16-20`;}).join('');
+ return svg(metal(`<path d="${wave}V138H24Z"/>`)+green('<path d="M124 70V34M172 70V34"/>')+horizontal(124,172,35)+text('隣り合う山頂間＝1ピッチ',180,166,true,14),'ねじ山の拡大図。隣り合う山頂間のピッチ',184);
 }
 function diagram(kind){
- let body=text(kind==='gasket'?'測るのは対応ねじのピッチ':kind==='tube'?'外側ジョウを管の外面へ':'外側ジョウを雄ねじの山頂へ',166,18,true),caption='雄ねじ外径',other='六角部・軸部は対象外';
+ let body='',caption='ねじ外径',other='頭部・軸部は対象外';
  if(kind==='tube'){
-  body+=metal('<path d="M65 113h225q15 24 0 48H65Z"/><path d="M83 119H285" fill="none" stroke="var(--panel)" opacity=".5"/><ellipse cx="65" cy="137" rx="19" ry="24"/><ellipse cx="65" cy="137" rx="12" ry="14" fill="var(--field)"/>')+caliper(113,161);caption='管外径';other='穴径・肉厚は対象外';
+  body+=metal('<path d="M58 80H310v72H58Z"/><ellipse cx="58" cy="116" rx="27" ry="36"/><ellipse cx="58" cy="116" rx="17" ry="24" fill="var(--field)"/>')+diameterMark(298);caption='管外径';other='穴径・肉厚は対象外';
  }else{
-  body+=metal(kind==='bolt'||kind==='lock'?hex(45,99)+'<path d="M99 119h66v34H99Z"/>':hex(94,153)+'<path d="M25 115h69v42H25Z"/>')+screw(kind==='plug');
-  if(kind==='hose')body+=metal('<path d="M285 120l17 9v15l-17 8Z"/><path d="M29 116l8 40m2-40 8 40m2-40 8 40m2-40 8 40m2-40 8 40m2-40 8 40"/>');
-  if(kind==='jam')body+=metal('<ellipse cx="159" cy="136" rx="6" ry="29" fill="var(--field)"/>');
-  if(kind==='gasket')body+=metal('<ellipse cx="158" cy="136" rx="7" ry="36"/><ellipse cx="158" cy="136" rx="3" ry="24" fill="var(--field)"/>');
-  if(kind==='pitot')body+=green('<path d="M26 115H12M26 157H12"/>')+vertical(17,115,157)+text('管外径',49,89,true,11);
-  if(kind==='bolt'||kind==='lock')body+=metal('<path d="M49 43l13-8h17l13 8v19l-13 8H62l-13-8Z"/><circle cx="70" cy="53" r="10" fill="var(--panel)"/>')+text(kind==='lock'?'ナットは測らない':'ナットの外形は対象外',90,87,false,11);
-  if(kind==='gasket'){body+=green('<path d="M185 110V91M195 110V91"/>')+horizontal(185,195,92);caption='ピッチをゲージで照合';other='ガスケット径・厚さは対象外';}
-  else body+=caliper(kind==='plug'?122:114,kind==='plug'?150:158);
-  if(kind==='plug'){body+=vertical(175,115,157)+text('複数位置の外径を比較',163,64,true);caption='ねじ径・テーパー';}
-  if(kind==='hose')other='ナット幅・シール面は対象外';if(kind==='jam')other='Oリングは対象外';if(kind==='pitot')other='ナット幅は対象外';if(kind==='lock')other='対応ボルトを測定';
+  if(kind==='bolt')body+=metal(hex(24,76)+'<path d="M76 82h104v68H76Z"/>');
+  if(kind==='hose')body+=metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/>'+hex(120,174)+'<path d="M174 84h6v64h-6Z"/>');
+  if(kind==='jam')body+=metal('<path d="M28 88h70v56H28Z"/>'+hex(98,158)+'<path d="M158 82h22v68h-22Z"/><rect x="166" y="76" width="9" height="80" rx="4" fill="var(--field)"/>');
+  if(kind==='pitot')body+=metal('<path d="M24 94h70v44H24Z"/>'+hex(94,156)+'<path d="M156 84h24v64h-24Z"/>')+vertical(44,94,138)+text('管外径',57,45,true,14);
+  if(kind==='lock')body+=metal('<path d="M24 96l18-12h34l18 12v40l-18 12H42l-18-12Z"/><circle cx="59" cy="116" r="18" fill="var(--field)"/>'+hex(120,168)+'<path d="M168 82h12v68h-12Z"/>');
+  if(kind==='gasket')body+=metal('<ellipse cx="61" cy="116" rx="32" ry="42"/><ellipse cx="61" cy="116" rx="18" ry="26" fill="var(--field)"/>'+hex(122,170)+'<path d="M170 84h10v64h-10Z"/>');
+  if(kind==='plug'){
+   body+=metal(hex(42,110)+'<path d="M110 82h46v68h-46Z"/>')+screw(156,300,16)+vertical(180,80+24*16/144,152-24*16/144)+vertical(276,80+120*16/144,152-120*16/144);caption='ねじ外径・テーパー';other='頭部は対象外・呼び径とは異なる';
+  }else{
+   body+=screw(180,kind==='hose'?288:300);
+   if(kind==='hose')body+=metal('<path d="M288 80l28 24v24l-28 24Z"/><path d="M316 104v24" fill="none"/>');
+   if(kind==='gasket'){caption='対応部品のねじ';other='ガスケット径・厚さは対象外';}
+   else body+=diameterMark();
+  }
+  if(kind==='hose')other='ホース径・六角部・シール面は対象外';if(kind==='jam')other='Oリング・六角部は対象外';if(kind==='pitot')other='六角部は対象外';if(kind==='lock')other='対応ボルトを測定・ナットは対象外';
  }
- body+=text(other,118,207,false,11)+text(caption,251,230,true)+text('模式図・縮尺なし',76,232,false,10);
- return svg(body,kinds[kind].title||'ボルトの雄ねじ外径を外側ジョウで測定')+(['hose','jam','pitot','lock','gasket'].includes(kind)?pitchDiagram():'');
+ body+=text(caption,kind==='plug'||kind==='gasket'?235:260,kind==='gasket'?28:45,true,14)+text(other,180,186,false,12)+text('形状例・縮尺なし',180,205,false,10);
+ return svg(body,kinds[kind].title||'ボルトのねじ山頂間外径')+(['hose','jam','pitot','lock','gasket'].includes(kind)?pitchDiagram():'');
 }
 const api={kinds,matches,diagram,pitchDiagram};if(typeof module!=='undefined')module.exports=api;else root.FastenerGuide=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
