@@ -15,7 +15,8 @@ for(const id of ['countersunk','round','fillister']){assert.deepEqual(E.tables[i
 for(const kind of ['bolt','nut','countersunk','round','fillister','socket','sheetnut'])assert.equal(E.tables[kind].source.targetTable,'305');
 assert.doesNotMatch(H.diagram('nut'),/再使用/);
 assert.equal(D.matches(6.35,28)[0].id,'1/4-28');assert.deepEqual(D.tables.bolt.rows.find(r=>r.id==='1/4-28').values[0],[50,70,100]);
-for(const kind of ['countersunk','round','fillister','socket','sheetnut']){const s=H.diagram(kind);assert.match(s,new RegExp(`data-eng-part="${kind}"`));assert.match(s,/skewY\(-14\)/);assert.match(s,/data-thread-diameter/);assert.ok(s.endsWith(G.pitchDiagram()));}
+for(const kind of ['countersunk','round','fillister','socket','sheetnut']){const s=H.diagram(kind);assert.match(s,new RegExp(`data-eng-part="${kind}"`));assert.match(s,/rotate\(-20\)|rotate\(-8\)/);assert.match(s,/側面測定図/);assert.match(s,/data-thread-diameter/);assert.ok(s.endsWith(G.pitchDiagram()));}
+for(const kind of ['countersunk','round','fillister']){assert.match(H.diagram(kind),/data-slot-recess/);assert.doesNotMatch(H.diagram(kind),/data-cross-recess/);}
 assert.match(H.diagram('socket'),/data-socket/);assert.match(H.diagram('sheetnut'),/data-locking-tabs/);
 assert.match(H.diagram('connection'),/data-oring-fitting="flared"/);assert.doesNotMatch(H.diagram('connection'),/data-oring-fitting="hex-head"/);assert.equal((H.diagram('connection').match(/data-o-ring=/g)||[]).length,1);
 for(const kind of ['bolt','tube','lock'])assert.equal(H.diagram(kind),G.diagram(kind));
