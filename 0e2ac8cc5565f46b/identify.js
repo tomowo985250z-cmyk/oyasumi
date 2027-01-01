@@ -66,8 +66,31 @@ function plugGuide(){
  const steps=[['① 外径を比較',compare,'先端側から1番目・4番目・最後の完全ねじ山の外径を比較します。面取り・不完全ねじ山は数えません。'],['② 外径を測定（mm）',measure,'4番目または5番目の完全ねじ山の山頂間外径を、どちらか一方で測定します。'],['③ ピッチ（TPI）を確認',pitch,'ねじ山に一致するピッチを照合し、TPIを確認します。図の山数は実物のTPIを表しません。'],['④ 呼び径・NPT規格を照合',verify,'実測外径・TPI・テーパーを資料と照合し、下の欄で呼び径とNPT規格を確認します。実測外径を呼び径として扱いません。']];
  return steps.map(([title,body,note],i)=>`<div class="plug-step" data-plug-step="${i+1}"><h3>${title}</h3>${svg(body,title+'。NPTテーパー形状の例')}<p class="hint">${note}</p></div>`).join('');
 }
+function oRingGuide(){
+ const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
+ const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#oring-metal)" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ const line=d=>`<path d="${d}" fill="none" stroke="var(--metal-line)" stroke-width=".65" opacity=".45" vector-effect="non-scaling-stroke"/>`;
+ const face=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="var(--metal-line)" stroke-width=".9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ const ring=d=>`<path data-o-ring="" d="${d}" fill="url(#oring-rubber)" stroke="color-mix(in srgb,var(--metal) 35%,black)" stroke-width=".7" vector-effect="non-scaling-stroke"/>`;
+ function threads(a,b,top,bottom,pitch,depth,bevel=8){
+  const points=[[a,top+depth]],crests=[];
+  for(let x=a+8;x+4<=b-6;x+=pitch){crests.push(x);for(const [dx,dy]of [[0,0],[4,0],[9,depth],[pitch-4,depth]])if(x+dx<b-5)points.push([x+dx,top+dy]);}
+  points.push([b-5,top+depth],[b,top+depth+bevel]);
+  const profile=points.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+points.slice().reverse().map(([x,y])=>`L${x} ${top+bottom-y}`).join('')+'Z';
+  return `<g data-male-thread="" data-top="${top}" data-bottom="${bottom}">${skin(profile)}${line(crests.map(x=>`M${x+2} ${top+1}L${x+5} ${bottom-1}`).join(''))}</g>`;
+ }
+ const defs=`<defs><linearGradient id="oring-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="oring-rubber"><stop stop-color="#0b1911"/><stop offset=".4" stop-color="#34493b"/><stop offset="1" stop-color="#0b1911"/></linearGradient></defs>`;
+ // Coordinates follow the two supplied photographs; each whole part is scaled uniformly.
+ const adapter=skin('M68 549L126 487.5H175V733.5H126L68 672Z','data-flare=""')+line('M126 487.5V733.5')+skin('M286 488H327V733H286Z')+threads(175,289,474.5,746.5,18,11)+ring('M476 467Q487 449 498 467C507 493 507 729 498 754Q487 773 476 754C467 729 467 493 476 467Z')+threads(503,647,474.5,746.5,18,11)+`<g data-hex-faces="">${face('M337 421H461L474 455V520H325V455Z',light)}${face('M325 520H474V713H325Z','var(--metal)')}${face('M325 713H474V765L461 800H337L325 765Z',dark)}</g>`;
+ const plug=ring('M326 506Q349 473 367 494C383 517 383 815 369 838Q350 860 329 836C310 811 310 535 326 506Z')+threads(375,553,510.5,826.5,21,14,32)+line('M547 548Q557 668.5 547 789')+`<g data-hex-faces="">${face('M215 432L301 430Q319 454 327 494L308 545L177 543Q182 465 215 432Z',light)}${face('M177 543L308 545L289 798L177 800Q168 692 177 543Z','var(--metal)')}${face('M177 800L289 798L301 905L215 907Q184 872 177 800Z',dark)}${face('M301 430Q327 463 329 506L331 824Q325 878 301 905L289 798L308 545L327 494Z',dark)}</g>`;
+ const upper=`<g data-oring-fitting="flared" transform="translate(180 110) scale(.31) translate(-357.5 -610.5)">${adapter}</g>`;
+ const lower=`<g data-oring-fitting="hex-head" transform="translate(180 290) scale(.25) translate(-365 -668.5)">${plug}</g>`;
+ const measure=(x,top,bottom)=>`<g data-oring-measure="" aria-label="右側の完全ねじ山の山頂間外径">${vertical(x,top,bottom)}</g>`;
+ return svg(defs+upper+lower+text('① フレア付き形状',100,25,false,12)+text('② 六角頭付き形状',100,205,false,12)+text('雄ねじ外径',250.525,49,true,12)+measure(250.525,67.84,152.16)+text('雄ねじ外径',206.125,238,true,12)+measure(206.125,250.5,329.5)+text('六角部・Oリング・フレア・面取りは対象外',180,378,false,11)+text('形状例・縮尺なし',180,399,false,10),'Oリング付き継手2種。右側の雄ねじ外径を測る',410);
+}
 function diagram(kind){
  if(kind==='plug')return plugGuide();
+ if(kind==='jam')return oRingGuide()+pitchDiagram();
  if(kind==='bolt'){
   const head=metal(hex(24,76)+'<path d="M24 76l10-12H66l10 12v14H24Z" fill="#fff" stroke="none" opacity=".12"/><path d="M24 142H76v14l-10 12H34l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M24 90H76M24 142H76M66 64v104" fill="none" opacity=".45"/>');
   const shaft=metal('<path d="M76 82h104v68H76Z"/>');
@@ -88,7 +111,6 @@ function diagram(kind){
   return svg(defs+pipe+measure+text('管外径',236,30,true,14)+text('側面図',236,52,false,10)+text('継手本体・穴径・肉厚は対象外',180,208,false,11)+text('形状例・縮尺なし',180,230,false,10),kinds.tube.title,240);
  }else{
   if(kind==='hose')body+=metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/>'+hex(120,174)+'<path d="M174 84h6v64h-6Z"/>');
-  if(kind==='jam')body+=metal('<path d="M28 88h70v56H28Z"/>'+hex(98,158)+'<path d="M158 82h22v68h-22Z"/><rect x="166" y="76" width="9" height="80" rx="4" fill="var(--field)"/>');
   if(kind==='pitot')body+=metal('<path d="M24 94h70v44H24Z"/>'+hex(94,156)+'<path d="M156 84h24v64h-24Z"/>')+vertical(44,94,138)+text('管外径',57,45,true,14);
   if(kind==='lock')body+=metal('<path d="M24 96l18-12h34l18 12v40l-18 12H42l-18-12Z"/><circle cx="59" cy="116" r="18" fill="var(--field)"/>'+hex(120,168)+'<path d="M168 82h12v68h-12Z"/>');
   if(kind==='gasket')body+=metal('<ellipse cx="61" cy="116" rx="32" ry="42"/><ellipse cx="61" cy="116" rx="18" ry="26" fill="var(--field)"/>'+hex(122,170)+'<path d="M170 84h10v64h-10Z"/>');
