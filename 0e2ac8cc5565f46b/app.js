@@ -25,7 +25,7 @@ function sizeLabel(kind,row){
  if(kind==='gasket')return `${row.label} ／ 山間隔（参考）${fmt(1/Number(row.id),6)} in（${fmt(25.4/Number(row.id),4)} mm）`;
  if(kind==='tube'){const inches=parts[1]?.replace(/^外径\s*/,''),n=fraction(inches);return n===null?row.label:`${row.id} ／ ${dimension('管外径',inches,n*25.4)}`;}
  const threadId=kind==='hose'?parts[2]:kind==='jam'||kind==='pitot'?parts[1]:row.threadId||row.id,t=D.threads.find(t=>t.id===threadId),out=[row.id];
- if(kind==='hose')return t?`${row.id}／${threadId}（呼び外径${fmt(t.mm,2)}mm）`:`${row.id}（ねじ寸法照合保留）`;
+ if(kind==='hose')return t?`${row.id}／${threadId}（外径${fmt(t.mm,2)}mm）`:`${row.id}（ねじ寸法照合保留）`;
  if(kind==='pitot'){const n=fraction(row.id);if(n!==null)out.push(dimension('管外径',row.id,n*25.4));}
  if(t)out.push((kind==='lock'?`対応ねじ ${threadId} ／ `:'')+dimension('ねじ外径',fmt(t.mm/25.4,6),t.mm)+`・${t.tpi} TPI`);else out.push('ねじ寸法は照合保留');
  if(row.series)out.push(row.series);if(row.blocked)out.push('照合保留');return out.join(' ／ ');
