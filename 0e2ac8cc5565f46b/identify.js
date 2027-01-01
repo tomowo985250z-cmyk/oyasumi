@@ -8,13 +8,13 @@ const kinds={
  hose:{name:'ホース継手',title:'接続部の雄ねじを測る',measure:'接続部の雄ねじ外径',pitch:true,size:true,guide:'接続部の雄ねじの山頂間外径とピッチを優先して照合します。ホース側が雌ねじなら接続相手の雄ねじを対象にし、穴径・ナット幅・シール面は測りません。測れない場合のみ補助入力を使用します。ねじ寸法未登録の照合保留行は推定しません。'},
  jam:{name:'Oリング付き継手',title:'ねじ外径・ピッチを測る',measure:'ねじ外径',pitch:true,guide:'ねじ山の頂点同士の外径とピッチを確認します。Oリング径ではありません。鋼製・ストレートねじ・Oリングボス等の適用条件は寸法と別に確認してください。'},
  pitot:{name:'ナイロン継手',title:'管外径・ねじ寸法を確認',measure:'管外径',thread:true,pitch:true,guide:'接続する管の外径と、継手のねじ外径・ピッチをそれぞれ確認します。掲載された指定ナイロン継手に限る候補であり、材質や部品の適合を寸法だけで確定できません。'},
- plug:{name:'管用ねじプラグ',title:'ねじ寸法・テーパー・規格を確認',size:true,spec:true,guide:'刻印・図面で呼びねじ寸法、山数、テーパーとNPT規格を照合してください。呼び径を実測外径として扱わず、他規格を推定しません。全サイズのトルク値は照合保留です。'},
+ plug:{name:'管用ねじプラグ',title:'ねじ寸法・テーパー・規格を確認',size:true,spec:true,guide:'刻印・図面で呼びねじ寸法、山数、テーパーとNPT規格を照合してください。呼び径を実測外径として扱わず、他規格を推定しません。Rev.30有効ページ・表2-11の掲載行のみ表示します。'},
  gasket:{name:'圧潰式ガスケット',title:'対応ねじのピッチを確認',pitch:true,guide:'ガスケットを取り付ける部品のねじ山数またはピッチを確認します。ガスケットの径や厚さではありません。検索先は材質別の締付角度であり、トルク値ではありません。'},
- lock:{name:'再使用ナット',title:'対応ボルトの外径・ピッチを測る',measure:'対応ボルトのねじ外径',pitch:true,guide:'ナット内径ではなく、対応するボルトのねじ外径とピッチを確認します。再使用時の最低回転抵抗は締付トルクとは別で、掲載値は全て照合保留です。'}
+ lock:{name:'再使用ナット',title:'対応ボルトの外径・ピッチを測る',measure:'対応ボルトのねじ外径',pitch:true,guide:'ナット内径ではなく、対応するボルトのねじ外径とピッチを確認します。AN行はAN規格の適用も資料で確認してください。Rev.30有効ページ・表2-13の着座トルクと回転抵抗の最小／最大を区別して表示します。'}
 };
 const fraction=s=>{const m=String(s).match(/\d+(?:\/\d+)?/);if(!m)return null;const [a,b=1]=m[0].split('/').map(Number);return a/b;};
 function diameter(kind,row){const inches=fraction(kind==='pitot'?row.id:row.label.split('／')[1]);return inches===null?null:inches*25.4;}
-function thread(kind,row){const id=kind==='hose'?row.label.split('／')[2]?.trim():kind==='jam'||kind==='pitot'?row.label.split('／')[1]?.trim():row.id;return D.threads.find(t=>t.id===id)||null;}
+function thread(kind,row){const id=kind==='hose'?row.label.split('／')[2]?.trim():kind==='jam'||kind==='pitot'?row.label.split('／')[1]?.trim():row.threadId||row.id;return D.threads.find(t=>t.id===id)||null;}
 const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&a>0&&Math.abs(a-b)<=D.DIA_WINDOW+1e-9;
 const pitchMatches=(tpi,input)=>tpi&&Number.isFinite(input.pitch)&&input.pitch>0&&(input.mode==='mm'?Math.abs(25.4/tpi-input.pitch)<=D.PITCH_WINDOW+1e-9:Number.isInteger(input.pitch)&&input.pitch===tpi);
 function matches(kind,input){
