@@ -101,7 +101,7 @@ function hoseGuide(){
   return `<g data-union-thread="" data-top="406" data-bottom="739">${skin(profile)}${line(crests.map(x=>`M${x+2} 407L${x+7} 738`).join(''))}</g>`;
  }
  const defs=`<defs><linearGradient id="hose-union-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
- const coupling='<g data-hose-coupling="">'+metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/><g data-coupling-hex="">'+hex(98,174)+'</g>')+'</g>';
+ const coupling='<g data-hose-coupling="">'+metal('<rect x="24" y="76" width="96" height="80" rx="8"/><path d="M44 76v80m53-80v80" fill="none"/>')+`<g data-coupling-hex="">${face('M108 64H164L174 76V92.86H98V76Z',light)}${face('M98 92.86H174V145.92H98Z','var(--metal)')}${face('M98 145.92H174V156L164 168H108L98 156Z',dark)}</g></g>`;
  // Trace the supplied union photograph in its own coordinates, then scale the whole part equally on both axes.
  const union=skin('M12 488L81 429H140V716H81L12 657Z')+line('M81 429V716')+skin('M266 425H326V720H266Z')+skin('M438 424H495V721H438Z')+skin('M614 424H676L746 486V659L676 721H614Z')+line('M676 424V721')+threads(140,266,28)+threads(495,614,22)+`<g data-union-hex="">${face('M329 304H429Q443 366 438 453H326Q305 366 329 304Z',light)}${face('M326 453H438Q454 590 438 727H326Q305 590 326 453Z','var(--metal)')}${face('M326 727H438Q445 798 429 841H329Q312 793 326 727Z',dark)}</g>`;
  const scale=104/537,part=`<g data-flare-union="" transform="translate(184 116) scale(${scale}) translate(-12 -572.5)">${union}</g>`;
