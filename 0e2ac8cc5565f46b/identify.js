@@ -130,11 +130,30 @@ function nylonGuide(){
  const measure=(name,sourceX,top,bottom)=>`<g data-nylon-measure="${name}" aria-label="${name==='thread'?'ねじ外径':'管外径'}">${vertical(x(sourceX),y(top),y(bottom))}</g>`;
  return svg(defs+part+measure('thread',404,426,576)+measure('tube',645,478,541)+text('ねじ外径',x(404),28,true,14)+text('管外径',x(645),28,true,14)+text('六角部・曲管部は対象外',180,247,false,12)+text('形状例・縮尺なし',180,266,false,10),'ナイロン90度エルボ継手。画像のねじ外径と管外径を測る',270);
 }
+function gasketGuide(){
+ const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
+ const skin=(d,attr='')=>`<path ${attr} d="${d}" fill="url(#gasket-metal)" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ const line=d=>`<path d="${d}" fill="none" stroke="var(--metal-line)" stroke-width=".65" opacity=".4" vector-effect="non-scaling-stroke"/>`;
+ const face=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="var(--metal-line)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+ const defs=`<defs><linearGradient id="gasket-metal" x2="0" y2="1"><stop stop-color="var(--metal)"/><stop offset=".27" stop-color="${light}"/><stop offset=".6" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
+ // Preserve the photographed bolt proportions with a uniform scale.
+ const shoulder=skin('M245 724H294Q301 724 301 732V853Q301 861 294 861H245Z','data-gasket-shoulder=""')+line('M246 744H300M246 842H300');
+ const neck=skin('M301 734H368V852H301ZM310 795a19 20 0 1 0 38 0a19 20 0 1 0 -38 0Z','data-gasket-neck="" fill-rule="evenodd"')+'<ellipse data-gasket-side-hole="" cx="329" cy="795" rx="19" ry="20" fill="none" stroke="var(--metal-line)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>';
+ const points=[[368,736]],crests=[];for(let x=376;x<=551;x+=17.5){crests.push(x);for(const [dx,dy]of [[0,0],[3,0],[8,10],[13,10]])if(x+dx<559)points.push([x+dx,726+dy]);}points.push([559,736],[562,732]);
+ const profile=points.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join('')+points.slice().reverse().map(([x,y])=>`L${x} ${1584-y}`).join('')+'Z';
+ const thread=skin(profile,'data-gasket-male-thread=""')+line(crests.map(x=>`M${x+1.5} 727L${x+8} 857`).join(''));
+ const head=`<g data-gasket-hex="">${face('M183 669H241Q245 669 245 676V735H176Q170 700 183 669Z',light)}${face('M176 735H245V855H176Q170 795 176 735Z','var(--metal)')}${face('M176 855H245V913Q245 920 240 920H184Q172 902 176 855Z',dark)}</g>`;
+ const bolt='<g data-gasket-bolt="">'+shoulder+neck+thread+head+'</g>';
+ const part=`<g data-gasket-arrangement="" transform="translate(180 135) scale(.6) translate(-368 -794.5)">${bolt}</g>`;
+ const measureX=180+(465-368)*.6,measure='<g data-gasket-measure="" aria-label="ボルトの完全ねじ山の山頂間外径">'+vertical(measureX,135+(726-794.5)*.6,135+(858-794.5)*.6)+'</g>';
+ return svg(defs+part+measure+text('ねじ外径',measureX,48,true,14)+text('頭部・段付き軸部・側面穴は対象外',180,240,false,12)+text('形状例・縮尺なし',180,263,false,10),'圧潰式ガスケット用の穴付きボルト。完全ねじ山の外径を測る',270);
+}
 function diagram(kind){
  if(kind==='plug')return plugGuide();
  if(kind==='jam')return oRingGuide()+pitchDiagram();
  if(kind==='hose')return hoseGuide()+pitchDiagram();
  if(kind==='pitot')return nylonGuide()+pitchDiagram();
+ if(kind==='gasket')return gasketGuide()+pitchDiagram();
  if(kind==='bolt'){
   const head=metal(hex(24,76)+'<path d="M24 76l10-12H66l10 12v14H24Z" fill="#fff" stroke="none" opacity=".12"/><path d="M24 142H76v14l-10 12H34l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M24 90H76M24 142H76M66 64v104" fill="none" opacity=".45"/>');
   const shaft=metal('<path d="M76 82h104v68H76Z"/>');
