@@ -151,12 +151,23 @@ function gasketGuide(){
  const measureX=180+(465-368)*.6,measure='<g data-gasket-measure="" aria-label="ボルトの完全ねじ山の山頂間外径">'+vertical(measureX,135+(726-794.5)*.6,135+(858-794.5)*.6)+'</g>';
  return svg(defs+part+measure+text('ねじ外径',measureX,48,true,14)+text('頭部・段付き軸部・側面穴は対象外',180,240,false,12)+text('形状例・縮尺なし',180,263,false,10),'圧潰式ガスケット用の穴付きボルト。完全ねじ山の外径を測る',270);
 }
+function lockGuide(){
+ const light='color-mix(in srgb,var(--metal) 70%,white)',dark='color-mix(in srgb,var(--metal) 60%,var(--metal-line))';
+ const defs=`<defs><linearGradient id="lock-metal" x2="0" y2="1"><stop stop-color="${light}"/><stop offset=".5" stop-color="var(--metal)"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`;
+ const nut=metal(`<g data-lock-nut=""><path d="M76 64H94L110 116L94 168H76L92 116Z" fill="${dark}"/><path d="M42 64H76L92 116L76 168H42L26 116ZM42 116a17 36 0 1 0 34 0a17 36 0 1 0 -34 0Z" fill="url(#lock-metal)" fill-rule="evenodd"/><ellipse cx="59" cy="116" rx="17" ry="36" fill="none"/><path d="M47 92Q59 101 71 92M43 108Q59 117 75 108M43 124Q59 133 75 124M47 140Q59 149 71 140" fill="none" stroke-width="1" opacity=".5"/></g>`);
+ const thread=screw(144,240).replace('M144 80','M132 92L144 80').replace('L144 152Z','L144 152L132 140Z');
+ const head=metal(`<g data-lock-bolt-head=""><path d="M270 64H310L320 76V90H270Z" fill="${light}"/><path d="M270 90H320V142H270Z"/><path d="M270 142H320V156L310 168H270Z" fill="${dark}"/></g>`);
+ const bolt='<g data-lock-bolt="">'+metal('<path d="M240 82H270V150H240Z" fill="url(#lock-metal)"/>')+'<g data-lock-thread="">'+thread+metal('<path d="M145.5 81L150 151M157.5 81L162 151M169.5 81L174 151M181.5 81L186 151M193.5 81L198 151M205.5 81L210 151M217.5 81L222 151M229.5 81L234 151" fill="none" stroke-width=".8" opacity=".4"/>')+'</g>'+head+'</g>';
+ const measure='<g data-lock-measure="" aria-label="対応ボルトの完全ねじ山の山頂間外径">'+vertical(205.5,80,152)+'</g>';
+ return svg(defs+nut+bolt+measure+text('対応ボルトのねじ外径',219,36,true,14)+text('対応ボルトを測定・ナットは対象外',180,194,false,12)+text('形状例・縮尺なし',180,215,false,10),'再使用六角ナットと同軸の対応ボルト。ボルトの完全ねじ山の外径を測る',220);
+}
 function diagram(kind){
  if(kind==='plug')return plugGuide();
  if(kind==='jam')return oRingGuide()+pitchDiagram();
  if(kind==='hose')return hoseGuide()+pitchDiagram();
  if(kind==='pitot')return nylonGuide()+pitchDiagram();
  if(kind==='gasket')return gasketGuide()+pitchDiagram();
+ if(kind==='lock')return lockGuide()+pitchDiagram();
  if(kind==='bolt'){
   const head=metal(hex(24,76)+'<path d="M24 76l10-12H66l10 12v14H24Z" fill="#fff" stroke="none" opacity=".12"/><path d="M24 142H76v14l-10 12H34l-10-12Z" fill="var(--metal-line)" stroke="none" opacity=".2"/><path d="M24 90H76M24 142H76M66 64v104" fill="none" opacity=".45"/>');
   const shaft=metal('<path d="M76 82h104v68H76Z"/>');
