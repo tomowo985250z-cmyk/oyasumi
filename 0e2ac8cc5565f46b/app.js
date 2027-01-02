@@ -141,7 +141,7 @@ function setMode(mode){
  document.querySelectorAll('#identify,#torque').forEach(section=>{selectionReset(section);resultReset(section);});state.mode=mode;D=mode==='engine'?EngineFastenerData:FastenerData;G=mode==='engine'?EngineFastenerGuide:FastenerGuide;
  const title='ボルト・標準トルク（'+(mode==='engine'?'ENG':'機体')+'）';document.title=title;$('app-title').textContent=title;
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
- $('reference-note').hidden=mode==='engine';$('engine-notice').hidden=mode!=='engine';if(mode==='engine')$('engine-notice').textContent=D.notice;
+ $('engine-register-open').hidden=mode!=='engine';$('reference-note').hidden=mode==='engine';$('engine-notice').hidden=mode!=='engine';if(mode==='engine')$('engine-notice').textContent=D.notice;
  document.querySelectorAll('#bolt-identify>p:last-child,#part-guide>p:last-child').forEach((n,i)=>n.textContent=mode==='engine'?'図は測定箇所の形状例です。':originalReferences[i]);
  $('diameter').value='';$('pitch').value='';clearBolt();$('guide-fields').replaceChildren();clearGuide();
  fillCategories();category('bolt');renderList('bolt');fill($('part-type'),orderedEntries(G.kinds).map(([id,c])=>[id,c.name]));chooseKind('bolt');diameterHint();pitchHint();moveTop();
