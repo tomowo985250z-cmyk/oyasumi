@@ -11,9 +11,9 @@ function moveTop(){window.scrollTo({top:0,behavior:'auto'});}
 function setTab(tab){for(const id of ['identify','torque','list'])$(id).hidden=id!==tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));moveTop();}
 function uniqueDiameters(c){return [...new Set(c.map(x=>x.mm))].map(mm=>{const r=c.find(x=>x.mm===mm);let size=r.id.slice(0,r.id.lastIndexOf('-'));if(['4','6','8','10'].includes(size))size='#'+size;return `${size}（${fmt(mm,4)} mm）`;});}
 function boltMatches(rows){return state.mode==='engine'?rows.filter(r=>D.tables.bolt.rows.some(x=>x.id===r.id)||D.tables.lock.rows.some(x=>x.id===r.id)):rows;}
-function numberChoices(select,values){const previous=select.value,confirmed=select.dataset.selection,diameterCommitted=select.dataset.diameterCommitted,available=[...new Set(values)].sort((a,b)=>a-b);fill(select,available.map(n=>[String(n),fmt(n,4)]),'未入力');select.options[0].disabled=false;select.value=available.some(n=>String(n)===previous)?previous:'';if(select.value&&confirmed)select.dataset.selection=confirmed;if(select.value&&diameterCommitted)select.dataset.diameterCommitted=diameterCommitted;select.disabled=!available.length;}
+function numberChoices(select,values){const previous=select.value,confirmed=select.dataset.selection,diameterCommitted=select.dataset.diameterCommitted,available=[...new Set(values.filter(Number.isFinite))].sort((a,b)=>a-b);fill(select,available.map(n=>[String(n),fmt(n,4)]),'未入力');select.options[0].disabled=false;select.value=available.some(n=>String(n)===previous)?previous:'';if(select.value&&confirmed)select.dataset.selection=confirmed;if(select.value&&diameterCommitted)select.dataset.diameterCommitted=diameterCommitted;select.disabled=!available.length;}
 function threadChoices(kind){
- if(kind==='tube')return D.tables.tube.rows.filter(r=>!r.blocked).map(r=>({mm:pipeDiameter(r)}));if(kind==='bolt')return boltMatches(D.threads);const config=G.kinds[kind],rows=D.tables[kind].rows;
+ if(kind==='tube')return D.tables.tube.rows.filter(r=>!r.blocked).map(r=>({mm:pipeDiameter(r)})).filter(r=>Number.isFinite(r.mm));if(kind==='bolt')return boltMatches(D.threads);const config=G.kinds[kind],rows=D.tables[kind].rows;
  if(kind==='gasket')return rows.map(r=>({tpi:Number(r.id)}));if(config.spec)return rows.map(r=>({mm:r.referenceMM,tpi:r.tpi}));
  const ids=new Set(rows.map(r=>state.mode==='engine'?r.id:kind==='hose'?r.label.split('／')[2]?.trim():['jam','pitot'].includes(kind)?r.label.split('／')[1]?.trim():r.threadId||r.id));return D.threads.filter(r=>ids.has(r.id));
 }
@@ -38,7 +38,7 @@ function sizeLabel(kind,row){
  const parts=row.label.split('／').map(s=>s.trim()),dimension=(name,inches,mm)=>`${name} ${inches} in（${fmt(mm,4)} mm）`,fraction=s=>{const m=s?.match(/^\d+(?:\/\d+)?$/);if(!m)return null;const [a,b=1]=m[0].split('/').map(Number);return a/b;};
  if(kind==='plug'){const ref=D.nptOD[row.id];return row.label+(ref?` ／ 参考ねじ外径 ${ref[0]} in（${ref[1]} mm）`:'');}
  if(kind==='gasket')return row.label;
- if(kind==='tube'&&state.mode==='engine')return row.label+'（'+fmt(row.od*25.4,4)+' mm）';
+ if(kind==='tube'&&state.mode==='engine')return !Number.isFinite(row.od)?row.label:row.label+'（'+fmt(row.od*25.4,4)+' mm）';
  if(kind==='tube'){const inches=parts[1]?.replace(/^外径\s*/,''),n=fraction(inches);return n===null?row.label:`${row.id} ／ ${dimension('管外径',inches,n*25.4)}`;}
  const threadId=kind==='hose'?parts[2]:kind==='jam'||kind==='pitot'?parts[1]:row.threadId||row.id,t=D.threads.find(t=>t.id===threadId),out=[row.id];
  if(kind==='hose')return t?`${row.id}／${threadId}（外径${fmt(t.mm,2)}mm）`:`${row.id}（ねじ寸法照合保留）`;
@@ -53,7 +53,7 @@ function orderedEntries(object){const rank=id=>{const n=kindOrder.indexOf(id);re
 function orderedRows(kind){
  const fraction=s=>{const m=String(s).match(/\d+(?:\/\d+)?/);if(!m)return Infinity;const [a,b=1]=m[0].split('/').map(Number);return a/b*25.4;},measure=row=>{
   if(kind==='gasket')return [Infinity,Number(row.id)];if(kind==='plug')return [row.referenceMM,row.tpi];
-  if(kind==='tube')return [state.mode==='engine'?row.od*25.4:fraction(row.label.split('／')[1]),0];
+  if(kind==='tube')return [state.mode==='engine'?(Number.isFinite(row.od)?row.od*25.4:Infinity):fraction(row.label.split('／')[1]),0];
   const id=kind==='hose'?row.label.split('／')[2]?.trim():state.mode==='airframe'&&['jam','pitot'].includes(kind)?row.label.split('／')[1]?.trim():row.threadId||row.id,t=D.threads.find(r=>r.id===id);
   return [kind==='pitot'?fraction(row.id):t?.mm??Infinity,t?.tpi??Infinity];
  };return D.tables[kind].rows.slice().sort((a,b)=>{const x=measure(a),y=measure(b);return x[0]-y[0]||x[1]-y[1];});
@@ -63,7 +63,7 @@ function fillCategories(){const cats=orderedEntries(D.tables).map(([id,t])=>[id,
 function category(id,selected=''){state.category=id;const t=D.tables[id];$('category').value=id;$('size-label').textContent=id==='hose'?'継手サイズ・ねじ寸法':t.field;fill($('size'),orderedRows(id).map(r=>[r.id,sizeLabel(id,r),r.blocked]),t.registration==='unverified'?'未登録':'選択してください');$('size').disabled=t.registration==='unverified';if(t.rows.some(r=>r.id===selected))$('size').value=selected;$('option-box').hidden=t.options.length===1||t.kind==='reused';$('option-label').textContent=t.option||'条件';fill($('option'),orderedConditions(t),t.options.length>1?'選択してください':null);$('table-note').innerHTML=esc(tableNote(id))+(id==='plug'?'<p>NPT参考外径：第4〜5完全ねじ山の識別目安。呼び径・検査公差ではありません。</p>':'');$('table-note').hidden=!$('table-note').textContent.trim();renderTorque();}
 function selectedRow(t){return t.rows.find(r=>r.id===$('size').value&&!r.blocked);}
 function range(v,factor=1){return v.slice(0,2).map(x=>fmt(x*factor)).join('–');}
-function titleFor(t,option){if(t.kind==='reused')return t.options[option];return t.kind==='angle'?'指定締付角度':t.kind==='minimum'?t.options[0]:state.category==='bolt'&&state.mode==='airframe'?'取付推奨締付トルク':'締付トルク範囲';}
+function titleFor(t,option){if(t.kind==='reused')return t.options[option];return t.kind==='angle'?'指定締付角度':t.kind==='minimum'?esc(t.options[option]):state.category==='bolt'&&state.mode==='airframe'?'取付推奨締付トルク':'締付トルク範囲';}
 function renderTorque(){tableWarning('torque',D.tables[state.category]);const t=D.tables[state.category];sizeDetail('size','size-detail',state.category);const r=selectedRow(t),option=$('option').value,box=$('torque-result'),held=t.rows.find(row=>row.id===$('size').value&&row.blocked);box.classList.remove('confirmed','result-shown');if(t.registration==='unverified'){box.innerHTML='<p class="error hint">'+esc(D.notice)+'</p>';return;}if(held){box.innerHTML=`<p class="error">${esc(held.label)}：現行資料との照合保留。数値は表示しません。</p>`;return;}if(t.kind==='reused'){if(!r){box.innerHTML='<p>サイズを選択してください。</p>';return;}box.classList.add('confirmed');const v=[r.values[1][0],r.values[2][0]];box.innerHTML=`<div class="result-title">回転抵抗（締付・取外し）最小～最大</div><div class="value">${range(v)} <small>in-lb</small></div><div class="converted">${Object.entries(D.factors).filter(([u])=>u!=='in-lb').map(([u,f])=>`<span>約 ${range(v,f)} ${u}</span>`).join('')}</div><div class="limit">着座トルク（±10%）<br><strong>${fmt(r.values[0][0])}</strong> in-lb</div>`;return;}if(!r||option===''){box.innerHTML=t.rows.every(row=>row.blocked)?'<p class="error">現行資料との照合保留。数値は表示しません。</p>':'<p>サイズと適用条件を選択してください。</p>';return;}const index=Number(option),v=r.values[index];if(!v){box.innerHTML='<p class="error hint">この条件の数値は未登録です。</p>';return;}const angle=t.kind==='angle',single=t.kind!=='range',val=single?fmt(v[0]):range(v);box.classList.add('confirmed');box.innerHTML=`<div class="result-title">${titleFor(t,index)}</div><div class="value">${val} <small>${angle?'°':state.mode==='engine'?r.unit:'in-lb'}</small></div>`;if(!angle&&state.mode!=='engine'){const converted=Object.entries(D.factors).filter(([u])=>u!=='in-lb').map(([u,f])=>`<span>約 ${single?fmt(v[0]*f):range(v,f)} ${u}</span>`).join('');box.insertAdjacentHTML('beforeend',`<div class="converted">${converted}</div>`);}if(v.length>2)box.insertAdjacentHTML('beforeend',`<div class="limit">許容最大値（目標値ではない）<br><strong>${fmt(v[2])}</strong> in-lb</div>`);if(r.estimate&&index===1)box.insertAdjacentHTML('beforeend','<div class="estimate">※ 表の推定対応値。現行資料を確認。</div>');}
 function selectTorque(id,size='',option=''){category(id,size);if(option!==''&&D.tables[id].options[Number(option)])$('option').value=option;renderTorque();resultShown($('torque'));setTab('torque');}
 $('category').onchange=()=>category($('category').value);$('size').onchange=renderTorque;$('option').onchange=renderTorque;
@@ -73,7 +73,7 @@ function quickSize(kind,row){
  let label=row.label,detail='';
  if(kind==='gasket')return {label,detail};
  if(kind==='plug')detail=row.referenceMM?'参考外径 '+fmt(row.referenceMM,4)+' mm':'';
- else if(kind==='tube'){const mm=state.mode==='engine'?row.od*25.4:fraction(parts[1]);detail=mm===null?'':'管外径 '+fmt(mm,4)+' mm';}
+ else if(kind==='tube'){const mm=state.mode==='engine'?row.od*25.4:fraction(parts[1]);detail=!Number.isFinite(mm)?'':'管外径 '+fmt(mm,4)+' mm';}
  else if(kind==='pitot'){label=row.id+' in ／ '+threadId;detail='管外径 '+fmt(fraction(row.id),4)+' mm'+(thread?' ／ ねじ外径 '+fmt(thread.mm,4)+' mm':'');}
  else if(thread)detail='ねじ外径 '+fmt(thread.mm,4)+' mm';
  return {label,detail};
@@ -175,3 +175,5 @@ for(const section of document.querySelectorAll(selectionScope)){
 }
 
 new ResizeObserver(([entry])=>document.documentElement.style.setProperty('--quick-header-top',entry.target.getBoundingClientRect().height+'px')).observe(document.querySelector('header'));
+
+window.addEventListener('engine-torque-updated',()=>{if(state.mode!=='engine')return;const id=state.category,size=$('size').value,option=$('option').value;category(id,size);if([...$('option').options].some(o=>o.value===option))$('option').value=option;renderTorque();renderList(state.listCategory);chooseKind(state.kind);diameterHint();pitchHint();$('engine-notice').textContent=D.notice;});
