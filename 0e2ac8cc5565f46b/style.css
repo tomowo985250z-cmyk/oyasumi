@@ -44,3 +44,7 @@ main{display:flex;flex-direction:column}#reference-footer{margin-top:auto;paddin
 
 :root{--flow-yellow:#ad7800}:root[data-theme=dark]{--flow-yellow:#f3cb62}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--flow-yellow:#f3cb62}}
 #identify .entry:not(.flow-next),#identify select:not(.flow-next),#torque .fields select:not(.flow-next){border-color:var(--line);box-shadow:none}#identify .entry :is(input,select){border:0;box-shadow:none}#identify .entry.flow-next,#identify select.flow-next,#torque select.flow-next,#list select.flow-next{border-color:var(--flow-yellow);box-shadow:inset 0 0 0 1px var(--flow-yellow)}.candidate.flow-pending{border-color:var(--flow-yellow)}.quick-value.flow-pending{box-shadow:inset 0 0 0 2px var(--flow-yellow)}.quick-value.flow-linked{box-shadow:inset 0 0 0 2px var(--accent)}
+
+select.flow-single{appearance:none;background-image:none;pointer-events:none;}
+.flow-fixed-note{grid-column:1/-1;}
+#flow-confirm.flow-next,#identify button.flow-next{border-color:var(--flow-yellow);box-shadow:0 0 0 1px var(--flow-yellow);}
