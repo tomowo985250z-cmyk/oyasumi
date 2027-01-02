@@ -38,3 +38,5 @@ main{display:flex;flex-direction:column}#reference-footer{margin-top:auto;paddin
 
 .reg-bulk{display:grid;gap:8px;min-width:0}.reg-backup{min-width:0}.reg-backup>*{margin-top:8px}#engine-register #reg-overwrite{width:22px;height:22px}#reg-review label:has(#reg-overwrite){display:flex;align-items:center;font-size:14px;margin:12px 0}#reg-json{font-size:16px}#reg-review{overflow-wrap:anywhere;min-width:0}#engine-register [hidden]{display:none!important}
 .reg-number-unit{display:block;text-align:right;font-size:11px;color:var(--muted);padding:2px}
+
+.reg-table:has(th:nth-child(4)) th:first-child{width:25%}.reg-table:has(th:nth-child(4)) .reg-number{font-size:16px;padding:4px}
