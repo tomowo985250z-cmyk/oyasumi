@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2027-01-01T12:44:25.637Z",
-  "lastSuccessAt": "2027-01-01T12:44:25.637Z",
+  "lastAttemptAt": "2027-01-02T11:24:52.468Z",
+  "lastSuccessAt": "2027-01-02T11:24:52.468Z",
   "result": "success",
-  "dataResult": "changed",
+  "dataResult": "unchanged",
   "snapshotHash": "3e01dfdfa136ab4d464889e962fe14568a7081b785198d73d06dec19f43862c6",
   "error": null
 }
